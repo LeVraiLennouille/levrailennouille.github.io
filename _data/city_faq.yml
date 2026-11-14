@@ -1,0 +1,46 @@
+# FAQ des pages villes (layout city). {city} = nom de la ville.
+# common : questions partagées ; par ville : liste ordonnée, soit {use: <id>}, soit {q, a}.
+# Alimente la FAQ visible ET le JSON-LD FAQPage.
+
+common:
+- id: prix
+  q: Combien coûte un site web avec un webdesigner à {city} ?
+  a: 'Mes prestations démarrent à 500 € pour un audit UX et une refonte, 750 € pour une identité visuelle et un design system, 1 000 € pour un site vitrine ou une landing page, et 1 500 € pour un e-commerce. Le tarif final dépend de ton besoin : je te remets un devis après un premier échange.'
+- id: ux-webdesign
+  q: Quelle est la différence entre UX Design et webdesign ?
+  a: 'Le webdesign donne forme au site : couleurs, typographies, mise en page. L''UX Design s''occupe du parcours : que la personne trouve ce qu''elle cherche et accomplisse son objectif sans effort superflu. Je travaille les deux, puis j''intègre le résultat en code.'
+- id: seo
+  q: Comment mon site peut-il ressortir sur Google à {city} ?
+  a: En combinant une structure claire (une page par service), des contenus qui citent ta ville et ton activité, des données structurées pour que Google comprenne ton entreprise, et une fiche Google Business Profile à jour. Je m'occupe de la partie technique du site ; la fiche et les avis clients restent de ton côté, avec mes conseils.
+- id: refonte
+  q: Peux-tu refaire un site existant à {city} sans perdre mon référencement ?
+  a: Oui. Mon audit UX inclut l'analyse de la structure et des URL existantes, afin de moderniser ton image tout en sécurisant ton historique technique et SEO.
+poitiers:
+- use: prix
+- q: Peut-on se rencontrer à {city} ?
+  a: Oui. Je propose un rendez-vous en présentiel à {city} pour cadrer ton projet, ou en visio si tu préfères. Tu peux réserver un créneau depuis la page de contact.
+- use: ux-webdesign
+- q: Travailles-tu uniquement avec des entreprises de {city} ?
+  a: Non. Je suis basé à {city}, mais j'accompagne aussi des projets à distance partout en France, de l'audit à la mise en ligne.
+- use: seo
+- q: Accompagnes-tu les jeunes entreprises et les étudiants-entrepreneurs ?
+  a: 'Oui. Je suis moi-même étudiant-entrepreneur avec Pépite Nord-Aquitain et je connais les contraintes d''un lancement : budget serré, temps limité, besoin de crédibilité rapide. On définit ensemble l''essentiel à livrer en premier.'
+reims:
+- use: prix
+- q: Es-tu basé à {city} ?
+  a: Ma base principale est à Poitiers, et je suis également présent à {city}, où j'ai fait mes études. Je peux te rencontrer sur place sur demande, et tout le reste du projet se déroule sans friction à distance.
+- use: ux-webdesign
+- use: refonte
+- q: Quels projets as-tu réalisés pour des structures de {city} ?
+  a: Pour Mü-Être, un audit et une refonte UI/UX avec un design system ; pour Primaire Média, la création d'un site e-commerce WooCommerce (+24 % de taux de conversion) ; pour La Repousse, l'identité visuelle et l'UI/UX d'une association (+50 % de bénévoles inscrits depuis la refonte). Tu retrouves chaque étude de cas dans la section « Clients et projets ».
+- use: seo
+paris:
+- use: prix
+- q: Travailles-tu à distance avec des clients à {city} ?
+  a: 'Oui. Je suis basé à Poitiers et l''essentiel du projet se déroule en visio : cadrage, présentation des maquettes, recette. Tu peux réserver un créneau depuis la page de contact.'
+- use: ux-webdesign
+- use: refonte
+- q: Quels projets as-tu réalisés pour des structures parisiennes ?
+  a: Pour GeopTime, l'identité visuelle et le site B2B (design et développement full-stack) ; pour Le Blindtest Français, la refonte UI/UX d'une application web temps réel (2 clics du menu au lancement d'une partie). Mytho Mytho et LennouilleStudio sont des projets personnels, présentés dans la section « Clients et projets ».
+- q: Comment se démarquer sur Google à {city}, où la concurrence est forte ?
+  a: 'En visant des requêtes précises plutôt que « webdesigner {city} » : un métier, une spécialité, un quartier. Cela suppose une page par service, des contenus qui répondent aux vraies questions de tes clients et des données structurées propres. Je prépare ces bases dans le site ; le travail de contenu se poursuit ensuite avec toi.'

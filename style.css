@@ -10147,9 +10147,6 @@ html.SearchOpen {overflow: hidden;}
 /* ==========================================================================
    # Pages villes (Poitiers, Reims, Paris) : plan de la ville en fond du hero
 ========================================================================== */
-main.City.Poitiers {--HeroMap: url("/img/maps/poitiers-2200.webp"); --HeroMapSm: url("/img/maps/poitiers-1400.webp");}
-main.City.Reims    {--HeroMap: url("/img/maps/reims-2200.webp"); --HeroMapSm: url("/img/maps/reims-1400.webp");}
-main.City.Paris    {--HeroMap: url("/img/maps/paris-1800.webp"); --HeroMapSm: url("/img/maps/paris-1400.webp");}
 
 main.City .SecondaryHero {
     /* le plan remplace la lueur bleue et la grille de points */

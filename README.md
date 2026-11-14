@@ -97,3 +97,30 @@ Tu as un projet web ou une question sur ce dépôt :
 - **Blog :** [lennouille.fr/blog](https://lennouille.fr/blog)
 - **GitHub :** [LeVraiLennouille](https://github.com/LeVraiLennouille/)
 - **Auteur :** Lenny Gadroy
+
+## Pages villes (`/villes/…`)
+
+Les pages villes sont générées par le layout `_layouts/city.html` à partir de données : le fichier `villes/<slug>.html` ne contient que le front matter.
+
+| Fichier | Rôle |
+|---|---|
+| `_data/cities.yml` | Liste des villes (nom, zone, coordonnées pour la carte, `base: true` pour la ville de départ) |
+| `_data/city_pages.yml` | Contenu propre à chaque ville (accroche, paragraphes, clients visés, bandeau « autres villes », plans de fond) |
+| `_data/city_common.yml` | Contenu commun : prestations et tarifs, méthode, titres de sections |
+| `_data/city_faq.yml` | FAQ (visible **et** JSON-LD) : questions communes + questions locales |
+| `_data/city_clients.yml` / `city_cases.yml` | Références et cas concret par ville |
+| `_data/avis.yml` | Avis ; l'attribut `pages: [reims, paris]` choisit les villes où ils s'affichent |
+
+**Ajouter une ville** : une entrée dans `cities.yml`, `city_pages.yml` et `city_faq.yml`, les plans `img/maps/<slug>-2200.webp` et `-1400.webp`, l'image de partage `img/og/<slug>.jpg`, puis le fichier `villes/<slug>.html` :
+
+```yaml
+---
+layout: city
+city: <slug>
+title: "UX Designer & Webdesigner à <Ville> | Lennouille"
+description: "…"
+og_image: /img/og/<slug>.jpg
+og_image_alt: "…"
+redirect_from: []
+---
+```
