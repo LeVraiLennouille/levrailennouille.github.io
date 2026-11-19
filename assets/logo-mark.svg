@@ -1,0 +1,14 @@
+<svg width="380" height="320" viewBox="60 90 380 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M319.671 167.337C306.584 208.215 337.081 250 380.002 250L428.5 99.9998H341.229L319.671 167.337Z" fill="url(#lm_small)"/>
+<path d="M182.409 325L255.812 100H169.014C169.014 100 144.368 174.464 144.1 175.268C120.525 245.982 182.409 325 182.409 325ZM182.409 325C182.409 325 234.917 400 291.71 400H347.434L371.545 325H182.409ZM182.409 325H95.6106L71.5 400H158.298L182.409 325Z" fill="url(#lm_main)"/>
+<defs>
+<linearGradient id="lm_small" x1="316.609" y1="100" x2="316.609" y2="250" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.95"/>
+<stop offset="1" stop-color="#8EC0F3" stop-opacity="0.75"/>
+</linearGradient>
+<linearGradient id="lm_main" x1="71.5" y1="100" x2="371.5" y2="400" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#CFE3FB"/>
+</linearGradient>
+</defs>
+</svg>

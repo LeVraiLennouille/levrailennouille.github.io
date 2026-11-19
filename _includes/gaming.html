@@ -1,0 +1,21 @@
+<section class="Gaming" aria-labelledby="GamingTitle">
+    <div class="GamingInner">
+        <h2 class="GamingTitle" id="GamingTitle">{{ site.data.games.title }}</h2>
+        <p class="GamingSub">{{ site.data.games.subtitle }}</p>
+
+        <ul class="CdRow">
+            {%- for g in site.data.games.games %}
+            {%- assign _tag = "div" -%}
+            {%- if g.url and g.url != "" %}{% assign _tag = "a" %}{% endif %}
+            <li>
+                <{{ _tag }} class="CdCase{% if _tag == 'a' %} CursorHover{% endif %}"{% if _tag == "a" %} href="{{ g.url }}" aria-label="Jouer à {{ g.name }}"{% endif %}>
+                    <span class="CdSpine"><span class="CdSpineLabel">{{ g.name }}</span></span>
+                    <span class="CdSlide" aria-hidden="true"><img class="CdDisc" src="{{ g.image }}" alt="" width="182" height="182" loading="lazy"></span>
+                </{{ _tag }}>
+            </li>
+            {%- endfor %}
+        </ul>
+
+        <a class="GamingBtn CursorHover" href="{{ site.data.games.button_url }}">{{ site.data.games.button_label }}</a>
+    </div>
+</section>

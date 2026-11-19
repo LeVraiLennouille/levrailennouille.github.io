@@ -1429,7 +1429,7 @@ main.Index {
 
             svg path {fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 1; opacity: 0.45;}
 
-            img {position: absolute; left: 18.9%; top: 15.9%; height: 68.2%; width: auto;}
+            img {position: absolute; left: 15.9%; top: 15.9%; width: 68.2%; height: 68.2%; border-radius: 18px; box-shadow: 0 18px 40px rgba(0, 26, 110, 0.35);}
         }
 
         .HeroTags {
@@ -10225,16 +10225,21 @@ section.CallToAction .CtaCard {
 /* Décor de droite (partagé avec le bandeau Pépite) : ton logo + anneaux + points */
 .CtaArt {position: absolute; right: 0; top: 0; height: 100%; width: 52%; z-index: 1; pointer-events: none;}
 
-.CtaArt .CtaLogo {
+.CtaArt .CtaLogoBox {
     position: absolute;
     right: 6%;
     top: 50%;
     height: 92%;
-    width: auto;
+    aspect-ratio: 380 / 320;
     transform: translateY(-50%);
-    overflow: visible;
-    filter: drop-shadow(0 14px 22px rgba(0, 26, 110, 0.38));
 }
+
+.CtaArt .CtaLogo {display: block; width: 100%; height: 100%; filter: drop-shadow(0 14px 22px rgba(0, 26, 110, 0.38));}
+
+/* carrés translucides du décor d'origine */
+.CtaArt .CtaGlass {position: absolute; aspect-ratio: 1; border: 1px solid rgba(255, 255, 255, 0.7); background: rgba(255, 255, 255, 0.35); transform: rotate(18deg);}
+.CtaArt .g1 {left: 78.4%; top: -1.9%; width: 16.3%; border-radius: 29%;}
+.CtaArt .g2 {left: 82.4%; top: 2.8%; width: 8.4%; border-radius: 31%; background: rgba(255, 255, 255, 0.25); border-color: rgba(255, 255, 255, 0.6);}
 
 .CtaArt .CtaRing {position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22);}
 .CtaArt .r1 {width: 290px; height: 290px; right: 9%; top: 50%; transform: translateY(-50%);}
@@ -10249,7 +10254,7 @@ section.CallToAction .CtaCard {
     section.CallToAction .CtaCard, section.Pepite {--CtaMid: #0a46ad; --CtaTo: #0f5fc4;}
     section.CallToAction .CtaArt {width: 100%; opacity: 0.18;}
     main.Index section.Pepite > .CtaArt {opacity: 0.16;}
-    section.CallToAction .CtaArt .CtaLogo {right: -8%;}
+    section.CallToAction .CtaArt .CtaLogoBox {right: -8%;}
 }
 
 /* Bandeau « Pépite » (accueil) : même peau, contenu inchangé */
@@ -10322,4 +10327,127 @@ main.Index section.Pepite {
         --CtaMid: #0a3fa0;
         --CtaTo: #0f50b3;
     }
+}
+
+/* ==========================================================================
+   # Gaming (bas de l'accueil) : fond hexagones, boîtiers de CD, le disque sort et tourne au survol
+========================================================================== */
+@keyframes CdSpin {to {transform: rotate(360deg);}}
+
+section.Gaming {
+    position: relative;
+    isolation: isolate;
+    max-width: none;
+    margin: clamp(80px, 12vh, 140px) 0 0;
+    padding: clamp(64px, 10vh, 110px) clamp(24px, 5vw, 72px);
+    background: #050505 url("/assets/hex-bg.svg") center / cover no-repeat;
+    color: #fff;
+    text-align: center;
+
+    /* voile pour fondre les hexagones sur les bords */
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.72) 100%);
+        pointer-events: none;
+    }
+
+    .GamingTitle {font-size: clamp(1.4rem, 2.4vw, 2.2rem); font-weight: 800; line-height: 1.2;}
+    .GamingSub {margin-top: 12px; font-size: 1rem; line-height: 1.5; color: rgba(255, 255, 255, 0.88);}
+
+    .CdRow {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, 230px);
+        justify-content: center;
+        gap: 44px 48px;
+        max-width: 1100px;
+        margin: clamp(36px, 6vh, 56px) auto 0;
+    }
+
+    /* boîtier transparent : dos rayé avec le nom du jeu, reflet en verre */
+    .CdCase {
+        position: relative;
+        display: block;
+        width: 230px;
+        height: 200px;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        background:
+            radial-gradient(circle at 58% 42%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 65%),
+            linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+        color: #fff;
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+
+        &:focus-visible {outline: 3px solid #fff; outline-offset: 6px;}
+    }
+
+    .CdSpine {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: 5px;
+        border-right: 1px solid rgba(255, 255, 255, 0.9);
+        background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0 1px, transparent 1px 3px) left / 12px 100% no-repeat;
+    }
+
+    .CdSpineLabel {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        font-size: 0.62rem;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    /* le disque : glisse hors du boîtier puis tourne tant que la souris reste dessus */
+    .CdSlide {
+        position: absolute;
+        left: 39px;
+        top: 8px;
+        width: 182px;
+        height: 182px;
+        transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+    }
+
+    .CdDisc {display: block; width: 100%; height: 100%; border-radius: 50%; transition: filter 0.5s ease;}
+
+    .CdCase:hover .CdSlide, .CdCase:focus-visible .CdSlide, .CdCase:active .CdSlide {transform: translateX(34px);}
+    .CdCase:hover .CdDisc, .CdCase:focus-visible .CdDisc, .CdCase:active .CdDisc {
+        animation: CdSpin 2.2s linear infinite;
+        filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.7));
+    }
+
+    .GamingBtn {
+        display: inline-block;
+        margin-top: clamp(36px, 6vh, 52px);
+        padding: 20px 36px;
+        background: #fff;
+        color: #000;
+        font-size: 0.85rem;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: background-color 0.25s ease;
+
+        &:hover {background: #7ab8f5;}
+        &:focus-visible {outline: 3px solid #fff; outline-offset: 4px;}
+    }
+}
+
+@media (max-width: 600px) {
+    section.Gaming {padding-inline: 20px;}
+}
+
+@media (prefers-reduced-motion: reduce) {
+    section.Gaming .CdSlide {transition: none;}
+    section.Gaming .CdCase:hover .CdDisc, section.Gaming .CdCase:focus-visible .CdDisc, section.Gaming .CdCase:active .CdDisc {animation: none;}
 }

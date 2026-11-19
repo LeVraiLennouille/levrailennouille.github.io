@@ -1,0 +1,11 @@
+# Section « Gaming » (bas de l'accueil) : _includes/gaming.html
+# Pour chaque jeu : name (texte du dos du boîtier), image (disque circulaire), url (laisser vide tant que le jeu n'a pas d'adresse : la carte n'est alors pas cliquable).
+title: "Un peu de gaming, ça fait pas de mal !"
+subtitle: "Des jeux d'arcade rétro et fun à découvrir dès maintenant"
+button_label: "Gaming"
+button_url: "/gaming"   # à adapter : page ou site qui regroupe tes jeux
+games:
+  - {name: "Racer", image: "/img/gaming/cd-racer.png", url: ""}
+  - {name: "Lost Pacman", image: "/img/gaming/cd-lost-pacman.png", url: ""}
+  - {name: "13 Order", image: "/img/gaming/cd-13-order.png", url: ""}
+  - {name: "Lost Love", image: "/img/gaming/cd-lost-love.png", url: ""}
