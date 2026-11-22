@@ -1,0 +1,35 @@
+# Section « accompagnement en trois temps » (page Services) : _includes/approach.html
+# Contenu tiré de ta page Services (méthode, offres) et de tes compétences (page À propos).
+intro: "Un seul interlocuteur, du brief à la mise en ligne"
+button_label: "Échanger sur mon projet"
+button_url: "/contact"
+columns:
+  - accent: "coral"
+    label: "Audit & stratégie UX"
+    title: "Comprendre vos visiteurs pour structurer votre site"
+    items:
+      - "Audit ergonomique du site existant"
+      - "Analyse des parcours clients"
+      - "Wireframing & zoning"
+      - "Architecture de l'information"
+      - "Tests avec de vrais utilisateurs"
+      - "Mesure des performances (Lighthouse)"
+  - accent: "green"
+    label: "UI Design & identité"
+    title: "Transformer votre image en une interface qui convertit"
+    items:
+      - "Identité visuelle & design system"
+      - "UI kits et bibliothèque de composants"
+      - "Maquettes Figma sur-mesure"
+      - "Prototypage interactif"
+      - "Typographie & hiérarchie visuelle"
+  - accent: "blue"
+    label: "Intégration & mise en ligne"
+    title: "Un site fidèle à la maquette, rapide et trouvé sur Google"
+    items:
+      - "HTML, CSS et JavaScript sur-mesure, sans surcouche"
+      - "100 % responsive"
+      - "SEO local (données JSON-LD)"
+      - "Accessibilité"
+      - "CMS et e-commerce"
+      - "Ajustements après la mise en ligne"

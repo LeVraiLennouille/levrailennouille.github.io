@@ -10451,3 +10451,84 @@ section.Gaming {
     section.Gaming .CdSlide {transition: none;}
     section.Gaming .CdCase:hover .CdDisc, section.Gaming .CdCase:focus-visible .CdDisc, section.Gaming .CdCase:active .CdDisc {animation: none;}
 }
+
+/* ==========================================================================
+   # Services : accompagnement en trois temps (bande sombre, 3 colonnes, étiquettes colorées)
+========================================================================== */
+section.Approach {
+    position: relative;
+    isolation: isolate;
+    max-width: none;
+    margin: clamp(64px, 10vh, 110px) 0 0;
+    padding: clamp(32px, 6vh, 56px) clamp(24px, 5vw, 72px) clamp(56px, 10vh, 100px);
+    background: var(--Charcoal);
+    color: #fff;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+            radial-gradient(ellipse 50% 70% at 8% 0%, rgba(var(--PrimaryRGB), 0.28) 0%, transparent 70%),
+            radial-gradient(ellipse 45% 60% at 96% 100%, rgba(var(--DarkPrimaryRGB), 0.5) 0%, transparent 65%);
+        pointer-events: none;
+    }
+
+    .ApproachInner {max-width: 1300px; margin: 0 auto;}
+
+    .ApproachTop {display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px 32px; margin-bottom: clamp(40px, 8vh, 72px);}
+
+    .ApproachIntro {display: flex; align-items: center; gap: 12px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;}
+    .ApproachIntro svg {flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;}
+
+    .ApproachBtn {
+        padding: 14px 28px;
+        border: 1.5px solid #fff;
+        border-radius: 999px;
+        color: #fff;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: background-color 0.25s ease, color 0.25s ease;
+
+        &:hover {background: #fff; color: #1c1c1e;}
+        &:focus-visible {outline: 3px solid #fff; outline-offset: 4px;}
+    }
+
+    /* sous-grille : l'étiquette, le titre et la liste s'alignent d'une colonne à l'autre, même si les titres n'ont pas le même nombre de lignes */
+    .ApproachCols {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto; column-gap: clamp(32px, 4vw, 64px);}
+    .ApproachCol {display: grid; grid-template-rows: subgrid; grid-row: span 3; align-content: start;}
+
+    .ApproachLabel {margin-bottom: 18px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;}
+    .coral .ApproachLabel {color: #ff7b7b;}
+    .green .ApproachLabel {color: #4ade80;}
+    .blue .ApproachLabel {color: #7ab8f5;}
+
+    .ApproachHeading {max-width: 16ch; font-size: clamp(1.25rem, 1.85vw, 1.7rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.01em;}
+    .ApproachHeading::after {content: ""; display: block; width: 42px; height: 1px; margin: 28px 0; background: rgba(255, 255, 255, 0.4);}
+
+    .ApproachList {list-style: none; display: grid; gap: 16px; align-content: start;}
+
+    .ApproachList li {
+        position: relative;
+        padding-left: 18px;
+        font-size: 0.98rem;
+        font-weight: 500;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.84);
+
+        &::before {content: ""; position: absolute; left: 2px; top: 0.62em; width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, 0.6);}
+    }
+}
+
+@media (max-width: 950px) {
+    section.Approach {
+        padding-inline: 20px;
+        .ApproachCols {grid-template-columns: 1fr; grid-template-rows: none; row-gap: 48px;}
+        .ApproachCol {display: block; grid-row: auto;}
+        .ApproachHeading {max-width: 24ch;}
+    }
+}
