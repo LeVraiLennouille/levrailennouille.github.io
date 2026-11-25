@@ -1,0 +1,12 @@
+# Section « Mes résultats » (accueil) : _includes/outcome.html
+# Les trois chiffres et leurs textes sont ceux de l'ancienne section ; rien d'inventé.
+eyebrow: "Les statistiques"
+title_light: "Mes"
+title_strong: "résultats"
+button_label: "Demander un devis"
+button_url: "/contact"
+available: "Disponible pour de nouveaux projets"
+stats:
+  - {value: "90", unit: "+", label: "Lighthouse", text: "Un site technique optimisé pour le SEO et le temps de chargement."}
+  - {value: "-40", unit: "%", label: "Taux de rebond", text: "Une navigation claire retient tes visiteurs plus longtemps sur tes pages."}
+  - {value: "+30", unit: "%", label: "Conversion", text: "Un parcours fluide guide directement tes prospects vers l'achat."}

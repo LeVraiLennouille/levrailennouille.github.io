@@ -1,0 +1,48 @@
+{%- assign _all = site.data.reals | where_exp: "p", "p.comingSoon != true" | sort: "date" | reverse -%}
+{%- assign _s = site.data.results.stats -%}
+<section class="Outcome" aria-labelledby="OutcomeTitle">
+    <div class="OutcomeTop">
+        <div class="OutcomeHead">
+            <span class="OutcomeLabel">{{ site.data.results.eyebrow }}</span>
+            <h2 class="OutcomeTitle" id="OutcomeTitle"><span class="Light">{{ site.data.results.title_light }}</span><br>{{ site.data.results.title_strong }}</h2>
+        </div>
+        <a class="OutcomeBtn CursorHover" href="{{ site.data.results.button_url | relative_url }}">{{ site.data.results.button_label }}
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+    </div>
+
+    <div class="OutcomeBento">
+        <div class="OcCard OcA">
+            <span class="OcThumbs" aria-hidden="true">
+                {%- for p in _all limit: 3 %}<img src="{{ p.image | relative_url }}" alt="" loading="lazy" width="40" height="40">{% endfor %}
+            </span>
+            <span class="OcTag">{{ _all.size }} réalisations</span>
+        </div>
+
+        <div class="OcCard OcB">
+            <p class="OcText">{{ _s[2].text }}</p>
+            <div>
+                <p class="OcNum">{{ _s[2].value }}<span class="OcUnit">{{ _s[2].unit }}</span></p>
+                <p class="OcCap">{{ _s[2].label }}</p>
+            </div>
+        </div>
+
+        <div class="OcCard OcC">
+            <p class="OcText">{{ _s[1].text }}</p>
+            <div>
+                <p class="OcNum">{{ _s[1].value }}<span class="OcUnit">{{ _s[1].unit }}</span></p>
+                <p class="OcCap">{{ _s[1].label }}</p>
+            </div>
+        </div>
+
+        <div class="OcCard OcD"><span class="OcDot" aria-hidden="true"></span><span class="OcTag">{{ site.data.results.available }}</span></div>
+
+        <div class="OcCard OcE">
+            <svg class="OcTrend" viewBox="0 0 220 200" fill="none" aria-hidden="true" focusable="false"><path d="M12 188l62-62 46 40L184 50" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M130 24h74v74" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p class="OcText">{{ _s[0].text }}</p>
+            <div class="OcRow">
+                <p class="OcNum OcBig">{{ _s[0].value }}<span class="OcUnit">{{ _s[0].unit }}</span></p>
+                <p class="OcTag OcSide">{{ _s[0].label }}</p>
+            </div>
+        </div>
+    </div>
+</section>
