@@ -4,6 +4,8 @@
     {%- assign biz = site.data.business -%}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Transition « coups de pinceau » : sans defer, tout en haut du head -->
+    <script src="/transition.js"></script>
     <title>{{ page.title | escape }}</title>
 
     <meta name="description" content="{{ page.description | escape }}">
