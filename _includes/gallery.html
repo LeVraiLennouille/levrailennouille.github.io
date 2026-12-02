@@ -1,45 +1,31 @@
 {%- assign g = site.data.galleries[include.key] -%}
 {%- assign imgs = g.images -%}
-{%- assign hero = imgs[0] -%}
-{%- assign small = imgs[1] -%}
-{%- assign side = imgs[2] -%}
-{%- assign total = imgs.size | minus: 3 -%}
 <section class="Gallery" aria-labelledby="GalleryTitle-{{ include.key }}">
-    <div class="GalleryIntro">
-        <span class="GalleryLabel"><span class="Dot" aria-hidden="true"></span>{{ g.eyebrow }}</span>
-        <h2 class="GalleryTitle" id="GalleryTitle-{{ include.key }}">{{ g.title }}</h2>
-        <figure class="GallerySmall">
-            <img src="{{ small.src }}" alt="{{ small.alt }}" loading="lazy">
-            <figcaption aria-hidden="true">{{ small.alt }}</figcaption>
-        </figure>
-    </div>
+    <header class="GalleryHead">
+        <div class="GalleryIntro">
+            <span class="GalleryLabel"><span class="Dot" aria-hidden="true"></span>{{ g.eyebrow }}</span>
+            <h2 class="GalleryTitle" id="GalleryTitle-{{ include.key }}">{{ g.title }}</h2>
+        </div>
+        {%- if g.link %}
+        <a class="GalleryLink CursorHover" href="{{ g.link.href }}"><span>{{ g.link.label }}</span><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h25M20 1l6 6-6 6"/></svg></a>
+        {%- endif %}
+    </header>
 
-    <figure class="GalleryHero">
-        <img src="{{ hero.src }}" alt="{{ hero.alt }}" loading="lazy">
-        <figcaption aria-hidden="true">{{ hero.alt }}</figcaption>
-    </figure>
-
-    <div class="GalleryDuo">
-        <figure class="GallerySide">
-            <img src="{{ side.src }}" alt="{{ side.alt }}" loading="lazy">
+    <div class="GalleryGrid">
+        {%- for img in imgs limit: 6 %}
+        <figure class="GalleryItem Item{{ forloop.index }}">
+            <img src="{{ img.src }}" alt="{{ img.alt }}" loading="lazy"{% if img.pos %} style="object-position: {{ img.pos }}"{% endif %}>
+            <figcaption>{{ img.alt }}</figcaption>
         </figure>
-        {%- if total > 0 %}
-        <div class="GalleryCard" data-gallery-carousel role="region" aria-roledescription="carrousel" aria-label="{{ g.label }}">
-            <span class="CardTab"><span class="Dot" aria-hidden="true"></span>{{ g.label }}</span>
-            <div class="Slides">
-                {%- for img in imgs offset: 3 %}
-                <figure class="Slide" role="group" aria-roledescription="diapositive" aria-label="Photo {{ forloop.index }} sur {{ total }}">
-                    <img src="{{ img.src }}" alt="{{ img.alt }}" loading="lazy">
-                    <span class="Num" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
-                    <figcaption aria-hidden="true">{{ img.alt }}</figcaption>
-                </figure>
+        {%- endfor %}
+        <div class="GalleryCta">
+            <h3>{{ g.cta.title }}</h3>
+            <div class="CtaActions">
+                {%- for l in g.cta.links %}
+                <a class="CtaBtn CursorHover" href="{{ l.href }}" target="_blank" rel="noopener noreferrer"><span>{{ l.label }}</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></a>
                 {%- endfor %}
             </div>
-            <div class="CardControls">
-                <button type="button" class="CursorHover" data-gallery-prev aria-label="Photo précédente"><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M27 7H2M8 1L2 7l6 6"/></svg></button>
-                <button type="button" class="CursorHover" data-gallery-next aria-label="Photo suivante"><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h25M20 1l6 6-6 6"/></svg></button>
-            </div>
+            <p>{{ g.cta.text }}</p>
         </div>
-        {%- endif %}
     </div>
 </section>

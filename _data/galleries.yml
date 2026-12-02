@@ -1,9 +1,16 @@
 # Galeries photo (accueil et à propos) : utilisées par _includes/gallery.html
-# Ordre : 1re photo = grande image, 2e = petite image, 3e = image latérale, les suivantes = carrousel.
+# Mosaïque : 6 photos. 1re = grande (2 lignes), 2e à 5e = petites, 6e = large (bas gauche). `pos` (facultatif) = object-position du recadrage.
+# `link` (facultatif) = lien en haut à droite ; `cta` = carte « à découvrir » avec les liens vers tes réseaux perso.
 home:
   eyebrow: "La gallerie"
   title: "Toujours dans la joie et la bonne humeur !"
-  label: "Photos"
+  link: {label: "Tout le portfolio", href: "/about"}
+  cta:
+    title: "Plus de coulisses à découvrir"
+    text: "Mes réseaux perso, sans filtre (ou presque)."
+    links:
+      - {label: "LinkedIn", href: "https://www.linkedin.com/in/lennygadroy"}
+      - {label: "Instagram", href: "https://www.instagram.com/lennygdr19"}
   images:
     - {src: "/img/me.jpg", alt: "Photo de Lenny Gadroy, fondateur de Lennouille"}
     - {src: "/img/pro/rentree-pepite.webp", alt: "Photo de la rentrée Pépite Nord-Aquitain 2026"}
@@ -14,7 +21,12 @@ home:
 about:
   eyebrow: "La gallerie (un peu plus perso)"
   title: "Pas toujours au travail.."
-  label: "Photos"
+  cta:
+    title: "Plus de coulisses à découvrir"
+    text: "Mes réseaux perso, sans filtre (ou presque)."
+    links:
+      - {label: "LinkedIn", href: "https://www.linkedin.com/in/lennygadroy"}
+      - {label: "Instagram", href: "https://www.instagram.com/lennygdr19"}
   images:
     - {src: "/img/perso/running-plage.webp", alt: "Course à pied sur la plage de la Mine, Jard-sur-Mer"}
     - {src: "/img/perso/chateau-dissay.webp", alt: "Château de Dissay, Poitiers"}
