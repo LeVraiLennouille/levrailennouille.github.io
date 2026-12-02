@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parlons de votre projet – Lennouille</title>
+<meta name="description" content="Formulaire de contact de Lennouille : décrivez votre projet (site, identité visuelle, audit UX, e-commerce, product design), votre budget et vos délais.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:#28A745;
+  --green-20:#D4EDDA;
+  --green-05:#F1F9F3;
+  --ink:#10261A;
+  --muted:#4B6455;
+  --line:#BFD6C5;
+  --bg:#FFFFFF;
+  --surface:#FFFFFF;
+  --action:#1B7A31;
+  --action-hover:#145C25;
+  --action-text:#FFFFFF;
+  --link:#1B7A31;
+  --error:#B3261E;
+  --focus:#1B7A31;
+  --radius:14px;
+  --font-display:"Syne", system-ui, sans-serif;
+  --font-body:"DM Sans", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --green-20:#1C3A27;
+    --green-05:#12241A;
+    --ink:#EAF6ED;
+    --muted:#A3BDAB;
+    --line:#2F4D3A;
+    --bg:#0C1710;
+    --surface:#101D15;
+    --action:#28A745;
+    --action-hover:#3CBF5A;
+    --action-text:#04170A;
+    --link:#5FD67E;
+    --error:#FF8A80;
+    --focus:#5FD67E;
+    color-scheme: dark;
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none !important;animation:none !important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--action);color:var(--action-text);padding:10px 16px;border-radius:8px;z-index:50}
+.skip:focus{left:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* En-tête */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:22px clamp(16px,4vw,32px)}
+.brand{font-family:var(--font-display);font-weight:800;font-size:1.35rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand i{display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--green);margin-left:.15em}
+.top a.mail{font-weight:500;font-size:.95rem}
+
+/* Mise en page */
+.layout{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,660px);gap:clamp(32px,7vw,110px);max-width:1120px;margin:0 auto;padding:12px clamp(16px,4vw,32px) 96px;align-items:start}
+.rail{position:sticky;top:28px}
+
+/* Progression : la ligne verte se remplit à chaque étape validée */
+.steps{list-style:none;margin:0;padding:0;position:relative;--p:0%}
+.steps::before{content:"";position:absolute;left:15px;top:16px;bottom:16px;width:2px;background:var(--line)}
+.steps::after{content:"";position:absolute;left:15px;top:16px;width:2px;height:calc((100% - 32px) * var(--pn,0));background:var(--green);transition:height .5s ease}
+.steps li{position:relative;margin:0}
+.steps button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;padding:10px 0;cursor:pointer;font-weight:500;color:var(--muted)}
+.steps button:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+.steps button[disabled]{cursor:default}
+.dot{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);font-family:var(--font-display);font-weight:700;font-size:.85rem;color:var(--muted);position:relative;z-index:1;transition:background .3s,border-color .3s,color .3s}
+.steps li[aria-current="step"] .dot{border-color:var(--green);color:var(--ink);background:var(--green-20)}
+.steps li[aria-current="step"] button{color:var(--ink);font-weight:700}
+.steps li.done .dot{background:var(--green);border-color:var(--green);color:#04170A}
+.steps li.done button{color:var(--ink)}
+
+/* Estimation en direct */
+.estimate{margin-top:28px;padding:18px 18px 16px;border-radius:var(--radius);background:var(--green-20)}
+.estimate h2{margin:0 0 4px;font-family:var(--font-body);font-size:.9rem;font-weight:700;color:var(--muted)}
+.estimate .amount{font-family:var(--font-display);font-weight:800;font-size:1.9rem;line-height:1.15;margin:0}
+.estimate .note{margin:6px 0 0;font-size:.85rem;color:var(--muted)}
+
+/* Contenu */
+.notice{margin:0 0 28px;padding:12px 16px;border-radius:10px;background:var(--green-20);font-size:.95rem}
+h1{font-family:var(--font-display);font-weight:800;font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
+.lead{margin:0 0 40px;color:var(--muted);font-size:1.1rem;max-width:52ch}
+.step[hidden]{display:none}
+.step h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.35rem,3vw,1.7rem);line-height:1.2;margin:0 0 24px;outline:none}
+.group{margin:0 0 40px}
+.group>h3{font-family:var(--font-display);font-weight:700;font-size:1.15rem;margin:0 0 6px}
+.hint{margin:0 0 16px;color:var(--muted);font-size:.95rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.span2{grid-column:1/-1}
+
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.legend{font-weight:700;font-size:.95rem}
+.req{color:var(--action)}
+.opt{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea{
+  width:100%;font:inherit;color:var(--ink);background:var(--green-05);border:2px solid var(--line);border-radius:10px;padding:13px 14px;min-height:50px;transition:border-color .2s,background .2s}
+textarea{min-height:170px;resize:vertical;line-height:1.5}
+input:hover,select:hover,textarea:hover{border-color:var(--green)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--focus);background:var(--surface);box-shadow:0 0 0 3px var(--green-20)}
+select{appearance:none;padding-right:44px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'><path d='M1 1l7 7 7-7' fill='none' stroke='%2328A745' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:right 16px center}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--error)}
+.err{margin:0;min-height:0;font-size:.88rem;color:var(--error);font-weight:500}
+.err:empty{display:none}
+.counter{font-size:.85rem;color:var(--muted);text-align:right;margin:0}
+
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+
+/* Cartes prestations */
+.services{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+.svc{position:relative}
+.svc input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.svc .card{display:flex;flex-direction:column;gap:4px;height:100%;padding:16px 48px 16px 16px;border:2px solid var(--line);border-radius:var(--radius);background:var(--surface);transition:border-color .2s,background .2s}
+.svc .card strong{font-family:var(--font-display);font-size:1rem;line-height:1.25}
+.svc .card span{font-size:.9rem;color:var(--muted)}
+.svc .card em{font-style:normal;font-weight:700;font-size:.9rem;color:var(--link);margin-top:4px}
+.svc .card::after{content:"";position:absolute;top:16px;right:16px;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);background:var(--surface);transition:all .2s}
+.svc input:hover+.card{border-color:var(--green)}
+.svc input:checked+.card{border-color:var(--green);background:var(--green-20)}
+.svc input:checked+.card::after{background:var(--green) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%2304170A' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/16px no-repeat;border-color:var(--green)}
+.svc input:focus-visible+.card{outline:3px solid var(--focus);outline-offset:3px}
+.field.invalid .services .card{border-color:var(--error)}
+
+/* Champs conditionnels */
+.cond{margin:0 0 40px;padding:20px;border-left:4px solid var(--green);background:var(--green-05);border-radius:0 var(--radius) var(--radius) 0;display:grid;gap:20px}
+.cond[hidden]{display:none}
+.cond h3{margin:0;font-family:var(--font-display);font-size:1.05rem}
+
+/* Boutons radio en pastilles */
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.pill{position:relative}
+.pill input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pill span{display:inline-block;padding:10px 18px;border:2px solid var(--line);border-radius:999px;font-weight:500;background:var(--surface);transition:all .2s}
+.pill input:hover+span{border-color:var(--green)}
+.pill input:checked+span{background:var(--green-20);border-color:var(--green);font-weight:700}
+.pill input:focus-visible+span{outline:3px solid var(--focus);outline-offset:3px}
+
+/* Case à cocher */
+.check{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.check input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--action)}
+
+/* Boutons */
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+.btn{font:inherit;font-weight:700;cursor:pointer;border-radius:999px;padding:14px 28px;min-height:50px;border:2px solid var(--action);background:var(--action);color:var(--action-text);transition:background .2s,transform .1s}
+.btn:hover{background:var(--action-hover);border-color:var(--action-hover)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--green);background:var(--green-05)}
+.draft{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-20px 0 28px;font-size:.92rem;color:var(--muted)}
+.draft button{all:unset;cursor:pointer;color:var(--link);text-decoration:underline;font-weight:500}
+.draft button:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+
+/* Récapitulatif */
+.recap{margin:0 0 32px;display:grid;gap:12px}
+.recap section{border:2px solid var(--line);border-radius:var(--radius);padding:16px 18px;background:var(--surface)}
+.recap header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.recap h3{margin:0;font-family:var(--font-display);font-size:1.05rem}
+.recap header button{all:unset;cursor:pointer;color:var(--link);text-decoration:underline;font-weight:500;font-size:.92rem}
+.recap header button:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.recap dl{margin:0;display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:6px 14px;font-size:.95rem}
+.recap dt{color:var(--muted)}
+.recap dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+
+.formerr{margin:0 0 20px;padding:14px 16px;border-radius:10px;border:2px solid var(--error);color:var(--error);font-weight:500}
+.formerr:empty{display:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Confirmation */
+.done{padding:8px 0}
+.done h2{font-family:var(--font-display);font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.1;margin:0 0 14px;outline:none}
+.done p{max-width:52ch;color:var(--muted);font-size:1.05rem}
+.done .tick{width:64px;height:64px;border-radius:50%;background:var(--green);display:grid;place-items:center;margin-bottom:20px}
+
+/* Mobile : la progression passe à l'horizontale */
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:28px}
+  .rail{position:static}
+  .steps{display:flex;gap:6px}
+  .steps::before{left:16px;right:16px;top:15px;bottom:auto;width:auto;height:2px}
+  .steps::after{left:16px;top:15px;height:2px;width:calc((100% - 32px) * var(--pn,0))}
+  .steps li{flex:1}
+  .steps button{flex-direction:column;align-items:flex-start;gap:8px;font-size:.85rem}
+  .estimate{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;padding:12px 16px}
+  .estimate h2,.estimate .note{display:none}
+  .estimate .amount{font-size:1.35rem}
+  .estimate::before{content:"Estimation de départ";font-weight:700;font-size:.9rem;color:var(--muted)}
+  .grid2{grid-template-columns:1fr}
+  .recap dl{grid-template-columns:1fr;gap:0}
+  .recap dd{margin-bottom:8px}
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#form">Aller au formulaire</a>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="Lennouille, retour à l’accueil">Lennouille<i aria-hidden="true"></i></a>
+  <a class="mail" href="mailto:contact@lennouille.fr">contact@lennouille.fr</a>
+</header>
+
+<main class="layout">
+
+  <aside class="rail" aria-label="Progression du formulaire">
+    <ol class="steps" id="steps">
+      <li data-step="1"><button type="button"><span class="dot">1</span>Vous</button></li>
+      <li data-step="2"><button type="button"><span class="dot">2</span>Votre projet</button></li>
+      <li data-step="3"><button type="button"><span class="dot">3</span>Récapitulatif</button></li>
+    </ol>
+    <div class="estimate" aria-live="polite">
+      <h2>Estimation de départ</h2>
+      <p class="amount" id="estimate">À définir</p>
+      <p class="note" id="estimateNote">Choisissez une prestation pour voir une fourchette de départ.</p>
+    </div>
+  </aside>
+
+  <div class="content">
+    <p class="notice">Ce formulaire est dédié aux demandes de projet. Pour toute autre question, écrivez à <a href="mailto:contact@lennouille.fr">contact@lennouille.fr</a>.</p>
+    <div id="intro">
+      <h1>Parlons de votre projet</h1>
+      <p class="lead">Quelques questions suffisent pour que je comprenne votre besoin. Je vous réponds sous 48 h ouvrées avec une première proposition.</p>
+    </div>
+
+    <div class="draft" id="draftBar" hidden>
+      <span>Votre brouillon a été restauré.</span>
+      <button type="button" id="draftClear">Effacer et recommencer</button>
+    </div>
+
+    <form id="form" novalidate autocomplete="on">
+
+      <!-- Étape 1 -->
+      <section class="step" data-step="1" aria-labelledby="h-1">
+        <h2 id="h-1" tabindex="-1">Faisons connaissance</h2>
+
+        <div class="grid2 group">
+          <div class="field" data-field="firstName">
+            <label for="firstName">Prénom <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="firstName" name="firstName" autocomplete="given-name" required aria-describedby="firstName-err">
+            <p class="err" id="firstName-err" aria-live="polite"></p>
+          </div>
+          <div class="field" data-field="lastName">
+            <label for="lastName">Nom <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="lastName" name="lastName" autocomplete="family-name" required aria-describedby="lastName-err">
+            <p class="err" id="lastName-err" aria-live="polite"></p>
+          </div>
+          <div class="field span2" data-field="company">
+            <label for="company">Société ou projet <span class="opt">(facultatif)</span></label>
+            <input type="text" id="company" name="company" autocomplete="organization" aria-describedby="company-err">
+            <p class="err" id="company-err" aria-live="polite"></p>
+          </div>
+          <div class="field" data-field="email">
+            <label for="email">E-mail <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-err">
+            <p class="err" id="email-err" aria-live="polite"></p>
+          </div>
+          <div class="field" data-field="phone">
+            <label for="phone">Téléphone <span class="opt">(facultatif)</span></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="phone-err">
+            <p class="err" id="phone-err" aria-live="polite"></p>
+          </div>
+          <fieldset class="span2">
+            <legend class="legend">Comment préférez-vous que je vous réponde ?</legend>
+            <div class="pills">
+              <label class="pill"><input type="radio" name="contactPref" value="Par e-mail" checked><span>Par e-mail</span></label>
+              <label class="pill"><input type="radio" name="contactPref" value="Par téléphone"><span>Par téléphone</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn" data-next>Continuer vers votre projet</button>
+        </div>
+      </section>
+
+      <!-- Étape 2 -->
+      <section class="step" data-step="2" aria-labelledby="h-2" hidden>
+        <h2 id="h-2" tabindex="-1">Votre projet</h2>
+
+        <div class="group">
+          <div class="field" data-field="services">
+            <fieldset aria-describedby="services-err">
+              <legend class="legend">De quoi avez-vous besoin ? <span class="req" aria-hidden="true">*</span></legend>
+              <p class="hint">Plusieurs choix possibles.</p>
+              <div class="services" id="services"></div>
+            </fieldset>
+            <p class="err" id="services-err" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="cond" data-for="vitrine,audit,ecommerce" hidden>
+          <div class="field" data-field="siteUrl">
+            <label for="siteUrl">Adresse de votre site actuel <span class="opt">(si vous en avez un)</span></label>
+            <input type="text" id="siteUrl" name="siteUrl" inputmode="url" placeholder="www.exemple.fr" autocomplete="url" aria-describedby="siteUrl-err">
+            <p class="err" id="siteUrl-err" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="cond" data-for="identite" hidden>
+          <fieldset>
+            <legend class="legend">Avez-vous déjà un logo ?</legend>
+            <div class="pills">
+              <label class="pill"><input type="radio" name="logo" value="Oui, à conserver"><span>Oui, à conserver</span></label>
+              <label class="pill"><input type="radio" name="logo" value="Oui, à refaire"><span>Oui, à refaire</span></label>
+              <label class="pill"><input type="radio" name="logo" value="Non"><span>Non</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="cond" data-for="ecommerce" hidden>
+          <div class="field">
+            <label for="shop">Solution e-commerce envisagée</label>
+            <select id="shop" name="shop">
+              <option value="">Je ne sais pas encore</option>
+              <option>Shopify</option>
+              <option>WooCommerce</option>
+              <option>PrestaShop</option>
+              <option>Autre</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cond" data-for="produit" hidden>
+          <fieldset>
+            <legend class="legend">Votre outil est destiné à…</legend>
+            <div class="pills">
+              <label class="pill"><input type="radio" name="tool" value="Vos équipes"><span>Vos équipes</span></label>
+              <label class="pill"><input type="radio" name="tool" value="Vos clients"><span>Vos clients</span></label>
+              <label class="pill"><input type="radio" name="tool" value="Le grand public"><span>Le grand public</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="group">
+          <h3>Budget et délais</h3>
+          <p class="hint">Une fourchette suffit : elle m’aide à vous proposer une solution réaliste.</p>
+          <div class="grid2">
+            <div class="field" data-field="budget">
+              <label for="budget">Budget <span class="req" aria-hidden="true">*</span></label>
+              <select id="budget" name="budget" required aria-describedby="budget-err">
+                <option value="">Sélectionner un budget</option>
+                <option>Moins de 500 €</option>
+                <option>500 à 1 000 €</option>
+                <option>1 000 à 2 500 €</option>
+                <option>2 500 à 5 000 €</option>
+                <option>Plus de 5 000 €</option>
+                <option>Je ne sais pas encore</option>
+              </select>
+              <p class="err" id="budget-err" aria-live="polite"></p>
+            </div>
+            <div class="field" data-field="timing">
+              <label for="timing">Délais <span class="req" aria-hidden="true">*</span></label>
+              <select id="timing" name="timing" required aria-describedby="timing-err">
+                <option value="">Sélectionner vos délais</option>
+                <option>Dès que possible (moins d’un mois)</option>
+                <option>Dans 1 à 3 mois</option>
+                <option>Dans 3 à 6 mois</option>
+                <option>Pas de contrainte</option>
+              </select>
+              <p class="err" id="timing-err" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>Dites-m’en plus</h3>
+          <div class="field" data-field="message">
+            <label for="message">Décrivez votre projet <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" maxlength="2000" required aria-describedby="message-hint message-err" placeholder="Votre activité, ce que vous voulez accomplir, vos références, vos contraintes…"></textarea>
+            <p class="counter" id="message-hint">0 / 2000 caractères</p>
+            <p class="err" id="message-err" aria-live="polite"></p>
+          </div>
+          <div class="grid2" style="margin-top:20px">
+            <div class="field" data-field="refs">
+              <label for="refs">Un site ou un projet que vous aimez <span class="opt">(facultatif)</span></label>
+              <input type="text" id="refs" name="refs" placeholder="Lien ou nom" aria-describedby="refs-err">
+              <p class="err" id="refs-err" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="source">Comment m’avez-vous trouvé ? <span class="opt">(facultatif)</span></label>
+              <select id="source" name="source">
+                <option value="">Sélectionner</option>
+                <option>Recherche Google</option>
+                <option>Réseaux sociaux</option>
+                <option>Bouche-à-oreille</option>
+                <option>Blog ou ressources UX</option>
+                <option>Autre</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn ghost" data-prev>Retour</button>
+          <button type="button" class="btn" data-next>Vérifier ma demande</button>
+        </div>
+      </section>
+
+      <!-- Étape 3 -->
+      <section class="step" data-step="3" aria-labelledby="h-3" hidden>
+        <h2 id="h-3" tabindex="-1">Tout est correct ?</h2>
+        <div class="recap" id="recap"></div>
+
+        <div class="field" data-field="consent" style="margin-bottom:28px">
+          <label class="check" for="consent">
+            <input type="checkbox" id="consent" name="consent" value="oui" aria-describedby="consent-err">
+            <span>J’accepte que mes données soient utilisées pour répondre à ma demande, conformément à la <a href="/politique-confidentialite/" target="_blank" rel="noopener">politique de confidentialité</a>.</span>
+          </label>
+          <p class="err" id="consent-err" aria-live="polite"></p>
+        </div>
+
+        <!-- Champ piège anti-spam : doit rester vide -->
+        <div class="hp" aria-hidden="true">
+          <label>Ne pas remplir <input type="text" name="website_hp" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <p class="formerr" id="formErr" role="alert"></p>
+
+        <div class="actions">
+          <button type="button" class="btn ghost" data-prev>Retour</button>
+          <button type="submit" class="btn" id="send">Envoyer ma demande</button>
+        </div>
+      </section>
+    </form>
+
+    <!-- Confirmation -->
+    <section class="done" id="done" hidden aria-labelledby="doneTitle">
+      <div class="tick" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#04170A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h2 id="doneTitle" tabindex="-1">Merci, c’est bien reçu</h2>
+      <p id="doneText">Je lis votre demande avec attention et je reviens vers vous sous 48 h ouvrées.</p>
+      <p><a href="/">Retour à l’accueil</a> · <a href="/reals/">Voir les réalisations</a></p>
+    </section>
+  </div>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ========== Configuration ========== */
+  const CONFIG = {
+    // Remplacez par votre identifiant Formspree. Tant qu’il contient « XXXX »,
+    // le formulaire ouvre le client e-mail du visiteur avec la demande pré-remplie.
+    endpoint: 'https://formspree.io/f/XXXXXXXX',
+    email: 'contact@lennouille.fr',
+    maxSends: 3,                 // messages maximum…
+    windowMs: 15 * 60 * 1000,    // …par tranche de 15 minutes
+    minFillMs: 4000,             // en dessous, on suspecte un robot
+    minMessage: 30,
+    storageKeys: { draft: 'lennouille_megaform_draft', sends: 'lennouille_megaform_sends' }
+  };
+
+  // Collez ici votre liste de mots bannis existante (minuscules, sans accents).
+  const BANNED_WORDS = ['viagra', 'casino', 'bitcoin', 'crypto-monnaie', 'porno', 'xxx', 'seo gratuit', 'pret rapide'];
+
+  const SERVICES = [
+    { id: 'vitrine',   label: 'Site vitrine ou landing page', desc: 'Un site clair, rapide et fait pour convertir.', from: 1000 },
+    { id: 'identite',  label: 'Identité visuelle et design system', desc: 'Logo, couleurs, typographies et composants.', from: 750 },
+    { id: 'audit',     label: 'Audit UX et refonte', desc: 'Repérer ce qui bloque vos visiteurs et le corriger.', from: 500 },
+    { id: 'ecommerce', label: 'Site e-commerce', desc: 'Une boutique en ligne simple à gérer.', from: 1500 },
+    { id: 'produit',   label: 'Product design et application métier', desc: 'Concevoir un outil que vos équipes adopteront.', from: 750 },
+    { id: 'autre',     label: 'Autre besoin', desc: 'Dites-m’en plus dans la description.', from: 0 }
+  ];
+
+  /* ========== Raccourcis ========== */
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const form = $('#form');
+  const steps = $$('.step');
+  const railItems = $$('#steps li');
+  const loadedAt = Date.now();
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const euro = n => new Intl.NumberFormat('fr-FR').format(n).replace(/\s/g, '\u202F') + '\u00A0€';
+
+  let current = 1;
+  let maxReached = 1;
+
+  /* ========== Cartes prestations ========== */
+  const servicesBox = $('#services');
+  SERVICES.forEach(s => {
+    const label = document.createElement('label');
+    label.className = 'svc';
+    label.innerHTML = '<input type="checkbox" name="services"><span class="card"><strong></strong><span></span><em></em></span>';
+    const input = $('input', label);
+    input.value = s.id;
+    $('strong', label).textContent = s.label;
+    $('.card > span', label).textContent = s.desc;
+    $('em', label).textContent = s.from ? 'dès ' + euro(s.from) : 'sur devis';
+    servicesBox.appendChild(label);
+  });
+
+  const selectedServices = () => $$('input[name="services"]:checked', form).map(i => i.value);
+
+  function updateConditionals() {
+    const sel = selectedServices();
+    $$('.cond').forEach(box => {
+      const show = box.dataset.for.split(',').some(id => sel.includes(id));
+      box.hidden = !show;
+    });
+  }
+
+  function updateEstimate() {
+    const sel = selectedServices();
+    const total = SERVICES.filter(s => sel.includes(s.id)).reduce((t, s) => t + s.from, 0);
+    const amount = $('#estimate'), note = $('#estimateNote');
+    if (!sel.length) {
+      amount.textContent = 'À définir';
+      note.textContent = 'Choisissez une prestation pour voir une fourchette de départ.';
+    } else if (!total) {
+      amount.textContent = 'Sur devis';
+      note.textContent = 'Votre besoin sera chiffré après notre échange.';
+    } else {
+      amount.textContent = 'dès ' + euro(total);
+      note.textContent = 'Montant indicatif, cumulé sur vos choix. Le devis final dépend de votre projet.';
+    }
+  }
+
+  /* ========== Validation ========== */
+  const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const hasBanned = v => {
+    const t = norm(v);
+    return BANNED_WORDS.some(w => new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z0-9]|$)').test(t));
+  };
+  const BANNED_MSG = 'Ce champ contient des termes non autorisés. Reformulez votre texte.';
+  const text = v => (v || '').trim();
+  const val = name => { const el = form.elements[name]; return el ? el.value : ''; };
+
+  const rules = {
+    firstName: v => text(v).length >= 2 || 'Indiquez votre prénom.',
+    lastName:  v => text(v).length >= 2 || 'Indiquez votre nom.',
+    company:   () => true,
+    email:     v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(text(v)) || 'Indiquez une adresse e-mail valide, par exemple prenom@societe.fr.',
+    phone: v => {
+      const digits = text(v).replace(/[\s.\-()]/g, '');
+      if (!digits) return val('contactPref') === 'Par téléphone' ? 'Indiquez votre numéro pour que je puisse vous appeler.' : true;
+      return /^\+?\d{8,15}$/.test(digits) || 'Indiquez un numéro valide, par exemple 06 12 34 56 78.';
+    },
+    services: () => selectedServices().length > 0 || 'Sélectionnez au moins une prestation.',
+    siteUrl: v => {
+      if (!text(v)) return true;
+      try { const u = new URL(/^https?:\/\//i.test(text(v)) ? text(v) : 'https://' + text(v)); return u.hostname.includes('.') || 'Indiquez une adresse valide, par exemple www.exemple.fr.'; }
+      catch { return 'Indiquez une adresse valide, par exemple www.exemple.fr.'; }
+    },
+    budget:  v => !!v || 'Choisissez une fourchette de budget, ou « Je ne sais pas encore ».',
+    timing:  v => !!v || 'Choisissez vos délais.',
+    message: v => {
+      const n = text(v).length;
+      return n >= CONFIG.minMessage || `Décrivez votre projet en quelques phrases (encore ${CONFIG.minMessage - n} caractères minimum).`;
+    },
+    refs:    () => true,
+    consent: () => $('#consent').checked || 'Acceptez la politique de confidentialité pour envoyer votre demande.'
+  };
+  const textFields = ['firstName', 'lastName', 'company', 'message', 'refs', 'siteUrl'];
+  const stepFields = {
+    1: ['firstName', 'lastName', 'company', 'email', 'phone'],
+    2: ['services', 'siteUrl', 'budget', 'timing', 'message', 'refs'],
+    3: ['consent']
+  };
+
+  function setError(name, msg) {
+    const wrap = $(`[data-field="${name}"]`);
+    if (!wrap) return;
+    const err = $(`#${name}-err`);
+    err.textContent = msg || '';
+    wrap.classList.toggle('invalid', !!msg);
+    const input = wrap.querySelector('input:not([type=checkbox]), select, textarea') || wrap.querySelector('input');
+    if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  }
+
+  function check(name) {
+    // champ conditionnel masqué : on ne le valide pas
+    const cond = $(`[data-field="${name}"]`)?.closest('.cond');
+    if (cond && cond.hidden) { setError(name, ''); return true; }
+    const value = name === 'consent' || name === 'services' ? '' : val(name);
+    let res = rules[name](value);
+    if (res === true && textFields.includes(name) && hasBanned(value)) res = BANNED_MSG;
+    setError(name, res === true ? '' : res);
+    return res === true;
+  }
+
+  function validateStep(n) {
+    let firstBad = null;
+    stepFields[n].forEach(name => {
+      if (!check(name) && !firstBad) firstBad = name;
+    });
+    if (firstBad) {
+      const wrap = $(`[data-field="${firstBad}"]`);
+      const target = wrap.querySelector('input:not([type=hidden]), select, textarea');
+      target?.focus({ preventScroll: false });
+    }
+    return !firstBad;
+  }
+
+  /* ========== Navigation ========== */
+  function show(n, focus = true) {
+    current = n;
+    maxReached = Math.max(maxReached, n);
+    steps.forEach(s => { s.hidden = Number(s.dataset.step) !== n; });
+    $('#steps').style.setProperty('--pn', (n - 1) / (railItems.length - 1));
+    railItems.forEach(li => {
+      const i = Number(li.dataset.step);
+      li.classList.toggle('done', i < n);
+      li.toggleAttribute('aria-current', i === n);
+      if (i === n) li.setAttribute('aria-current', 'step');
+      const btn = $('button', li);
+      btn.disabled = i > maxReached || i === n;
+      const dot = $('.dot', li);
+      dot.textContent = i < n ? '✓' : String(i);
+    });
+    $('#intro').hidden = n !== 1;
+    if (n === 3) buildRecap();
+    if (focus) {
+      $(`#h-${n}`).focus({ preventScroll: true });
+      $('.content').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+
+  $$('[data-next]').forEach(b => b.addEventListener('click', () => {
+    if (validateStep(current)) show(current + 1);
+  }));
+  $$('[data-prev]').forEach(b => b.addEventListener('click', () => show(current - 1)));
+  railItems.forEach(li => $('button', li).addEventListener('click', () => {
+    const target = Number(li.dataset.step);
+    if (target < current) show(target);
+    else if (target <= maxReached) {
+      // avancer via la barre : on valide les étapes intermédiaires
+      for (let s = current; s < target; s++) if (!validateStep(s)) return;
+      show(target);
+    }
+  }));
+
+  /* ========== Récapitulatif ========== */
+  function buildRecap() {
+    const sel = SERVICES.filter(s => selectedServices().includes(s.id)).map(s => s.label);
+    const radio = n => $(`input[name="${n}"]:checked`, form)?.value || '';
+    const condVisible = id => !$(`.cond[data-for*="${id}"]`).hidden;
+    const blocks = [
+      { title: 'Vous', step: 1, rows: [
+        ['Nom', `${text(val('firstName'))} ${text(val('lastName'))}`],
+        ['Société ou projet', text(val('company'))],
+        ['E-mail', text(val('email'))],
+        ['Téléphone', text(val('phone'))],
+        ['Réponse souhaitée', radio('contactPref')]
+      ]},
+      { title: 'Votre projet', step: 2, rows: [
+        ['Prestations', sel.join('\n')],
+        ['Site actuel', condVisible('vitrine') || condVisible('audit') ? text(val('siteUrl')) : ''],
+        ['Logo', condVisible('identite') ? radio('logo') : ''],
+        ['E-commerce', condVisible('ecommerce') ? val('shop') : ''],
+        ['Outil destiné à', condVisible('produit') ? radio('tool') : ''],
+        ['Budget', val('budget')],
+        ['Délais', val('timing')],
+        ['Référence', text(val('refs'))],
+        ['Origine', val('source')]
+      ]},
+      { title: 'Description', step: 2, rows: [['Message', text(val('message'))]] }
+    ];
+    const box = $('#recap');
+    box.replaceChildren();
+    blocks.forEach(b => {
+      const section = document.createElement('section');
+      const head = document.createElement('header');
+      const h = document.createElement('h3'); h.textContent = b.title;
+      const edit = document.createElement('button'); edit.type = 'button'; edit.textContent = 'Modifier';
+      edit.setAttribute('aria-label', 'Modifier la section ' + b.title);
+      edit.addEventListener('click', () => show(b.step));
+      head.append(h, edit);
+      const dl = document.createElement('dl');
+      b.rows.filter(r => r[1]).forEach(([k, v]) => {
+        const dt = document.createElement('dt'); dt.textContent = k;
+        const dd = document.createElement('dd'); dd.textContent = v;
+        dl.append(dt, dd);
+      });
+      section.append(head, dl);
+      box.appendChild(section);
+    });
+  }
+
+  /* ========== Brouillon automatique ========== */
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch { /* stockage indisponible */ } },
+    del(k) { try { localStorage.removeItem(k); } catch { /* idem */ } }
+  };
+
+  function serialize() {
+    const data = {};
+    $$('input, select, textarea', form).forEach(el => {
+      if (!el.name || el.name === 'website_hp' || el.name === 'consent') return;
+      if ((el.type === 'checkbox' || el.type === 'radio')) { if (el.checked) (data[el.name] ||= []).push(el.value); }
+      else data[el.name] = [el.value];
+    });
+    return data;
+  }
+  let saveTimer;
+  const saveDraft = () => { clearTimeout(saveTimer); saveTimer = setTimeout(() => store.set(CONFIG.storageKeys.draft, JSON.stringify(serialize())), 400); };
+
+  function restoreDraft() {
+    const raw = store.get(CONFIG.storageKeys.draft);
+    if (!raw) return;
+    let data; try { data = JSON.parse(raw); } catch { return; }
+    let any = false;
+    $$('input, select, textarea', form).forEach(el => {
+      if (!el.name || !(el.name in data)) return;
+      if (el.type === 'checkbox' || el.type === 'radio') el.checked = data[el.name].includes(el.value);
+      else el.value = data[el.name][0] || '';
+      if (el.type !== 'radio' || el.checked) any = any || !!(data[el.name][0]);
+    });
+    if (any) $('#draftBar').hidden = false;
+  }
+
+  $('#draftClear').addEventListener('click', () => {
+    store.del(CONFIG.storageKeys.draft);
+    form.reset();
+    $$('.field').forEach(f => f.classList.remove('invalid'));
+    $$('.err').forEach(e => e.textContent = '');
+    $('#draftBar').hidden = true;
+    refresh();
+    show(1, false);
+  });
+
+  /* ========== Limite d’envoi (3 messages / 15 min) ========== */
+  function recentSends() {
+    let list = [];
+    try { list = JSON.parse(store.get(CONFIG.storageKeys.sends) || '[]'); } catch { list = []; }
+    return list.filter(t => typeof t === 'number' && Date.now() - t < CONFIG.windowMs);
+  }
+  function rateLimitMessage() {
+    const list = recentSends();
+    if (list.length < CONFIG.maxSends) return '';
+    const wait = Math.ceil((Math.min(...list) + CONFIG.windowMs - Date.now()) / 60000);
+    return `Vous avez atteint la limite de ${CONFIG.maxSends} messages par tranche de 15 minutes. Réessayez dans ${Math.max(wait, 1)} min, ou écrivez directement à ${CONFIG.email}.`;
+  }
+
+  /* ========== Envoi ========== */
+  function payload() {
+    const radio = n => $(`input[name="${n}"]:checked`, form)?.value || '';
+    const labels = SERVICES.filter(s => selectedServices().includes(s.id)).map(s => s.label);
+    const name = `${text(val('firstName'))} ${text(val('lastName'))}`;
+    return {
+      _subject: `Nouvelle demande de projet : ${name}`,
+      _replyto: text(val('email')),
+      Nom: name,
+      Société: text(val('company')),
+      Email: text(val('email')),
+      Téléphone: text(val('phone')),
+      'Réponse souhaitée': radio('contactPref'),
+      Prestations: labels.join(', '),
+      'Site actuel': text(val('siteUrl')),
+      Logo: radio('logo'),
+      'Solution e-commerce': val('shop'),
+      'Outil destiné à': radio('tool'),
+      Budget: val('budget'),
+      Délais: val('timing'),
+      Référence: text(val('refs')),
+      Origine: val('source'),
+      Message: text(val('message')),
+      'Estimation de départ': $('#estimate').textContent
+    };
+  }
+
+  function finish(viaMail) {
+    const sends = recentSends(); sends.push(Date.now());
+    store.set(CONFIG.storageKeys.sends, JSON.stringify(sends));
+    store.del(CONFIG.storageKeys.draft);
+    form.hidden = true;
+    $('#intro').hidden = true;
+    $('#draftBar').hidden = true;
+    $$('#steps li').forEach(li => li.classList.add('done'));
+    $('#steps').style.setProperty('--pn', 1);
+    if (viaMail) $('#doneText').textContent = 'Votre application de messagerie vient de s’ouvrir avec votre demande pré-remplie. Il ne reste qu’à l’envoyer.';
+    $('#done').hidden = false;
+    $('#doneTitle').focus({ preventScroll: true });
+    $('.content').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const formErr = $('#formErr');
+    formErr.textContent = '';
+
+    for (const n of [1, 2, 3]) {
+      if (!validateStep(n)) { show(n, false); validateStep(n); return; }
+    }
+    const limit = rateLimitMessage();
+    if (limit) { formErr.textContent = limit; return; }
+
+    // Anti-spam silencieux : champ piège rempli ou formulaire rempli trop vite
+    if (form.elements.website_hp.value || Date.now() - loadedAt < CONFIG.minFillMs) { finish(false); return; }
+
+    const btn = $('#send');
+    btn.disabled = true; btn.textContent = 'Envoi en cours…';
+    const data = payload();
+
+    try {
+      if (CONFIG.endpoint.includes('XXXX')) {
+        const body = Object.entries(data).filter(([k, v]) => v && !k.startsWith('_')).map(([k, v]) => `${k} : ${v}`).join('\n');
+        location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}`;
+        finish(true);
+        return;
+      }
+      const res = await fetch(CONFIG.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      finish(false);
+    } catch {
+      formErr.textContent = `Votre demande n’a pas pu être envoyée. Vérifiez votre connexion et réessayez, ou écrivez à ${CONFIG.email}.`;
+      btn.disabled = false; btn.textContent = 'Envoyer ma demande';
+    }
+  });
+
+  /* ========== Événements de saisie ========== */
+  function refresh() {
+    updateConditionals();
+    updateEstimate();
+    const n = val('message').length;
+    $('#message-hint').textContent = `${n} / 2000 caractères`;
+  }
+
+  form.addEventListener('input', e => {
+    const name = e.target.name;
+    refresh();
+    saveDraft();
+    // efface l’erreur dès que la saisie devient valide
+    if (name && rules[name] && $(`[data-field="${name}"]`)?.classList.contains('invalid')) check(name);
+    if (name === 'services') setError('services', selectedServices().length ? '' : 'Sélectionnez au moins une prestation.');
+    if (name === 'contactPref') check('phone');
+  });
+  form.addEventListener('focusout', e => {
+    const name = e.target.name;
+    if (name && rules[name] && name !== 'consent' && name !== 'services' && e.target.value) check(name);
+  });
+
+  /* ========== Initialisation ========== */
+  restoreDraft();
+  refresh();
+  show(1, false);
+})();
+</script>
+</body>
+</html>
