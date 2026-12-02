@@ -10545,3 +10545,114 @@ section.Outcome {
         .OcE {min-height: 300px;}
     }
 }
+
+/* ==========================================================================
+   # Services : « Le problème est rarement le manque de visuels » + fil rouge
+========================================================================== */
+section.Problem {
+    --ProbLine: rgba(var(--LineRGB), 0.14);
+    max-width: 1200px;
+    margin: clamp(80px, 12vh, 140px) auto 0;
+    padding: 0 clamp(24px, 5vw, 72px);
+
+    .ProblemTop {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: clamp(32px, 6vw, 96px);
+        align-items: start;
+    }
+
+    .ProblemTitle {
+        max-width: 11ch;
+        font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+        color: var(--Ink);
+    }
+
+    .ProblemLead {
+        max-width: 38ch;
+        margin-top: 24px;
+        font-size: 1rem;
+        line-height: 1.7;
+        color: var(--Muted);
+    }
+
+    .ProblemList {list-style: none; border-top: 1px solid var(--ProbLine);}
+
+    .ProblemList li {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--ProbLine);
+        font-size: 1.05rem;
+        font-weight: 700;
+        line-height: 1.4;
+        color: var(--Ink);
+    }
+
+    .ProblemList svg {
+        flex: none;
+        width: 18px;
+        height: 10px;
+        margin-top: 0.5em;
+        fill: none;
+        stroke: var(--Primary);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    /* Zone « sombre par conception » : identique dans les deux thèmes */
+    .ProblemPanel {
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: clamp(28px, 6vw, 96px);
+        align-items: center;
+        margin-top: clamp(48px, 8vh, 80px);
+        padding: clamp(32px, 5vw, 56px) clamp(28px, 5vw, 56px);
+        border-radius: 20px;
+        background:
+            radial-gradient(60% 90% at 90% 0%, rgba(var(--PrimaryRGB), 0.45) 0%, transparent 70%),
+            var(--DarkPrimary);
+        color: #fff;
+        box-shadow: 0 24px 50px rgba(0, 20, 70, 0.22);
+    }
+
+    .ProblemPanel h3 {
+        max-width: 14ch;
+        font-size: clamp(1.7rem, 3vw, 2.4rem);
+        font-weight: 800;
+        line-height: 1.15;
+        color: #fff;
+    }
+
+    .ProblemWave {
+        display: block;
+        width: clamp(130px, 14vw, 180px);
+        margin-top: 20px;
+        fill: none;
+        stroke: #7ab8f5;
+        stroke-width: 3;
+        stroke-linecap: round;
+    }
+
+    .ProblemPanel p {
+        font-size: 1rem;
+        line-height: 1.75;
+        color: rgba(255, 255, 255, 0.88);
+    }
+}
+
+@media (max-width: 900px) {
+    section.Problem {
+        .ProblemTop, .ProblemPanel {grid-template-columns: 1fr;}
+        .ProblemTitle {max-width: 14ch;}
+        .ProblemLead {max-width: none;}
+        .ProblemPanel {border-radius: 16px;}
+    }
+}
