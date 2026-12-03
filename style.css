@@ -10678,3 +10678,67 @@ section.Problem {
         .ProblemPanel {border-radius: 20px;}
     }
 }
+
+/* ==========================================================================
+   # Services : « Mes 5 services » (un bloc par offre, données dans _data/offers.yml)
+========================================================================== */
+section.Offers {
+    --OfferLine: rgba(var(--LineRGB), 0.14);
+    max-width: 1400px;
+    margin: clamp(80px, 12vh, 140px) auto 0;
+    padding: 0 clamp(24px, 5vw, 72px);
+
+    .Offer {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: clamp(32px, 6vw, 96px);
+        align-items: start;
+        padding: clamp(40px, 6vw, 72px) 0;
+        border-top: 1px solid var(--OfferLine);
+    }
+    .Offer:last-child {border-bottom: 1px solid var(--OfferLine);}
+
+    .OfferMain {position: sticky; top: 120px;}
+
+    .OfferNum {display: block; margin-bottom: 14px; font-size: 1rem; font-weight: 800; letter-spacing: 0.04em; color: var(--Primary);}
+
+    .OfferTitle {max-width: 14ch; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.01em; color: var(--Ink);}
+
+    .OfferText {max-width: 42ch; margin-top: 20px; font-size: 1.05rem; line-height: 1.7; color: var(--Muted);}
+
+    .OfferAction {display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px;}
+    .OfferAction .BtnSolid svg {transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);}
+    .OfferAction .BtnSolid:hover svg {transform: translateX(4px);}
+    .OfferPrice {font-size: 0.85rem; font-weight: 600; color: var(--Muted);}
+
+    .OfferDetails h4 {margin: 0 0 14px; font-size: 0.95rem; font-weight: 800; color: var(--Primary);}
+    .OfferDetails > ul + h4 {margin-top: 32px;}
+
+    .OfferDetails ul {list-style: none; display: grid; gap: 12px; margin: 0; padding: 0;}
+
+    .OfferDetails li {
+        position: relative;
+        padding-left: 20px;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        color: var(--Ink);
+
+        &::before {content: ""; position: absolute; left: 0; top: 0.55em; width: 7px; height: 7px; border-radius: 50%; background: var(--Primary);}
+    }
+
+    .OfferChange {
+        margin-top: 36px;
+        padding: clamp(20px, 2.4vw, 28px);
+        border-radius: 20px;
+        background: color-mix(in srgb, var(--Ink) 6%, var(--Background));
+    }
+}
+
+@media (max-width: 900px) {
+    section.Offers {
+        .Offer {grid-template-columns: 1fr;}
+        .OfferMain {position: static;}
+        .OfferTitle {max-width: none;}
+        .OfferText {max-width: none;}
+    }
+}

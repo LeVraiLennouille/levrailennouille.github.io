@@ -1,0 +1,26 @@
+<section class="Offers" aria-labelledby="OffersTitle">
+    <h2 class="CmpSr" id="OffersTitle">Mes 5 services</h2>
+    {%- for o in site.data.offers.offers %}
+    <article class="Offer">
+        <div class="OfferMain">
+            <span class="OfferNum">{{ forloop.index | prepend: '0' }}</span>
+            <h3 class="OfferTitle">{{ o.title }}</h3>
+            <p class="OfferText">{{ o.text }}</p>
+            <div class="OfferAction">
+                <a class="BtnSolid CursorHover" href="{{ site.data.offers.button_url }}"><span>{{ o.button }}</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+                <span class="OfferPrice">{{ o.price }}</span>
+            </div>
+        </div>
+        <div class="OfferDetails">
+            <h4>Tu en as besoin si…</h4>
+            <ul>{%- for n in o.needs %}<li>{{ n }}</li>{%- endfor %}</ul>
+            <h4>Ce que tu obtiens</h4>
+            <ul>{%- for n in o.gets %}<li>{{ n }}</li>{%- endfor %}</ul>
+            <div class="OfferChange">
+                <h4>Ce que ça change pour ton entreprise</h4>
+                <ul>{%- for n in o.changes %}<li>{{ n }}</li>{%- endfor %}</ul>
+            </div>
+        </div>
+    </article>
+    {%- endfor %}
+</section>

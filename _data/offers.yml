@@ -1,0 +1,95 @@
+# Section « Mes 5 services » (page Services) : _includes/offers.html
+# Un bloc par service : numéro, titre, accroche, bouton à gauche ; besoins, livrables et bénéfices à droite.
+button_url: "/contact"
+offers:
+  - title: "Sites Web & Landing Pages"
+    price: "À partir de 1 000 €"
+    text: "Un site qui rassure, qui se comprend en quelques secondes et qui donne envie de te contacter. Vitrine ou landing page de campagne : je conçois des pages ultra-focalisées, du design à la mise en ligne."
+    button: "Parlons de ton site"
+    needs:
+      - "Ton site existe, mais il ne t'apporte presque aucune demande."
+      - "Tu lances une offre ou une campagne et il te faut une page dédiée."
+      - "Tes visiteurs repartent sans t'avoir contacté."
+    gets:
+      - "Design sur-mesure aligné sur ton ADN"
+      - "Parcours UX pensé pour la prise de contact"
+      - "Intégration HTML, CSS et JavaScript, 100 % responsive"
+      - "SEO local (données JSON-LD)"
+      - "Performances Lighthouse dans le vert (90+)"
+    changes:
+      - "Un site qui te présente au niveau de ton entreprise."
+      - "Des visiteurs qui savent quoi faire et où cliquer."
+      - "Plus de demandes de la part des bons clients."
+  - title: "Identité Visuelle & Design System"
+    price: "À partir de 750 €"
+    text: "Un produit digital performant repose sur une image cohérente. Je structure ta marque avant la première ligne de code : logo, charte graphique, UI kit et déclinaisons print."
+    button: "Clarifions ton identité"
+    needs:
+      - "Ton logo, tes flyers et ton site ne racontent pas la même histoire."
+      - "Ton image ne reflète plus le niveau de ton entreprise."
+      - "Tu crées ton entreprise ou tu veux la rebrander."
+    gets:
+      - "Création ou simplification de logo vectoriel"
+      - "Charte graphique complète"
+      - "UI Kit pour tes interfaces digitales"
+      - "Design system et composants réutilisables"
+      - "Déclinaison print : cartes de visite, brochures"
+    changes:
+      - "Une image cohérente sur tous tes supports."
+      - "Des prestataires qui travaillent enfin avec les mêmes règles."
+      - "Une marque reconnaissable du premier coup d'œil."
+  - title: "Audit UX & Refonte Complète"
+    price: "À partir de 500 €"
+    text: "Ta plateforme actuelle freine ta croissance ou perd tes utilisateurs ? J'analyse l'existant sans complaisance, je traque chaque friction et je modernise ton image tout en sécurisant ton historique technique et SEO."
+    button: "Faisons le point sur ton site"
+    needs:
+      - "Ton site ou ton app a vieilli et perd des visiteurs."
+      - "Tu sens que ça coince, sans savoir où."
+      - "Ton image ne reflète plus ton entreprise."
+    gets:
+      - "Audit ergonomique de l'existant"
+      - "Analyse des parcours clients"
+      - "Wireframing et nouvelle architecture"
+      - "Maquettes de la refonte"
+      - "Tests avec de vrais utilisateurs"
+      - "Mise en ligne en préservant ton SEO"
+    changes:
+      - "Des frictions identifiées, puis supprimées."
+      - "Des parcours clairs, du premier clic à la prise de contact."
+      - "Un site moderne qui conserve ce qui marchait déjà."
+  - title: "E-commerce & Conversion"
+    price: "À partir de 1 500 €"
+    text: "Une boutique en ligne taillée pour la vente. De la fiche produit au tunnel de paiement, chaque étape est pensée pour rassurer le client, éliminer la moindre friction et faire monter ton panier moyen."
+    button: "Lançons ta boutique"
+    needs:
+      - "Tu vends en ligne, mais trop de paniers restent abandonnés."
+      - "Tu lances ta boutique et tu veux partir sur de bonnes bases."
+      - "Ta boutique ne donne pas assez confiance."
+    gets:
+      - "Fiches produit pensées pour vendre"
+      - "Tunnel de paiement (checkout) sans friction"
+      - "Architecture et navigation du catalogue"
+      - "Éléments de réassurance : livraison, retours, avis"
+      - "Boutique responsive et rapide"
+    changes:
+      - "Des visiteurs qui deviennent des acheteurs."
+      - "Un parcours d'achat qui rassure à chaque étape."
+      - "Une boutique que tu gères sans te battre avec elle."
+  - title: "Product Design & App Métier"
+    price: "À partir de 750 €"
+    text: "L'outil sur-mesure pour libérer ton équipe des process répétitifs. De la recherche UX au développement full-stack, je conçois portails clients, simulateurs et applications SaaS avec une interface claire."
+    button: "Parlons de ton outil"
+    needs:
+      - "Ton équipe perd du temps sur des tâches répétitives."
+      - "Tu veux un portail client, un simulateur ou un outil interne."
+      - "Ton outil actuel est trop compliqué à utiliser."
+    gets:
+      - "Recherche UX et cadrage du besoin"
+      - "Maquettes et prototype interactif"
+      - "Interface sur-mesure"
+      - "Développement full-stack"
+      - "Tests avec les futurs utilisateurs"
+    changes:
+      - "Un gain de temps immédiat pour ton équipe."
+      - "Un outil que tes utilisateurs adoptent vraiment."
+      - "Des process qui tournent sans friction."
