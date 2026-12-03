@@ -1,0 +1,20 @@
+<section class="AboutIntro" aria-labelledby="AboutIntroTitle">
+    <div class="AiHead">
+        <h2 class="AiTitle" id="AboutIntroTitle">À propos</h2>
+        <p class="AiTag">Design + code, par la même personne.</p>
+    </div>
+    <div class="AiBody">
+        <p class="AiLead">Je travaille à l'intersection du design et du code : je conçois l'interface dans Figma, puis je la développe moi-même, du prototype jusqu'à la mise en ligne.</p>
+        <p>Concrètement, ça veut dire pas d'aller-retour perdu entre maquette et intégration : ce qui est dessiné est réalisable, et ce qui est livré ressemble à ce qui a été validé. Je porte une attention particulière à l'accessibilité, aux performances et aux détails d'animation qui rendent une interface agréable.</p>
+        <p class="AiMore">Basé à <a href="/poitiers">Poitiers</a> et présent à <a href="/reims">Reims</a>, j'accompagne indépendants et entreprises partout en France, sur place ou en visio.</p>
+
+        <div class="AiStack">
+            {%- for g in site.data.tools.groups %}
+            <div class="AiCol">
+                <h3>{{ g.title }}</h3>
+                <ul>{%- for t in g.items %}<li>{{ t.name }}</li>{%- endfor %}</ul>
+            </div>
+            {%- endfor %}
+        </div>
+    </div>
+</section>
