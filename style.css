@@ -6129,7 +6129,7 @@ main.Blog {
 }
 
 /* Zone sombre par conception : mêmes jetons que le thème sombre, quel que soit le thème choisi */
-main.Contact .ContactLayout, main.Contact section.ContactBooking, .OnDark {
+main.Contact .ContactLayout, main.Contact section.ContactBooking, main.MegaForm .MfLayout, .OnDark {
     color-scheme: dark;
     --Background: #1c1c1e; --BackgroundRGB: 28, 28, 30;
     --Surface: #232328; --SurfaceRGB: 35, 35, 40;
@@ -10018,7 +10018,7 @@ section.CallToAction {
     margin: clamp(56px, 9vh, 100px) auto;
 }
 
-section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta {
+section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta, main.MegaForm .MfEstimate {
     /* dégradé du fichier CTA : halo #4fa0ee en haut + bleu profond #002599 vers #207EDE */
     --CtaFrom: #002599;
     --CtaMid: #0a4ab5;
@@ -10148,7 +10148,7 @@ section.CallToAction .CtaCard {
 
 @media (max-width: 820px) {
     /* carte étroite : le bleu clair du dégradé passerait sous le texte, on garde la même teinte en un peu plus profond */
-    section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta {--CtaMid: #0a46ad; --CtaTo: #0f5fc4;}
+    section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta, main.MegaForm .MfEstimate {--CtaMid: #0a46ad; --CtaTo: #0f5fc4;}
     section.CallToAction .CtaArt {width: 100%; opacity: 0.18;}
     main.Index section.Pepite > .CtaArt {opacity: 0.16;}
     section.CallToAction .CtaArt .CtaLogoBox {right: -8%;}
@@ -10205,7 +10205,7 @@ main.Index section.Pepite {
 /* cartes plus étroites : le texte occupe presque toute la largeur, on pousse le halo clair vers le coin haut-droit
    et on assombrit le fond sous le texte pour garder un bon contraste */
 @media (max-width: 1100px) {
-    section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta {
+    section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta, main.MegaForm .MfEstimate {
         --CtaGlowPos: 92% 0%;
         --CtaGlowSize: 60% 100%;
         --CtaShade: 0.55;
@@ -10216,7 +10216,7 @@ main.Index section.Pepite {
 }
 
 @media (max-width: 820px) {
-    section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta {
+    section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta, main.MegaForm .MfEstimate {
         --CtaGlowPos: 100% 0%;
         --CtaGlowSize: 70% 45%;
         --CtaShade: 0.5;
@@ -10741,4 +10741,441 @@ section.Offers {
         .OfferTitle {max-width: none;}
         .OfferText {max-width: none;}
     }
+}
+
+/* ==========================================================================
+   # MegaForm : formulaire de demande de projet (page /mega-form)
+   Même coque que la page Contact : zone sombre, champs en pilule à étiquette flottante, bouton à pastille.
+========================================================================== */
+main.MegaForm {
+    --MfWarn: #f5b942;
+    --MfCheck: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    --MfChevron: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'><path d='M1 1l7 7 7-7' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    position: relative;
+    margin: 0;
+    width: 100%;
+    min-height: 100vh;
+    background: var(--Charcoal);
+    color: var(--PureWhite);
+
+    .MfLayout {padding: 36px clamp(24px, 5vw, 72px) clamp(48px, 8vh, 88px) clamp(32px, 7vw, 96px);}
+
+    .MfBrand {
+        display: flex;
+        flex-direction: column;
+        width: fit-content;
+        gap: 4px;
+        margin-bottom: clamp(32px, 6vh, 64px);
+        color: inherit;
+        text-decoration: none;
+
+        .Name {font-size: clamp(2.2rem, 3.4vw, 3.3rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em;}
+        .Tag {align-self: flex-end; font-size: 0.85rem; font-weight: 600;}
+        .Tag strong {font-weight: 800; color: var(--PrimaryDeep);}
+        &:focus-visible {outline: 3px solid var(--Ink); outline-offset: 6px; border-radius: 4px;}
+    }
+
+    .MfGrid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        gap: clamp(32px, 6vw, 100px);
+        align-items: start;
+    }
+
+    .MfInfo {position: sticky; top: 36px;}
+
+    .Crumb a {font-size: 1rem; font-weight: 500; color: inherit; text-decoration: none; transition: color 0.25s ease;}
+    .Crumb a:hover {color: var(--PrimaryDeep);}
+
+    .MfTitle {margin: 8px 0 20px; font-size: clamp(2rem, 3.4vw, 3.4rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em;}
+    .MfLead {max-width: 38ch; margin-bottom: 20px; font-size: 1.05rem; font-weight: 500; line-height: 1.6; color: var(--Muted);}
+    .MfPrefill {max-width: 44ch; margin-bottom: 20px; font-size: 0.9rem; font-weight: 600; color: var(--PrimaryDeep);}
+    .MfPrefill[hidden], .MfTime[hidden], .MfNotice[hidden], .MfDraft[hidden] {display: none;}
+
+    /* ----- Progression ----- */
+    .MfSteps {
+        --pn: 0;
+        position: relative;
+        list-style: none;
+        margin: 32px 0 28px;
+        padding: 0;
+
+        &::before, &::after {content: ""; position: absolute; left: 15px; top: 24px; bottom: 24px; width: 2px;}
+        &::before {background: rgba(var(--InkRGB), 0.2);}
+        &::after {background: var(--Primary); transform-origin: top; transform: scaleY(var(--pn)); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);}
+
+        li {position: relative; margin: 0; z-index: 1;}
+
+        button {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            width: 100%;
+            min-height: 48px;
+            padding: 8px 0;
+            border: 0;
+            background: none;
+            color: var(--Muted);
+            font: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            transition: color 0.25s ease;
+
+            &:disabled {cursor: default;}
+            &:not(:disabled):hover {color: var(--Ink);}
+            &:focus-visible {outline: 3px solid var(--Ink); outline-offset: 3px; border-radius: 999px;}
+        }
+
+        .Dot {
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            border: 2px solid var(--Primary);
+            border-radius: 50%;
+            background: var(--Background);
+            color: var(--Ink);
+            font-size: 0.85rem;
+            font-weight: 800;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        li[aria-current="step"] button {color: var(--Ink); font-weight: 800;}
+        li[aria-current="step"] .Dot {background: rgba(var(--PrimaryRGB), 0.3);}
+        li.Done .Dot {background: var(--Primary); color: var(--PureWhite);}
+        li.Done button {color: var(--Ink);}
+    }
+
+    /* ----- Estimation : même carte que les CTA ----- */
+    .MfEstimate {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(20px, 2.4vw, 28px);
+        border-radius: 20px;
+        background: var(--CtaBg);
+        color: #fff;
+        box-shadow: 0 20px 60px rgba(0, 37, 153, 0.25);
+
+        h2 {margin: 0 0 6px; font-size: 0.85rem; font-weight: 700; color: #d6e8fb;}
+        .Amount {margin: 0; font-size: clamp(1.7rem, 2.6vw, 2.3rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: #fff;}
+        .Note {margin: 10px 0 0; font-size: 0.85rem; font-weight: 500; line-height: 1.5; color: #d6e8fb;}
+
+        .Breakdown {margin-top: 14px; font-size: 0.85rem;}
+        .Breakdown[hidden] {display: none;}
+        .Breakdown summary {width: fit-content; padding: 6px 0; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer;}
+        .Breakdown ul {list-style: none; display: grid; gap: 8px; margin: 6px 0 0; padding: 0;}
+        .Breakdown li {display: flex; justify-content: space-between; align-items: baseline; gap: 16px;}
+        .Breakdown li strong {font-weight: 800; white-space: nowrap;}
+        .Breakdown li.Total {padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.35);}
+    }
+
+    /* ----- Colonne du formulaire ----- */
+    .MfContent {min-width: 0; scroll-margin-top: calc(var(--TopH) + 20px);}
+
+    .MfNotice {margin: 0 0 24px; padding: 14px 20px; border: 1px solid rgba(var(--InkRGB), 0.18); border-radius: 20px; background: rgba(var(--InkRGB), 0.06); font-size: 0.9rem; line-height: 1.5; color: var(--Muted);}
+    .MfNotice a, .MfHelp a, .MfCheck a, .MfLinks a {color: var(--PrimaryDeep); font-weight: 700; text-underline-offset: 3px;}
+
+    .MfTime {display: inline-flex; align-items: center; gap: 8px; margin: 0 0 24px; padding: 6px 16px 6px 12px; border: 2px solid var(--Primary); border-radius: 999px; font-size: 0.85rem; font-weight: 700; color: var(--Ink);}
+    .MfTime svg {color: var(--PrimaryDeep);}
+
+    .MfDraft {display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 0 0 20px; font-size: 0.9rem; color: var(--Muted);}
+
+    .MfForm > .MfHelp {margin-bottom: 28px;}
+    .MfHelp {max-width: 62ch; margin: 8px 0 0 20px; font-size: 0.85rem; line-height: 1.5; color: var(--MinMuted);}
+    .MfForm > .MfHelp, .MfGroup > .MfHelp, fieldset > .MfHelp {margin-left: 0;}
+
+    .MfStep[hidden] {display: none;}
+    .MfStep > h2 {margin: 0 0 28px; font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; outline: none;}
+    .MfGroup {margin: 0 0 40px;}
+    .MfGroup > h3 {margin: 0 0 8px; font-size: 1.15rem; font-weight: 800; line-height: 1.3;}
+    .MfGroup > .MfHelp {margin-bottom: 20px;}
+
+    .MfGrid2 {display: grid; grid-template-columns: 1fr 1fr; gap: 24px;}
+    .Span2 {grid-column: 1 / -1;}
+    fieldset {min-width: 0; margin: 0; padding: 0; border: 0;}
+    .MfLegend {display: block; padding: 0; margin-bottom: 10px; font-size: 0.95rem; font-weight: 800; color: var(--PrimaryDeep);}
+
+    /* ----- Champs : pilule + étiquette flottante (comme la page Contact) ----- */
+    .MfField {position: relative; min-width: 0;}
+    .MfField + .MfField, .MfCond > .MfField {margin-top: 0;}
+
+    .MfField .Input {
+        display: block;
+        width: 100%;
+        height: 64px;
+        padding: 0 28px;
+        border: 2px solid var(--Primary);
+        border-radius: 32px;
+        background: transparent;
+        color: var(--Ink);
+        font: inherit;
+        font-size: 1rem;
+        font-weight: 500;
+        outline: none;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .MfField textarea.Input {height: auto; min-height: 168px; padding: 20px 28px; resize: vertical; line-height: 1.5;}
+    .MfField .Input:focus {border-color: var(--PrimaryDeep); box-shadow: 0 0 0 4px rgba(var(--PrimaryRGB), 0.3);}
+    .MfField .Input:-webkit-autofill {-webkit-text-fill-color: var(--Ink); transition: background-color 9999s ease 0s;}
+
+    .MfField .Label {
+        position: absolute;
+        top: 20px;
+        left: 28px;
+        padding: 0 8px;
+        border-radius: 4px;
+        color: rgba(var(--InkRGB), 0.85);
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 1.5;
+        pointer-events: none;
+        transition: top 0.2s ease, left 0.2s ease, font-size 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+    .MfField .Input:focus ~ .Label,
+    .MfField .Input:not(:placeholder-shown) ~ .Label,
+    .MfField .Input:-webkit-autofill ~ .Label,
+    .MfSelect .Label {
+        top: -11px;
+        left: 22px;
+        background: var(--Background);
+        color: var(--PrimaryDeep);
+        font-size: 0.78rem;
+        font-weight: 700;
+    }
+    .MfField .Label .Opt {font-weight: 500; opacity: 0.8;}
+
+    .MfSelect select.Input {appearance: none; -webkit-appearance: none; padding-right: 60px; cursor: pointer; text-overflow: ellipsis;}
+    .MfSelect select.Input option {background: var(--Surface); color: var(--Ink);}
+    .MfSelect::after {content: ""; position: absolute; top: 32px; right: 26px; width: 14px; height: 9px; transform: translateY(-50%); background: var(--Primary); -webkit-mask: var(--MfChevron) center / contain no-repeat; mask: var(--MfChevron) center / contain no-repeat; pointer-events: none;}
+
+    .MfCounter {margin: 6px 20px 0 0; text-align: right; font-size: 0.8rem; color: var(--MinMuted);}
+    .MfErr {margin: 8px 0 0 20px; font-size: 0.85rem; font-weight: 600; line-height: 1.4; color: var(--Danger);}
+    .MfErr:empty {display: none;}
+    .MfField.Invalid .Input {border-color: var(--Danger); box-shadow: 0 0 0 4px rgba(var(--DangerRGB), 0.22);}
+    .MfField.Invalid .Label {color: var(--Danger);}
+    .MfField.Invalid .MfSvc .Card {border-color: var(--Danger);}
+
+    /* ----- Cartes prestations ----- */
+    .MfServices {display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin-top: 8px;}
+
+    .MfSvc {position: relative; display: block; cursor: pointer;}
+    .MfSvc input {position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 2;}
+    .MfSvc .Card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        height: 100%;
+        padding: 20px 56px 20px 22px;
+        border: 2px solid rgba(var(--InkRGB), 0.28);
+        border-radius: 24px;
+        background: transparent;
+        transition: border-color 0.25s ease, background-color 0.25s ease;
+
+        strong {font-size: 1rem; font-weight: 800; line-height: 1.3; color: var(--Ink);}
+        span {font-size: 0.85rem; font-weight: 500; line-height: 1.5; color: var(--Muted);}
+        em {margin-top: 4px; font-style: normal; font-size: 0.85rem; font-weight: 800; color: var(--PrimaryDeep);}
+
+        &::after {content: ""; position: absolute; top: 20px; right: 20px; width: 24px; height: 24px; border: 2px solid var(--Primary); border-radius: 50%; transition: background-color 0.25s ease;}
+        &::before {content: ""; position: absolute; top: 20px; right: 20px; z-index: 1; width: 24px; height: 24px; background: var(--PureWhite); -webkit-mask: var(--MfCheck) center / 62% no-repeat; mask: var(--MfCheck) center / 62% no-repeat; opacity: 0; transition: opacity 0.2s ease;}
+    }
+    .MfSvc input:hover + .Card {border-color: var(--Primary);}
+    .MfSvc input:checked + .Card {border-color: var(--Primary); background: rgba(var(--PrimaryRGB), 0.16);}
+    .MfSvc input:checked + .Card::after {background: var(--Primary);}
+    .MfSvc input:checked + .Card::before {opacity: 1;}
+    .MfSvc input:focus-visible + .Card {outline: 3px solid var(--Ink); outline-offset: 3px;}
+
+    /* ----- Questions conditionnelles ----- */
+    .MfCond {display: grid; gap: 24px; margin: 28px 0 0; padding: clamp(20px, 2.4vw, 28px); border: 1px solid rgba(var(--InkRGB), 0.16); border-radius: 24px; background: rgba(var(--InkRGB), 0.05);}
+    .MfCond[hidden] {display: none;}
+    .MfStep[data-step="2"] .MfActions {margin-top: 40px;}
+
+    /* ----- Pilules radio ----- */
+    .MfPills {display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px;}
+    .MfPill {position: relative; cursor: pointer;}
+    .MfPill input {position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1;}
+    .MfPill span {display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border: 2px solid var(--Primary); border-radius: 999px; color: var(--Ink); font-size: 0.95rem; font-weight: 600; transition: background-color 0.25s ease, color 0.25s ease;}
+    .MfPill span::before {content: ""; flex: none; width: 0; height: 14px; background: var(--PureWhite); -webkit-mask: var(--MfCheck) center / contain no-repeat; mask: var(--MfCheck) center / contain no-repeat; transition: width 0.2s ease;}
+    .MfPill input:hover + span {background: rgba(var(--PrimaryRGB), 0.22);}
+    .MfPill input:checked + span {background: var(--Primary); color: var(--PureWhite);}
+    .MfPill input:checked + span::before {width: 14px;}
+    .MfPill input:focus-visible + span {outline: 3px solid var(--Ink); outline-offset: 3px;}
+
+    /* ----- Case à cocher ----- */
+    .MfCheck {display: flex; align-items: flex-start; gap: 14px; min-height: 44px; margin-bottom: 8px; cursor: pointer;}
+    .MfCheck input {flex: none; width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--Primary); cursor: pointer;}
+    .MfCheck span {font-size: 0.95rem; font-weight: 500; line-height: 1.5;}
+
+    /* ----- Précisions facultatives ----- */
+    .MfMore {margin-top: 24px;}
+    .MfMore summary {display: flex; align-items: center; gap: 10px; min-height: 44px; list-style: none; color: var(--PrimaryDeep); font-size: 1rem; font-weight: 700; cursor: pointer;}
+    .MfMore summary::-webkit-details-marker {display: none;}
+    .MfMore summary::before {content: ""; width: 14px; height: 9px; background: currentColor; -webkit-mask: var(--MfChevron) center / contain no-repeat; mask: var(--MfChevron) center / contain no-repeat; transform: rotate(-90deg); transition: transform 0.25s ease;}
+    .MfMore[open] summary::before {transform: rotate(0deg);}
+    .MfMore .MfGrid2 {margin-top: 20px;}
+    .MfMore summary:focus-visible {outline: 3px solid var(--Ink); outline-offset: 3px; border-radius: 999px;}
+
+    /* ----- Messages ----- */
+    .MfNoteBox {display: flex; gap: 12px; align-items: flex-start; margin: 20px 0 0; padding: 14px 20px; border: 2px solid var(--Primary); border-radius: 20px; background: rgba(var(--PrimaryRGB), 0.14); font-size: 0.9rem; font-weight: 500; line-height: 1.5;}
+    .MfNoteBox[hidden] {display: none;}
+    .MfNoteBox.Warn {border-color: var(--MfWarn); background: rgba(245, 185, 66, 0.12);}
+
+    .MfErrSummary {margin: 0 0 24px; padding: 18px 22px; border: 2px solid var(--Danger); border-radius: 20px; color: var(--Danger);}
+    .MfErrSummary[hidden] {display: none;}
+    .MfErrSummary h2 {margin: 0 0 8px; font-size: 1rem; font-weight: 800;}
+    .MfErrSummary ul {display: grid; gap: 4px; margin: 0; padding-left: 20px;}
+    .MfErrSummary a {color: var(--Danger); font-size: 0.9rem; font-weight: 600;}
+    .MfFormErr {margin: 0 0 20px; padding: 14px 20px; border: 2px solid var(--Danger); border-radius: 20px; color: var(--Danger); font-weight: 700;}
+    .MfFormErr:empty {display: none;}
+
+    /* ----- Boutons (même bouton que « Envoie ton message ») ----- */
+    .MfActions {display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 36px;}
+
+    .MfBtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 20px;
+        padding: 22px 36px;
+        border: 2px solid var(--Primary);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--Ink);
+        font: inherit;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+
+        &::after {content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--Primary); transition: background-color 0.3s ease;}
+        &:hover:not(:disabled) {background: var(--Primary);}
+        &:hover:not(:disabled)::after {background: var(--PureWhite);}
+        &:disabled {opacity: 0.6; cursor: progress;}
+        &:focus-visible {outline: 3px solid var(--Ink); outline-offset: 3px;}
+    }
+
+    .MfLinkBtn {
+        padding: 8px 4px;
+        border: 0;
+        background: none;
+        color: var(--Ink);
+        font: inherit;
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        cursor: pointer;
+        transition: color 0.25s ease;
+
+        &:hover {color: var(--PrimaryDeep);}
+        &:focus-visible {outline: 2px solid var(--Ink); outline-offset: 3px; border-radius: 4px;}
+    }
+
+    /* ----- Récapitulatif ----- */
+    .MfRecap {display: grid; gap: 16px; margin: 0 0 28px;}
+    .MfRecap section {padding: 20px 26px; border: 1px solid rgba(var(--LineRGB), 0.1); border-radius: 24px; background: var(--Surface);}
+    .MfRecap header {display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 8px;}
+    .MfRecap h3 {margin: 0; font-size: 1.1rem; font-weight: 800; line-height: 1.3;}
+    .MfRecap dl {display: grid; grid-template-columns: minmax(7rem, 10.5rem) 1fr; gap: 6px 16px; margin: 0; font-size: 0.9rem; line-height: 1.5;}
+    .MfRecap dt {color: var(--MinMuted);}
+    .MfRecap dd {margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; color: var(--Ink);}
+
+    /* ----- Confirmation ----- */
+    .MfDone {padding: 8px 0;}
+    .MfDone[hidden] {display: none;}
+    .MfDone h2 {margin: 0 0 14px; font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 800; line-height: 1.1; outline: none;}
+    .MfDone > p {max-width: 52ch; font-size: 1.05rem; font-weight: 500; line-height: 1.6; color: var(--Muted);}
+    .MfDone .Tick {display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 24px; border-radius: 50%; background: var(--Primary); color: var(--PureWhite); animation: MfTickPop 0.3s cubic-bezier(0.2, 0, 0, 1);}
+    .MfDone .Tick path {stroke-dasharray: 1; stroke-dashoffset: 1; animation: MfTickDraw 0.3s cubic-bezier(0.2, 0, 0, 1) 0.15s forwards;}
+    .MfRdv {max-width: 52ch; margin: 28px 0; padding: 24px 26px; border: 1px solid rgba(var(--LineRGB), 0.1); border-radius: 24px; background: var(--Surface);}
+    .MfRdv p {margin: 0 0 18px; color: var(--Ink);}
+    .MfLinks {margin-top: 8px;}
+
+    .MfHp {position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;}
+}
+
+@keyframes MfTickPop {from {transform: scale(0.5); opacity: 0;} to {transform: scale(1); opacity: 1;}}
+@keyframes MfTickDraw {to {stroke-dashoffset: 0;}}
+
+@media (max-width: 1100px) {
+    main.MegaForm {
+        .MfGrid {grid-template-columns: 1fr;}
+        .MfInfo {position: static;}
+        .MfLead {max-width: 60ch;}
+        .MfSteps {display: flex; margin: 24px 0 20px;}
+        .MfSteps::before, .MfSteps::after {left: 16px; right: calc(100% / 4 - 16px); top: 15px; bottom: auto; width: auto; height: 2px;}
+        .MfSteps::after {transform-origin: left; transform: scaleX(var(--pn));}
+        .MfSteps li {flex: 1; min-width: 0;}
+        .MfSteps button {flex-direction: column; align-items: flex-start; gap: 8px; font-size: 0.85rem;}
+    }
+}
+
+@media (max-width: 950px) {
+    main.MegaForm .MfLayout {padding-top: calc(var(--TopH) + 28px);}
+    main.MegaForm .MfBrand {display: none;}
+}
+
+@media (max-width: 600px) {
+    main.MegaForm {
+        .MfLayout {padding-inline: 20px;}
+        .MfGrid2 {grid-template-columns: 1fr;}
+        .MfField .Input {height: 60px;}
+        .MfField .Label {top: 18px;}
+        .MfSelect::after {top: 30px;}
+        .MfBtn {padding: 16px 26px;}
+        .MfRecap dl {grid-template-columns: 1fr; gap: 0;}
+        .MfRecap dd {margin-bottom: 8px;}
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main.MegaForm .MfDone .Tick, main.MegaForm .MfDone .Tick path {animation: none; stroke-dashoffset: 0;}
+    main.MegaForm .MfSteps::after {transition: none;}
+}
+
+/* ==========================================================================
+   # À propos : « Design + code, par la même personne » (_includes/about-intro.html)
+   Les colonnes d'outils viennent de _data/tools.yml (même source que la page Services).
+========================================================================== */
+section.AboutIntro {
+    --AiLine: rgba(var(--LineRGB), 0.16);
+    max-width: 1400px;
+    margin: clamp(80px, 12vh, 140px) auto 0;
+    padding: 0 clamp(24px, 5vw, 72px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+
+    .AiHead {position: sticky; top: 120px;}
+    .AiTitle {font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; color: var(--Ink);}
+    .AiTag {margin-top: 16px; font-size: 0.95rem; font-weight: 700; color: var(--Primary);}
+
+    .AiBody {max-width: 860px;}
+    .AiBody > p {max-width: 62ch; font-size: 1rem; font-weight: 500; line-height: 1.75; color: var(--Muted);}
+    .AiBody > p + p {margin-top: 20px;}
+    .AiBody a {color: var(--Primary); font-weight: 700; text-decoration: none;}
+    .AiBody a:hover {text-decoration: underline; text-underline-offset: 3px;}
+
+    .AiBody > .AiLead {margin-bottom: 28px; font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 700; line-height: 1.4; color: var(--Ink);}
+    .AiBody > .AiMore {margin-top: 28px;}
+
+    .AiStack {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: clamp(40px, 6vw, 64px);}
+
+    .AiCol h3 {padding-bottom: 14px; border-bottom: 1px solid var(--AiLine); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.4; color: var(--MinMuted);}
+    .AiCol ul {list-style: none; display: grid; gap: 12px; margin-top: 18px;}
+    .AiCol li {font-size: 0.95rem; font-weight: 500; line-height: 1.4; color: var(--Ink);}
+}
+
+@media (max-width: 1000px) {
+    section.AboutIntro {
+        grid-template-columns: 1fr;
+        .AiHead {position: static;}
+        .AiStack {grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px;}
+    }
+}
+
+@media (max-width: 480px) {
+    section.AboutIntro .AiStack {grid-template-columns: 1fr;}
 }
