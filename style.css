@@ -11281,3 +11281,84 @@ section.Faq {
 @media (prefers-reduced-motion: reduce) {
     section.Faq .FaqItem::details-content, section.Faq .FaqIcon::before, section.Faq .FaqIcon::after {transition: none;}
 }
+
+/* ==========================================================================
+   # Reals : « Quatre projets à 360° » (_includes/reals-360.html, données dans _data/reals360.yml)
+========================================================================== */
+section.Reals360 {
+    max-width: 1400px;
+    margin: clamp(64px, 10vh, 120px) auto 0;
+    padding: 0 clamp(24px, 5vw, 72px);
+
+    .R360Head {margin-bottom: clamp(40px, 6vw, 72px);}
+    .R360Title {font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; color: var(--Ink);}
+    .R360Lead {max-width: 46ch; margin-top: 20px; font-size: 1.1rem; font-weight: 500; line-height: 1.6; color: var(--Muted);}
+
+    .R360Row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+        gap: clamp(28px, 6vw, 96px);
+        align-items: center;
+        padding: clamp(28px, 4vw, 48px) 0;
+    }
+    .R360Row:nth-of-type(even) {grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);}
+    .R360Row:nth-of-type(even) .R360Text {order: 2;}
+
+    .R360Text h3 {font-size: clamp(1.8rem, 3.2vw, 2.7rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em;}
+    .R360Text h3 a {color: var(--Ink); text-decoration: none; transition: color 0.25s ease;}
+    .R360Text h3 a:hover {color: var(--Primary);}
+    .R360Text h3 a:focus-visible {outline: 3px solid var(--Ink); outline-offset: 4px; border-radius: 6px;}
+    .R360Text > p {max-width: 48ch; margin-top: 16px; font-size: 1rem; font-weight: 500; line-height: 1.7; color: var(--Muted);}
+
+    .R360Tags {display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 22px 0 0; padding: 0;}
+    .R360Tags li {padding: 6px 14px; border-radius: 999px; background: rgba(var(--PrimaryRGB), 0.12); color: var(--Ink); font-size: 0.8rem; font-weight: 700; line-height: 1.4;}
+
+    .R360Link {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 26px;
+        padding-bottom: 3px;
+        border-bottom: 2px solid var(--Primary);
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--Ink);
+        text-decoration: none;
+
+        svg {width: 20px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);}
+        &:hover svg {transform: translateX(4px);}
+        &:focus-visible {outline: 2px solid var(--Ink); outline-offset: 4px; border-radius: 4px;}
+    }
+
+    /* Collage : un grand visuel + deux visuels empilés */
+    .R360Visual {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: clamp(10px, 1.4vw, 16px);
+        height: clamp(260px, 30vw, 400px);
+    }
+    .R360Visual figure {margin: 0; overflow: hidden; border-radius: 20px; background: color-mix(in srgb, var(--Ink) 8%, var(--Background));}
+    .R360Visual img {display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);}
+    .R360Visual figure:hover img {transform: scale(1.04);}
+    .R360Big {grid-column: 1; grid-row: 1 / span 2;}
+    .R360A {grid-column: 2; grid-row: 1;}
+    .R360B {grid-column: 2; grid-row: 2;}
+    .R360Row:nth-of-type(even) .R360Visual {grid-template-columns: 1fr 1.3fr;}
+    .R360Row:nth-of-type(even) .R360Big {grid-column: 2;}
+    .R360Row:nth-of-type(even) .R360A {grid-column: 1;}
+    .R360Row:nth-of-type(even) .R360B {grid-column: 1;}
+}
+
+@media (max-width: 900px) {
+    section.Reals360 {
+        .R360Row, .R360Row:nth-of-type(even) {grid-template-columns: 1fr; gap: 24px;}
+        .R360Row .R360Text, .R360Row:nth-of-type(even) .R360Text {order: 2;}
+        .R360Row .R360Visual {order: 1; height: clamp(240px, 56vw, 380px);}
+        .R360Text > p {max-width: none;}
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    section.Reals360 .R360Visual img, section.Reals360 .R360Link svg {transition: none;}
+}

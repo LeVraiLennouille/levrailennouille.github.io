@@ -1,0 +1,38 @@
+# Section « Quatre projets à 360° » (haut de la page Reals) : _includes/reals-360.html
+# Chaque projet associe une identité, des supports et une interface. `url` mène à la page du projet.
+# images : big = grand visuel carré, a et b = les deux visuels empilés (voir img/reals/360/).
+title: "Quatre projets à 360°."
+lead: "Quand une seule personne pense l’identité, les supports et le site, la marque reste cohérente d’un bout à l’autre."
+projects:
+  - name: "La Repousse"
+    url: "/reals/larepousse"
+    text: "Association qui plante des haies : une identité pensée pour rester lisible sur mobile, déclinée sur le site et sur les supports imprimés pour recruter des bénévoles."
+    tags: ["Logo", "Charte graphique", "Maquettes UI/UX", "Carte de visite", "Brochure"]
+    images:
+      big: {src: "/img/reals/360/larepousse-big.webp", alt: "Logo La Repousse en grand format sur un panneau"}
+      a: {src: "/img/reals/360/larepousse-doc.webp", alt: "Brochure La Repousse"}
+      b: {src: "/img/reals/360/larepousse-site.webp", alt: "Page d’accueil du site La Repousse"}
+  - name: "Mü-Être"
+    url: "/reals/mu"
+    text: "Marque de bien-être au travail : audit et refonte du site, design system, puis identité déclinée sur la carte de visite et la plaquette pour parler d’une seule voix."
+    tags: ["Audit & refonte UI/UX", "Design system", "UI Kit", "Charte graphique", "Carte de visite", "Plaquette"]
+    images:
+      big: {src: "/img/reals/360/mu-big.webp", alt: "Cartes de visite Mü-Être sur un support en béton"}
+      a: {src: "/img/reals/360/mu-doc.webp", alt: "Plaquette Mü-Être"}
+      b: {src: "/img/reals/360/mu-carte.webp", alt: "Carte de visite Mü-Être, recto"}
+  - name: "Primaire Média"
+    url: "/reals/primaire"
+    text: "Un site sans identité visuelle ni stratégie de marque. J’ai créé l’identité, structuré la boutique WooCommerce et dessiné le parcours d’achat, du produit à la commande."
+    tags: ["Recherche UX", "Benchmark", "Zoning", "Wireframes", "Design system", "UI Kit", "Webdesign", "Charte graphique", "Carte de visite"]
+    images:
+      big: {src: "/img/reals/360/primaire-big.webp", alt: "Site Primaire Média affiché sur un ordinateur portable"}
+      a: {src: "/img/reals/360/primaire-charte.webp", alt: "Charte graphique Primaire Média"}
+      b: {src: "/img/reals/360/primaire-carte.webp", alt: "Carte de visite Primaire Média, recto"}
+  - name: "Yligen"
+    url: "/reals/yligen"
+    text: "Migration du site depuis Odoo vers un code sur-mesure et refonte de l’interface, avec une identité retravaillée pour gagner en liberté de mise en page."
+    tags: ["Logo redessiné", "Charte graphique", "Design system", "UI Kit", "Maquettes UI/UX", "Migration sur-mesure"]
+    images:
+      big: {src: "/img/reals/360/yligen-big.webp", alt: "Logo Yligen sur un tote bag"}
+      a: {src: "/img/reals/360/yligen-site.webp", alt: "Nouvelle section d’accueil du site Yligen"}
+      b: {src: "/img/reals/360/yligen-contact.webp", alt: "Nouvelle section contact du site Yligen"}
