@@ -1,0 +1,76 @@
+# FAQ du site : _includes/faq.html
+# 1) `questions` : la banque de questions / réponses (texte brut). `link` est facultatif (bouton sous la réponse).
+# 2) `pages` : pour chaque page, le titre de la section et la liste ordonnée des `id` de questions à afficher.
+#    Dans une page : {% include faq.html page="index" %} (la clé correspond à celle de `pages`).
+#    Le balisage Google FAQPage (JSON-LD) est généré automatiquement avec les mêmes questions.
+questions:
+  - id: prix
+    q: "Combien coûtent tes prestations ?"
+    a: "Mes prestations démarrent à 500 € pour un audit UX et une refonte, 750 € pour une identité visuelle ou un produit digital, 1 000 € pour un site vitrine ou une landing page, et 1 500 € pour un e-commerce. Le tarif final dépend de ton projet : tu reçois un devis clair avant de démarrer."
+    link: {label: "Décrire mon projet", href: "/mega-form"}
+  - id: zone
+    q: "Où travailles-tu ?"
+    a: "Je suis basé à Poitiers et présent à Reims. Je peux te rencontrer sur place ou en visio, et j’accompagne aussi des projets à distance partout en France."
+  - id: design-code
+    q: "Conçois-tu et développes-tu toi-même ?"
+    a: "Oui. Je dessine l’interface dans Figma, puis je l’intègre moi-même (HTML, CSS, JavaScript, et React ou Next.js selon le projet). Pas d’aller-retour entre un designer et un développeur : ce qui est validé est ce qui est livré."
+  - id: demarrer
+    q: "Comment démarre-t-on un projet ?"
+    a: "Le plus simple : remplis le formulaire de demande de projet (environ 2 minutes) ou réserve un rendez-vous depuis la page Contact. On cadre ton besoin, ton budget et tes délais, puis je te propose une solution adaptée."
+    link: {label: "Lancer ma demande", href: "/mega-form"}
+  - id: seo
+    q: "Mon site sera-t-il bien référencé sur Google ?"
+    a: "Je pose les bases techniques du référencement : structure propre, performances soignées (objectif 90+ sur Lighthouse) et données structurées JSON-LD pour le référencement local. La position sur Google dépend aussi de ton contenu et du temps, donc je ne promets pas de résultat chiffré."
+  - id: ux-ui
+    q: "Quelle est la différence entre UX et UI ?"
+    a: "L’UX s’occupe du parcours : que la personne trouve ce qu’elle cherche et accomplisse son objectif sans effort superflu. L’UI donne forme à l’interface : couleurs, typographies, composants, mise en page. Je travaille les deux, car l’une sans l’autre ne tient pas."
+  - id: refonte
+    q: "Peux-tu refaire mon site actuel sans perdre mon référencement ?"
+    a: "Oui, c’est le cœur de l’audit UX et de la refonte : j’analyse l’existant, je repère chaque friction et je modernise ton image tout en sécurisant ton historique technique et SEO."
+    link: {label: "Demander un audit UX", href: "/mega-form?service=audit"}
+  - id: identite
+    q: "Faut-il déjà avoir un logo pour commencer ?"
+    a: "Non. Selon ton besoin, je conserve ton logo, je le refais ou je le crée. Je le prolonge ensuite avec une charte graphique et des déclinaisons print (cartes de visite, brochures), pour que tous tes supports se ressemblent."
+    link: {label: "Parler de mon identité", href: "/mega-form?service=identite"}
+  - id: ecommerce
+    q: "Sur quelle solution montes-tu une boutique en ligne ?"
+    a: "Je choisis avec toi selon ton catalogue et ton budget : Shopify, WooCommerce, PrestaShop ou une autre solution. Le but est une boutique rapide, rassurante pour tes clients et simple à gérer au quotidien."
+    link: {label: "Lancer ma boutique", href: "/mega-form?service=ecommerce"}
+  - id: cms
+    q: "Pourrai-je modifier mon site moi-même ?"
+    a: "Si c’est ton besoin, oui : je peux intégrer ton site sur un CMS ou une boutique administrable. On en parle au cadrage, selon la fréquence à laquelle tu veux mettre ton contenu à jour."
+  - id: sur-mesure
+    q: "Tes sites sont-ils faits sur-mesure ?"
+    a: "Oui. Je conçois chaque interface pour le projet, puis je l’intègre en HTML, CSS et JavaScript, sans surcouche inutile. Le résultat est plus rapide, plus propre et fidèle à ton identité."
+  - id: qui
+    q: "Qui est derrière Lennouille ?"
+    a: "Moi, Lenny Gadroy, fondateur de Lennouille et designer UI/UX freelance. Passé de la relation client à la spécialisation web, j’ai fait de ma curiosité pour les interfaces une vraie passion pour l’ergonomie, que je mets au service de ton projet."
+  - id: ux-def
+    q: "Qu’est-ce que l’UX design ?"
+    a: "L’UX (expérience utilisateur) design consiste à concevoir un site ou un produit pour que les personnes trouvent facilement ce qu’elles cherchent et accomplissent leur objectif, sans effort superflu. C’est ce qui sépare une interface qu’on subit d’une interface qu’on apprécie."
+  - id: ux-enjeu
+    q: "Pourquoi l’UX compte-t-elle pour mon entreprise ?"
+    a: "Une interface claire réduit les frictions : plus de visiteurs comprennent ton offre, trouvent le bon chemin et passent à l’action (contact, achat, inscription). À l’inverse, une interface confuse fait fuir des clients que tu as pourtant déjà payé pour attirer."
+  - id: ux-diagnostic
+    q: "Comment savoir si mon site a un problème d’UX ?"
+    a: "Quelques signaux : peu de demandes malgré des visites, des visiteurs qui repartent vite, des paniers abandonnés, un site difficile à utiliser sur mobile. Un audit UX permet de repérer précisément où ça coince, puis de prioriser les corrections."
+    link: {label: "Demander un audit UX", href: "/mega-form?service=audit"}
+  - id: ux-lois
+    q: "À quoi servent les lois de l’UX ?"
+    a: "Ce sont des principes issus de la psychologie qui expliquent comment les gens perçoivent et utilisent une interface. Je m’en sers pour appuyer mes choix de design sur du concret plutôt que sur le goût de chacun."
+pages:
+  index:
+    title: "Tes questions, mes réponses."
+    items: [prix, zone, design-code, demarrer, seo, ux-ui]
+  services:
+    title: "Avant de te lancer."
+    items: [prix, demarrer, refonte, identite, ecommerce, cms, seo]
+  reals:
+    title: "À propos de ces projets."
+    items: [sur-mesure, design-code, prix, demarrer, zone]
+  about:
+    title: "Mieux me connaître."
+    items: [qui, design-code, zone, demarrer, prix]
+  ux:
+    title: "L’UX en questions."
+    items: [ux-def, ux-ui, ux-enjeu, ux-diagnostic, ux-lois, demarrer]

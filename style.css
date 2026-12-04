@@ -11179,3 +11179,105 @@ section.AboutIntro {
 @media (max-width: 480px) {
     section.AboutIntro .AiStack {grid-template-columns: 1fr;}
 }
+
+/* ==========================================================================
+   # FAQ de fin de page (_includes/faq.html, questions dans _data/faq.yml)
+========================================================================== */
+section.Faq {
+    --FaqLine: rgba(var(--LineRGB), 0.16);
+    max-width: 1400px;
+    margin: clamp(80px, 12vh, 140px) auto;
+    padding: 0 clamp(24px, 5vw, 72px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+
+    .FaqHead {position: sticky; top: 120px;}
+
+    .FaqLabel {display: inline-flex; align-items: center; gap: 12px; margin-bottom: 20px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;}
+    .FaqLabel .Dot {width: 10px; height: 10px; border-radius: 50%; background: var(--Ink);}
+
+    .FaqTitle {max-width: 12ch; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.01em; color: var(--Ink);}
+    .FaqLead {margin-top: 20px; font-size: 1rem; font-weight: 500; line-height: 1.6; color: var(--Muted);}
+    .FaqLead a {color: var(--Primary); font-weight: 700; text-underline-offset: 3px;}
+
+    .FaqList {border-top: 1px solid var(--FaqLine);}
+    .FaqItem {border-bottom: 1px solid var(--FaqLine);}
+
+    .FaqItem summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 24px 0;
+        list-style: none;
+        font-size: clamp(1rem, 1.5vw, 1.2rem);
+        font-weight: 700;
+        line-height: 1.4;
+        color: var(--Ink);
+        cursor: pointer;
+        transition: color 0.25s ease;
+
+        &::-webkit-details-marker {display: none;}
+        &:hover {color: var(--Primary);}
+        &:focus-visible {outline: 3px solid var(--Ink); outline-offset: 4px; border-radius: 8px;}
+    }
+
+    /* Icône + / − dans un rond */
+    .FaqIcon {
+        position: relative;
+        flex: none;
+        width: 36px;
+        height: 36px;
+        border: 2px solid var(--Primary);
+        border-radius: 50%;
+        transition: background-color 0.25s ease;
+
+        &::before, &::after {content: ""; position: absolute; top: 50%; left: 50%; width: 12px; height: 2px; border-radius: 2px; background: var(--Primary); transform: translate(-50%, -50%); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;}
+        &::after {transform: translate(-50%, -50%) rotate(90deg);}
+    }
+    .FaqItem[open] .FaqIcon {background: var(--Primary);}
+    .FaqItem[open] .FaqIcon::before, .FaqItem[open] .FaqIcon::after {background: var(--PureWhite);}
+    .FaqItem[open] .FaqIcon::after {transform: translate(-50%, -50%) rotate(0deg);}
+
+    .FaqAnswer {max-width: 64ch; padding: 0 60px 26px 0;}
+    .FaqAnswer p {margin: 0; font-size: 1rem; font-weight: 500; line-height: 1.75; color: var(--Muted);}
+
+    .FaqLink {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 18px;
+        padding-bottom: 3px;
+        border-bottom: 2px solid var(--Primary);
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--Ink);
+        text-decoration: none;
+
+        svg {width: 20px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);}
+        &:hover svg {transform: translateX(4px);}
+        &:focus-visible {outline: 2px solid var(--Ink); outline-offset: 4px; border-radius: 4px;}
+    }
+}
+
+/* Ouverture animée là où le navigateur le permet (sinon : ouverture instantanée) */
+@supports (interpolate-size: allow-keywords) {
+    section.Faq .FaqItem {interpolate-size: allow-keywords;}
+    section.Faq .FaqItem::details-content {block-size: 0; overflow: hidden; transition: block-size 0.35s cubic-bezier(0.22, 1, 0.36, 1), content-visibility 0.35s allow-discrete;}
+    section.Faq .FaqItem[open]::details-content {block-size: auto;}
+}
+
+@media (max-width: 950px) {
+    section.Faq {
+        grid-template-columns: 1fr;
+        .FaqHead {position: static;}
+        .FaqTitle {max-width: none;}
+        .FaqAnswer {padding-right: 0;}
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    section.Faq .FaqItem::details-content, section.Faq .FaqIcon::before, section.Faq .FaqIcon::after {transition: none;}
+}
