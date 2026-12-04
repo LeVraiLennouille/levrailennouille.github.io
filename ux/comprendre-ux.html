@@ -64,60 +64,6 @@ robots: "index, follow, max-snippet:-1, max-image-preview:large"
           "item": "{{ page_url }}"
         }
       ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "{{ page_url }}#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Quelle est la différence entre UX et UI design ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "L'UX design s'occupe de l'expérience globale : le parcours, la clarté, la facilité à atteindre un objectif. L'UI design s'occupe de la couche visuelle : couleurs, typographies, boutons, espacements. L'UI est un outil au service de l'UX, pas son synonyme."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "L'UX design est-il utile pour un petit site ou un indépendant ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Oui. Un site vitrine, une page de contact ou un formulaire offrent déjà une expérience, pensée ou subie. Soigner la clarté du message, la navigation et l'affichage sur mobile aide les visiteurs à passer à l'action, quelle que soit la taille du projet."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Par où commencer pour améliorer l'UX d'un site existant ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Par un audit des parcours clés : identifier les trois ou quatre actions les plus importantes (prendre contact, réserver, acheter), les parcourir comme un nouvel arrivant, sur mobile et sur ordinateur, puis observer quelques personnes réelles. Les points de blocage apparaissent vite."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Faut-il savoir dessiner ou coder pour faire de l'UX ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Non. L'UX repose d'abord sur l'écoute des utilisateurs, la structuration de l'information et le test. Savoir lire une maquette et dialoguer avec les personnes qui développent est un vrai plus, mais ce n'est pas un prérequis."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Comment savoir si l'expérience d'un site est réussie ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "En suivant des indicateurs liés aux objectifs du site : taux de passage à l'action (contact, réservation, achat), abandon d'un formulaire ou d'un panier, temps nécessaire pour accomplir une tâche. Ces chiffres montrent où ça bloque ; les tests avec de vraies personnes expliquent pourquoi."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Qu'est-ce qu'une loi d'UX ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Une loi d'UX est un principe issu de la psychologie cognitive (perception, mémoire, attention, décision) observé assez souvent pour guider la conception d'une interface. Ce ne sont pas des règles absolues, mais des repères pour justifier un choix de design."
-          }
-        }
-      ]
     }
   ]
 }
@@ -367,42 +313,7 @@ robots: "index, follow, max-snippet:-1, max-image-preview:large"
                 </article>
             </div>
         </section>
-        <section class="Block" id="faq">
-            <div class="SectionTitle">
-                <span class="Eyebrow">06 — Questions fréquentes</span>
-                <h2 class="Title">L’UX design en six questions</h2>
-            </div>
-            <div class="FAQList">
-                <div class="FAQCol">
-                    <details>
-                        <summary>Quelle est la différence entre UX et UI design&nbsp;?</summary>
-                        <p>L’UX design s’occupe de l’expérience globale&nbsp;: le parcours, la clarté, la facilité à atteindre un objectif. L’UI design s’occupe de la couche visuelle&nbsp;: couleurs, typographies, boutons, espacements. L’UI est un outil au service de l’UX, pas son synonyme.</p>
-                    </details>
-                    <details>
-                        <summary>L’UX design est-il utile pour un petit site ou un indépendant&nbsp;?</summary>
-                        <p>Oui. Un site vitrine, une page de contact ou un formulaire offrent déjà une expérience, pensée ou subie. Soigner la clarté du message, la navigation et l’affichage sur mobile aide les visiteurs à passer à l’action, quelle que soit la taille du projet.</p>
-                    </details>
-                    <details>
-                        <summary>Par où commencer pour améliorer l’UX d’un site existant&nbsp;?</summary>
-                        <p>Par un audit des parcours clés&nbsp;: identifier les trois ou quatre actions les plus importantes (prendre contact, réserver, acheter), les parcourir comme un nouvel arrivant, sur mobile et sur ordinateur, puis observer quelques personnes réelles. Les points de blocage apparaissent vite.</p>
-                    </details>
-                </div>
-                <div class="FAQCol">
-                    <details>
-                        <summary>Faut-il savoir dessiner ou coder pour faire de l’UX&nbsp;?</summary>
-                        <p>Non. L’UX repose d’abord sur l’écoute des utilisateurs, la structuration de l’information et le test. Savoir lire une maquette et dialoguer avec les personnes qui développent est un vrai plus, mais ce n’est pas un prérequis.</p>
-                    </details>
-                    <details>
-                        <summary>Comment savoir si l’expérience d’un site est réussie&nbsp;?</summary>
-                        <p>En suivant des indicateurs liés aux objectifs du site&nbsp;: taux de passage à l’action (contact, réservation, achat), abandon d’un formulaire ou d’un panier, temps nécessaire pour accomplir une tâche. Ces chiffres montrent où ça bloque&nbsp;; les tests avec de vraies personnes expliquent pourquoi.</p>
-                    </details>
-                    <details>
-                        <summary>Qu’est-ce qu’une loi d’UX&nbsp;?</summary>
-                        <p>Une loi d’UX est un principe issu de la psychologie cognitive (perception, mémoire, attention, décision) observé assez souvent pour guider la conception d’une interface. Ce ne sont pas des règles absolues, mais des repères pour justifier un choix de design.</p>
-                    </details>
-                </div>
-            </div>
-        </section>
+        {% include faq.html page="ux-comprendre" anchor="faq" %}
         <section class="Block" id="lois">
             <div class="SectionTitle Left">
                 <span class="Eyebrow">07 — La suite</span>

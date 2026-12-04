@@ -3017,80 +3017,6 @@ main.UX {
                     }
                 }
             }
-
-            .FAQList {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                align-items: start;
-                gap: 16px 20px;
-                margin: 8px 0 0;
-                max-width: none;
-
-                .FAQCol {
-                    display: flex;
-                    flex-direction: column;
-                    gap: 16px;
-                    min-width: 0;
-                }
-
-                @media (max-width: 900px) {
-                    grid-template-columns: 1fr;
-                }
-
-                details {
-                    background: var(--Surface);
-                    border-radius: 14px;
-                    padding: 6px 22px;
-                    box-shadow: 0 2px 16px rgba(var(--PureBlackRGB), 0.05);
-                }
-
-                details[open] summary {
-                    color: var(--Primary);
-                    margin-bottom: 6px;
-
-                    &::after {transform: rotate(45deg);}
-                }
-
-                summary {
-                    list-style: none;
-                    cursor: pointer;
-                    padding: 16px 0;
-                    font-size: 1rem;
-                    font-weight: 800;
-                    color: var(--Ink);
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                    gap: 16px;
-                    transition: color 0.2s ease;
-
-                    &::-webkit-details-marker {display: none;}
-                    &::after {
-                        content: "+";
-                        flex-shrink: 0;
-                        width: 24px;
-                        height: 24px;
-                        border-radius: 50%;
-                        background: rgba(var(--PrimaryRGB), 0.12);
-                        color: var(--Primary);
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        font-size: 1.1rem;
-                        font-weight: 700;
-                        transition: transform 0.25s ease;
-                    }
-                }
-
-                p {
-                    font-size: 0.9rem;
-                    line-height: 1.7;
-                    color: var(--Muted);
-                    padding-bottom: 18px;
-                    margin: 0;
-                    text-align: left;
-                }
-            }
         }
 
         .PageNav {
@@ -5976,65 +5902,6 @@ main.Blog {
         text-align: center;
         margin: 0 0 32px;
     }
-
-    .FAQList {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        margin: 12px 0 32px;
-
-        details {
-            background: var(--Surface);
-            border-radius: 14px;
-            padding: 6px 22px;
-            box-shadow: 0 2px 16px rgba(var(--PureBlackRGB), 0.05);
-
-            &[open] summary {color: var(--Primary); margin-bottom: 6px;}
-            &[open] summary::after {transform: rotate(45deg);}
-
-            summary {
-                list-style: none;
-                cursor: pointer;
-                padding: 16px 0;
-                font-size: 0.98rem;
-                font-weight: 800;
-                color: var(--Ink);
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 16px;
-                transition: color 0.2s ease;
-
-                &::-webkit-details-marker {display: none;}
-
-                &::after {
-                    content: "+";
-                    flex-shrink: 0;
-                    width: 24px;
-                    height: 24px;
-                    border-radius: 50%;
-                    background: rgba(var(--PrimaryRGB), 0.12);
-                    color: var(--Primary);
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    font-size: 1.1rem;
-                    font-weight: 700;
-                    transition: transform 0.25s ease;
-                }
-            }
-
-            p {
-                font-size: 0.9rem;
-                line-height: 1.7;
-                color: var(--Muted);
-                padding-bottom: 18px;
-                margin: 0;
-                text-align: left;
-            }
-        }
-    }
-
     .BlogCTA {
         position: relative;
         max-width: 800px;
@@ -6344,7 +6211,7 @@ a.InlineLink {
 
 main.City {
 
-    section.Local, section.Offers, section.Audience, section.Steps, section.CityFAQ, section.OtherCity, section.Journey, section.Sources {
+    section.Local, section.Offers, section.Audience, section.Steps, section.OtherCity, section.Journey, section.Sources {
         max-width: 1400px;
         margin: 200px auto 0;
         padding-inline: clamp(20px, 5vw, 40px);
@@ -6504,65 +6371,6 @@ main.City {
             }
         }
     }
-
-    section.CityFAQ {
-        max-width: 900px;
-
-        .FAQList {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-
-            details {
-                background: var(--Surface);
-                border-radius: 14px;
-                padding: 6px 22px;
-                box-shadow: 0 2px 16px rgba(var(--PureBlackRGB), 0.05);
-
-                &[open] summary {color: var(--Primary); margin-bottom: 6px;}
-                &[open] summary::after {transform: rotate(45deg);}
-
-                summary {
-                    list-style: none;
-                    padding: 16px 0;
-                    font-size: 1rem;
-                    font-weight: 800;
-                    color: var(--Ink);
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                    gap: 16px;
-                    transition: color 0.2s ease;
-
-                    &::-webkit-details-marker {display: none;}
-
-                    &::after {
-                        content: "+";
-                        flex-shrink: 0;
-                        width: 24px;
-                        height: 24px;
-                        border-radius: 50%;
-                        background: rgba(var(--PrimaryRGB), 0.12);
-                        color: var(--Primary);
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        font-size: 1.1rem;
-                        font-weight: 700;
-                        transition: transform 0.25s ease;
-                    }
-                }
-
-                p {
-                    font-size: 0.95rem;
-                    line-height: 1.7;
-                    color: var(--Muted);
-                    padding-bottom: 18px;
-                }
-            }
-        }
-    }
-
     section.OtherCity .Band {
         display: flex;
         align-items: center;
@@ -6720,7 +6528,7 @@ main.City {
     }
 
     @media (max-width: 768px) {
-        section.Local, section.Offers, section.Audience, section.Steps, section.CityFAQ, section.OtherCity, section.Journey {margin-top: 100px;}
+        section.Local, section.Offers, section.Audience, section.Steps, section.OtherCity, section.Journey {margin-top: 100px;}
 
         section.Local .Layout, section.Audience .Layout {grid-template-columns: 1fr; gap: 36px;}
         section.Local .Layout .Facts, section.Audience .Layout .SectionTitle {position: static;}
@@ -8167,7 +7975,6 @@ main.Reals.SubPage {
             }
         }
 
-        .FAQList details {padding: 4px 16px;}
     }
 
     main.CV {
@@ -11361,4 +11168,16 @@ section.Reals360 {
 
 @media (prefers-reduced-motion: reduce) {
     section.Reals360 .R360Visual img, section.Reals360 .R360Link svg {transition: none;}
+}
+
+/* Version compacte (articles de blog) : même composant, sans colonne de titre */
+section.Faq.FaqInline {
+    display: block;
+    max-width: none;
+    margin: 0 0 32px;
+    padding: 0;
+
+    .FaqIntro {margin: 0 0 20px;}
+    .FaqList {margin-top: 20px;}
+    .FaqAnswer {max-width: none;}
 }

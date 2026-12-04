@@ -82,43 +82,6 @@ schema_type: WebPage
           "item": "{{ page_url }}"
         }
       ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Combien coûte un site web avec un webdesigner à Poitiers ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Mes prestations démarrent à 500 € pour un audit UX et une refonte, 750 € pour une identité visuelle et un design system, 1 000 € pour un site vitrine ou une landing page, et 1 500 € pour un e-commerce. Le tarif final dépend de ton besoin : je te remets un devis après un premier échange."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Peut-on se rencontrer à Poitiers ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Oui. Je propose un rendez-vous en présentiel à Poitiers pour cadrer ton projet, ou en visio si tu préfères. Tu peux réserver un créneau depuis la page de contact."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Quelle est la différence entre UX Design et webdesign ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Le webdesign donne forme au site : couleurs, typographies, mise en page. L'UX Design s'occupe du parcours : que la personne trouve ce qu'elle cherche et accomplisse son objectif sans effort superflu. Je travaille les deux, puis j'intègre le résultat en code."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Travailles-tu uniquement avec des entreprises de Poitiers ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Non. Je suis basé à Poitiers, mais j'accompagne aussi des projets à distance partout en France, de l'audit à la mise en ligne."
-          }
-        }
-      ]
     }
   ]
 }
@@ -252,30 +215,7 @@ schema_type: WebPage
                 </li>
             </ol>
         </section>
-        <section class="CityFAQ">
-            <div class="SectionTitle">
-                <span class="Eyebrow">Questions fréquentes</span>
-                <h2 class="Title">UX Design et webdesign à Poitiers : tes questions</h2>
-            </div>
-            <div class="FAQList">
-                <details>
-                    <summary>Combien coûte un site web avec un webdesigner à Poitiers ?</summary>
-                    <p>Mes prestations démarrent à 500 € pour un audit UX et une refonte, 750 € pour une identité visuelle et un design system, 1 000 € pour un site vitrine ou une landing page, et 1 500 € pour un e-commerce. Le tarif final dépend de ton besoin : je te remets un devis après un premier échange.</p>
-                </details>
-                <details>
-                    <summary>Peut-on se rencontrer à Poitiers ?</summary>
-                    <p>Oui. Je propose un rendez-vous en présentiel à Poitiers pour cadrer ton projet, ou en visio si tu préfères. Tu peux réserver un créneau depuis la page de contact.</p>
-                </details>
-                <details>
-                    <summary>Quelle est la différence entre UX Design et webdesign ?</summary>
-                    <p>Le webdesign donne forme au site : couleurs, typographies, mise en page. L&#x27;UX Design s&#x27;occupe du parcours : que la personne trouve ce qu&#x27;elle cherche et accomplisse son objectif sans effort superflu. Je travaille les deux, puis j&#x27;intègre le résultat en code.</p>
-                </details>
-                <details>
-                    <summary>Travailles-tu uniquement avec des entreprises de Poitiers ?</summary>
-                    <p>Non. Je suis basé à Poitiers, mais j&#x27;accompagne aussi des projets à distance partout en France, de l&#x27;audit à la mise en ligne.</p>
-                </details>
-            </div>
-        </section>
+        {% include faq.html page="poitiers" %}
         <section class="OtherCity">
             <div class="Band">
                 <div>

@@ -1,3 +1,6 @@
+{%- comment -%}
+  Options : page (clé de _data/faq.yml > pages), anchor (id d'ancre), inline=true (version compacte pour les articles de blog).
+{%- endcomment -%}
 {%- assign faq = site.data.faq.pages[include.page] -%}
 {%- if faq -%}
 {%- assign items = "" | split: "" -%}
@@ -6,12 +9,21 @@
     {%- if q -%}{%- assign items = items | push: q -%}{%- endif -%}
 {%- endfor -%}
 {%- if items.size > 0 -%}
-<section class="Faq" aria-labelledby="FaqTitle-{{ include.page }}">
+{%- assign title_id = include.anchor | default: include.page | prepend: "FaqTitle-" -%}
+{%- if include.inline %}
+<section class="Faq FaqInline" aria-labelledby="{{ include.anchor | default: title_id }}">
+    <h2 id="{{ include.anchor | default: title_id }}">{{ faq.title | default: "Questions fréquentes" }}</h2>
+    {%- if faq.intro %}
+    <p class="FaqIntro">{{ faq.intro }}</p>
+    {%- endif %}
+{%- else %}
+<section class="Faq"{% if include.anchor %} id="{{ include.anchor }}"{% endif %} aria-labelledby="{{ title_id }}">
     <div class="FaqHead">
-        <span class="FaqLabel"><span class="Dot" aria-hidden="true"></span>FAQ</span>
-        <h2 class="FaqTitle" id="FaqTitle-{{ include.page }}">{{ faq.title | default: "Questions fréquentes" }}</h2>
+        <span class="FaqLabel"><span class="Dot" aria-hidden="true"></span>{{ faq.label | default: "FAQ" }}</span>
+        <h2 class="FaqTitle" id="{{ title_id }}">{{ faq.title | default: "Questions fréquentes" }}</h2>
         <p class="FaqLead">Une question qui n'est pas là&nbsp;? <a href="/contact">Écris-moi</a>.</p>
     </div>
+{%- endif %}
     <div class="FaqList">
         {%- for q in items %}
         <details class="FaqItem">
@@ -28,7 +40,7 @@
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
     {%- for q in items -%}
-    {"@type":"Question","name":{{ q.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ q.a | jsonify }}}}{% unless forloop.last %},{% endunless %}
+    {"@type":"Question","name":{{ q.q | strip_html | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ q.a | strip_html | jsonify }}}}{% unless forloop.last %},{% endunless %}
     {%- endfor -%}
     ]}
     </script>

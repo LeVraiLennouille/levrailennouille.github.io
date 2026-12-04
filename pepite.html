@@ -59,43 +59,6 @@ schema_type: WebPage
           "item": "{{ page_url }}"
         }
       ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Qu’est-ce que Pépite ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Pépite signifie « Pôles étudiants pour l’innovation, le transfert et l’entrepreneuriat ». Ce réseau national accompagne les étudiants et les jeunes diplômés qui portent un projet de création d’entreprise, et donne accès au statut national d’étudiant-entrepreneur."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Qu’est-ce que le statut d’étudiant-entrepreneur ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "C’est un statut national, accordé après examen du dossier par le comité d’engagement du Pépite. Il permet de concilier ses études et son projet d’entreprise, avec un accompagnement personnalisé, une mise en réseau et, pour les jeunes diplômés, l’inscription au diplôme d’établissement étudiant-entrepreneur (D2E)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Qui peut devenir étudiant-entrepreneur ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Les étudiants en cours de formation comme les jeunes diplômés qui portent un projet de création d’entreprise peuvent candidater auprès du Pépite rattaché à leur établissement. Le comité d’engagement décide ensuite d’accorder ou non le statut."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Quels établissements font partie du Pépite Nord-Aquitain ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "D’après les informations publiques disponibles, le Pépite Nord-Aquitain regroupe notamment l’université de Poitiers, l’ISAE-ENSMA et l’université de Limoges. Rapproche-toi de ton établissement pour connaître la liste à jour."
-          }
-        }
-      ]
     }
   ]
 }
@@ -201,30 +164,7 @@ schema_type: WebPage
                 </li>
             </ol>
         </section>
-        <section class="CityFAQ" id="faq">
-            <div class="SectionTitle">
-                <span class="Eyebrow">Questions fréquentes</span>
-                <h2 class="Title">Pépite et étudiant-entrepreneur : tes questions</h2>
-            </div>
-            <div class="FAQList">
-                <details>
-                    <summary>Qu’est-ce que Pépite&nbsp;?</summary>
-                    <p>Pépite signifie «&nbsp;Pôles étudiants pour l’innovation, le transfert et l’entrepreneuriat&nbsp;». Ce réseau national accompagne les étudiants et les jeunes diplômés qui portent un projet de création d’entreprise, et donne accès au statut national d’étudiant-entrepreneur.</p>
-                </details>
-                <details>
-                    <summary>Qu’est-ce que le statut d’étudiant-entrepreneur&nbsp;?</summary>
-                    <p>C’est un statut national, accordé après examen du dossier par le comité d’engagement du Pépite. Il permet de concilier ses études et son projet d’entreprise, avec un accompagnement personnalisé, une mise en réseau et, pour les jeunes diplômés, l’inscription au diplôme d’établissement étudiant-entrepreneur (D2E).</p>
-                </details>
-                <details>
-                    <summary>Qui peut devenir étudiant-entrepreneur&nbsp;?</summary>
-                    <p>Les étudiants en cours de formation comme les jeunes diplômés qui portent un projet de création d’entreprise peuvent candidater auprès du Pépite rattaché à leur établissement. Le comité d’engagement décide ensuite d’accorder ou non le statut.</p>
-                </details>
-                <details>
-                    <summary>Quels établissements font partie du Pépite Nord-Aquitain&nbsp;?</summary>
-                    <p>D’après les informations publiques disponibles, le Pépite Nord-Aquitain regroupe notamment l’université de Poitiers, l’ISAE-ENSMA et l’université de Limoges. Rapproche-toi de ton établissement pour connaître la liste à jour.</p>
-                </details>
-            </div>
-        </section>
+        {% include faq.html page="pepite" anchor="faq" %}
         <section class="Sources" id="sources">
             <h2>Pour aller plus loin</h2>
             <ul>

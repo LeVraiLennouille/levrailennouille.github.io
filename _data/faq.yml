@@ -2,6 +2,8 @@
 # 1) `questions` : la banque de questions / réponses (texte brut). `link` est facultatif (bouton sous la réponse).
 # 2) `pages` : pour chaque page, le titre de la section et la liste ordonnée des `id` de questions à afficher.
 #    Dans une page : {% include faq.html page="index" %} (la clé correspond à celle de `pages`).
+#    Options : anchor="faq" (ancre #faq), inline=true (version compacte pour les articles de blog).
+#    Champs facultatifs d’une page : label (petit libellé au-dessus du titre), intro (texte sous le titre, version inline).
 #    Le balisage Google FAQPage (JSON-LD) est généré automatiquement avec les mêmes questions.
 questions:
   - id: prix
@@ -58,6 +60,241 @@ questions:
   - id: ux-lois
     q: "À quoi servent les lois de l’UX ?"
     a: "Ce sont des principes issus de la psychologie qui expliquent comment les gens perçoivent et utilisent une interface. Je m’en sers pour appuyer mes choix de design sur du concret plutôt que sur le goût de chacun."
+  # ---- Questions migrées depuis les anciennes FAQ (pages villes, guides UX, articles de blog) ----
+  - id: poitiers-1
+    q: "Combien coûte un site web avec un webdesigner à Poitiers ?"
+    a: "Mes prestations démarrent à 500 € pour un audit UX et une refonte, 750 € pour une identité visuelle et un design system, 1 000 € pour un site vitrine ou une landing page, et 1 500 € pour un e-commerce. Le tarif final dépend de ton besoin : je te remets un devis après un premier échange."
+  - id: poitiers-2
+    q: "Peut-on se rencontrer à Poitiers ?"
+    a: "Oui. Je propose un rendez-vous en présentiel à Poitiers pour cadrer ton projet, ou en visio si tu préfères. Tu peux réserver un créneau depuis la page de contact."
+  - id: poitiers-3
+    q: "Quelle est la différence entre UX Design et webdesign ?"
+    a: "Le webdesign donne forme au site : couleurs, typographies, mise en page. L'UX Design s'occupe du parcours : que la personne trouve ce qu'elle cherche et accomplisse son objectif sans effort superflu. Je travaille les deux, puis j'intègre le résultat en code."
+  - id: poitiers-4
+    q: "Travailles-tu uniquement avec des entreprises de Poitiers ?"
+    a: "Non. Je suis basé à Poitiers, mais j'accompagne aussi des projets à distance partout en France, de l'audit à la mise en ligne."
+  - id: reims-1
+    q: "Combien coûte un site web avec un webdesigner à Reims ?"
+    a: "Mes prestations démarrent à 500 € pour un audit UX et une refonte, 750 € pour une identité visuelle et un design system, 1 000 € pour un site vitrine ou une landing page, et 1 500 € pour un e-commerce. Le tarif final dépend de ton besoin : je te remets un devis après un premier échange."
+  - id: reims-2
+    q: "Es-tu basé à Reims ?"
+    a: "Ma base principale est à Poitiers, et je suis également présent à Reims, où j'ai fait mes études. Je peux te rencontrer sur place sur demande, et tout le reste du projet se déroule sans friction à distance."
+  - id: reims-3
+    q: "Quelle est la différence entre UX Design et webdesign ?"
+    a: "Le webdesign donne forme au site : couleurs, typographies, mise en page. L'UX Design s'occupe du parcours : que la personne trouve ce qu'elle cherche et accomplisse son objectif sans effort superflu. Je travaille les deux, puis j'intègre le résultat en code."
+  - id: reims-4
+    q: "Peux-tu refaire un site existant à Reims sans perdre mon référencement ?"
+    a: "Oui. Mon audit UX inclut l'analyse de la structure et des URL existantes, afin de moderniser ton image tout en sécurisant ton historique technique et SEO."
+  - id: pepite-1
+    q: "Qu’est-ce que Pépite ?"
+    a: "Pépite signifie « Pôles étudiants pour l’innovation, le transfert et l’entrepreneuriat ». Ce réseau national accompagne les étudiants et les jeunes diplômés qui portent un projet de création d’entreprise, et donne accès au statut national d’étudiant-entrepreneur."
+  - id: pepite-2
+    q: "Qu’est-ce que le statut d’étudiant-entrepreneur ?"
+    a: "C’est un statut national, accordé après examen du dossier par le comité d’engagement du Pépite. Il permet de concilier ses études et son projet d’entreprise, avec un accompagnement personnalisé, une mise en réseau et, pour les jeunes diplômés, l’inscription au diplôme d’établissement étudiant-entrepreneur (D2E)."
+  - id: pepite-3
+    q: "Qui peut devenir étudiant-entrepreneur ?"
+    a: "Les étudiants en cours de formation comme les jeunes diplômés qui portent un projet de création d’entreprise peuvent candidater auprès du Pépite rattaché à leur établissement. Le comité d’engagement décide ensuite d’accorder ou non le statut."
+  - id: pepite-4
+    q: "Quels établissements font partie du Pépite Nord-Aquitain ?"
+    a: "D’après les informations publiques disponibles, le Pépite Nord-Aquitain regroupe notamment l’université de Poitiers, l’ISAE-ENSMA et l’université de Limoges. Rapproche-toi de ton établissement pour connaître la liste à jour."
+  - id: ux-comprendre-1
+    q: "Quelle est la différence entre UX et UI design ?"
+    a: "L’UX design s’occupe de l’expérience globale : le parcours, la clarté, la facilité à atteindre un objectif. L’UI design s’occupe de la couche visuelle : couleurs, typographies, boutons, espacements. L’UI est un outil au service de l’UX, pas son synonyme."
+  - id: ux-comprendre-2
+    q: "L’UX design est-il utile pour un petit site ou un indépendant ?"
+    a: "Oui. Un site vitrine, une page de contact ou un formulaire offrent déjà une expérience, pensée ou subie. Soigner la clarté du message, la navigation et l’affichage sur mobile aide les visiteurs à passer à l’action, quelle que soit la taille du projet."
+  - id: ux-comprendre-3
+    q: "Par où commencer pour améliorer l’UX d’un site existant ?"
+    a: "Par un audit des parcours clés : identifier les trois ou quatre actions les plus importantes (prendre contact, réserver, acheter), les parcourir comme un nouvel arrivant, sur mobile et sur ordinateur, puis observer quelques personnes réelles. Les points de blocage apparaissent vite."
+  - id: ux-comprendre-4
+    q: "Faut-il savoir dessiner ou coder pour faire de l’UX ?"
+    a: "Non. L’UX repose d’abord sur l’écoute des utilisateurs, la structuration de l’information et le test. Savoir lire une maquette et dialoguer avec les personnes qui développent est un vrai plus, mais ce n’est pas un prérequis."
+  - id: ux-comprendre-5
+    q: "Comment savoir si l’expérience d’un site est réussie ?"
+    a: "En suivant des indicateurs liés aux objectifs du site : taux de passage à l’action (contact, réservation, achat), abandon d’un formulaire ou d’un panier, temps nécessaire pour accomplir une tâche. Ces chiffres montrent où ça bloque ; les tests avec de vraies personnes expliquent pourquoi."
+  - id: ux-comprendre-6
+    q: "Qu’est-ce qu’une loi d’UX ?"
+    a: "Une loi d’UX est un principe issu de la psychologie cognitive (perception, mémoire, attention, décision) observé assez souvent pour guider la conception d’une interface. Ce ne sont pas des règles absolues, mais des repères pour justifier un choix de design."
+  - id: ux-difference-1
+    q: "UI et UX, est-ce la même chose ?"
+    a: "Non. L’UX (expérience utilisateur) désigne ce que vit une personne en utilisant un produit : parcours, clarté, facilité à atteindre son objectif. L’UI (interface utilisateur) désigne ce qu’elle voit et manipule : couleurs, typographies, boutons, icônes, espacements. L’UI fait partie de l’UX, mais ne la résume pas."
+  - id: ux-difference-2
+    q: "Quelle est la différence entre UI design et UX design en une phrase ?"
+    a: "L’UX design détermine comment un produit doit fonctionner pour répondre aux besoins des utilisateurs ; l’UI design donne à ce fonctionnement une forme visible, cohérente et agréable à manipuler."
+  - id: ux-difference-3
+    q: "Qui intervient en premier, l’UX ou l’UI ?"
+    a: "En général l’UX : on comprend d’abord les besoins, on structure les contenus et les parcours, puis on dessine des wireframes. L’UI intervient ensuite pour concevoir le rendu visuel. Les deux se rejoignent lors des tests, qui permettent d’ajuster la structure comme l’apparence."
+  - id: ux-difference-4
+    q: "Peut-on faire de l’UI design sans UX design ?"
+    a: "On peut produire de belles maquettes sans démarche UX, mais le résultat risque d’être inefficace : un écran élégant peut rester difficile à comprendre ou à utiliser. À l’inverse, une bonne UX a toujours besoin d’une interface lisible pour se concrétiser sur un site ou une application."
+  - id: ux-difference-5
+    q: "Faut-il choisir entre devenir UX designer ou UI designer ?"
+    a: "Pas forcément. De nombreuses offres et formations associent les deux sous l’intitulé UX/UI designer, et dans les petites structures ou en freelance, une même personne couvre souvent les deux. Dans les grandes équipes, les rôles sont plus spécialisés : recherche et conception de parcours d’un côté, système visuel et composants de l’autre."
+  - id: ux-difference-6
+    q: "Quels outils utilise-t-on en UI et en UX design ?"
+    a: "Un outil de maquettage comme Figma sert aux deux disciplines : wireframes et prototypes côté UX, maquettes détaillées et design system côté UI. S’y ajoutent des outils de recherche et de test utilisateur (entretiens, tests de prototype, cartes de chaleur) et des outils d’analyse web pour mesurer l’usage réel."
+  - id: ux-difference-7
+    q: "L’UI et l’UX ont-elles un impact sur le référencement (SEO) ?"
+    a: "Indirectement, oui. Google utilise des signaux d’expérience de page, dont les Core Web Vitals (rapidité, stabilité d’affichage, réactivité), et un contenu lisible, bien structuré et adapté au mobile aide les visiteurs à rester et à agir. Le design ne remplace pas un bon contenu, mais il en conditionne la lisibilité."
+  - id: ux-difference-8
+    q: "Par où commencer pour apprendre l’UI et l’UX design ?"
+    a: "Par les fondamentaux de l’UX : comprendre les utilisateurs, structurer l’information, tester un prototype. Côté UI, travaillez la hiérarchie visuelle, la typographie, la couleur et les composants. Refaire l’interface d’un produit existant, puis la tester auprès de quelques personnes, est un bon exercice."
+  - id: ux-iso-1
+    q: "Dois-je acheter les textes officiels des normes ISO pour les respecter ?"
+    a: "Pas nécessairement. De nombreuses ressources gratuites, ou déjà vues en formation initiale, expliquent les principes clés. L'achat du texte officiel devient surtout utile si un client ou un contrat l'exige noir sur blanc."
+  - id: ux-iso-2
+    q: "Une entreprise « certifiée ISO » garantit-elle une bonne UX ?"
+    a: "Pas automatiquement. Une certification comme ISO 27001 ou ISO 9001 porte sur un système de management, pas sur la qualité de l'expérience utilisateur d'un produit précis. Les deux sujets sont complémentaires, jamais interchangeables."
+  - id: ux-iso-3
+    q: "Le RGAA est-il une norme ISO ?"
+    a: "Non. Le RGAA est un référentiel français qui s'appuie sur les WCAG, elles-mêmes reconnues comme norme ISO/IEC 40500, mais adapté et rendu obligatoire par la loi française, pas par l'ISO elle-même."
+  - id: ux-iso-4
+    q: "Quelle norme connaître en priorité quand on débute ?"
+    a: "L'ISO 9241-11 pour le vocabulaire de base de l'utilisabilité, et les WCAG (ISO/IEC 40500) pour l'accessibilité : à elles deux, elles couvrent l'essentiel de ce qu'un client peut vous demander."
+  - id: ux-iso-5
+    q: "Les normes ISO remplacent-elles les tests utilisateurs ?"
+    a: "Non, jamais. Elles donnent un cadre et un vocabulaire commun, mais seul un test avec de vraies personnes confirme qu'une interface fonctionne réellement pour son public."
+  - id: ux-iso-6
+    q: "Un client peut-il exiger une « certification ISO » de mon travail ?"
+    a: "Un client peut exiger que votre méthode s'appuie sur les principes d'une norme, comme l'ISO 9241-210, mais pas une certification personnelle qui n'existe pas. Soyez transparent sur cette nuance dès le départ pour éviter tout malentendu."
+  - id: blog-combien-coute-un-site-internet-en-2027-1
+    q: "Combien coûte un site internet vitrine sur-mesure ?"
+    a: "Un site vitrine professionnel coûte entre 500€ et 8 000€ selon le niveau de personnalisation. En passant par un designer UI/UX et développeur freelance, comptez 500€ à 3 000€ pour une interface pensée pour vos utilisateurs. En agence, les prix démarrent plutôt à 2 000€."
+  - id: blog-combien-coute-un-site-internet-en-2027-2
+    q: "Quel est le prix d'un site internet pour une petite entreprise ?"
+    a: "Pour une TPE ou un artisan, prévoyez un budget de 800€ à 2 500€ pour un site vitrine de qualité professionnelle. Ce budget inclut le design de l'interface (UI), le développement web sur-mesure et l'optimisation SEO de base."
+  - id: blog-combien-coute-un-site-internet-en-2027-3
+    q: "Combien coûte la création d'un site e-commerce ?"
+    a: "Un site e-commerce coûte entre 1 500€ et 50 000€ selon sa complexité et la profondeur du parcours d'achat. Pour une petite boutique de moins de 50 produits avec un tunnel de conversion optimisé, comptez 1 500€ à 5 000€. Les grandes boutiques avec des centaines de produits dépassent facilement les 15 000€."
+  - id: blog-combien-coute-un-site-internet-en-2027-4
+    q: "Quels sont les frais annuels d'un site internet ?"
+    a: "Les frais récurrents d'un site internet comprennent : le nom de domaine (10-50€/an), l'hébergement performant (50-500€/an) et la maintenance (0-3 000€/an). Pour un site vitrine standard, comptez environ 150€ à 400€ par an pour garantir sa sécurité et sa rapidité."
+  - id: blog-combien-coute-un-site-internet-en-2027-5
+    q: "Pourquoi les prix des sites internet varient autant d'un devis à l'autre ?"
+    a: "Les écarts de prix s'expliquent par plusieurs facteurs : le type de prestataire (freelance vs agence), le niveau de design (template pré-fabriqué vs interface UI/UX sur-mesure), les fonctionnalités techniques et la qualité de l'accompagnement. Un site « pas cher » cache souvent des compromis sur la qualité ergonomique ou des frais cachés post-livraison."
+  - id: blog-combien-coute-un-site-internet-en-2027-6
+    q: "Vaut-il mieux choisir un freelance web ou une agence ?"
+    a: "Pour la majorité des projets de TPE/PME, un profil hybride freelance offre le meilleur rapport qualité-prix. Vous dialoguez avec un interlocuteur unique et payez uniquement le travail technique et créatif, sans supporter les lourds frais de structure d'une agence. Privilégiez un freelance pour les budgets inférieurs à 10 000€."
+  - id: blog-gestion-du-temps-freelance-1
+    q: "Combien de temps consacrer au time blocking chaque jour ?"
+    a: "Il n'y a pas de règle fixe : certains bloquent leur journée heure par heure, d'autres préfèrent une logique à la semaine. Commencez par un seul bloc protégé par jour, dédié à votre travail de fond, et ajustez ensuite selon ce qui tient dans la durée."
+  - id: blog-gestion-du-temps-freelance-2
+    q: "La méthode Pomodoro fonctionne-t-elle pour du travail créatif long, comme une maquette UI ?"
+    a: "Elle est surtout pensée pour les tâches qu'on repousse ou qui demandent de la discipline, comme l'administratif. Pour un travail créatif qui demande un état de concentration prolongé, un bloc plus long sans interruption est souvent plus efficace : gardez le Pomodoro pour les tâches qui vous coûtent le plus à démarrer."
+  - id: blog-gestion-du-temps-freelance-3
+    q: "Que faire si je n'arrive jamais à respecter mon planning ?"
+    a: "C'est souvent le signe que le planning est trop ambitieux, pas que vous manquez de discipline. Réduisez le nombre de tâches prévues par jour et laissez volontairement des marges pour les imprévus, quasiment inévitables en freelance."
+  - id: blog-gestion-du-temps-freelance-4
+    q: "Comment gérer son temps quand on cumule freelance et études ou un autre emploi ?"
+    a: "Le time blocking devient encore plus utile : bloquez des créneaux fixes et non négociables pour chaque activité, plutôt que d'essayer de tout faire en même temps. La bascule mentale entre deux activités a un coût, autant la limiter au minimum de fois possible dans la journée."
+  - id: blog-gestion-du-temps-freelance-5
+    q: "Faut-il travailler le week-end pour rattraper le retard ?"
+    a: "Ponctuellement, ça peut dépanner. En système récurrent, c'est plutôt le signe que la charge de travail dépasse ce qui est soutenable, et le week-end de rattrapage devient vite la norme plutôt que l'exception. Mieux vaut revoir les priorités ou les délais annoncés aux clients."
+  - id: blog-gestion-du-temps-freelance-6
+    q: "Quelle est la meilleure méthode de gestion du temps ?"
+    a: "Celle que vous tenez sur la durée. Toutes les techniques présentées ici gagnent à être testées, ajustées, voire combinées, jusqu'à trouver la version qui correspond à votre rythme réel, pas à celui d'un livre de productivité générique."
+  - id: blog-pourquoi-la-motivation-ne-suffit-pas-1
+    q: "La motivation revient-elle si j'arrête de compter dessus ?"
+    a: "Oui, mais différemment : elle revient sous forme de conséquence, après une action accomplie, plutôt que comme un déclencheur qu'on attend avant de commencer. C'est un changement de posture qui prend un peu de temps à s'installer."
+  - id: blog-pourquoi-la-motivation-ne-suffit-pas-2
+    q: "Faut-il quand même se fixer des objectifs ambitieux ?"
+    a: "Oui, l'objectif reste utile pour donner une direction. Le problème n'est pas d'avoir un objectif ambitieux, mais de s'y focaliser en continu au lieu de se concentrer sur le processus qui permet d'y arriver."
+  - id: blog-pourquoi-la-motivation-ne-suffit-pas-3
+    q: "Comment garder un processus stable sans routine fixe, en freelance ?"
+    a: "Le processus n'a pas besoin d'être calé sur des horaires identiques chaque jour. Ce qui compte, c'est la répétition des mêmes actions clés, même si leur emplacement dans la semaine varie d'un projet à l'autre."
+  - id: blog-pourquoi-la-motivation-ne-suffit-pas-4
+    q: "Dois-je arrêter de parler de mes projets à mon entourage ?"
+    a: "Non, mais soyez attentif au moment où vous le faites, et à ce que vous cherchez en le faisant. Partager une action accomplie a un effet différent de partager une intention qui n'a pas encore commencé."
+  - id: blog-pourquoi-la-motivation-ne-suffit-pas-5
+    q: "Que faire si mon processus ne fonctionne pas après plusieurs semaines ?"
+    a: "C'est normal et attendu : un processus se perfectionne avec le temps. Faites le bilan de ce qui coince précisément, ajustez un seul élément à la fois, et laissez-vous quelques semaines de plus avant de juger le résultat."
+  - id: blog-pourquoi-la-motivation-ne-suffit-pas-6
+    q: "Combien de temps avant de voir des résultats concrets ?"
+    a: "Cela dépend énormément de l'objectif et du point de départ. Ce qui est certain, c'est qu'un processus suivi avec constance produit des résultats plus fiables et plus durables qu'une motivation ponctuelle, aussi intense soit-elle au départ."
+  - id: blog-reseaux-sociaux-freelance-1
+    q: "Dois-je absolument être sur les réseaux sociaux en tant que designer freelance ?"
+    a: "Non. Certains designers reconnus n'ont quasiment aucune présence en ligne. Tout dépend de vos objectifs : si vous voulez développer une clientèle directe, une présence même modeste aide beaucoup ; si vous passez par d'autres canaux, elle devient secondaire."
+  - id: blog-reseaux-sociaux-freelance-2
+    q: "Les réseaux sociaux sont-ils le seul moyen de trouver des clients ?"
+    a: "Non, loin de là. Le bouche-à-oreille, les recommandations, les événements du secteur et les collaborations restent des leviers très efficaces, parfois plus fiables sur la durée qu'un compte social."
+  - id: blog-reseaux-sociaux-freelance-3
+    q: "Puis-je réussir sans réseaux sociaux si je vise un poste en agence ?"
+    a: "Oui, tout à fait. Pour un poste salarié, ce sont surtout votre portfolio et vos entretiens qui comptent. Une présence en ligne minimale suffit, à condition qu'elle reste cohérente avec l'image que vous voulez renvoyer."
+  - id: blog-reseaux-sociaux-freelance-4
+    q: "Quel est le principal risque à utiliser les réseaux sociaux ?"
+    a: "La dépendance à un algorithme que vous ne contrôlez pas, combinée au temps que ça peut absorber si vous n'êtes pas stratégique. D'où l'intérêt de miser sur du contenu evergreen plutôt que sur la course à la publication."
+  - id: blog-reseaux-sociaux-freelance-5
+    q: "Comment rester fidèle à mon travail tout en étant présent en ligne ?"
+    a: "En restant sélectif sur ce que vous montrez : privilégiez les projets et les prises de parole qui reflètent réellement votre façon de travailler, plutôt que ce qui est censé « bien performer »."
+  - id: blog-reseaux-sociaux-freelance-6
+    q: "Combien de temps consacrer aux réseaux sociaux chaque semaine ?"
+    a: "Il n'y a pas de chiffre universel, mais réserver un seul créneau fixe par semaine pour produire un contenu de qualité suffit largement à maintenir une présence cohérente sans que ça devienne une charge."
+  - id: blog-tests-ux-1
+    q: "Faut-il un budget important pour commencer à tester ?"
+    a: "Non. Un test guerrilla auprès de cinq inconnus dans un café ou un test d'arborescence réalisé avec un outil gratuit coûte quasiment rien, hormis votre temps. Le budget influence surtout l'ampleur et la précision du test, pas la possibilité même d'en faire un."
+  - id: blog-tests-ux-2
+    q: "Quel test choisir quand on n'a jamais testé de sa vie ?"
+    a: "Un test utilisateur modéré classique, avec cinq participants et trois ou quatre tâches simples sur votre produit actuel. C'est la méthode la plus formatrice pour comprendre concrètement ce que révèle un test, avant de se spécialiser dans des méthodes plus techniques."
+  - id: blog-tests-ux-3
+    q: "Peut-on tester avant d'avoir un prototype fonctionnel ?"
+    a: "Absolument, et c'est même recommandé. Le tri de cartes, le test d'arborescence ou même un simple prototype papier se testent très tôt, avant d'avoir écrit la moindre ligne de code, justement pour éviter de construire sur une base bancale."
+  - id: blog-tests-ux-4
+    q: "Les tests remplacent-ils une revue heuristique menée par un expert ?"
+    a: "Non, les deux sont complémentaires. Une revue heuristique, l'analyse d'une interface par un expert à la lumière de principes connus comme les lois listées dans le <a href=\"/ux/\">catalogue des 30 lois de l'UX</a>, permet de repérer rapidement des problèmes évidents, à moindre coût. Mais seul un vrai test révèle comment de vraies personnes se comportent réellement."
+  - id: blog-tests-ux-5
+    q: "Combien de temps prévoir pour un cycle de test complet ?"
+    a: "Comptez une à deux semaines pour un cycle complet incluant le recrutement, la rédaction du script de test, l'animation des sessions et la synthèse des résultats. Un test guerrilla, à l'inverse, peut se boucler en une seule après-midi."
+  - id: blog-tests-ux-6
+    q: "Faut-il retester à chaque nouvelle fonctionnalité ?"
+    a: "Pas nécessairement dans son intégralité. Un test formatif ciblé, avec trois ou quatre participants uniquement sur le nouveau parcours, suffit souvent à sécuriser une évolution sans relancer une étude complète à chaque mise à jour."
+  - id: blog-theorie-des-couleurs-1
+    q: "Combien de couleurs mettre dans une palette de marque ?"
+    a: "Une palette de marque efficace tient généralement en 3 à 5 couleurs : une dominante, une ou deux secondaires, et une couleur d'accent réservée aux appels à l'action. Au-delà, la cohérence devient beaucoup plus difficile à maintenir sur tous vos supports."
+  - id: blog-theorie-des-couleurs-2
+    q: "Quelle harmonie choisir pour un logo ou un site web ?"
+    a: "Une harmonie complémentaire ou complémentaire divisée fonctionne bien pour un logo qui doit rester mémorable et contrasté. Pour une interface web, une base analogue ou monochromatique est souvent plus confortable à l'usage, avec une seule couleur d'accent complémentaire pour les actions importantes."
+  - id: blog-theorie-des-couleurs-3
+    q: "RVB ou CMJN : lequel utiliser pour mon projet ?"
+    a: "Le RVB pour tout ce qui reste à l'écran (site web, application, réseaux sociaux) et le CMJN pour tout ce qui part à l'impression (carte de visite, flyer, packaging). Une couleur définie en RVB doit toujours être reconvertie en CMJN avant l'envoi chez l'imprimeur pour éviter les mauvaises surprises."
+  - id: blog-theorie-des-couleurs-4
+    q: "Les couleurs ont-elles la même signification partout dans le monde ?"
+    a: "Non. Les associations que l'on connaît en Europe (le blanc pour la pureté, le rouge pour l'urgence) ne sont pas universelles. Si votre marque s'adresse à un public international, c'est un point à vérifier avant de figer votre palette."
+  - id: blog-theorie-des-couleurs-5
+    q: "Comment savoir si mes couleurs sont assez accessibles ?"
+    a: "Le repère à connaître est le ratio de contraste WCAG : au moins 4,5:1 entre un texte courant et son arrière-plan. Des outils de vérification de contraste existent en ligne, mais je les intègre directement dans mes maquettes pour éviter tout correctif après la mise en ligne."
+  - id: blog-theorie-des-couleurs-6
+    q: "Faut-il faire appel à un designer pour définir sa palette ?"
+    a: "Pas systématiquement pour un usage personnel, mais fortement recommandé pour une marque. Une palette professionnelle doit tenir compte de la psychologie des couleurs, de l'accessibilité et de la cohérence entre tous vos supports, un ensemble de contraintes qu'il est difficile d'équilibrer seul du premier coup."
+  - id: blog-ui-ou-ux-par-ou-commencer-1
+    q: "Faut-il refaire l'UI ou l'UX en premier pour un site existant ?"
+    a: "Commencez par l'UX : repérez où les visiteurs se perdent ou abandonnent, puis traitez ces blocages. L'UI vient ensuite rendre ce parcours lisible. Si le parcours fonctionne déjà bien et que seule l'apparence pose problème, une refonte visuelle ciblée peut suffire."
+  - id: blog-ui-ou-ux-par-ou-commencer-2
+    q: "Un site peut-il avoir une bonne UX avec une UI très simple ?"
+    a: "Oui. Un site sobre mais clair, rapide et bien structuré offre souvent une meilleure expérience qu'un site spectaculaire et confus. Une interface simple reste toutefois à soigner : lisibilité, contrastes et cohérence comptent."
+  - id: blog-ui-ou-ux-par-ou-commencer-3
+    q: "Comment savoir si mon problème vient de l'UI ou de l'UX ?"
+    a: "Observez quelques personnes réelles utiliser votre site sur des tâches clés. Si elles ne comprennent pas où aller ou quoi faire, c'est probablement un problème d'UX. Si elles comprennent mais peinent à lire, à repérer un bouton ou doutent de la fiabilité du site, l'UI est en cause. Les deux peuvent coexister."
+  - id: blog-ui-ou-ux-par-ou-commencer-4
+    q: "Faut-il engager un UX designer et un UI designer séparément ?"
+    a: "Pas nécessairement. Pour un site vitrine ou une landing page, un profil UX/UI polyvalent couvre généralement les deux. Pour un produit complexe, des rôles distincts peuvent se justifier."
+  - id: blog-ui-ou-ux-par-ou-commencer-5
+    q: "Les tests utilisateurs sont-ils indispensables ?"
+    a: "Ils ne sont pas obligatoires pour commencer, mais quelques sessions avec de vraies personnes révèlent vite les blocages que l'on ne voit plus soi-même. Même un test informel auprès de quelques personnes vaut mieux qu'aucun retour."
+  - id: blog-ux-design-pour-les-nuls-1
+    q: "Faut-il savoir coder pour faire de l'UX design ?"
+    a: "Non. L'UX design s'appuie surtout sur la recherche, l'organisation de l'information et la conception de parcours. Savoir coder aide à mieux dialoguer avec les développeurs, mais ce n'est pas un prérequis pour commencer."
+  - id: blog-ux-design-pour-les-nuls-2
+    q: "Quelle est la différence entre un UX designer et un UI designer ?"
+    a: "L'UX designer réfléchit au parcours et à la logique globale d'un produit, tandis que l'UI designer s'occupe de l'habillage visuel : couleurs, typographies, icônes. Dans beaucoup de petites structures, une même personne fait les deux."
+  - id: blog-ux-design-pour-les-nuls-3
+    q: "Quels outils utiliser pour débuter en UX ?"
+    a: "Figma est aujourd'hui l'outil le plus utilisé pour créer des maquettes et des prototypes. Pour la recherche utilisateur, un simple carnet, un tableur ou un outil dédié suffisent largement au départ."
+  - id: blog-ux-design-pour-les-nuls-4
+    q: "Combien de temps faut-il pour apprendre les bases de l'UX ?"
+    a: "Comprendre les grands principes présentés dans cet article peut se faire en quelques heures. Devenir réellement à l'aise demande plutôt plusieurs mois de pratique, sur de vrais projets, avec de vrais retours d'utilisateurs."
+  - id: blog-ux-design-pour-les-nuls-5
+    q: "L'UX design, c'est seulement pour les sites web et les applications ?"
+    a: "Pas du tout. Les mêmes principes s'appliquent à un distributeur de billets, à la signalétique d'un aéroport ou au mode d'emploi d'un four à micro-ondes. Dès qu'une personne interagit avec quelque chose, il y a de l'UX."
 pages:
   index:
     title: "Tes questions, mes réponses."
@@ -74,3 +311,53 @@ pages:
   ux:
     title: "L’UX en questions."
     items: [ux-def, ux-ui, ux-enjeu, ux-diagnostic, ux-lois, demarrer]
+  poitiers:
+    label: "Questions fréquentes"
+    title: "UX Design et webdesign à Poitiers : tes questions"
+    items: [poitiers-1, poitiers-2, poitiers-3, poitiers-4]
+  reims:
+    label: "Questions fréquentes"
+    title: "UX Design et webdesign à Reims : tes questions"
+    items: [reims-1, reims-2, reims-3, reims-4]
+  pepite:
+    label: "Questions fréquentes"
+    title: "Pépite et étudiant-entrepreneur : tes questions"
+    items: [pepite-1, pepite-2, pepite-3, pepite-4]
+  ux-comprendre:
+    label: "06 — Questions fréquentes"
+    title: "L’UX design en six questions"
+    items: [ux-comprendre-1, ux-comprendre-2, ux-comprendre-3, ux-comprendre-4, ux-comprendre-5, ux-comprendre-6]
+  ux-difference:
+    label: "12 — Questions fréquentes"
+    title: "UI et UX design en huit questions"
+    items: [ux-difference-1, ux-difference-2, ux-difference-3, ux-difference-4, ux-difference-5, ux-difference-6, ux-difference-7, ux-difference-8]
+  ux-iso:
+    label: "FAQ"
+    title: "Vos questions sur les normes ISO"
+    items: [ux-iso-1, ux-iso-2, ux-iso-3, ux-iso-4, ux-iso-5, ux-iso-6]
+  blog-combien-coute-un-site-internet-en-2027:
+    title: "FAQ : vos questions sur le prix d'un site internet"
+    items: [blog-combien-coute-un-site-internet-en-2027-1, blog-combien-coute-un-site-internet-en-2027-2, blog-combien-coute-un-site-internet-en-2027-3, blog-combien-coute-un-site-internet-en-2027-4, blog-combien-coute-un-site-internet-en-2027-5, blog-combien-coute-un-site-internet-en-2027-6]
+  blog-gestion-du-temps-freelance:
+    title: "FAQ : vos questions sur la gestion du temps en freelance"
+    items: [blog-gestion-du-temps-freelance-1, blog-gestion-du-temps-freelance-2, blog-gestion-du-temps-freelance-3, blog-gestion-du-temps-freelance-4, blog-gestion-du-temps-freelance-5, blog-gestion-du-temps-freelance-6]
+  blog-pourquoi-la-motivation-ne-suffit-pas:
+    title: "FAQ : vos questions sur la motivation et les objectifs"
+    items: [blog-pourquoi-la-motivation-ne-suffit-pas-1, blog-pourquoi-la-motivation-ne-suffit-pas-2, blog-pourquoi-la-motivation-ne-suffit-pas-3, blog-pourquoi-la-motivation-ne-suffit-pas-4, blog-pourquoi-la-motivation-ne-suffit-pas-5, blog-pourquoi-la-motivation-ne-suffit-pas-6]
+  blog-reseaux-sociaux-freelance:
+    title: "FAQ : vos questions sur les réseaux sociaux en freelance"
+    items: [blog-reseaux-sociaux-freelance-1, blog-reseaux-sociaux-freelance-2, blog-reseaux-sociaux-freelance-3, blog-reseaux-sociaux-freelance-4, blog-reseaux-sociaux-freelance-5, blog-reseaux-sociaux-freelance-6]
+  blog-tests-ux:
+    title: "FAQ : vos questions sur les tests UX"
+    items: [blog-tests-ux-1, blog-tests-ux-2, blog-tests-ux-3, blog-tests-ux-4, blog-tests-ux-5, blog-tests-ux-6]
+  blog-theorie-des-couleurs:
+    title: "FAQ : vos questions sur la théorie des couleurs"
+    items: [blog-theorie-des-couleurs-1, blog-theorie-des-couleurs-2, blog-theorie-des-couleurs-3, blog-theorie-des-couleurs-4, blog-theorie-des-couleurs-5, blog-theorie-des-couleurs-6]
+  blog-ui-ou-ux-par-ou-commencer:
+    title: "Vos questions"
+    intro: "Quelques précisions sur les situations les plus courantes."
+    items: [blog-ui-ou-ux-par-ou-commencer-1, blog-ui-ou-ux-par-ou-commencer-2, blog-ui-ou-ux-par-ou-commencer-3, blog-ui-ou-ux-par-ou-commencer-4, blog-ui-ou-ux-par-ou-commencer-5]
+  blog-ux-design-pour-les-nuls:
+    title: "Vos questions sur l'UX design"
+    intro: "Encore quelques doutes ? Voici les questions les plus fréquentes de celles et ceux qui débutent."
+    items: [blog-ux-design-pour-les-nuls-1, blog-ux-design-pour-les-nuls-2, blog-ux-design-pour-les-nuls-3, blog-ux-design-pour-les-nuls-4, blog-ux-design-pour-les-nuls-5]
