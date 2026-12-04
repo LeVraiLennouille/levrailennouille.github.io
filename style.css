@@ -1501,66 +1501,6 @@ main.Index {
             }
         }
     }
-
-    section.Benefits {
-        background-color: var(--Background);
-        padding: 0 48px;
-
-        .Layout {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            column-gap: 60px;
-            align-items: start;
-        }
-
-        .Column {
-            max-width: 340px;
-
-            .Eyebrow {
-                display: block;
-                font-size: 0.82rem;
-                font-weight: 800;
-                text-transform: uppercase;
-                color: var(--Primary);
-                margin-bottom: 14px;
-            }
-
-            p {
-                font-size: 0.95rem;
-                font-weight: 400;
-                line-height: 1.6;
-                color: var(--Ink);
-                text-align: justify;
-            }
-
-            &:last-child {
-                justify-self: end;
-                text-align: left;
-            }
-        }
-
-        .Stat {
-            text-align: center;
-            padding-top: 6px;
-
-            .Number {
-                font-size: clamp(2.4rem, 4vw, 3.2rem);
-                font-weight: 900;
-                color: var(--Primary);
-                line-height: 1;
-                white-space: nowrap;
-            }
-
-            .Label {
-                font-size: 0.9rem;
-                font-weight: 800;
-                text-transform: uppercase;
-                color: var(--Ink);
-                margin-top: 10px;
-            }
-        }
-    }
-
     section.Pepite {
         position: relative;
         overflow: hidden;
@@ -7514,22 +7454,6 @@ main.Reals.SubPage {
             gap: 32px;
             padding: 40px 28px;
         }
-
-        section.Benefits {
-            padding: 0 20px;
-
-            .Layout {
-                grid-template-columns: 1fr;
-                row-gap: 32px;
-            }
-
-            .Column {
-                p {text-align: left;}
-
-                &:last-child {justify-self: stretch;}
-            }
-        }
-
         section.LatestPosts {
             padding: 0 20px;
 
@@ -9825,7 +9749,7 @@ section.CallToAction {
     margin: clamp(56px, 9vh, 100px) auto;
 }
 
-section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta, main.MegaForm .MfEstimate {
+section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta, main.MegaForm .MfEstimate, section.Benefits {
     /* dégradé du fichier CTA : halo #4fa0ee en haut + bleu profond #002599 vers #207EDE */
     --CtaFrom: #002599;
     --CtaMid: #0a4ab5;
@@ -9955,7 +9879,7 @@ section.CallToAction .CtaCard {
 
 @media (max-width: 820px) {
     /* carte étroite : le bleu clair du dégradé passerait sous le texte, on garde la même teinte en un peu plus profond */
-    section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta, main.MegaForm .MfEstimate {--CtaMid: #0a46ad; --CtaTo: #0f5fc4;}
+    section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta, main.MegaForm .MfEstimate, section.Benefits {--CtaMid: #0a46ad; --CtaTo: #0f5fc4;}
     section.CallToAction .CtaArt {width: 100%; opacity: 0.18;}
     main.Index section.Pepite > .CtaArt {opacity: 0.16;}
     section.CallToAction .CtaArt .CtaLogoBox {right: -8%;}
@@ -10012,7 +9936,7 @@ main.Index section.Pepite {
 /* cartes plus étroites : le texte occupe presque toute la largeur, on pousse le halo clair vers le coin haut-droit
    et on assombrit le fond sous le texte pour garder un bon contraste */
 @media (max-width: 1100px) {
-    section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta, main.MegaForm .MfEstimate {
+    section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta, main.MegaForm .MfEstimate, section.Benefits {
         --CtaGlowPos: 92% 0%;
         --CtaGlowSize: 60% 100%;
         --CtaShade: 0.55;
@@ -10023,7 +9947,7 @@ main.Index section.Pepite {
 }
 
 @media (max-width: 820px) {
-    section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta, main.MegaForm .MfEstimate {
+    section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta, main.MegaForm .MfEstimate, section.Benefits {
         --CtaGlowPos: 100% 0%;
         --CtaGlowSize: 70% 45%;
         --CtaShade: 0.5;
@@ -11180,4 +11104,41 @@ section.Faq.FaqInline {
     .FaqIntro {margin: 0 0 20px;}
     .FaqList {margin-top: 20px;}
     .FaqAnswer {max-width: none;}
+}
+
+/* ==========================================================================
+   # Accueil : « Les bénéfices » (bandeau au dégradé des CTA)
+========================================================================== */
+section.Benefits {
+    margin: clamp(80px, 12vh, 140px) 0 0;
+    padding: clamp(64px, 9vw, 120px) clamp(24px, 5vw, 72px);
+    background: var(--CtaBg);
+    color: #fff;
+
+    .BenefitsInner {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        gap: clamp(32px, 6vw, 112px);
+        align-items: end;
+    }
+
+    .BenefitsEyebrow {display: block; margin-bottom: 20px; font-size: 0.9rem; font-weight: 700; color: #bcdcff;}
+
+    .BenefitsTitle {max-width: 15ch; font-size: clamp(2.3rem, 4.8vw, 4.2rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; color: #fff;}
+
+    .BenefitsStat {display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; margin: clamp(28px, 4vw, 44px) 0 0;}
+    .BenefitsStat .Number {font-size: clamp(2.4rem, 4vw, 3.4rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; color: #fff; white-space: nowrap;}
+    .BenefitsStat .Label {font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #bcdcff;}
+
+    .BenefitsText {display: grid; gap: 20px; max-width: 46ch;}
+    .BenefitsText p {margin: 0; font-size: 1rem; font-weight: 500; line-height: 1.75; color: #d6e8fb;}
+    .BenefitsText strong {font-weight: 800; color: #fff;}
+}
+
+@media (max-width: 900px) {
+    section.Benefits .BenefitsInner {grid-template-columns: 1fr; align-items: start;}
+    section.Benefits .BenefitsTitle {max-width: none;}
+    section.Benefits .BenefitsText {max-width: none;}
 }
