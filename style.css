@@ -1523,7 +1523,7 @@ main.Index {
             pointer-events: none;
         }
 
-        .Content, .Badge {position: relative;}
+        .Content {position: relative;}
 
         .SectionTitle {
             margin-bottom: 20px;
@@ -1558,45 +1558,6 @@ main.Index {
             margin-bottom: 28px;
         }
 
-        .Badge {
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            padding: 36px 32px;
-            border-radius: 20px;
-            background: var(--Surface);
-
-            .Deco {
-                position: absolute;
-                top: 0;
-                right: 0;
-                width: 68px;
-                height: 68px;
-                background: linear-gradient(135deg, var(--Primary) 0%, var(--DarkPrimary) 100%);
-                border-radius: 0 20px 0 100%;
-            }
-
-            .BadgeLabel {
-                font-size: 0.82rem;
-                font-weight: 800;
-                text-transform: uppercase;
-                color: var(--Primary);
-            }
-
-            .BadgeTitle {
-                font-size: clamp(1.6rem, 2.6vw, 2.2rem);
-                font-weight: 900;
-                line-height: 1.1;
-                color: var(--Ink);
-            }
-
-            .BadgeSub {
-                font-size: 0.95rem;
-                font-weight: 800;
-                color: var(--PrimaryDeep);
-            }
-        }
     }
 
     section.LatestPosts {
@@ -9888,6 +9849,7 @@ section.CallToAction .CtaCard {
 /* Bandeau « Pépite » (accueil) : même peau, contenu inchangé */
 
 main.Index section.Pepite {
+    grid-template-columns: minmax(0, 1fr);
     z-index: 0;
     width: calc(100% - 2 * clamp(24px, 5vw, 72px));
     max-width: 1240px;
@@ -9897,8 +9859,7 @@ main.Index section.Pepite {
     box-shadow: 0 20px 60px rgba(0, 37, 153, 0.25);
 
     &::before {display: none;}
-    .Content, .Badge {z-index: 2;}
-    .Badge {box-shadow: 0 18px 40px rgba(0, 26, 110, 0.35);}
+    .Content {z-index: 2;}
     > .CtaArt {opacity: 0.4; z-index: 1;}
 
     .Eyebrow {color: #d6e8fb;}
@@ -9929,7 +9890,6 @@ main.Index section.Pepite {
         .Content {min-width: 0;}
         .Title {font-size: clamp(1.25rem, 5.6vw, 2rem); overflow-wrap: break-word; hyphens: auto;}
         .Logos img {max-width: 150px;}
-        .Badge .BadgeTitle {font-size: clamp(1.05rem, 5vw, 1.5rem); overflow-wrap: break-word;}
     }
 }
 
@@ -9963,27 +9923,15 @@ main.Index section.Pepite {
 @keyframes CdSpin {to {transform: rotate(360deg);}}
 
 section.Gaming {
-    position: relative;
-    isolation: isolate;
     max-width: none;
     margin: clamp(80px, 12vh, 140px) 0 0;
     padding: clamp(64px, 10vh, 110px) clamp(24px, 5vw, 72px);
-    background: #050505 url("/assets/hex-bg.svg") center / cover no-repeat;
-    color: #fff;
+    background: var(--Background);
+    color: var(--Ink);
     text-align: center;
 
-    /* voile pour fondre les hexagones sur les bords */
-    &::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.72) 100%);
-        pointer-events: none;
-    }
-
-    .GamingTitle {font-size: clamp(1.4rem, 2.4vw, 2.2rem); font-weight: 800; line-height: 1.2;}
-    .GamingSub {margin-top: 12px; font-size: 1rem; line-height: 1.5; color: rgba(255, 255, 255, 0.88);}
+    .GamingTitle {font-size: clamp(1.4rem, 2.4vw, 2.2rem); font-weight: 800; line-height: 1.2; color: var(--Ink);}
+    .GamingSub {margin-top: 12px; font-size: 1rem; line-height: 1.5; color: var(--Muted);}
 
     .CdRow {
         list-style: none;
@@ -10001,15 +9949,15 @@ section.Gaming {
         display: block;
         width: 230px;
         height: 200px;
-        border: 1px solid rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(var(--InkRGB), 0.6);
         background:
-            radial-gradient(circle at 58% 42%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 65%),
-            linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
-        color: #fff;
+            radial-gradient(circle at 58% 42%, rgba(var(--InkRGB), 0.1) 0%, rgba(var(--InkRGB), 0.02) 65%),
+            linear-gradient(135deg, rgba(var(--InkRGB), 0.06), rgba(var(--InkRGB), 0.01));
+        color: var(--Ink);
         text-decoration: none;
         -webkit-tap-highlight-color: transparent;
 
-        &:focus-visible {outline: 3px solid #fff; outline-offset: 6px;}
+        &:focus-visible {outline: 3px solid var(--Ink); outline-offset: 6px;}
     }
 
     .CdSpine {
@@ -10020,8 +9968,8 @@ section.Gaming {
         align-items: center;
         justify-content: flex-end;
         padding-right: 5px;
-        border-right: 1px solid rgba(255, 255, 255, 0.9);
-        background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0 1px, transparent 1px 3px) left / 12px 100% no-repeat;
+        border-right: 1px solid rgba(var(--InkRGB), 0.6);
+        background: repeating-linear-gradient(90deg, rgba(var(--InkRGB), 0.55) 0 1px, transparent 1px 3px) left / 12px 100% no-repeat;
     }
 
     .CdSpineLabel {
@@ -10050,24 +9998,24 @@ section.Gaming {
     .CdCase:hover .CdSlide, .CdCase:focus-visible .CdSlide, .CdCase:active .CdSlide {transform: translateX(34px);}
     .CdCase:hover .CdDisc, .CdCase:focus-visible .CdDisc, .CdCase:active .CdDisc {
         animation: CdSpin 2.2s linear infinite;
-        filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.7));
+        filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
     }
 
     .GamingBtn {
         display: inline-block;
         margin-top: clamp(36px, 6vh, 52px);
         padding: 20px 36px;
-        background: #fff;
-        color: #000;
+        background: var(--Ink);
+        color: var(--Background);
         font-size: 0.85rem;
         font-weight: 800;
         letter-spacing: 0.02em;
         text-transform: uppercase;
         text-decoration: none;
-        transition: background-color 0.25s ease;
+        transition: background-color 0.25s ease, color 0.25s ease;
 
-        &:hover {background: #7ab8f5;}
-        &:focus-visible {outline: 3px solid #fff; outline-offset: 4px;}
+        &:hover {background: var(--Primary); color: #fff;}
+        &:focus-visible {outline: 3px solid var(--Ink); outline-offset: 4px;}
     }
 }
 
@@ -11110,6 +11058,8 @@ section.Faq.FaqInline {
    # Accueil : « Les bénéfices » (bandeau au dégradé des CTA)
 ========================================================================== */
 section.Benefits {
+    width: 100%;
+    max-width: none;
     margin: clamp(80px, 12vh, 140px) 0 0;
     padding: clamp(64px, 9vw, 120px) clamp(24px, 5vw, 72px);
     background: var(--CtaBg);
