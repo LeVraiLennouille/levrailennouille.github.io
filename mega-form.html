@@ -60,7 +60,7 @@ tarteaucitron: true
                         </div>
 
                         <!-- Étape 1 : Toi -->
-                        <section class="MfStep" data-step="1" aria-labelledby="h-1">
+                        <div class="MfStep" role="group" data-step="1" aria-labelledby="h-1">
                             <h2 id="h-1" tabindex="-1">Faisons connaissance</h2>
                             <div class="MfGrid2">
                                 <div class="MfField" data-field="firstName">
@@ -102,10 +102,10 @@ tarteaucitron: true
                             <div class="MfActions">
                                 <button type="button" class="MfBtn CursorHover" data-next>Choisir mes prestations</button>
                             </div>
-                        </section>
+                        </div>
 
                         <!-- Étape 2 : Besoin -->
-                        <section class="MfStep" data-step="2" aria-labelledby="h-2" hidden>
+                        <div class="MfStep" role="group" data-step="2" aria-labelledby="h-2" hidden>
                             <h2 id="h-2" tabindex="-1">De quoi as-tu besoin&nbsp;?</h2>
 
                             <div class="MfField" data-field="services">
@@ -165,10 +165,10 @@ tarteaucitron: true
                                 <button type="button" class="MfLinkBtn CursorHover" data-prev>Retour</button>
                                 <button type="button" class="MfBtn CursorHover" data-next>Préciser mon projet</button>
                             </div>
-                        </section>
+                        </div>
 
                         <!-- Étape 3 : Détails -->
-                        <section class="MfStep" data-step="3" aria-labelledby="h-3" hidden>
+                        <div class="MfStep" role="group" data-step="3" aria-labelledby="h-3" hidden>
                             <h2 id="h-3" tabindex="-1">Ton projet en détail</h2>
 
                             <div class="MfGroup">
@@ -241,10 +241,10 @@ tarteaucitron: true
                                 <button type="button" class="MfLinkBtn CursorHover" data-prev>Retour</button>
                                 <button type="button" class="MfBtn CursorHover" data-next>Vérifier ma demande</button>
                             </div>
-                        </section>
+                        </div>
 
                         <!-- Étape 4 : Envoi -->
-                        <section class="MfStep" data-step="4" aria-labelledby="h-4" hidden>
+                        <div class="MfStep" role="group" data-step="4" aria-labelledby="h-4" hidden>
                             <h2 id="h-4" tabindex="-1">Relis ta demande</h2>
                             <div class="MfRecap" id="recap"></div>
 
@@ -267,10 +267,10 @@ tarteaucitron: true
                                 <button type="button" class="MfLinkBtn CursorHover" data-prev>Retour</button>
                                 <button type="submit" class="MfBtn CursorHover" id="send">Envoyer ma demande</button>
                             </div>
-                        </section>
+                        </div>
                     </form>
 
-                    <section class="MfDone" id="done" hidden aria-labelledby="doneTitle">
+                    <div class="MfDone" id="done" hidden role="group" aria-labelledby="doneTitle">
                         <div class="Tick" aria-hidden="true">
                             <svg width="32" height="32" viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </div>
@@ -281,7 +281,7 @@ tarteaucitron: true
                             <a class="MfBtn CursorHover" id="rdvLink" href="/contact#rdv">Prendre rendez-vous</a>
                         </div>
                         <p class="MfLinks"><a href="/">Retour à l’accueil</a> · <a href="/reals">Voir les réalisations</a></p>
-                    </section>
+                    </div>
                 </div>
             </div>
         </div>

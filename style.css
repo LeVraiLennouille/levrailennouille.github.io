@@ -1237,7 +1237,7 @@ section.Merge {
 section.Me {
     position: relative;
     isolation: isolate;
-    max-width: 1200px;
+    max-width: 1400px;
     margin: clamp(80px, 12vh, 140px) auto;
     padding-top: 28px;
     border-top: 2px solid var(--Ink);
@@ -4090,7 +4090,7 @@ main.Reals {
 
         .TopBanner {
             position: relative;
-            max-width: 1200px;
+            max-width: 1400px;
             height: 520px;
             margin: 0 auto 80px;
             overflow: hidden;
@@ -4108,7 +4108,7 @@ main.Reals {
         }
 
         .Title {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto 56px;
             padding: 0 24px;
             text-align: center;
@@ -4244,7 +4244,7 @@ main.Reals {
         }
 
         .Intro {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto 80px;
             padding: 0 24px;
             display: grid;
@@ -4281,7 +4281,7 @@ main.Reals {
 
         hr {
             display: block;
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto 80px;
             border: none;
             height: 1px;
@@ -4289,7 +4289,7 @@ main.Reals {
         }
 
         .ProjectSplit {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto 100px;
             padding: 0 24px;
             display: grid;
@@ -4309,7 +4309,7 @@ main.Reals {
         }
 
         .ProjectBloc {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto 90px;
             padding: 0 24px;
 
@@ -4377,7 +4377,7 @@ main.Reals {
         }
 
         .Label {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto 18px;
             padding: 0 24px;
 
@@ -4466,7 +4466,7 @@ main.Reals {
         }
 
         .FullWidthBanner {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto 90px;
             padding: 0 24px;
 
@@ -4482,7 +4482,7 @@ main.Reals {
         }
 
         .ProjectGallery {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto 90px;
             padding: 0 24px;
             display: grid;
@@ -4510,7 +4510,7 @@ main.Reals {
         }
 
         .FolderSection {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto 90px;
             padding: 0 24px;
         }
@@ -4841,7 +4841,7 @@ main.Reals {
         }
 
         .ComparisonsGrid {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto 100px;
             padding: 0 24px;
             display: grid;
@@ -4882,7 +4882,7 @@ main.Reals {
         }
 
         .RelatedProjects {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 120px auto 100px;
             padding: 0 24px;
 
@@ -5012,7 +5012,7 @@ main.Reals {
         }
 
         .ProjectFacts {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto 28px;
             padding: 0 24px;
             display: grid;
@@ -5805,7 +5805,7 @@ main.Blog {
     }
     .BlogCTA {
         position: relative;
-        max-width: 800px;
+        max-width: 1400px;
         margin: 100px auto;
         padding: 48px 40px;
         border-radius: 24px;
@@ -6073,7 +6073,8 @@ main.Contact {
 
     section.ContactBooking {
         max-width: none;
-        margin: 0 clamp(24px, 5vw, 72px) clamp(64px, 10vh, 100px) clamp(32px, 7vw, 96px);
+        margin: 0 0 clamp(64px, 10vh, 100px);
+        padding: 0 clamp(24px, 5vw, 72px) 0 clamp(32px, 7vw, 96px);
         background: none;
 
         .SectionTitle {margin-bottom: 40px;}
@@ -6313,7 +6314,7 @@ main.City {
     }
 
     section.Journey {
-        max-width: 900px;
+        max-width: 1400px;
 
         .Timeline {
             list-style: none;
@@ -6368,7 +6369,7 @@ main.City {
 
     section.Sources {
         width: calc(100% - 2 * clamp(20px, 5vw, 40px));
-        max-width: 900px;
+        max-width: 1400px;
         margin: 64px auto 0;
         padding: 36px 40px 40px;
         background: var(--Surface);
@@ -7021,7 +7022,7 @@ main.Promenade {
         padding: 90px 40px 130px;
 
         .Container {
-            max-width: 1320px;
+            max-width: 1400px;
             margin: 0 auto;
             display: grid;
             grid-template-columns: 240px 1fr;
@@ -8593,7 +8594,7 @@ html {background: var(--Charcoal);}
         .InputGroup .Input {height: 60px;}
         .InputGroup .Label {top: 18px;}
         .FormActions button[type="submit"] {padding: 16px 26px;}
-        section.ContactBooking {margin-inline: 20px;}
+        section.ContactBooking {padding-inline: 20px;}
         section.ContactBooking .ContactBookingFrame {border-radius: 24px; padding: 10px;}
         section.ContactBooking .ContactBookingFrame iframe {height: 600px;}
     }
@@ -9344,7 +9345,7 @@ section.Definition {
 
 section.Evolution {
     --EvoLine: rgba(var(--LineRGB), 0.14);
-    max-width: 1200px;
+    max-width: 1400px;
     margin: clamp(80px, 12vh, 140px) auto 0;
     padding: 0 clamp(24px, 5vw, 72px);
 
@@ -9390,7 +9391,7 @@ section.Evolution {
 }
 
 section.Compare {
-    max-width: 1200px;
+    max-width: 1400px;
     margin: clamp(80px, 12vh, 140px) auto 0;
     padding: 0 clamp(24px, 5vw, 72px);
 
@@ -9469,7 +9470,7 @@ section.Tools {
         pointer-events: none;
     }
 
-    .ToolsInner {max-width: 1300px; margin: 0 auto;}
+    .ToolsInner {max-width: 1400px; margin: 0 auto;}
 
     .ToolsTitle {font-size: clamp(1.9rem, 3.6vw, 3.2rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; text-align: center; text-transform: uppercase;}
     .ToolsLead {max-width: 520px; margin: 18px auto 0; font-size: 1rem; line-height: 1.6; text-align: center; color: rgba(255, 255, 255, 0.78);}
@@ -9563,7 +9564,7 @@ main.Reals.SubPage .ProjectHero {
     --Display: "Anton", "Bebas Neue", "Oswald", "League Gothic", Impact, "Haettenschweiler", "Arial Narrow Bold", "Liberation Sans Narrow", sans-serif;
     --Script: "Permanent Marker", "Rock Salt", "Segoe Print", "Bradley Hand", "Marker Felt", "Comic Sans MS", cursive;
     --HeroW: min(1200px, calc(100vw - var(--SideW) - 2 * clamp(24px, 5vw, 72px)));
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 0 auto clamp(40px, 7vh, 72px);
     padding: clamp(40px, 8vh, 88px) clamp(24px, 5vw, 72px) 0;
 
@@ -9706,7 +9707,7 @@ section.CallToAction {
     --PrimaryDeep: #7ab8f5;
     position: relative;
     width: calc(100% - 2 * clamp(24px, 5vw, 72px));
-    max-width: 1240px;
+    max-width: 1400px;
     margin: clamp(56px, 9vh, 100px) auto;
 }
 
@@ -9852,7 +9853,7 @@ main.Index section.Pepite {
     grid-template-columns: minmax(0, 1fr);
     z-index: 0;
     width: calc(100% - 2 * clamp(24px, 5vw, 72px));
-    max-width: 1240px;
+    max-width: 1400px;
     margin-inline: auto;
     border-radius: 26px;
     background: var(--CtaBg);
@@ -10051,7 +10052,7 @@ section.Approach {
         pointer-events: none;
     }
 
-    .ApproachInner {max-width: 1300px; margin: 0 auto;}
+    .ApproachInner {max-width: 1400px; margin: 0 auto;}
 
     .ApproachTop {display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px 32px; margin-bottom: clamp(40px, 8vh, 72px);}
 
@@ -10114,7 +10115,7 @@ section.Approach {
 ========================================================================== */
 section.Outcome {
     --OcLine: rgba(var(--LineRGB), 0.09);
-    max-width: 1240px;
+    max-width: 1400px;
     margin: clamp(80px, 12vh, 140px) auto 0;
     padding: 0 clamp(24px, 5vw, 72px);
 
@@ -11091,4 +11092,13 @@ section.Benefits {
     section.Benefits .BenefitsInner {grid-template-columns: 1fr; align-items: start;}
     section.Benefits .BenefitsTitle {max-width: none;}
     section.Benefits .BenefitsText {max-width: none;}
+}
+
+/* ==========================================================================
+   # Largeur des sections : 1400px (padding compris) ou 100%
+   Les cartes à marges latérales (CTA, Pépite) gardent leurs gouttières sur petit écran,
+   puis prennent exactement min(1400px, 100%) dès que la place le permet.
+========================================================================== */
+@media (min-width: 1500px) {
+    section.CallToAction, main.Index section.Pepite {width: min(1400px, 100%);}
 }
