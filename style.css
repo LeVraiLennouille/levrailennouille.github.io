@@ -11102,3 +11102,106 @@ section.Benefits {
 @media (min-width: 1500px) {
     section.CallToAction, main.Index section.Pepite {width: min(1400px, 100%);}
 }
+
+/* ==========================================================================
+   # Méthode en cycle : diagramme interactif (_includes/cycle.html, données dans _data/cycle.yml)
+========================================================================== */
+section.Cycle {
+    --Interval: 5000ms;
+    max-width: 1400px;
+    margin: clamp(80px, 12vh, 140px) auto 0;
+    padding: 0 clamp(24px, 5vw, 72px);
+
+    .CycleHead {max-width: 62ch; margin-bottom: clamp(32px, 5vw, 56px);}
+    .CycleLabel {display: inline-flex; align-items: center; gap: 12px; margin-bottom: 20px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;}
+    .CycleLabel .Dot {width: 10px; height: 10px; border-radius: 50%; background: var(--Ink);}
+    .CycleTitle {font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.01em; color: var(--Ink);}
+    .CycleLead {margin-top: 18px; font-size: 1.05rem; font-weight: 500; line-height: 1.65; color: var(--Muted);}
+
+    .CycleBody {display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: clamp(32px, 7vw, 120px); align-items: center;}
+
+    /* ----- Diagramme ----- */
+    .CycleDiagram {position: relative; width: 100%; max-width: 480px; aspect-ratio: 1; margin-inline: auto;}
+    .CycleDiagram svg {display: block; width: 100%; height: 100%; overflow: visible;}
+
+    .Seg {cursor: pointer; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);}
+    .Seg .Shape {fill: rgba(var(--InkRGB), 0.09); transition: fill 0.35s ease;}
+    .Seg .Arrow {fill: none; stroke: rgba(var(--InkRGB), 0.32); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.35s ease;}
+    .Seg:hover .Shape {fill: rgba(var(--PrimaryRGB), 0.32);}
+    .Seg.Active {transform: translate(var(--dx), var(--dy));}
+    .Seg.Active .Shape {fill: var(--Primary);}
+    .Seg.Active .Arrow {stroke: #fff;}
+
+    .CycleCore {position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; pointer-events: none;}
+    .CycleCore .Num {font-size: clamp(2.4rem, 6vw, 3.8rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; color: var(--Ink);}
+    .CycleCore .Cap {font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--Muted);}
+
+    /* ----- Panneau ----- */
+    .CycleTabs {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: clamp(24px, 3vw, 36px);}
+
+    .CycleTab {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        padding: 12px 0 16px;
+        border: 0;
+        background: none;
+        color: var(--Muted);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: color 0.25s ease;
+
+        &::before {content: ""; position: absolute; inset: auto 0 0 0; height: 3px; border-radius: 3px; background: rgba(var(--InkRGB), 0.15);}
+        .Idx {font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; color: var(--Primary);}
+        .Name {font-size: 0.95rem; font-weight: 700; line-height: 1.3;}
+        .Bar {position: absolute; inset: auto auto 0 0; height: 3px; width: 0; border-radius: 3px; background: var(--Primary);}
+        &:hover, &.Active {color: var(--Ink);}
+        &:focus-visible {outline: 3px solid var(--Ink); outline-offset: 4px; border-radius: 6px;}
+    }
+    &.Run .CycleTab.Active .Bar {animation: CycleBar var(--Interval) linear forwards;}
+    &.IsPaused .CycleTab.Active .Bar {animation-play-state: paused;}
+
+    .CycleItems {display: grid;}
+    .CycleItem {grid-area: 1 / 1; animation: CycleIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);}
+    .CycleItem[hidden] {display: block; visibility: hidden; opacity: 0; animation: none;}
+    .CycleItem h3 {font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; color: var(--Ink);}
+    .CycleItem p {max-width: 52ch; margin-top: 16px; font-size: 1.05rem; font-weight: 500; line-height: 1.75; color: var(--Muted);}
+
+    .CycleLink {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 28px;
+        padding-bottom: 3px;
+        border-bottom: 2px solid var(--Primary);
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--Ink);
+        text-decoration: none;
+
+        svg {width: 20px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);}
+        &:hover svg {transform: translateX(4px);}
+        &:focus-visible {outline: 2px solid var(--Ink); outline-offset: 4px; border-radius: 4px;}
+    }
+}
+
+@keyframes CycleBar {from {width: 0;} to {width: 100%;}}
+@keyframes CycleIn {from {opacity: 0; transform: translateY(8px);} to {opacity: 1; transform: none;}}
+
+@media (max-width: 900px) {
+    section.Cycle .CycleBody {grid-template-columns: 1fr;}
+    section.Cycle .CycleDiagram {max-width: 380px;}
+}
+
+@media (max-width: 560px) {
+    section.Cycle .CycleTabs {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px;}
+}
+
+@media (prefers-reduced-motion: reduce) {
+    section.Cycle .Seg, section.Cycle .Seg .Shape, section.Cycle .Seg .Arrow {transition: none;}
+    section.Cycle .CycleItem {animation: none;}
+    section.Cycle.Run .CycleTab.Active .Bar {animation: none; width: 100%;}
+}

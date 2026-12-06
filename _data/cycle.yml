@@ -1,0 +1,16 @@
+# Section « méthode en cycle » (accueil et Services) : _includes/cycle.html
+# Le diagramme change de phase toutes les 5 s, ou au survol / clic d'une partie du cercle (voir cycle.js).
+# Il faut exactement 4 phases (un quart de cercle chacune).
+eyebrow: "Ma méthode"
+title: "Une méthode qui s’adapte à ton projet."
+lead: "Quelle que soit la taille de ton projet, je suis toujours le même cycle : il garde tout cohérent, du premier échange à la mise en ligne, puis repart sur de meilleures bases."
+cta: {label: "Lancer mon projet", href: "/mega-form"}
+phases:
+  - name: "Analyse"
+    text: "Je comprends ton activité, ta cible, tes concurrents et ton existant (site, supports, réseaux). Quand tu as déjà des données, je m’appuie dessus pour repérer ce qui marche et ce qui bloque."
+  - name: "Planification"
+    text: "Je transforme l’analyse en plan d’action : objectifs, périmètre, parcours des visiteurs, arborescence et wireframes. Tu valides la direction avant que je produise quoi que ce soit."
+  - name: "Production"
+    text: "Je conçois l’interface dans Figma (identité, design system, maquettes), puis je l’intègre moi-même en HTML, CSS et JavaScript. Ce qui est dessiné est ce qui est livré."
+  - name: "Lancement"
+    text: "Mise en ligne, contrôle des performances et de l’accessibilité, puis suivi : on regarde ce que ça donne et on ajuste. Chaque résultat nourrit le cycle suivant."

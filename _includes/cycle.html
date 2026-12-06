@@ -1,0 +1,48 @@
+{%- assign d = site.data.cycle -%}
+<section class="Cycle" aria-labelledby="CycleTitle" data-cycle data-interval="5000">
+    <header class="CycleHead">
+        <span class="CycleLabel"><span class="Dot" aria-hidden="true"></span>{{ d.eyebrow }}</span>
+        <h2 class="CycleTitle" id="CycleTitle">{{ d.title }}</h2>
+        <p class="CycleLead">{{ d.lead }}</p>
+    </header>
+    <div class="CycleBody">
+        <div class="CycleDiagram">
+            <svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+                <g class="Seg" data-i="0" style="--dx: 9.9px; --dy: -9.9px">
+                    <path class="Shape" d="M204.8 28.1A172 172 0 0 1 371.9 195.2L300.0 197.2A100 100 0 0 0 202.8 100.0Z"/>
+                    <path class="Arrow" d="M255.3 75.8A136.0 136.0 0 0 1 324.2 144.7M316.2 138.8L324.2 144.7L325.3 134.7"/>
+                </g>
+                <g class="Seg" data-i="1" style="--dx: 9.9px; --dy: 9.9px">
+                    <path class="Shape" d="M371.9 204.8A172 172 0 0 1 204.8 371.9L202.8 300.0A100 100 0 0 0 300.0 202.8Z"/>
+                    <path class="Arrow" d="M324.2 255.3A136.0 136.0 0 0 1 255.3 324.2M261.2 316.2L255.3 324.2L265.3 325.3"/>
+                </g>
+                <g class="Seg" data-i="2" style="--dx: -9.9px; --dy: 9.9px">
+                    <path class="Shape" d="M195.2 371.9A172 172 0 0 1 28.1 204.8L100.0 202.8A100 100 0 0 0 197.2 300.0Z"/>
+                    <path class="Arrow" d="M144.7 324.2A136.0 136.0 0 0 1 75.8 255.3M83.8 261.2L75.8 255.3L74.7 265.3"/>
+                </g>
+                <g class="Seg" data-i="3" style="--dx: -9.9px; --dy: -9.9px">
+                    <path class="Shape" d="M28.1 195.2A172 172 0 0 1 195.2 28.1L197.2 100.0A100 100 0 0 0 100.0 197.2Z"/>
+                    <path class="Arrow" d="M75.8 144.7A136.0 136.0 0 0 1 144.7 75.8M138.8 83.8L144.7 75.8L134.7 74.7"/>
+                </g>
+            </svg>
+            <div class="CycleCore" aria-hidden="true"><span class="Num">01</span><span class="Cap">{{ d.phases[0].name }}</span></div>
+        </div>
+        <div class="CyclePanel">
+            <div class="CycleTabs" role="tablist" aria-label="{{ d.eyebrow }}">
+                {%- for p in d.phases %}
+                <button type="button" class="CycleTab CursorHover" role="tab" id="cycle-tab-{{ forloop.index0 }}" aria-controls="cycle-item-{{ forloop.index0 }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}" data-i="{{ forloop.index0 }}"><span class="Idx">0{{ forloop.index }}</span><span class="Name">{{ p.name }}</span><i class="Bar" aria-hidden="true"></i></button>
+                {%- endfor %}
+            </div>
+            <div class="CycleItems">
+                {%- for p in d.phases %}
+                <div class="CycleItem" role="tabpanel" id="cycle-item-{{ forloop.index0 }}" aria-labelledby="cycle-tab-{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
+                    <h3>{{ p.name }}</h3>
+                    <p>{{ p.text }}</p>
+                </div>
+                {%- endfor %}
+            </div>
+            <a class="CycleLink CursorHover" href="{{ d.cta.href }}"><span>{{ d.cta.label }}</span><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h25M20 1l6 6-6 6"/></svg></a>
+        </div>
+    </div>
+    <script src="/cycle.js" defer></script>
+</section>
