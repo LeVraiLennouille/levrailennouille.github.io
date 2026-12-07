@@ -48,17 +48,7 @@ layout: default
 
 <main class="Terms {{ page.terms_class }}">
     {% include header.html %}
-    <section class="SecondaryHero">
-        <div class="HeroInner">
-            <h1 class="Title">{{ page.heading }}</h1>
-            <p class="SubTitle">{{ page.subtitle }}</p>
-        </div>
-        <div class="Decor" aria-hidden="true">
-            {%- for word in page.decor %}
-            <span>{{ word }}</span>
-            {%- endfor %}
-        </div>
-    </section>
+    {% include secondary-hero.html decor=page.decor title=page.heading subtitle=page.subtitle %}
     <section class="TermsContent">
         <div class="Container">
             <nav class="Nav" aria-label="Sommaire">

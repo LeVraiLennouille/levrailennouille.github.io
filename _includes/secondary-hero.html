@@ -1,0 +1,65 @@
+{%- comment -%}
+  SecondaryHero (bandeau d'en-tête sombre des pages).
+  Les valeurs viennent du front matter de la page (hero:) ou, à défaut, des paramètres de l'include (layouts) :
+    hero / paramètres :
+      class: classe CSS supplémentaire (facultatif)
+      decor: [mot 1, mot 2]   mots en contour à droite (facultatif)
+      crumbs: [{label, href}] fil d'Ariane (« Accueil » compris), puis current: libellé de la page
+      current_aria: true      ajoute aria-current="page" (facultatif)
+      category: pastille au-dessus du titre (facultatif)
+      title, subtitle: HTML autorisé (<em>, <br>) ; subtitle facultatif
+      visual: hexagone        schéma SVG intégré à droite, en deux colonnes (facultatif)
+  Slots HTML facultatifs (captures dans la page) : cta="…" (bouton .ArrowBtn) et meta="…" (ligne .Meta).
+{%- endcomment -%}
+{%- assign h = page.hero -%}
+{%- assign title = include.title | default: h.title -%}
+{%- assign subtitle = include.subtitle | default: h.subtitle -%}
+{%- assign category = include.category | default: h.category -%}
+{%- assign decor = include.decor | default: h.decor -%}
+{%- assign crumbs = include.crumbs | default: h.crumbs -%}
+{%- assign current = include.current | default: h.current -%}
+{%- assign current_aria = include.current_aria | default: h.current_aria -%}
+{%- assign extra = include.class | default: h.class -%}
+{%- assign visual = include.visual | default: h.visual -%}
+<section class="SecondaryHero{% if extra %} {{ extra }}{% endif %}{% if visual %} HasVisual{% endif %}">
+    {%- if decor and visual == nil %}
+    <div class="Decor" aria-hidden="true">
+        {%- for word in decor %}
+        <span>{{ word }}</span>
+        {%- endfor %}
+    </div>
+    {%- endif %}
+    <div class="HeroInner">
+        {%- if visual %}
+        <div class="HeroCopy">
+        {%- endif %}
+        {%- if crumbs %}
+        <nav class="Breadcrumb" aria-label="Fil d’ariane">
+            {%- for c in crumbs %}
+            <a href="{{ c.href }}">{{ c.label }}</a>
+            <span class="Sep">/</span>
+            {%- endfor %}
+            <span class="Current"{% if current_aria %} aria-current="page"{% endif %}>{{ current }}</span>
+        </nav>
+        {%- endif %}
+        {%- if category %}
+        <span class="Category">{{ category }}</span>
+        {%- endif %}
+        <h1 class="Title">{{ title }}</h1>
+        {%- if subtitle %}
+        <p class="SubTitle">{{ subtitle }}</p>
+        {%- endif %}
+        {%- if include.cta %}
+        {{ include.cta }}
+        {%- endif %}
+        {%- if include.meta %}
+        {{ include.meta }}
+        {%- endif %}
+        {%- if visual %}
+        </div>
+        <figure class="HeroVisual">
+            {%- include hexagone.svg %}
+        </figure>
+        {%- endif %}
+    </div>
+</section>

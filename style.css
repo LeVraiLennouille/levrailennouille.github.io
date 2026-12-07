@@ -11205,3 +11205,30 @@ section.Cycle {
     section.Cycle .CycleItem {animation: none;}
     section.Cycle.Run .CycleTab.Active .Bar {animation: none; width: 100%;}
 }
+
+/* ==========================================================================
+   # SecondaryHero avec visuel (_includes/secondary-hero.html, hero.visual) : texte à gauche, schéma SVG intégré à droite
+========================================================================== */
+section.SecondaryHero.HasVisual {
+    .HeroInner {
+        width: 100%;
+        max-width: 1400px;
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
+        gap: clamp(24px, 4vw, 64px);
+        align-items: center;
+        text-align: left;
+    }
+
+    .Breadcrumb {justify-content: flex-start;}
+    .Title {font-size: clamp(2.1rem, 3.8vw, 3.2rem);}
+    .SubTitle {max-width: 46ch; margin-left: 0; margin-right: 0;}
+
+    .HeroVisual {margin: 0;}
+    .HeroVisual .HexSvg {display: block; width: 100%; height: auto; overflow: visible;}
+}
+
+@media (max-width: 900px) {
+    section.SecondaryHero.HasVisual .HeroInner {grid-template-columns: 1fr;}
+    section.SecondaryHero.HasVisual .SubTitle {max-width: none;}
+}

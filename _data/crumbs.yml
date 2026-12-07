@@ -1,0 +1,4 @@
+# Fils d'Ariane réutilisables (passés à secondary-hero.html via crumbs=site.data.crumbs.<clé>)
+blog:
+  - {label: "Accueil", href: "/"}
+  - {label: "Blog", href: "/blog"}

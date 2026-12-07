@@ -79,29 +79,14 @@ layout: default
 
 {% include header.html %}
 <main class="Blog">
-    <section class="SecondaryHero">
-        <div class="Decor" aria-hidden="true">
-            {%- for word in page.decor %}
-            <span>{{ word }}</span>
-            {%- endfor %}
-        </div>
-        <div class="HeroInner">
-            <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                <a href="/">Accueil</a>
-                <span class="Sep">/</span>
-                <a href="/blog">Blog</a>
-                <span class="Sep">/</span>
-                <span class="Current">{{ page.crumb }}</span>
-            </nav>
-            <span class="Category">{{ page.label }}</span>
-            <h1 class="Title">{{ page.heading }}</h1>
-            <div class="Meta">
-                <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include date-fr.html date=page.date %}</time>
-                <span class="Dot" aria-hidden="true"></span>
-                <span>{{ page.reading_time }} de lecture</span>
-            </div>
-        </div>
-    </section>
+    {%- capture hero_meta %}
+    <div class="Meta">
+        <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include date-fr.html date=page.date %}</time>
+        <span class="Dot" aria-hidden="true"></span>
+        <span>{{ page.reading_time }} de lecture</span>
+    </div>
+    {%- endcapture %}
+    {% include secondary-hero.html decor=page.decor crumbs=site.data.crumbs.blog current=page.crumb category=page.label title=page.heading meta=hero_meta %}
     <section class="BlogContent">
         <div class="Container">
             <nav class="Nav" aria-label="Sommaire">

@@ -3,6 +3,14 @@ layout: default
 title: "Services — Lennouille, UI/UX Designer"
 description: "Site vitrine, landing page, e-commerce, application métier ou maintenance : découvrez les prestations proposées par Lennouille pour votre projet web."
 og_image: /assets/icon.svg
+hero:
+  decor: ["Services", "Design"]
+  crumbs:
+    - {"label": "Accueil", "href": "/"}
+  current: "Services"
+  title: "Conception et développement de ton site web"
+  subtitle: "Choisis la prestation adaptée à ton objectif. Je code ton interface pour convertir tes visiteurs en clients."
+  visual: "hexagone"
 ---
 {%- assign biz = site.data.business -%}
 {%- assign page_url = biz.url | append: "/services" -%}
@@ -181,21 +189,8 @@ og_image: /assets/icon.svg
 
     <main class="Services">
         {% include header.html %}
-        <section class="SecondaryHero">
-            <div class="Decor" aria-hidden="true">
-                <span>Services</span>
-                <span>Design</span>
-            </div>
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Services</span>
-                </nav>
-                <h1 class="Title">Conception et développement de ton site web</h1>
-                <p class="SubTitle">Choisis la prestation adaptée à ton objectif. Je code ton interface pour convertir tes visiteurs en clients.</p>
-            </div>
-        </section>
+        {% capture hero_cta %}<a href="/mega-form" class="ArrowBtn">Lancer mon projet <span class="Arrow" aria-hidden="true">→</span></a>{% endcapture %}
+        {% include secondary-hero.html cta=hero_cta %}
         <section class="Problem" aria-labelledby="ProblemTitle">
             <div class="ProblemTop">
                 <div class="ProblemIntro">
