@@ -193,9 +193,11 @@ document.querySelectorAll('.Nav a[href^="#"]').forEach(function (anchor) {
 const textElement = document.getElementById('TextReveal');
 
 if (textElement) {
+	const accents = (textElement.dataset.accent || '').split(',').map(w => w.trim().toLowerCase()).filter(Boolean);
 	const textContent = textElement.innerText;
 	textElement.innerHTML = textContent.split(' ').map(Word => {
-		return `<span class="Word">${Word}</span>`;
+		const key = Word.replace(/[.,;:!?()«»]/g, '').toLowerCase();
+		return `<span class="Word${accents.includes(key) ? ' Accent' : ''}">${Word}</span>`;
 	}).join(' ');
 }
 
@@ -210,6 +212,7 @@ function handleScroll() {
   	const scrollableHeight = Scroll.offsetHeight - windowHeight;
 
   	let percentage = -ScrollTop / scrollableHeight; percentage = Math.max(0, Math.min(1, percentage));
+  	Scroll.style.setProperty('--p', percentage.toFixed(3));
 
   	const WordsToReveal = Math.floor(percentage * Words.length);
   	Words.forEach((Word, index) => {

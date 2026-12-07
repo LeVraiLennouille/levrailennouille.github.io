@@ -1460,45 +1460,114 @@ main.Index {
     }
 
     section.Scroll {
-        height: 400vh;
+        --p: 1;
+        height: 320vh;
         position: relative;
         background-color: var(--Background);
 
         .Wrapper {
-            height: 100vh;
             position: sticky;
             top: 0;
-            overflow: hidden;
+            min-height: 100vh;
+            min-height: 100svh;
             display: flex;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
+            padding: clamp(72px, 10vh, 120px) clamp(24px, 5vw, 72px);
+            overflow: hidden;
+        }
 
-            .TextReveal {
-                max-width: 900px;
-                text-align: center;
-                font-size: clamp(1.5rem, 3vw, 2.5rem);
-                font-weight: 700;
-                line-height: 1.4;
-                margin: 0;
-                padding: 20px;
-            }
+        .Inner {width: 100%; max-width: 1400px; margin: 0 auto;}
 
-            .Word {
-                display: inline-block;
-                background-color: var(--Background);
-                color: transparent;
-                border-radius: 3px;
-                margin: 2px;
-                padding: 0 4px;
-                transition:
-                    background-color 0.1s,
-                    color 0.1s;
+        .ScrollLabel {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: clamp(20px, 3vh, 32px);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--Ink);
 
-                &.Revealed {
-                    background-color: transparent;
-                    color: var(--PrimaryDeep);
-                }
-            }
+            .Dot {width: 10px; height: 10px; border-radius: 50%; background: var(--Ink);}
+        }
+
+        .TextReveal {
+            max-width: 26em;
+            margin: 0;
+            padding: 0;
+            text-align: left;
+            font-size: clamp(1.7rem, 3.7vw, 3.3rem);
+            font-weight: 800;
+            line-height: 1.18;
+            letter-spacing: -0.015em;
+            color: var(--Ink);
+        }
+
+        /* mots fantômes, révélés au scroll (script.js) ; les mots-clés passent en bleu */
+        .Word {
+            display: inline;
+            margin: 0;
+            padding: 0;
+            background: none;
+            color: rgba(var(--InkRGB), 0.16);
+            transition: color 0.25s ease;
+
+            &.Revealed {color: var(--Ink);}
+            &.Accent.Revealed {color: var(--Primary);}
+        }
+
+        /* infos clés : apparaissent quand le texte est lu aux deux tiers (--p posé par script.js) */
+        .ScrollFacts, .ScrollLink {
+            opacity: clamp(0, calc((var(--p) - 0.55) * 4), 1);
+            transform: translateY(calc((1 - clamp(0, (var(--p) - 0.55) * 4, 1)) * 18px));
+        }
+
+        .ScrollFacts {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 24px;
+            margin: clamp(32px, 6vh, 64px) 0 0;
+            padding: 0;
+
+            li {padding-top: 16px; border-top: 1px solid rgba(var(--LineRGB), 0.18);}
+            strong {display: block; font-size: clamp(1.15rem, 1.8vw, 1.6rem); font-weight: 800; line-height: 1.15; color: var(--Ink);}
+            span {display: block; margin-top: 6px; font-size: 0.9rem; font-weight: 500; line-height: 1.5; color: var(--Muted);}
+        }
+
+        .ScrollLink {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: clamp(24px, 4vh, 36px);
+            padding-bottom: 3px;
+            border-bottom: 2px solid var(--Primary);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--Ink);
+            text-decoration: none;
+
+            svg {width: 20px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);}
+            &:hover svg {transform: translateX(4px);}
+            &:focus-visible {outline: 2px solid var(--Ink); outline-offset: 4px; border-radius: 4px;}
+        }
+
+        @media (max-width: 900px) {
+            .ScrollFacts {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;}
+        }
+
+        @media (max-height: 640px) {
+            .ScrollFacts {display: none;}
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            height: auto;
+            .Wrapper {position: static; min-height: 0;}
+            .Word {color: var(--Ink); transition: none;}
+            .Word.Accent {color: var(--Primary);}
+            .ScrollFacts, .ScrollLink {opacity: 1; transform: none;}
         }
     }
     section.Pepite {
