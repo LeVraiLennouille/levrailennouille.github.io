@@ -1159,57 +1159,7 @@ section {
 /* ==========================================================================
    # JS Multiblocks
 ========================================================================== */
-section.Merge {
-    max-width: 1400px;
-    margin: 15rem auto;
-    padding: 0 20px;
-
-    .ListContainer {
-        position: relative;
-        display: flex;
-        gap: 2rem;
-
-        .ListText {
-            height: max-content;
-            position: sticky;
-            top: 50vh;
-            color: var(--Ink);
-            font-size: clamp(2.5rem, 6vw, 6rem);
-            font-weight: 600;
-            margin: 0;
-            transform: translateY(-50%);
-            white-space: nowrap;
-        }
-
-        .List {
-            list-style: none;
-            font-size: clamp(2.5rem, 6vw, 6rem);
-            font-weight: 600;
-            margin: 0;
-            padding: 0;
-            padding-top: 50vh;
-            padding-bottom: 50vh;
-            text-transform: capitalize;
-
-            li {
-                color: var(--Primary);
-                line-height: 1.2;
-                opacity: 0.15;
-                margin-bottom: 10px;
-                transition: opacity 0.3s ease-in-out;
-            }
-        }
-    }
-}   
-
-@supports (animation-timeline: view()) {
-    section.Merge .List li {
-        animation: Bright both linear;
-        animation-timeline: view();
-        animation-range: cover calc(50% - 9rem) calc(50% + 9rem);
-    }
-}
-
+   
 @keyframes fadeInLetter {to {opacity: 1; transform: translateY(0);}}
 @keyframes drawCircle {to {stroke-dashoffset: 0;}}
 
@@ -7809,27 +7759,6 @@ main.Reals.SubPage {
 }
 
 @media (max-width: 600px) {
-
-    section.Merge {
-        padding: 0 10px;
-
-        .ListContainer {
-
-            .ListText, .List {font-size: 1.5rem;}
-
-            .ListText {
-                white-space: nowrap;
-                text-align: right;
-                width: 50%;
-            }
-
-            .List {
-                width: 50%;
-                text-align: left;
-            }
-        }
-    }
-
     main.Index {
 
         section.Pepite {padding: 32px 20px;}
@@ -11300,4 +11229,83 @@ section.SecondaryHero.HasVisual {
 @media (max-width: 900px) {
     section.SecondaryHero.HasVisual .HeroInner {grid-template-columns: 1fr;}
     section.SecondaryHero.HasVisual .SubTitle {max-width: none;}
+}
+
+/* ==========================================================================
+   # Ma méthode : liste défilante + panneau fixe (_includes/merge.html, données dans _data/method.yml, merge.js)
+========================================================================== */
+section.Merge {
+    max-width: 1400px;
+    margin: clamp(80px, 12vh, 140px) auto;
+    padding: 0 clamp(24px, 5vw, 72px);
+
+    .ListContainer {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: clamp(32px, 6vw, 96px);
+        align-items: start;
+    }
+
+    /* panneau : reste centré verticalement pendant que la liste défile */
+    .MergePanel {
+        position: sticky;
+        top: 50vh;
+        height: max-content;
+        transform: translateY(-50%);
+    }
+
+    .MergeLabel {display: inline-flex; align-items: center; gap: 12px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--Ink);}
+    .MergeLabel .Dot {width: 10px; height: 10px; border-radius: 50%; background: var(--Ink);}
+    .MergeTitle {max-width: 14ch; margin-top: 16px; font-size: clamp(1.7rem, 2.8vw, 2.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; color: var(--Ink);}
+
+    .MergeNow {margin-top: clamp(24px, 4vh, 44px); padding-top: 24px; border-top: 1px solid rgba(var(--LineRGB), 0.18);}
+    .MergeNow.Swap .MgNum, .MergeNow.Swap .MgPhase, .MergeNow.Swap .MgText {animation: MergeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);}
+
+    .MgCount {display: flex; align-items: baseline; gap: 12px; margin: 0;}
+    .MgNum {font-size: clamp(3.4rem, 7vw, 6rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--Primary); font-variant-numeric: tabular-nums;}
+    .MgTotal {font-size: 1.1rem; font-weight: 700; color: var(--Muted);}
+
+    .MgPhase {display: inline-block; margin-top: 16px; padding: 6px 16px; border-radius: 999px; background: rgba(var(--PrimaryRGB), 0.12); color: var(--Ink); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.03em;}
+    .MgText {max-width: 40ch; min-height: 5.4em; margin: 16px 0 0; font-size: 1.05rem; font-weight: 500; line-height: 1.7; color: var(--Muted);}
+
+    .MgBar {display: block; height: 3px; margin-top: 22px; border-radius: 3px; background: rgba(var(--InkRGB), 0.12); overflow: hidden;}
+    .MgBar b {display: block; height: 100%; width: 100%; background: var(--Primary); transform: scaleX(0.05); transform-origin: left; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);}
+
+    /* liste des étapes */
+    .List {list-style: none; margin: 0; padding: 40vh 0; font-size: clamp(2rem, 4.4vw, 4.2rem); font-weight: 700; line-height: 1.15;}
+
+    .List li {
+        display: flex;
+        align-items: baseline;
+        gap: clamp(12px, 2vw, 24px);
+        margin-bottom: 0.18em;
+        color: rgba(var(--InkRGB), 0.16);
+        transition: color 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .List li .Idx {flex: none; min-width: 2.2ch; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; font-variant-numeric: tabular-nums;}
+    .List li.Past {color: rgba(var(--InkRGB), 0.34);}
+    .List li.Active {color: var(--Primary); transform: translateX(14px);}
+}
+
+@keyframes MergeIn {from {opacity: 0; transform: translateY(8px);} to {opacity: 1; transform: none;}}
+
+@media (max-width: 900px) {
+    section.Merge {
+        .ListContainer {grid-template-columns: 1fr; gap: 0;}
+        .MergePanel {top: calc(var(--TopH, 64px) + 8px); transform: none; z-index: 2; padding: 16px 0 12px; background: var(--Background); border-bottom: 1px solid rgba(var(--LineRGB), 0.18);}
+        .MergeTitle {display: none;}
+        .MergeNow {margin-top: 12px; padding-top: 0; border-top: 0;}
+        .MgNum {font-size: 2.6rem;}
+        .MgCount {display: inline-flex;}
+        .MgPhase {margin: 0 0 0 12px;}
+        .MgText {min-height: 4.8em; margin-top: 8px; font-size: 0.95rem;}
+        .MgBar {margin-top: 12px;}
+        .List {padding: 20vh 0; font-size: clamp(1.9rem, 8vw, 2.8rem);}
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    section.Merge .List li, section.Merge .MgBar b {transition: none;}
+    section.Merge .MergeNow.Swap .MgNum, section.Merge .MergeNow.Swap .MgPhase, section.Merge .MergeNow.Swap .MgText {animation: none;}
+    section.Merge .List li.Active {transform: none;}
 }

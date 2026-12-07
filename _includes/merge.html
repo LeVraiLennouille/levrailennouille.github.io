@@ -1,27 +1,21 @@
-<section class="Merge" id="Merge">
+{%- assign d = site.data.method -%}
+<section class="Merge" id="Merge" aria-labelledby="MergeTitle" data-merge>
     <div class="ListContainer">
-        <p class="ListText">Ma méthode :</p>
-        <ul class="List">
-            <li>Auditer.</li>
-            <li>Observer.</li>
-            <li>Comprendre.</li>
-            <li>Esquisser.</li>
-            <li>Structurer.</li>
-            <li>Concevoir.</li>
-            <li>Maquetter.</li>
-            <li>Harmoniser.</li>
-            <li>Sublimer.</li>
-            <li>Prototyper.</li>
-            <li>Animer.</li>
-            <li>Tester.</li>
-            <li>Itérer.</li>
-            <li>Simplifier.</li>
-            <li>Adapter.</li>
-            <li>Accessibiliser.</li>
-            <li>Optimiser.</li>
-            <li>Intégrer.</li>
-            <li>Livrer.</li>
-            <li>Recommencer.</li>
-        </ul>
+        <div class="MergePanel">
+            <span class="MergeLabel"><span class="Dot" aria-hidden="true"></span>{{ d.eyebrow }}</span>
+            <h2 class="MergeTitle" id="MergeTitle">{{ d.title }}</h2>
+            <div class="MergeNow" aria-hidden="true">
+                <p class="MgCount"><span class="MgNum">01</span><span class="MgTotal">/ {{ d.steps.size }}</span></p>
+                <span class="MgPhase">{{ d.steps[0].phase }}</span>
+                <p class="MgText">{{ d.steps[0].text }}</p>
+                <i class="MgBar"><b></b></i>
+            </div>
+        </div>
+        <ol class="List">
+            {%- for s in d.steps %}
+            <li data-phase="{{ s.phase }}" data-text="{{ s.text | escape }}"><span class="Idx">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><span class="Verb">{{ s.verb }}</span><span class="CmpSr"> {{ s.phase }} : {{ s.text }}</span></li>
+            {%- endfor %}
+        </ol>
     </div>
+    <script src="/merge.js" defer></script>
 </section>
