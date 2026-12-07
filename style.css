@@ -1375,9 +1375,10 @@ main.Index {
         .HeroMark {
             position: relative;
             flex: 0 0 auto;
-            width: clamp(220px, 23vw, 340px);
-            aspect-ratio: 1;
+            width: clamp(240px, 27vw, 420px);
+            aspect-ratio: 537 / 480;
 
+            /* lignes de construction : repère en unités du monogramme (357 x 300, marge de 90) */
             svg {
                 position: absolute;
                 inset: 0;
@@ -1387,9 +1388,12 @@ main.Index {
                 overflow: visible;
             }
 
-            svg path {fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 1; opacity: 0.45;}
+            svg path {fill: none; stroke: currentColor; stroke-width: 1.2; stroke-dasharray: 1; opacity: 0.4;}
+            svg path.Slant {stroke: var(--Primary); opacity: 0.7;}
+            svg .Anchors circle {fill: var(--Charcoal); stroke: var(--Primary); stroke-width: 1.4; transform-box: fill-box; transform-origin: center; animation: HeroAnchorIn 0.5s ease 1.3s both;}
 
-            img {position: absolute; left: 15.9%; top: 15.9%; width: 68.2%; height: 68.2%; border-radius: 18px; box-shadow: 0 18px 40px rgba(0, 26, 110, 0.35);}
+            /* le monogramme seul, sans fond : 357 x 300 posé sur la marge de 90 */
+            img {position: absolute; left: 16.76%; top: 18.75%; width: 66.48%; height: 62.5%; background: none;}
         }
 
         .HeroTags {
@@ -11320,3 +11324,6 @@ section.Merge {
     section.Merge .MergeNow.Swap .MgNum, section.Merge .MergeNow.Swap .MgPhase, section.Merge .MergeNow.Swap .MgText {animation: none;}
     section.Merge .List li.Active {transform: none;}
 }
+
+@keyframes HeroAnchorIn {from {opacity: 0; transform: scale(0.4);} to {opacity: 1; transform: none;}}
+@media (prefers-reduced-motion: reduce) {main.Index section.Hero .HeroMark svg .Anchors circle {animation: none;}}
