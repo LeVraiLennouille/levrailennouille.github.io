@@ -1189,12 +1189,14 @@ section.Me {
     isolation: isolate;
     max-width: 1400px;
     margin: clamp(80px, 12vh, 140px) auto;
-    padding-top: 28px;
-    border-top: 2px solid var(--Ink);
+    padding: 28px clamp(24px, 5vw, 72px) clamp(16px, 3vh, 32px);
     display: grid;
     grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
     column-gap: clamp(24px, 5vw, 80px);
-    row-gap: clamp(32px, 6vh, 64px);
+    row-gap: clamp(24px, 4vh, 40px);
+
+    /* filet du haut, aligné sur le contenu */
+    &::after {content: ""; position: absolute; top: 0; left: clamp(24px, 5vw, 72px); right: clamp(24px, 5vw, 72px); height: 2px; background: var(--Ink);}
 
     /* Fond quadrillé en biais, estompé sur les bords */
     &::before {
@@ -1213,9 +1215,10 @@ section.Me {
 
     .MeLabel {
         grid-column: 1;
+        grid-row: 1;
         display: flex;
         align-items: flex-start;
-        gap: clamp(20px, 3vw, 48px);
+        gap: clamp(14px, 2vw, 28px);
         font-size: 0.85rem;
         font-weight: 700;
         letter-spacing: 0.04em;
@@ -1227,22 +1230,26 @@ section.Me {
 
     .MeLead {
         grid-column: 2;
+        grid-row: 1;
+        max-width: 18ch;
+        margin: 0;
         font-size: clamp(1.8rem, 3.2vw, 3rem);
         font-weight: 800;
         line-height: 1.15;
         letter-spacing: -0.01em;
     }
 
-    .MeBody {
-        grid-column: 2;
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr);
-        gap: clamp(24px, 3vw, 44px);
-        align-items: start;
-    }
+    .MeBody {display: contents;}
 
+    /* photo : colonne de gauche, reste visible pendant la lecture du texte */
     svg {
-        width: clamp(200px, 22vw, 300px);
+        grid-column: 1;
+        grid-row: 2;
+        position: sticky;
+        top: 120px;
+        align-self: start;
+        justify-self: start;
+        width: clamp(220px, 24vw, 340px);
         height: auto;
         aspect-ratio: 1 / 1;
 
@@ -1271,6 +1278,9 @@ section.Me {
     }
 
     .Text {
+        grid-column: 2;
+        grid-row: 2;
+        max-width: 64ch;
         display: flex;
         flex-direction: column;
         gap: 28px;
@@ -8601,12 +8611,13 @@ html {background: var(--Charcoal);}
 @media (max-width: 950px) {
     section.Me {
         grid-template-columns: 1fr;
-        margin-inline: 20px;
         row-gap: 24px;
 
-        .MeLabel, .MeLead, .MeBody {grid-column: 1;}
-        .MeBody {grid-template-columns: 1fr;}
-        svg {width: min(60vw, 260px);}
+        .MeLabel, .MeLead, svg, .Text {grid-column: 1;}
+        .MeLabel {grid-row: 1;}
+        .MeLead {grid-row: 2; max-width: none;}
+        svg {grid-row: 3; position: static; width: min(60vw, 260px);}
+        .Text {grid-row: 4; max-width: none;}
     }
 }
 
