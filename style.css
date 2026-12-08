@@ -11240,6 +11240,55 @@ section.Cycle {
 }
 
 /* ==========================================================================
+   # Clients : logos neutres, couleur de marque au survol / focus (_includes/clients.html, données dans _data/clients.yml)
+========================================================================== */
+section.Clients {
+    max-width: 1400px;
+    margin: clamp(80px, 12vh, 140px) auto 0;
+    padding: 0 clamp(24px, 5vw, 72px);
+
+    .ClientsTitle {margin-bottom: clamp(24px, 3.5vw, 40px); font-size: clamp(1.7rem, 3.2vw, 2.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; color: var(--Ink);}
+    .ClientsGrid {list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px;}
+
+    .ClientCard {
+        --Brand: var(--Ink);
+        --On: var(--Surface);
+        position: relative;
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1.57;
+        overflow: hidden;
+        border-radius: 12px;
+        background-color: var(--Surface);
+        color: var(--Ink);
+        text-decoration: none;
+        transition: background-color 0.35s ease, color 0.35s ease;
+
+        &:hover, &:focus-visible {background-color: var(--Brand); color: var(--On);}
+        &:focus-visible {outline: 3px solid var(--Ink); outline-offset: 4px;}
+    }
+
+    /* le logo n'est qu'une forme : sa couleur suit celle du texte de la carte */
+    .ClientLogo {
+        width: 60%;
+        height: 44%;
+        background-color: currentColor;
+        -webkit-mask: var(--Logo) center / contain no-repeat;
+        mask: var(--Logo) center / contain no-repeat;
+    }
+
+    .ClientName {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;}
+}
+
+@media (max-width: 900px) {
+    section.Clients .ClientsGrid {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;}
+}
+
+@media (prefers-reduced-motion: reduce) {
+    section.Clients .ClientCard {transition: none;}
+}
+
+/* ==========================================================================
    # SecondaryHero avec visuel (_includes/secondary-hero.html, hero.visual) : texte à gauche, schéma SVG intégré à droite
 ========================================================================== */
 section.SecondaryHero.HasVisual {

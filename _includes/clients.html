@@ -1,0 +1,16 @@
+{%- assign d = site.data.clients -%}
+<section class="Clients" aria-labelledby="ClientsTitle">
+    <h2 class="ClientsTitle" id="ClientsTitle">{{ d.title }}</h2>
+    <ul class="ClientsGrid">
+        {%- for b in d.brands %}
+        <li>
+            {%- capture _style %}--Brand: {{ b.color }}; --On: {{ b.logo_color }}; --Logo: url('{{ b.logo | relative_url }}'){% endcapture %}
+            {%- if b.url %}
+            <a class="ClientCard CursorHover" href="{{ b.url | relative_url }}" style="{{ _style }}"><span class="ClientLogo" aria-hidden="true"></span><span class="ClientName">{{ b.name }}</span></a>
+            {%- else %}
+            <div class="ClientCard CursorHover" tabindex="0" style="{{ _style }}"><span class="ClientLogo" aria-hidden="true"></span><span class="ClientName">{{ b.name }}</span></div>
+            {%- endif %}
+        </li>
+        {%- endfor %}
+    </ul>
+</section>
