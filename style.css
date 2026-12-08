@@ -11128,23 +11128,24 @@ section.Cycle {
     --CycleSoft: color-mix(in srgb, var(--PureWhite) 74%, transparent);
     --CycleLine: color-mix(in srgb, var(--PureWhite) 20%, transparent);
     --CycleAccent: #7ab8f5;
-    max-width: 1400px;
-    margin: clamp(80px, 12vh, 140px) auto 0;
-    padding: 0 clamp(24px, 5vw, 72px);
+    max-width: none;
+    margin: clamp(80px, 12vh, 140px) 0 0;
+    padding: 0;
 
-    .CycleHead {max-width: 62ch; margin-bottom: clamp(32px, 5vw, 56px);}
-    .CycleLabel {display: inline-flex; align-items: center; gap: 12px; margin-bottom: 20px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;}
-    .CycleLabel .Dot {width: 10px; height: 10px; border-radius: 50%; background: var(--Ink);}
-    .CycleTitle {font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.01em; color: var(--Ink);}
-    .CycleLead {margin-top: 18px; font-size: 1.05rem; font-weight: 500; line-height: 1.65; color: var(--Muted);}
+    /* ----- En-tête, dans le panneau sombre ----- */
+    .CycleHead {margin-bottom: clamp(28px, 4vw, 48px);}
+    .CycleLabel {display: inline-flex; align-items: center; gap: 12px; margin-bottom: 18px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--PureWhite);}
+    .CycleLabel .Dot {width: 10px; height: 10px; border-radius: 50%; background: var(--CycleAccent);}
+    .CycleTitle {font-size: clamp(1.9rem, 3.2vw, 2.9rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.01em; color: var(--PureWhite);}
+    .CycleLead {max-width: 52ch; margin-top: 16px; font-size: 1rem; font-weight: 500; line-height: 1.65; color: var(--CycleSoft);}
 
     /* ----- Carte scindée : grille bleue + disque à gauche, panneau sombre à droite ----- */
     .CycleBody {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         align-items: stretch;
+        min-height: clamp(680px, 92svh, 960px);
         overflow: hidden;
-        border-radius: 28px;
         background: var(--CycleDark);
     }
 
@@ -11168,7 +11169,8 @@ section.Cycle {
     .CycleCore .Cap {font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--CycleSoft);}
 
     /* ----- Panneau ----- */
-    .CyclePanel {display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(28px, 4.5vw, 64px); color: var(--PureWhite);}
+    .CyclePanel {display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(40px, 6vw, 112px) clamp(28px, 6vw, 112px); color: var(--PureWhite);}
+    .CyclePanel > :not(.CycleLink) {width: 100%; max-width: 640px;}
     .CycleTabs {width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: clamp(28px, 4vw, 48px);}
 
     .CycleTab {
@@ -11199,7 +11201,7 @@ section.Cycle {
     .CycleItems {display: grid; width: 100%;}
     .CycleItem {grid-area: 1 / 1; animation: CycleIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);}
     .CycleItem[hidden] {display: block; visibility: hidden; opacity: 0; animation: none;}
-    .CycleItem h3 {font-size: clamp(2.4rem, 5.2vw, 4.6rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--PureWhite); overflow-wrap: anywhere;}
+    .CycleItem h3 {font-size: clamp(2.4rem, 4.4vw, 4rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--PureWhite); overflow-wrap: anywhere;}
     .CycleItem p {max-width: 46ch; margin-top: 22px; font-size: 1.05rem; font-weight: 500; line-height: 1.75; color: var(--CycleSoft);}
 
     .CycleLink {
@@ -11224,7 +11226,7 @@ section.Cycle {
 @keyframes CycleIn {from {opacity: 0; transform: translateY(8px);} to {opacity: 1; transform: none;}}
 
 @media (max-width: 900px) {
-    section.Cycle .CycleBody {grid-template-columns: 1fr;}
+    section.Cycle .CycleBody {grid-template-columns: 1fr; min-height: 0;}
     section.Cycle .CycleDiagram {max-width: 380px;}
     section.Cycle .CycleItem h3 {font-size: clamp(2.2rem, 9vw, 3.4rem);}
 }

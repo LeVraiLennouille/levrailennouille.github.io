@@ -1,10 +1,5 @@
 {%- assign d = site.data.cycle -%}
 <section class="Cycle" aria-labelledby="CycleTitle" data-cycle data-interval="5000">
-    <header class="CycleHead">
-        <span class="CycleLabel"><span class="Dot" aria-hidden="true"></span>{{ d.eyebrow }}</span>
-        <h2 class="CycleTitle" id="CycleTitle">{{ d.title }}</h2>
-        <p class="CycleLead">{{ d.lead }}</p>
-    </header>
     <div class="CycleBody">
         <div class="CycleStage">
         <div class="CycleDiagram">
@@ -30,6 +25,11 @@
         </div>
         </div>
         <div class="CyclePanel">
+        <header class="CycleHead">
+            <span class="CycleLabel"><span class="Dot" aria-hidden="true"></span>{{ d.eyebrow }}</span>
+            <h2 class="CycleTitle" id="CycleTitle">{{ d.title }}</h2>
+            <p class="CycleLead">{{ d.lead }}</p>
+        </header>
             <div class="CycleTabs" role="tablist" aria-label="{{ d.eyebrow }}">
                 {%- for p in d.phases %}
                 <button type="button" class="CycleTab CursorHover" role="tab" id="cycle-tab-{{ forloop.index0 }}" aria-controls="cycle-item-{{ forloop.index0 }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}" data-i="{{ forloop.index0 }}"><span class="Idx">0{{ forloop.index }}</span><span class="Name">{{ p.name }}</span><i class="Bar" aria-hidden="true"></i></button>
