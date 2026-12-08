@@ -1384,13 +1384,14 @@ main.Index {
                 inset: 0;
                 width: 100%;
                 height: 100%;
-                color: var(--LightMuted);
                 overflow: visible;
             }
 
-            svg path {fill: none; stroke: currentColor; stroke-width: 1.2; stroke-dasharray: 1; opacity: 0.4;}
-            svg path.Slant {stroke: var(--Primary); opacity: 0.7;}
+            svg path {fill: none; stroke: var(--Primary); stroke-width: 1.2; stroke-dasharray: 1; opacity: 0.5;}
+            svg path.Slant {opacity: 0.85;}
+            svg path.Round {opacity: 0.7;}
             svg .Anchors circle {fill: var(--Charcoal); stroke: var(--Primary); stroke-width: 1.4; transform-box: fill-box; transform-origin: center; animation: HeroAnchorIn 0.5s ease 1.3s both;}
+            svg .Anchors circle.Center {fill: var(--Primary);}
 
             /* le monogramme seul, sans fond : 357 x 300 posé sur la marge de 90 */
             img {position: absolute; left: 16.76%; top: 18.75%; width: 66.48%; height: 62.5%; background: none;}
