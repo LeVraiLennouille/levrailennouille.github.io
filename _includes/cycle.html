@@ -6,6 +6,7 @@
         <p class="CycleLead">{{ d.lead }}</p>
     </header>
     <div class="CycleBody">
+        <div class="CycleStage">
         <div class="CycleDiagram">
             <svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
                 <g class="Seg" data-i="0" style="--dx: 9.9px; --dy: -9.9px">
@@ -26,6 +27,7 @@
                 </g>
             </svg>
             <div class="CycleCore" aria-hidden="true"><span class="Num">01</span><span class="Cap">{{ d.phases[0].name }}</span></div>
+        </div>
         </div>
         <div class="CyclePanel">
             <div class="CycleTabs" role="tablist" aria-label="{{ d.eyebrow }}">
