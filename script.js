@@ -911,6 +911,21 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 })();
 
+// * Définition (accueil) : surligne dans le sommaire la carte visible * //
+(function () {
+    var root = document.querySelector('section.Definition');
+    if (!root || !('IntersectionObserver' in window)) return;
+    var items = [].slice.call(root.querySelectorAll('.DefIndex li'));
+    var cards = [].slice.call(root.querySelectorAll('.DefCard'));
+    if (!items.length || items.length !== cards.length) return;
+    function set(i) {items.forEach(function (li, j) {li.classList.toggle('Active', i === j);});}
+    set(0);
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {if (e.isIntersecting) set(cards.indexOf(e.target));});
+    }, {rootMargin: '-45% 0px -45% 0px'});
+    cards.forEach(function (c) {io.observe(c);});
+})();
+
 // * Accordéon (page Services : « Mes outils ») : un seul panneau ouvert à la fois * //
 (function () {
     document.querySelectorAll('[data-accordion]').forEach(function (root) {

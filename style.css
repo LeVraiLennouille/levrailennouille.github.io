@@ -9211,14 +9211,25 @@ section.Showcase {
 }
 
 /* ==========================================================================
-   # Qu'est-ce que l'UX design ? (accueil) : grandes cartes photo + carrousel
+   # Qu'est-ce que l'UX design ? (accueil) : titre collant à gauche + cartes photo décalées
 ========================================================================== */
 section.Definition {
+    --DefOffset: clamp(90px, 12vw, 220px);
     max-width: 1400px;
     margin: clamp(80px, 12vh, 140px) auto 0;
     padding: 0 clamp(24px, 5vw, 72px);
 
-    .DefinitionHead {margin-bottom: clamp(36px, 7vh, 72px);}
+    .DefinitionInner {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+        gap: clamp(40px, 6vw, 96px);
+        align-items: start;
+    }
+
+    .DefinitionHead {
+        position: sticky;
+        top: calc(var(--TopH) + clamp(80px, 14vh, 140px));
+    }
 
     .DefLabel {
         display: flex;
@@ -9234,31 +9245,49 @@ section.Definition {
         .Dot {width: 9px; height: 9px; border-radius: 50%; background: currentColor;}
     }
 
-    .DefTitle {max-width: 16ch; font-size: clamp(1.9rem, 3.6vw, 3.4rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em;}
-    .DefSubtitle {max-width: 520px; margin-top: 18px; font-size: 1rem; line-height: 1.55; color: var(--Muted);}
+    .DefTitle {max-width: 12ch; font-size: clamp(2.2rem, 4.4vw, 4.2rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.01em;}
+    .DefSubtitle {max-width: 420px; margin-top: 24px; font-size: 1rem; line-height: 1.6; color: var(--Muted);}
 
-    .CardsTrack {
-        display: flex;
-        gap: 16px;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        scroll-behavior: smooth;
-        scrollbar-width: none;
-        &::-webkit-scrollbar {display: none;}
-        &:focus-visible {outline: 2px solid var(--PrimaryDeep); outline-offset: 4px; border-radius: 12px;}
+    .DefIndex {
+        max-width: 420px;
+        margin: clamp(28px, 5vh, 48px) 0 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid rgba(var(--LineRGB), 0.14);
+
+        li {
+            display: flex;
+            align-items: baseline;
+            gap: 18px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(var(--LineRGB), 0.14);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--MinMuted);
+            transition: color 0.3s ease, padding-left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            &.Active {color: var(--Ink); padding-left: 10px;}
+        }
+        span {min-width: 2ch; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em; color: var(--PrimaryDeep);}
     }
+
+    /* 2 colonnes : la 2e carte descend, la 3e remonte sous la 1re → effet « escalier » */
+    .DefGrid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: clamp(16px, 2.4vw, 32px);
+        row-gap: clamp(16px, 2.4vw, 32px);
+    }
+    .DefCard:nth-child(2) {margin-top: var(--DefOffset);}
+    .DefCard:nth-child(3) {margin-top: calc(-1 * var(--DefOffset));}
 
     .DefCard {
         position: relative;
         isolation: isolate;
-        flex: 0 0 calc((100% - 32px) / 3);
-        aspect-ratio: 3 / 4;
-        min-height: 440px;
-        scroll-snap-align: start;
+        aspect-ratio: 3 / 4.3;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        padding: 26px 26px 22px;
+        padding: clamp(22px, 2vw, 30px) clamp(22px, 2vw, 30px) 22px;
         border-radius: 12px;
         overflow: hidden;
         background: var(--Charcoal);
@@ -9290,71 +9319,25 @@ section.Definition {
         p {max-width: 34ch; font-size: 0.95rem; font-weight: 500; line-height: 1.5; color: rgba(255, 255, 255, 0.92);}
         .DefNum {align-self: flex-end; font-size: 1.1rem; font-weight: 800; letter-spacing: 0.04em;}
     }
+}
 
-    .CardsBar {
-        display: none;
-        grid-template-columns: 1fr auto 1fr;
-        align-items: center;
-        margin-top: 36px;
-    }
-    .DefCarousel.HasOverflow .CardsBar {display: grid;}
-
-    .CardsDots {display: flex; align-items: center; gap: 10px;}
-
-    .CardsDot {
-        position: relative;
-        width: 7px;
-        height: 7px;
-        padding: 0;
-        border: 0;
-        border-radius: 99px;
-        background: rgba(var(--InkRGB), 0.35);
-        cursor: pointer;
-        transition: width 0.35s cubic-bezier(0.65, 0, 0.35, 1), background-color 0.3s ease;
-
-        &::after {content: ""; position: absolute; inset: -12px -5px;}
-        &.Active {width: 34px; background: var(--Ink);}
-        &:focus-visible {outline: 2px solid var(--PrimaryDeep); outline-offset: 3px;}
-    }
-
-    .CardsArrows {display: flex; justify-content: flex-end; gap: 10px;}
-
-    .CardsArrows button {
-        display: grid;
-        place-items: center;
-        width: 40px;
-        height: 40px;
-        padding: 0;
-        border: 1.5px solid rgba(var(--InkRGB), 0.5);
-        border-radius: 50%;
-        background: transparent;
-        color: var(--Ink);
-        cursor: pointer;
-        transition: background-color 0.25s ease, color 0.25s ease, opacity 0.25s ease;
-
-        svg {width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;}
-        &:hover:not(:disabled) {background: var(--Ink); color: var(--Background);}
-        &:disabled {opacity: 0.35; cursor: default;}
-        &:focus-visible {outline: 2px solid var(--PrimaryDeep); outline-offset: 3px;}
+/* Tablette : le titre repasse au-dessus, les cartes gardent le décalage */
+@media (max-width: 1050px) {
+    section.Definition {
+        .DefinitionInner {grid-template-columns: 1fr;}
+        .DefinitionHead {position: static;}
+        .DefTitle {max-width: 16ch;}
+        .DefIndex {display: none;}
     }
 }
 
-@media (max-width: 950px) {
-    section.Definition .DefCard {flex-basis: calc((100% - 16px) / 2); min-height: 400px;}
-}
-
+/* Mobile : une seule colonne, sans décalage */
 @media (max-width: 600px) {
     section.Definition {
         padding-inline: 20px;
-        .DefCard {flex-basis: 84%; min-height: 420px;}
-        .CardsBar {grid-template-columns: 1fr auto;}
-        .CardsBar > span {display: none;}
-        .CardsDots {justify-self: start;}
+        .DefGrid {grid-template-columns: 1fr;}
+        .DefCard:nth-child(n) {margin-top: 0; aspect-ratio: auto; min-height: 380px;}
     }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    section.Definition .CardsTrack {scroll-behavior: auto;}
 }
 
 /* ==========================================================================
