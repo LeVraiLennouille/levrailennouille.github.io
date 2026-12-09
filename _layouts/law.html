@@ -114,6 +114,8 @@
 <body>
     <main class="UX SubPage" id="top">
         {% include header.html %}
+        {%- assign hero_data = site.data.heroes.laws[page.law_slug] %}
+        {% include secondary-hero.html data=hero_data decor=site.data.heroes.laws_decor %}
         {{ content }}
         {% include footer.html %}
     </main>

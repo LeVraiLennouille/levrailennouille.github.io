@@ -4,6 +4,7 @@ title: "Lenny Gadroy, UI/UX Designer freelance | Lennouille"
 description: "Lenny Gadroy, UI/UX Designer et webdesigner freelance à Poitiers : parcours, compétences en UI, UX et intégration front-end. Fondateur de Lennouille."
 robots: "index, follow, max-image-preview:large, max-snippet:-1"
 og_type: profile
+hero: about
 ---
 {%- assign biz = site.data.business -%}
 {%- assign page_url = biz.url | append: "/about" -%}
@@ -114,22 +115,7 @@ og_type: profile
 
     <main class="About">
         {% include header.html %}
-        <section class="SecondaryHero">
-            <div class="Decor" aria-hidden="true">
-                <span>Lenny</span>
-                <span>Gadroy</span>
-            </div>
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">About</span>
-                </nav>
-                <h1 class="Title">Lenny Gadroy : mon profil de designer et développeur</h1>
-                <p class="SubTitle">Retrace mon parcours professionnel. Comprends ma méthode de travail pour organiser ton futur projet digital.</p>
-                <a href="/master/cv" class="ArrowBtn">CV de Lenny Gadroy <span class="Arrow" aria-hidden="true">→</span></a>
-            </div>
-        </section>
+        {% include secondary-hero.html %}
         {% include myself.html %}
         {% include designed-cta.html %}
         {% include about-intro.html %}

@@ -4,6 +4,7 @@ title: "CV de Lenny Gadroy : UI/UX Designer et intégrateur front-end"
 description: "CV de Lenny Gadroy, UI/UX Designer freelance : Master Web éditorial et stratégie UX (Poitiers), compétences Figma, HTML/CSS/JS et SEO."
 robots: "index, follow, max-image-preview:large, max-snippet:-1"
 og_type: "profile"
+hero: cv
 ---
 {%- assign biz = site.data.business -%}
 {%- assign page_url = biz.url | append: "/master/cv" -%}
@@ -138,22 +139,7 @@ og_type: "profile"
 
 <main class="CV">
     {% include header.html %}
-    <section class="SecondaryHero">
-        <div class="Decor" aria-hidden="true">
-            <span>Lenny</span>
-            <span>Gadroy</span>
-        </div>
-        <div class="HeroInner">
-            <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                <a href="/">Accueil</a>
-                <span class="Sep">/</span>
-                <span class="Current">CV</span>
-            </nav>
-            <h1 class="Title">Lenny Gadroy<br><em>UI / UX Designer</em></h1>
-            <p class="SubTitle">Étudiant en première année de Master Web éditorial et stratégie UX à l'Université de Poitiers. Passionné par le design d'expérience utilisateur et l'intégration web, je crée des interfaces digitales intuitives et esthétiques.</p>
-            <button type="button" class="ArrowBtn" onclick="window.print()" aria-label="Télécharger ou imprimer le CV en PDF">Télécharger le CV <span class="Arrow" aria-hidden="true">↓</span></button>
-        </div>
-    </section>
+    {% include secondary-hero.html %}
     <section class="Profile">
         <div class="Grid">
             <div class="Card">

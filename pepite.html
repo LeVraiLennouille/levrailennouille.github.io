@@ -3,6 +3,7 @@ layout: default
 title: "Pépite Nord-Aquitain : étudiant-entrepreneur | Lennouille"
 description: "Découvre Pépite, le pôle qui accompagne les étudiants-entrepreneurs, et mon parcours avec Pépite Nord-Aquitain à Poitiers en tant que freelance Lennouille."
 schema_type: WebPage
+hero: pepite
 ---
 {%- assign biz = site.data.business -%}
 {%- assign page_url = biz.url | append: "/pepite" -%}
@@ -66,22 +67,7 @@ schema_type: WebPage
 
     <main class="City Pepite">
         {% include header.html %}
-        <section class="SecondaryHero">
-            <div class="Decor" aria-hidden="true">
-                <span>Pépite</span>
-                <span>Entreprendre</span>
-            </div>
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d’ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Pépite</span>
-                </nav>
-                <h1 class="Title">Pépite Nord-Aquitain<br>et statut <em>étudiant-entrepreneur</em></h1>
-                <p class="SubTitle">Désormais reconnu étudiant-entrepreneur auprès de Pépite Nord-Aquitain, voici mon parcours avec eux.</p>
-                <a href="/contact" class="ArrowBtn">Parler de ton projet <span class="Arrow" aria-hidden="true">→</span></a>
-            </div>
-        </section>
+        {% include secondary-hero.html %}
         <section class="Local" id="presentation">
             <div class="Layout">
                 <div class="Intro">

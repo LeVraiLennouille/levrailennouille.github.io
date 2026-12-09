@@ -1,4 +1,11 @@
-# Fils d'Ariane réutilisables (passés à secondary-hero.html via crumbs=site.data.crumbs.<clé>)
+# Fils d'Ariane réutilisables par secondary-hero.html : « crumbs: <clé> » dans _data/heroes.yml, ou crumbs=site.data.crumbs.<clé> dans un layout
 blog:
   - {label: "Accueil", href: "/"}
   - {label: "Blog", href: "/blog"}
+
+home:
+  - {label: "Accueil", href: "/"}
+
+ux:
+  - {label: "Accueil", href: "/"}
+  - {label: "UX", href: "/ux"}

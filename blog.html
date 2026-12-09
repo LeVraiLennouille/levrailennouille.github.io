@@ -2,6 +2,7 @@
 layout: default
 title: "Blog — Design, développement & stratégie web | Lennouille"
 description: "Le blog de Lennouille : design UI/UX, développement front-end et stratégie web, pour comprendre et mieux piloter vos projets digitaux."
+hero: blog
 ---
 {%- assign biz = site.data.business -%}
 {%- assign page_url = biz.url | append: "/blog" -%}
@@ -57,24 +58,7 @@ description: "Le blog de Lennouille : design UI/UX, développement front-end et 
 
     {% include header.html %}
     <main class="Blog Index">
-        <section class="SecondaryHero">
-            <div class="Decor" aria-hidden="true">
-                <span>Blog</span>
-                <span>2026</span>
-            </div>
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Blog</span>
-                </nav>
-                <h1 class="Title">Ressources en design et développement</h1>
-                <p class="SubTitle">Lis mes analyses sur l'ergonomie web. Applique ces conseils concrets pour améliorer tes propres pages.</p>
-                <div class="Meta">
-                    <span id="PostCount">{% include posts-count.html %}</span>
-                </div>
-            </div>
-        </section>
+        {% include secondary-hero.html %}
         <section class="BlogListing">
             <div class="Wrap">
                 <div class="BlogGrid" id="BlogGrid" aria-live="polite">{% include posts-grid.html %}</div>

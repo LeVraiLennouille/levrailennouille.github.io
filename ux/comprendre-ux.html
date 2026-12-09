@@ -3,6 +3,7 @@ layout: default
 title: "Comprendre l'UX Design : définition et enjeux | Lennouille"
 description: "Comprendre l'UX design : définition, bénéfices, piliers et processus. Un guide simple pour saisir l'expérience utilisateur avant de découvrir les 30 lois de l'UX."
 robots: "index, follow, max-snippet:-1, max-image-preview:large"
+hero: ux-comprendre-ux
 ---
 {%- assign biz = site.data.business -%}
 {%- assign page_url = biz.url | append: "/ux/comprendre-ux" -%}
@@ -71,25 +72,7 @@ robots: "index, follow, max-snippet:-1, max-image-preview:large"
 
 <main class="UX SubPage" id="top">
     {% include header.html %}
-    <section class="SecondaryHero">
-        <div class="Decor" aria-hidden="true"><span>UX</span></div>
-        <div class="HeroInner">
-            <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                <a href="/">Accueil</a>
-                <span class="Sep">/</span>
-                <a href="/ux">UX</a>
-                <span class="Sep">/</span>
-                <span class="Current">Comprendre l’UX</span>
-            </nav>
-            <h1 class="Title">Comprendre <em>l’UX</em>&nbsp;design</h1>
-            <p class="SubTitle">L’UX design n’est ni un style graphique, ni une couche de peinture posée à la fin d’un projet. C’est une façon de concevoir qui part des personnes pour arriver au produit. Ce guide explique ce qu’est l’expérience utilisateur, pourquoi elle compte et comment elle se construit.</p>
-            <div class="Meta">
-                <span>Guide d’initiation</span>
-                <span class="Dot" aria-hidden="true"></span>
-                <span>8 min de lecture</span>
-            </div>
-        </div>
-    </section>
+    {% include secondary-hero.html %}
     <div class="SubPageBody">
         <section class="Block" id="essentiel">
             <div class="SectionTitle Left">

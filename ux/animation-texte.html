@@ -5,6 +5,7 @@ description: "Animation texte en CSS et JavaScript : 30 effets à tester en dire
 schema_type: CollectionPage
 robots: "index, follow, max-image-preview:large"
 og_image_alt: "Animation texte : aperçu des 30 effets CSS et JavaScript par Lennouille"
+hero: ux-animation-texte
 ---
 {%- assign biz = site.data.business -%}
 {%- assign page_url = biz.url | append: "/ux/animation-texte" -%}
@@ -98,28 +99,7 @@ og_image_alt: "Animation texte : aperçu des 30 effets CSS et JavaScript par Len
 
 <main class="TextAnims" id="top">
     {% include header.html %}
-    <section class="SecondaryHero">
-        <div class="Decor" aria-hidden="true"><span>Aa</span></div>
-        <div class="HeroInner">
-            <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                <a href="/">Accueil</a>
-                <span class="Sep">/</span>
-                <a href="/ux">UX Design</a>
-                <span class="Sep">/</span>
-                <span class="Current" aria-current="page">Animations texte</span>
-            </nav>
-            <span class="Category">Catalogue d'animation texte · CSS & JS</span>
-            <h1 class="Title">Animation texte : <br><em>chaque mot peut bouger.</em></h1>
-            <p class="SubTitle">Trente animations de texte en CSS et JavaScript, composées comme un livre d'animations typographiques. Faites défiler la page pour déclencher chaque planche ; lorsqu’une animation indique <em>survolez</em> ou <em>déplacez le curseur</em>, il réagit directement à vos gestes.</p>
-            <div class="Meta">
-                <span>5 catégories</span>
-                <span class="Dot"></span>
-                <span>30 animations</span>
-                <span class="Dot"></span>
-                <span>30 idées à ajouter</span>
-            </div>
-        </div>
-    </section>
+    {% include secondary-hero.html %}
     <section class="Intro" aria-labelledby="intro-title">
         <h2 id="intro-title">Qu’est-ce qu’une animation texte ?</h2>
         <p>Une animation texte met en mouvement des lettres, des mots ou des lignes pour attirer le regard, hiérarchiser l’information ou donner du caractère à une interface. Chacune des 30 démos ci-dessous est écrite en CSS et en JavaScript natif, sans bibliothèque externe.</p>

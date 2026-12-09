@@ -4,6 +4,7 @@ title: "Différence entre UI et UX design : guide clair | Lennouille"
 description: "Quelle est la différence entre l'UI et l'UX design ? Définitions, rôles, exemples concrets et méthode pour les combiner dans un site ou une application efficace."
 robots: "index, follow, max-snippet:-1, max-image-preview:large"
 og_image_alt: "Différence entre UI et UX design : guide comparatif par Lennouille"
+hero: ux-difference-ui-ux
 ---
 {%- assign biz = site.data.business -%}
 {%- assign page_url = biz.url | append: "/ux/difference-ui-ux" -%}
@@ -65,27 +66,7 @@ og_image_alt: "Différence entre UI et UX design : guide comparatif par Lennouil
 
 <main class="UX SubPage" id="top">
     {% include header.html %}
-    <section class="SecondaryHero">
-        <div class="Decor" aria-hidden="true"><span>UI/UX</span></div>
-        <div class="HeroInner">
-            <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                <a href="/">Accueil</a>
-                <span class="Sep">/</span>
-                <a href="/ux">UX</a>
-                <span class="Sep">/</span>
-                <span class="Current">Différence UI et UX design</span>
-            </nav>
-            <h1 class="Title">UI et UX design&nbsp;: <em>quelle différence&nbsp;?</em></h1>
-            <p class="SubTitle">L’UX design s’intéresse à l’expérience vécue, l’UI design à l’interface que l’on voit et manipule. Deux disciplines complémentaires, souvent confondues. Ce guide explique ce qui les distingue, comment elles se complètent et pourquoi un site efficace a besoin des deux.</p>
-            <div class="Meta">
-                <span>Guide comparatif</span>
-                <span class="Dot" aria-hidden="true"></span>
-                <span>7 min de lecture</span>
-                <span class="Dot" aria-hidden="true"></span>
-                <span>Mis à jour le <time datetime="{{ updated | date_to_xmlschema }}">{{ updated | date: "%d/%m/%Y" }}</time></span>
-            </div>
-        </div>
-    </section>
+    {% include secondary-hero.html %}
     <div class="SubPageBody">
         <nav class="Toc" aria-label="Sommaire de la page">
             <details open>

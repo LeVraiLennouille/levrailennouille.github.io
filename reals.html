@@ -3,6 +3,7 @@ layout: default
 title: "Mes réalisations : Création, Refonte & Identité | Lennouille"
 description: "Plongez dans les réalisations de Lennouille. Parcourez une dizaine de projets d'UI/UX design alliant esthétisme, ergonomie et expériences web efficaces"
 og_image: /assets/icon.svg
+hero: reals
 ---
 {%- assign projects = site.pages | where: "schema_type", "CreativeWork" -%}
 {%- assign biz = site.data.business -%}
@@ -65,21 +66,7 @@ og_image: /assets/icon.svg
 
     {% include header.html %}
     <main class="Reals">
-        <section class="SecondaryHero">
-            <div class="Decor" aria-hidden="true">
-                <span>Design</span>
-                <span>Identité</span>
-            </div>
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Reals</span>
-                </nav>
-                <h1 class="Title">Mes projets d'interfaces web</h1>
-                <p class="SubTitle">Examine mes refontes et mes conceptions sur-mesure. Analyse des sites codés pour guider ton utilisateur final.</p>
-            </div>
-        </section>
+        {% include secondary-hero.html %}
         {% include reals-360.html %}
         <section class="Why">
             <div class="SectionTitle Left">

@@ -3,6 +3,7 @@ layout: default
 title: "UX Designer & Webdesigner à Reims | Lennouille"
 description: "Webdesigner et UX Designer freelance pour les entreprises de Reims et de la Marne : site web sur-mesure, audit UX, refonte et design system. Demande ton devis."
 schema_type: WebPage
+hero: reims
 ---
 {%- assign biz = site.data.business -%}
 {%- assign page_url = biz.url | append: "/reims" -%}
@@ -89,22 +90,7 @@ schema_type: WebPage
 
     <main class="City Reims">
         {% include header.html %}
-        <section class="SecondaryHero">
-            <div class="Decor" aria-hidden="true">
-                <span>Reims</span>
-                <span>UX</span>
-            </div>
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Reims</span>
-                </nav>
-                <h1 class="Title">UX Designer &amp; Webdesigner<br><em>à Reims</em></h1>
-                <p class="SubTitle">Je conçois et je code des sites clairs pour les entreprises de Reims et de la Marne : design sur-mesure, parcours pensés pour la conversion, rendez-vous sur place ou en visio.</p>
-                <a href="/contact" class="ArrowBtn">Demander un devis <span class="Arrow" aria-hidden="true">→</span></a>
-            </div>
-        </section>
+        {% include secondary-hero.html %}
         <section class="Local">
             <div class="Layout">
                 <div class="Intro">

@@ -3,14 +3,7 @@ layout: default
 title: "Services — Lennouille, UI/UX Designer"
 description: "Site vitrine, landing page, e-commerce, application métier ou maintenance : découvrez les prestations proposées par Lennouille pour votre projet web."
 og_image: /assets/icon.svg
-hero:
-  decor: ["Services", "Design"]
-  crumbs:
-    - {"label": "Accueil", "href": "/"}
-  current: "Services"
-  title: "Conception et développement de ton site web"
-  subtitle: "Choisis la prestation adaptée à ton objectif. Je code ton interface pour convertir tes visiteurs en clients."
-  visual: "hexagone"
+hero: services
 ---
 {%- assign biz = site.data.business -%}
 {%- assign page_url = biz.url | append: "/services" -%}
@@ -189,8 +182,7 @@ hero:
 
     <main class="Services">
         {% include header.html %}
-        {% capture hero_cta %}<a href="/mega-form" class="ArrowBtn">Lancer mon projet <span class="Arrow" aria-hidden="true">→</span></a>{% endcapture %}
-        {% include secondary-hero.html cta=hero_cta %}
+        {% include secondary-hero.html %}
         <section class="Problem" aria-labelledby="ProblemTitle">
             <div class="ProblemTop">
                 <div class="ProblemIntro">

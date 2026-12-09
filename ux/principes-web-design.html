@@ -3,6 +3,7 @@ layout: default
 title: "Principes du web design : UX et accessibilité | Lennouille"
 description: "Objectif clair, architecture de l’information, hiérarchie visuelle, minimalisme, accessibilité, performance et confiance : les principes d’un site efficace."
 robots: "index, follow, max-snippet:-1, max-image-preview:large"
+hero: ux-principes-web-design
 ---
 {%- assign biz = site.data.business -%}
 {%- assign page_url = biz.url | append: "/ux/principes-web-design" -%}
@@ -53,25 +54,7 @@ robots: "index, follow, max-snippet:-1, max-image-preview:large"
 
 <main class="UX SubPage" id="top">
     {% include header.html %}
-    <section class="SecondaryHero">
-        <div class="Decor" aria-hidden="true"><span>WEB</span></div>
-        <div class="HeroInner">
-            <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                <a href="/">Accueil</a>
-                <span class="Sep">/</span>
-                <a href="/ux">UX</a>
-                <span class="Sep">/</span>
-                <span class="Current">Principes du web design</span>
-            </nav>
-            <h1 class="Title">Construire un site web <em>efficace</em></h1>
-            <p class="SubTitle">Les principes du web design moderne : d’un objectif clair à l’amélioration continue, comment l’UX, l’accessibilité, la performance et la confiance se combinent dans des sites qui fonctionnent.</p>
-            <div class="Meta">
-                <span>Guide de lecture</span>
-                <span class="Dot" aria-hidden="true"></span>
-                <span>8 min de lecture</span>
-            </div>
-        </div>
-    </section>
+    {% include secondary-hero.html %}
     <div class="SubPageBody">
         <section class="Block" id="exercice">
             <div class="SectionTitle Left">

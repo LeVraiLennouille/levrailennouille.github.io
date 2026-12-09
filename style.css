@@ -507,12 +507,13 @@ html.MenuOpen {overflow: hidden;}
         pointer-events: none;
     }
 
+    /* Mots en contour : prennent la place du visuel tant que la page n'en a pas (_data/heroes.yml) */
     .Decor {
-        position: absolute;
-        right: -20px;
-        top: 50%;
-        transform: translateY(-50%);
+        position: relative;
         z-index: 1;
+        justify-self: end;
+        width: 100%;
+        container-type: inline-size;
         pointer-events: none;
         user-select: none;
         display: flex;
@@ -520,28 +521,38 @@ html.MenuOpen {overflow: hidden;}
         align-items: flex-end;
 
         span {
-            font-size: clamp(5rem, 12vw, 11rem);
+            /* la taille s'adapte à la largeur de la colonne selon la longueur du mot le plus long (--Chars) */
+            font-size: min(7.5rem, calc(100cqw / (var(--Chars, 8) * 1.22)));
             font-weight: 900;
-            line-height: 0.9;
+            line-height: 0.92;
             text-transform: uppercase;
             color: transparent;
-            -webkit-text-stroke: 1.5px rgba(var(--PrimaryRGB), 0.15);
+            -webkit-text-stroke: 1.5px rgba(var(--PrimaryRGB), 0.3);
             white-space: nowrap;
         }
     }
 
+    /* Mise en page commune à toutes les pages : texte à gauche, visuel (ou mots en contour) à droite */
     .HeroInner {
         position: relative;
         z-index: 2;
+        width: 100%;
         max-width: 1400px;
         margin: 0 auto;
-        text-align: center;
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
+        gap: clamp(24px, 4vw, 64px);
+        align-items: center;
+        text-align: left;
         animation: uxHeroRise .7s ease both;
+
+        .HeroCopy {min-width: 0;}
 
         .Breadcrumb {
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-start;
+            flex-wrap: wrap;
             gap: 8px;
             font-size: 0.78rem;
             font-weight: 700;
@@ -568,7 +579,7 @@ html.MenuOpen {overflow: hidden;}
         }
 
         h1.Title {
-            font-size: clamp(2.4rem,5.5vw,3.8rem);
+            font-size: clamp(2.1rem, 3.8vw, 3.2rem);
             font-weight: 800;
             color: var(--PureWhite);
             margin-bottom: 22px;
@@ -580,17 +591,18 @@ html.MenuOpen {overflow: hidden;}
         }
 
         P.SubTitle {
+            max-width: 46ch;
             font-size: 1.25rem;
             line-height: 1.65;
             color: rgba(var(--PureWhiteRGB),0.72);
-            margin: 0 auto 34px;
+            margin: 0 0 34px;
             text-transform: none;
         }
 
         .Meta {
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-start;
             flex-wrap: wrap;
             gap: 14px;
             font-size: 0.88rem;
@@ -599,9 +611,15 @@ html.MenuOpen {overflow: hidden;}
 
             .Dot {width: 4px; height: 4px; border-radius: 50%; background: var(--MinMuted); flex-shrink: 0;}
         }
-    }
-}
 
+        .HeroVisual {margin: 0;}
+        .HeroVisual svg {display: block; width: 100%; height: auto; overflow: visible;}
+    }
+
+    /* Page sans visuel ni mots en contour : colonne unique */
+    &.NoVisual .HeroInner {grid-template-columns: minmax(0, 1fr);}
+    &.NoVisual P.SubTitle {max-width: 62ch;}
+}
 section {
     max-width: 1400px;
     margin: 200px auto 0;
@@ -8132,6 +8150,7 @@ main.NotFound {
             &::before, &::after {display: none;}
 
             .HeroInner {
+                display: block;
                 max-width: none;
                 text-align: left;
                 animation: none;
@@ -11291,30 +11310,14 @@ section.Clients {
 }
 
 /* ==========================================================================
-   # SecondaryHero avec visuel (_includes/secondary-hero.html, hero.visual) : texte à gauche, schéma SVG intégré à droite
+   # SecondaryHero : responsive (le design est commun à toutes les pages, voir .SecondaryHero en tête de fichier)
 ========================================================================== */
-section.SecondaryHero.HasVisual {
-    .HeroInner {
-        width: 100%;
-        max-width: 1400px;
-        display: grid;
-        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
-        gap: clamp(24px, 4vw, 64px);
-        align-items: center;
-        text-align: left;
-    }
-
-    .Breadcrumb {justify-content: flex-start;}
-    .Title {font-size: clamp(2.1rem, 3.8vw, 3.2rem);}
-    .SubTitle {max-width: 46ch; margin-left: 0; margin-right: 0;}
-
-    .HeroVisual {margin: 0;}
-    .HeroVisual .HexSvg {display: block; width: 100%; height: auto; overflow: visible;}
-}
-
 @media (max-width: 900px) {
-    section.SecondaryHero.HasVisual .HeroInner {grid-template-columns: 1fr;}
-    section.SecondaryHero.HasVisual .SubTitle {max-width: none;}
+    .SecondaryHero .HeroInner {grid-template-columns: minmax(0, 1fr);}
+    .SecondaryHero .HeroInner P.SubTitle {max-width: none;}
+    .SecondaryHero .HeroInner h1.Title {font-size: clamp(1.5rem, 6vw, 3.2rem); overflow-wrap: anywhere;}
+    .SecondaryHero .Decor {justify-self: start; align-items: flex-start;}
+    .SecondaryHero .Decor span {font-size: min(5rem, calc(100cqw / (var(--Chars, 8) * 1.22)));}
 }
 
 /* ==========================================================================

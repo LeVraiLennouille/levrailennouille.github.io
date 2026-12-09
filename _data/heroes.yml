@@ -1,0 +1,325 @@
+# Données des SecondaryHero (_includes/secondary-hero.html) : un bloc par page, clé = front matter « hero: <clé> ».
+# Le design est identique partout ; seules ces données changent. Champs : voir l'en-tête de _includes/secondary-hero.html.
+#
+# visual : clé d'un SVG = fichier _includes/hero-visuals/<clé>.html. Tant qu'une page n'en a pas, ses mots « decor » le remplacent.
+# crumbs : « home » ou « ux » (voir _data/crumbs.yml), ou une liste [{label, href}].
+
+pages:
+  services:
+    decor: ["Services", "Design"]
+    crumbs: home
+    current: "Services"
+    title: "Conception et développement de ton site web"
+    subtitle: "Choisis la prestation adaptée à ton objectif. Je code ton interface pour convertir tes visiteurs en clients."
+    visual: "hexagone"
+    cta: {label: "Lancer mon projet", href: "/mega-form", arrow: "→"}
+
+  about:
+    decor: ["Lenny", "Gadroy"]
+    crumbs: home
+    current: "About"
+    title: "Lenny Gadroy : mon profil de designer et développeur"
+    subtitle: "Retrace mon parcours professionnel. Comprends ma méthode de travail pour organiser ton futur projet digital."
+    cta: {label: "CV de Lenny Gadroy", href: "/master/cv", arrow: "→"}
+
+  blog:
+    decor: ["Blog", "2026"]
+    crumbs: home
+    current: "Blog"
+    title: "Ressources en design et développement"
+    subtitle: "Lis mes analyses sur l'ergonomie web. Applique ces conseils concrets pour améliorer tes propres pages."
+    meta:
+      - {include: "posts-count.html", id: "PostCount"}
+
+  cv:
+    decor: ["Lenny", "Gadroy"]
+    crumbs: home
+    current: "CV"
+    title: "Lenny Gadroy<br><em>UI / UX Designer</em>"
+    subtitle: "Étudiant en première année de Master Web éditorial et stratégie UX à l'Université de Poitiers. Passionné par le design d'expérience utilisateur et l'intégration web, je crée des interfaces digitales intuitives et esthétiques."
+    cta: {label: "Télécharger le CV", action: "print", aria_label: "Télécharger ou imprimer le CV en PDF", arrow: "↓"}
+
+  promenade:
+    class: "PromenadeHero"
+    decor: ["WEB"]
+    category: "Épreuve écrite"
+    title: "Ma promenade<br>le long du web"
+    subtitle: "Master SIC — web éditorial et stratégie UX"
+
+  pepite:
+    decor: ["Pépite", "Entreprendre"]
+    crumbs: home
+    current: "Pépite"
+    title: "Pépite Nord-Aquitain<br>et statut <em>étudiant-entrepreneur</em>"
+    subtitle: "Désormais reconnu étudiant-entrepreneur auprès de Pépite Nord-Aquitain, voici mon parcours avec eux."
+    cta: {label: "Parler de ton projet", href: "/contact", arrow: "→"}
+
+  poitiers:
+    decor: ["Poitiers", "UX"]
+    crumbs: home
+    current: "Poitiers"
+    title: "UX Designer &amp; Webdesigner<br><em>à Poitiers</em>"
+    subtitle: "Je conçois et je code des sites clairs pour les entreprises de Poitiers et de la Vienne : design sur-mesure, parcours pensés pour la conversion, rendez-vous en présentiel ou en visio."
+    cta: {label: "Demander un devis", href: "/contact", arrow: "→"}
+
+  reims:
+    decor: ["Reims", "UX"]
+    crumbs: home
+    current: "Reims"
+    title: "UX Designer &amp; Webdesigner<br><em>à Reims</em>"
+    subtitle: "Je conçois et je code des sites clairs pour les entreprises de Reims et de la Marne : design sur-mesure, parcours pensés pour la conversion, rendez-vous sur place ou en visio."
+    cta: {label: "Demander un devis", href: "/contact", arrow: "→"}
+
+  reals:
+    decor: ["Design", "Identité"]
+    crumbs: home
+    current: "Reals"
+    title: "Mes projets d'interfaces web"
+    subtitle: "Examine mes refontes et mes conceptions sur-mesure. Analyse des sites codés pour guider ton utilisateur final."
+
+  ux:
+    decor: ["UX"]
+    crumbs: home
+    current: "UX"
+    title: "Qu’est-ce que <em>l’UX</em>&nbsp;?"
+    subtitle: "L’UX, ou expérience utilisateur, regroupe tout ce qu’une personne perçoit, comprend et ressent en utilisant un produit — bien avant qu’elle n’en juge le design. Cette page réunit trente principes de psychologie cognitive et de design d’interaction pour comprendre ce qui rend une expérience facile, ou pénible, à vivre."
+    meta:
+      - {text: "30 lois cataloguées", id: "PostCount"}
+
+  ux-animation-texte:
+    decor: ["Aa"]
+    crumbs:
+      - {label: "Accueil", href: "/"}
+      - {label: "UX Design", href: "/ux"}
+    current: "Animations texte"
+    current_aria: true
+    category: "Catalogue d'animation texte · CSS & JS"
+    title: "Animation texte : <br><em>chaque mot peut bouger.</em>"
+    subtitle: "Trente animations de texte en CSS et JavaScript, composées comme un livre d'animations typographiques. Faites défiler la page pour déclencher chaque planche ; lorsqu’une animation indique <em>survolez</em> ou <em>déplacez le curseur</em>, il réagit directement à vos gestes."
+    meta:
+      - "5 catégories"
+      - "30 animations"
+      - "30 idées à ajouter"
+
+  ux-comprendre-ux:
+    decor: ["UX"]
+    crumbs: ux
+    current: "Comprendre l’UX"
+    title: "Comprendre <em>l’UX</em>&nbsp;design"
+    subtitle: "L’UX design n’est ni un style graphique, ni une couche de peinture posée à la fin d’un projet. C’est une façon de concevoir qui part des personnes pour arriver au produit. Ce guide explique ce qu’est l’expérience utilisateur, pourquoi elle compte et comment elle se construit."
+    meta:
+      - "Guide d’initiation"
+      - "8 min de lecture"
+
+  ux-difference-ui-ux:
+    decor: ["UI/UX"]
+    crumbs: ux
+    current: "Différence UI et UX design"
+    title: "UI et UX design&nbsp;: <em>quelle différence&nbsp;?</em>"
+    subtitle: "L’UX design s’intéresse à l’expérience vécue, l’UI design à l’interface que l’on voit et manipule. Deux disciplines complémentaires, souvent confondues. Ce guide explique ce qui les distingue, comment elles se complètent et pourquoi un site efficace a besoin des deux."
+    meta:
+      - "Guide comparatif"
+      - "7 min de lecture"
+      - {updated: true}
+
+  ux-iso:
+    decor: ["ISO", "IEC"]
+    crumbs: ux
+    current: "ISO"
+    title: "Les normes ISO en UX design"
+
+  ux-principes-web-design:
+    decor: ["WEB"]
+    crumbs: ux
+    current: "Principes du web design"
+    title: "Construire un site web <em>efficace</em>"
+    subtitle: "Les principes du web design moderne : d’un objectif clair à l’amélioration continue, comment l’UX, l’accessibilité, la performance et la confiance se combinent dans des sites qui fonctionnent."
+    meta:
+      - "Guide de lecture"
+      - "8 min de lecture"
+
+# Mots en contour des 30 lois UX (layout law) tant qu'elles n'ont pas de visuel
+laws_decor: ["UX"]
+
+# Hero des lois UX, clé = law_slug du front matter (layout law). Catégorie, titre et accroche conservés tels quels.
+laws:
+  attention-selective:
+    crumbs: ux
+    current: "Attention sélective"
+    category: "Décision & comportement · UX n°01"
+    title: "Attention sélective"
+    subtitle: "On ne remarque qu’une partie des stimuli d’un écran, en général ceux liés à ce qu’on cherche à faire."
+  biais-cognitif:
+    crumbs: ux
+    current: "Biais cognitif"
+    category: "Décision & comportement · UX n°02"
+    title: "Biais cognitif"
+    subtitle: "Nos jugements suivent des raccourcis mentaux systématiques, pas toujours rationnels, qui influencent nos décisions."
+  charge-cognitive:
+    crumbs: ux
+    current: "Charge cognitive"
+    category: "Mémoire & charge cognitive · UX n°03"
+    title: "Charge cognitive"
+    subtitle: "C’est l’effort mental nécessaire pour comprendre une interface ; au-delà d’un certain seuil, l’utilisateur décroche."
+  chunking:
+    crumbs: ux
+    current: "Chunking"
+    category: "Mémoire & charge cognitive · UX n°04"
+    title: "Chunking"
+    subtitle: "Découper une masse d’information en petits groupes cohérents la rend plus facile à retenir et à traiter."
+  effet-esthetique-usabilite:
+    crumbs: ux
+    current: "Effet Esthétique-Utilisabilité"
+    category: "Perception & Gestalt · UX n°05"
+    title: "Effet Esthétique-Utilisabilité"
+    subtitle: "Une interface soignée visuellement est perçue comme plus facile à utiliser, même quand ses fonctionnalités réelles n’ont pas changé."
+  effet-gradient-objectif:
+    crumbs: ux
+    current: "Effet de gradient d’objectif"
+    category: "Décision & comportement · UX n°06"
+    title: "Effet de gradient d’objectif"
+    subtitle: "La motivation à atteindre un but augmente à mesure qu’on s’en rapproche, même si l’effort réel reste constant."
+  effet-position-serielle:
+    crumbs: ux
+    current: "Effet de position sérielle"
+    category: "Mémoire & charge cognitive · UX n°07"
+    title: "Effet de position sérielle"
+    subtitle: "Dans une liste, on retient mieux les premiers et les derniers éléments que ceux du milieu."
+  effet-von-restorff:
+    crumbs: ux
+    current: "Effet Von Restorff"
+    category: "Mémoire & charge cognitive · UX n°08"
+    title: "Effet Von Restorff"
+    subtitle: "Dans un ensemble d’éléments similaires, celui qui se distingue est celui dont on se souvient le mieux."
+  effet-zeigarnik:
+    crumbs: ux
+    current: "Effet Zeigarnik"
+    category: "Mémoire & charge cognitive · UX n°09"
+    title: "Effet Zeigarnik"
+    subtitle: "Une tâche interrompue ou inachevée reste plus longtemps en mémoire qu’une tâche terminée."
+  flow:
+    crumbs: ux
+    current: "Flow"
+    category: "Décision & comportement · UX n°10"
+    title: "Flow"
+    subtitle: "C’est l’état d’immersion totale dans une tâche, où l’effort semble juste et les distractions disparaissent."
+  loi-connexion-uniforme:
+    crumbs: ux
+    current: "Loi de connexion uniforme"
+    category: "Perception & Gestalt · UX n°11"
+    title: "Loi de connexion uniforme"
+    subtitle: "Des éléments reliés visuellement, par une ligne ou un fond commun, paraissent plus liés que des éléments isolés."
+  loi-de-fitts:
+    crumbs: ux
+    current: "Loi de Fitts"
+    category: "Principes de conception · UX n°12"
+    title: "Loi de Fitts"
+    subtitle: "Le temps pour atteindre une cible dépend de sa distance et de sa taille : plus elle est loin ou petite, plus c’est lent."
+  loi-de-hick:
+    crumbs: ux
+    current: "Loi de Hick"
+    category: "Décision & comportement · UX n°13"
+    title: "Loi de Hick"
+    subtitle: "Plus il y a d’options, et plus elles sont complexes, plus la décision prend de temps."
+  loi-de-jakob:
+    crumbs: ux
+    current: "Loi de Jakob"
+    category: "Principes de conception · UX n°14"
+    title: "Loi de Jakob"
+    subtitle: "Les utilisateurs passent le plus clair de leur temps sur d’autres sites : ils attendent que le vôtre fonctionne pareil."
+  loi-de-miller:
+    crumbs: ux
+    current: "Loi de Miller"
+    category: "Mémoire & charge cognitive · UX n°15"
+    title: "Loi de Miller"
+    subtitle: "La mémoire de travail ne retient en moyenne que 7 éléments à la fois, à deux près."
+  loi-de-parkinson:
+    crumbs: ux
+    current: "Loi de Parkinson"
+    category: "Principes de conception · UX n°16"
+    title: "Loi de Parkinson"
+    subtitle: "Une tâche s’étire pour occuper tout le temps qu’on lui accorde, même sans en avoir réellement besoin."
+  loi-de-postel:
+    crumbs: ux
+    current: "Loi de Postel"
+    category: "Principes de conception · UX n°17"
+    title: "Loi de Postel"
+    subtitle: "Soyez tolérant sur ce que vous acceptez en entrée, rigoureux sur ce que vous produisez en sortie."
+  loi-de-pragnanz:
+    crumbs: ux
+    current: "Loi de Prägnanz"
+    category: "Perception & Gestalt · UX n°18"
+    title: "Loi de Prägnanz"
+    subtitle: "Face à une forme ambiguë, l’œil retient toujours l’interprétation la plus simple possible."
+  loi-de-proximite:
+    crumbs: ux
+    current: "Loi de proximité"
+    category: "Perception & Gestalt · UX n°19"
+    title: "Loi de proximité"
+    subtitle: "Des objets rapprochés dans l’espace sont perçus comme un groupe, indépendamment de leur forme ou de leur couleur."
+  loi-de-similarite:
+    crumbs: ux
+    current: "Loi de similarité"
+    category: "Perception & Gestalt · UX n°20"
+    title: "Loi de similarité"
+    subtitle: "Des éléments qui se ressemblent par leur couleur, leur forme ou leur taille sont perçus comme appartenant au même ensemble."
+  loi-de-tesler:
+    crumbs: ux
+    current: "Loi de Tesler"
+    category: "Principes de conception · UX n°21"
+    title: "Loi de Tesler"
+    subtitle: "Toute tâche a un niveau de complexité incompressible : elle ne disparaît pas, elle se déplace entre le système et l’utilisateur."
+  loi-region-commune:
+    crumbs: ux
+    current: "Loi de la région commune"
+    category: "Perception & Gestalt · UX n°22"
+    title: "Loi de la région commune"
+    subtitle: "Des éléments regroupés dans une zone visuellement délimitée sont perçus comme liés, même sans autre indice."
+  memoire-de-travail:
+    crumbs: ux
+    current: "Mémoire de travail"
+    category: "Mémoire & charge cognitive · UX n°23"
+    title: "Mémoire de travail"
+    subtitle: "C’est la mémoire à court terme qui retient temporairement les informations nécessaires pour réaliser une tâche en cours."
+  modele-mental:
+    crumbs: ux
+    current: "Modèle mental"
+    category: "Décision & comportement · UX n°24"
+    title: "Modèle mental"
+    subtitle: "C’est la représentation simplifiée qu’un utilisateur se fait du fonctionnement d’un système, à partir de son expérience passée."
+  paradoxe-utilisateur-actif:
+    crumbs: ux
+    current: "Paradoxe de l’utilisateur actif"
+    category: "Décision & comportement · UX n°25"
+    title: "Paradoxe de l’utilisateur actif"
+    subtitle: "Personne ne lit le mode d’emploi : les utilisateurs se lancent directement dans l’interface, quitte à faire des erreurs."
+  principe-de-pareto:
+    crumbs: ux
+    current: "Principe de Pareto"
+    category: "Principes de conception · UX n°26"
+    title: "Principe de Pareto"
+    subtitle: "Environ 80 % des usages viennent de 20 % des fonctionnalités : mieux vaut soigner l’essentiel que tout traiter à égalité."
+  rasoir-doccam:
+    crumbs: ux
+    current: "Rasoir d’Occam"
+    category: "Principes de conception · UX n°27"
+    title: "Rasoir d’Occam"
+    subtitle: "Entre deux solutions qui répondent aussi bien au besoin, la plus simple est presque toujours la meilleure."
+  regle-pic-et-fin:
+    crumbs: ux
+    current: "Règle du pic et de la fin"
+    category: "Décision & comportement · UX n°28"
+    title: "Règle du pic et de la fin"
+    subtitle: "On juge une expérience surtout sur son moment le plus fort et sur la façon dont elle se termine, pas sur sa moyenne."
+  seuil-de-doherty:
+    crumbs: ux
+    current: "Seuil de Doherty"
+    category: "Principes de conception · UX n°29"
+    title: "Seuil de Doherty"
+    subtitle: "Un système qui répond en moins de 400 ms maintient l’attention ; au-delà, la productivité et l’engagement chutent."
+  surcharge-de-choix:
+    crumbs: ux
+    current: "Surcharge de choix"
+    category: "Décision & comportement · UX n°30"
+    title: "Surcharge de choix"
+    subtitle: "Trop d’options présentées à la fois ralentit la décision et peut pousser à l’abandon plutôt qu’au choix."

@@ -10,6 +10,7 @@ twitter_title: "Promenade Numérique & Stratégie UX | Lenny Gadroy"
 og_description: "Découvrez ma balade le long du Web : analyse des interfaces, mécanismes d'engagement et réflexion sur le design numérique."
 og_site_name: "Lenny Gadroy Portfolio"
 twitter_image: "/assets/og-promenade.png"
+hero: promenade
 ---
 {%- assign biz = site.data.business -%}
 {%- assign page_url = biz.url | append: "/master/promenade" -%}
@@ -45,14 +46,7 @@ twitter_image: "/assets/og-promenade.png"
 
     {% include header.html %}
 <main class="Promenade">
-    <section class="SecondaryHero PromenadeHero">
-        <div class="Decor" aria-hidden="true"><span>WEB</span></div>
-        <div class="HeroInner">
-            <span class="Category">Épreuve écrite</span>
-            <h1 class="Title">Ma promenade<br>le long du web</h1>
-            <p class="SubTitle">Master SIC — web éditorial et stratégie UX</p>
-        </div>
-    </section>
+    {% include secondary-hero.html %}
     <div class="PromenadeContent">
         <div class="Container">
             <aside class="Nav">

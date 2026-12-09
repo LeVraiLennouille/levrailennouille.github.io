@@ -3,6 +3,7 @@ layout: default
 title: "Les Normes ISO en UX Design | Lennouille"
 description: "ISO 9241, 25010, WCAG... Découvrez à quoi servent vraiment les normes ISO pour un UI/UX designer freelance, sans jargon ni certification inutile."
 schema_type: WebPage
+hero: ux-iso
 ---
 {%- assign biz = site.data.business -%}
 {%- assign page_url = biz.url | append: "/ux/iso" -%}
@@ -56,23 +57,7 @@ schema_type: WebPage
 
 <main class="UX SubPage" id="top">
     {% include header.html %}
-    <section class="SecondaryHero">
-        <div class="Decor" aria-hidden="true">
-            <span>ISO</span>
-            <span>IEC</span>
-        </div>
-        <div class="HeroInner">
-            <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                <a href="/">Accueil</a>
-                <span class="Sep">/</span>
-                <a href="/ux">UX</a>
-                <span class="Sep">/</span>
-                <span class="Current">ISO</span>
-            </nav>
-            <h1 class="Title">Les normes ISO en UX design</h1>
-            <p class="SubTitle"></p>
-        </div>
-    </section>
+    {% include secondary-hero.html %}
     <section class="Block" id="definition">
         <div class="SectionTitle Left">
             <span class="Eyebrow">Définition</span>
