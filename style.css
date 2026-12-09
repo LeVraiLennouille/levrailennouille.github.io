@@ -540,7 +540,7 @@ html.MenuOpen {overflow: hidden;}
         max-width: 1400px;
         margin: 0 auto;
         display: grid;
-        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
         gap: clamp(24px, 4vw, 64px);
         align-items: center;
         text-align: left;
@@ -579,7 +579,8 @@ html.MenuOpen {overflow: hidden;}
         }
 
         h1.Title {
-            font-size: clamp(2.1rem, 3.8vw, 3.2rem);
+            font-size: clamp(1.9rem, 2.9vw, 2.75rem);
+            overflow-wrap: anywhere;
             font-weight: 800;
             color: var(--PureWhite);
             margin-bottom: 22px;

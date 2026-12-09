@@ -2,6 +2,7 @@
 # Le design est identique partout ; seules ces données changent. Champs : voir l'en-tête de _includes/secondary-hero.html.
 #
 # visual : clé d'un SVG = fichier _includes/hero-visuals/<clé>.html. Tant qu'une page n'en a pas, ses mots « decor » le remplacent.
+#   Visuels disponibles : hexagone (services), about, blog, pepite, poitiers, reims, portfolio (reals), ux, contact (prêt, la page Contact n'a pas de SecondaryHero).
 # crumbs : « home » ou « ux » (voir _data/crumbs.yml), ou une liste [{label, href}].
 
 pages:
@@ -20,6 +21,7 @@ pages:
     current: "About"
     title: "Lenny Gadroy : mon profil de designer et développeur"
     subtitle: "Retrace mon parcours professionnel. Comprends ma méthode de travail pour organiser ton futur projet digital."
+    visual: "about"
     cta: {label: "CV de Lenny Gadroy", href: "/master/cv", arrow: "→"}
 
   blog:
@@ -28,6 +30,7 @@ pages:
     current: "Blog"
     title: "Ressources en design et développement"
     subtitle: "Lis mes analyses sur l'ergonomie web. Applique ces conseils concrets pour améliorer tes propres pages."
+    visual: "blog"
     meta:
       - {include: "posts-count.html", id: "PostCount"}
 
@@ -52,6 +55,7 @@ pages:
     current: "Pépite"
     title: "Pépite Nord-Aquitain<br>et statut <em>étudiant-entrepreneur</em>"
     subtitle: "Désormais reconnu étudiant-entrepreneur auprès de Pépite Nord-Aquitain, voici mon parcours avec eux."
+    visual: "pepite"
     cta: {label: "Parler de ton projet", href: "/contact", arrow: "→"}
 
   poitiers:
@@ -60,6 +64,7 @@ pages:
     current: "Poitiers"
     title: "UX Designer &amp; Webdesigner<br><em>à Poitiers</em>"
     subtitle: "Je conçois et je code des sites clairs pour les entreprises de Poitiers et de la Vienne : design sur-mesure, parcours pensés pour la conversion, rendez-vous en présentiel ou en visio."
+    visual: "poitiers"
     cta: {label: "Demander un devis", href: "/contact", arrow: "→"}
 
   reims:
@@ -68,6 +73,7 @@ pages:
     current: "Reims"
     title: "UX Designer &amp; Webdesigner<br><em>à Reims</em>"
     subtitle: "Je conçois et je code des sites clairs pour les entreprises de Reims et de la Marne : design sur-mesure, parcours pensés pour la conversion, rendez-vous sur place ou en visio."
+    visual: "reims"
     cta: {label: "Demander un devis", href: "/contact", arrow: "→"}
 
   reals:
@@ -76,6 +82,7 @@ pages:
     current: "Reals"
     title: "Mes projets d'interfaces web"
     subtitle: "Examine mes refontes et mes conceptions sur-mesure. Analyse des sites codés pour guider ton utilisateur final."
+    visual: "portfolio"
 
   ux:
     decor: ["UX"]
@@ -83,6 +90,7 @@ pages:
     current: "UX"
     title: "Qu’est-ce que <em>l’UX</em>&nbsp;?"
     subtitle: "L’UX, ou expérience utilisateur, regroupe tout ce qu’une personne perçoit, comprend et ressent en utilisant un produit — bien avant qu’elle n’en juge le design. Cette page réunit trente principes de psychologie cognitive et de design d’interaction pour comprendre ce qui rend une expérience facile, ou pénible, à vivre."
+    visual: "ux"
     meta:
       - {text: "30 lois cataloguées", id: "PostCount"}
 
