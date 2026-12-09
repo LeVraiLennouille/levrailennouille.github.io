@@ -9715,7 +9715,7 @@ section.CallToAction {
     margin: clamp(56px, 9vh, 100px) auto;
 }
 
-section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta, main.MegaForm .MfEstimate, section.Benefits, section.Cycle .CycleStage, section.Outcome .OcE {
+section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta, main.MegaForm .MfEstimate, section.Benefits, section.Cycle .CycleStage, section.Outcome .OcE, .MethodBenefits {
     /* dégradé du fichier CTA : halo #4fa0ee en haut + bleu profond #002599 vers #207EDE */
     --CtaFrom: #002599;
     --CtaMid: #0a4ab5;
@@ -9845,7 +9845,7 @@ section.CallToAction .CtaCard {
 
 @media (max-width: 820px) {
     /* carte étroite : le bleu clair du dégradé passerait sous le texte, on garde la même teinte en un peu plus profond */
-    section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta, main.MegaForm .MfEstimate, section.Benefits, section.Cycle .CycleStage, section.Outcome .OcE {--CtaMid: #0a46ad; --CtaTo: #0f5fc4;}
+    section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta, main.MegaForm .MfEstimate, section.Benefits, section.Cycle .CycleStage, section.Outcome .OcE, .MethodBenefits {--CtaMid: #0a46ad; --CtaTo: #0f5fc4;}
     section.CallToAction .CtaArt {width: 100%; opacity: 0.18;}
     main.Index section.Pepite > .CtaArt {opacity: 0.16;}
     section.CallToAction .CtaArt .CtaLogoBox {right: -8%;}
@@ -9901,7 +9901,7 @@ main.Index section.Pepite {
 /* cartes plus étroites : le texte occupe presque toute la largeur, on pousse le halo clair vers le coin haut-droit
    et on assombrit le fond sous le texte pour garder un bon contraste */
 @media (max-width: 1100px) {
-    section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta, main.MegaForm .MfEstimate, section.Benefits, section.Cycle .CycleStage, section.Outcome .OcE {
+    section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta, main.MegaForm .MfEstimate, section.Benefits, section.Cycle .CycleStage, section.Outcome .OcE, .MethodBenefits {
         --CtaGlowPos: 92% 0%;
         --CtaGlowSize: 60% 100%;
         --CtaShade: 0.55;
@@ -9912,7 +9912,7 @@ main.Index section.Pepite {
 }
 
 @media (max-width: 820px) {
-    section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta, main.MegaForm .MfEstimate, section.Benefits, section.Cycle .CycleStage, section.Outcome .OcE {
+    section.CallToAction .CtaCard, section.Pepite, section.Problem .ProblemPanel, section.Gallery .GalleryCta, main.MegaForm .MfEstimate, section.Benefits, section.Cycle .CycleStage, section.Outcome .OcE, .MethodBenefits {
         --CtaGlowPos: 100% 0%;
         --CtaGlowSize: 70% 45%;
         --CtaShade: 0.5;
@@ -11093,6 +11093,29 @@ section.Benefits {
     section.Benefits .BenefitsInner {grid-template-columns: 1fr; align-items: start;}
     section.Benefits .BenefitsTitle {max-width: none;}
     section.Benefits .BenefitsText {max-width: none;}
+}
+
+/* ==========================================================================
+   # Accueil : Méthode + Bénéfices sur UN SEUL dégradé continu
+   Chaque bloc calculait le dégradé sur sa propre boîte → cassure nette à la jonction.
+   Le fond est posé une fois sur l'enveloppe, les deux zones bleues deviennent transparentes.
+========================================================================== */
+.MethodBenefits {
+    --CtaGlowPos: 30% 62%;
+    --CtaGlowSize: 80% 55%;
+    margin-top: clamp(80px, 12vh, 140px);
+    background: var(--CtaBg);
+    color: #fff;
+
+    section.Cycle {margin-top: 0; background: transparent;}
+    section.Cycle .CycleBody {background: transparent;}
+    section.Cycle .CyclePanel {background: var(--CycleDark);}
+    section.Cycle .CycleStage {background: transparent;}
+    section.Benefits {background: transparent;}
+}
+
+@media (max-width: 1100px) {
+    .MethodBenefits {--CtaGlowPos: 85% 60%; --CtaGlowSize: 70% 50%;}
 }
 
 /* ==========================================================================
