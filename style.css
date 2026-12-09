@@ -9270,15 +9270,16 @@ section.Definition {
         span {min-width: 2ch; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em; color: var(--PrimaryDeep);}
     }
 
-    /* 2 colonnes : la 2e carte descend, la 3e remonte sous la 1re → effet « escalier » */
+    /* 2 colonnes : les cartes paires descendent → effet « escalier » (cartes impaires à gauche) */
     .DefGrid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         column-gap: clamp(16px, 2.4vw, 32px);
         row-gap: clamp(16px, 2.4vw, 32px);
     }
-    .DefCard:nth-child(2) {margin-top: var(--DefOffset);}
-    .DefCard:nth-child(3) {margin-top: calc(-1 * var(--DefOffset));}
+    .DefCard:nth-child(even) {transform: translateY(var(--DefOffset));}
+    /* nombre pair de cartes : la dernière déborde, on réserve sa place */
+    .DefGrid:has(> .DefCard:nth-child(even):last-child) {padding-bottom: var(--DefOffset);}
 
     .DefCard {
         position: relative;
@@ -9336,7 +9337,8 @@ section.Definition {
     section.Definition {
         padding-inline: 20px;
         .DefGrid {grid-template-columns: 1fr;}
-        .DefCard:nth-child(n) {margin-top: 0; aspect-ratio: auto; min-height: 380px;}
+        .DefGrid {padding-bottom: 0 !important;}
+        .DefCard:nth-child(n) {transform: none; aspect-ratio: auto; min-height: 380px;}
     }
 }
 
