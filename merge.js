@@ -4,7 +4,6 @@
   document.querySelectorAll('[data-merge]').forEach(root => {
     const items = [...root.querySelectorAll('.List li')];
     const num = root.querySelector('.MgNum');
-    const phase = root.querySelector('.MgPhase');
     const text = root.querySelector('.MgText');
     const bar = root.querySelector('.MgBar b');
     const now = root.querySelector('.MergeNow');
@@ -20,7 +19,6 @@
       });
       const li = items[i];
       num.textContent = String(i + 1).padStart(2, '0');
-      phase.textContent = li.dataset.phase;
       text.textContent = li.dataset.text;
       bar.style.transform = 'scaleX(' + ((i + 1) / items.length).toFixed(3) + ')';
       now.classList.remove('Swap'); void now.offsetWidth; now.classList.add('Swap');

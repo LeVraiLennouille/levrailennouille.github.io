@@ -6,14 +6,13 @@
             <h2 class="MergeTitle" id="MergeTitle">{{ d.title }}</h2>
             <div class="MergeNow" aria-hidden="true">
                 <p class="MgCount"><span class="MgNum">01</span><span class="MgTotal">/ {{ d.steps.size }}</span></p>
-                <span class="MgPhase">{{ d.steps[0].phase }}</span>
                 <p class="MgText">{{ d.steps[0].text }}</p>
                 <i class="MgBar"><b></b></i>
             </div>
         </div>
         <ol class="List">
             {%- for s in d.steps %}
-            <li data-phase="{{ s.phase }}" data-text="{{ s.text | escape }}"><span class="Idx">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><span class="Verb">{{ s.verb }}</span><span class="CmpSr"> {{ s.phase }} : {{ s.text }}</span></li>
+            <li data-text="{{ s.text | escape }}"><span class="Idx">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><span class="Verb">{{ s.verb }}</span><span class="CmpSr"> {{ s.phase }} : {{ s.text }}</span></li>
             {%- endfor %}
         </ol>
     </div>
