@@ -1,4 +1,4 @@
-<li class="BlogRow" data-category="{{ include.post.category | slugify }}">
+<li class="BlogRow{% if include.featured %} IsFeatured{% endif %}" data-category="{{ include.post.category | slugify }}" data-date="{{ include.post.date }}">
     <a href="{{ include.post.url | relative_url }}" class="CursorHover">
         <span class="RowNum" aria-hidden="true">N°{% if include.num < 10 %}0{% endif %}{{ include.num }}</span>
         <span class="RowCat">{{ include.post.category }}</span>
