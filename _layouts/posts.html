@@ -77,25 +77,40 @@ layout: default
 }
 </script>
 
+{%- comment -%} N° de l'article = rang par date (le plus ancien = 01), comme sur la page Blog {%- endcomment -%}
+{%- assign _all = site.data.posts | where_exp: "p", "p.title != ''" | sort: "date" -%}
+{%- assign _self = page.url | replace: ".html", "" -%}
+{%- assign art_num = 0 -%}
+{%- assign art_cat = page.section -%}
+{%- for p in _all -%}
+  {%- if p.url == _self -%}{%- assign art_num = forloop.index -%}{%- assign art_cat = p.category -%}{%- endif -%}
+{%- endfor -%}
+{%- if art_num < 10 -%}{%- assign art_num_label = art_num | prepend: "0" -%}{%- else -%}{%- assign art_num_label = art_num -%}{%- endif -%}
+{%- assign _more = site.data.posts | where_exp: "p", "p.draft != true and p.title != ''" | where_exp: "p", "p.url != _self" | sort: "date" | reverse -%}
+
 {% include header.html %}
-<main class="Blog">
+<main class="Blog Post">
     {%- capture hero_meta %}
     <div class="Meta">
         <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include date-fr.html date=page.date %}</time>
         <span class="Dot" aria-hidden="true"></span>
         <span>{{ page.reading_time }} de lecture</span>
+        <span class="Dot" aria-hidden="true"></span>
+        <span>Par Lenny Gadroy</span>
     </div>
     {%- endcapture %}
-    {% include secondary-hero.html decor=page.decor crumbs=site.data.crumbs.blog current=page.crumb category=page.label title=page.heading visual=page.hero_visual meta=hero_meta %}
+    {% include secondary-hero.html class="ArticleHero" crumbs=site.data.crumbs.blog current=page.crumb category=page.label title=page.heading visual="article" meta=hero_meta %}
     <section class="BlogContent">
         <div class="Container">
             <nav class="Nav" aria-label="Sommaire">
                 <p class="Title">Sommaire</p>
-                <ul>
+                <ol>
                     {%- for item in page.toc %}
-                    <li><a href="#{{ item.id }}">{{ item.label }}</a></li>
+                    {%- assign _p = item.label | split: ". " -%}
+                    {%- if _p[0].size <= 2 -%}{%- assign _t = item.label | remove_first: _p[0] | remove_first: ". " -%}{%- else -%}{%- assign _t = item.label -%}{%- endif %}
+                    <li><a href="#{{ item.id }}"><span class="N">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><span class="T">{{ _t }}</span></a></li>
                     {%- endfor %}
-                </ul>
+                </ol>
                 <div class="SideCTA">
                     <p>{{ page.side_cta.text }}</p>
                     <a href="/contact">{{ page.side_cta.button }}</a>
@@ -103,21 +118,44 @@ layout: default
             </nav>
             <article class="BlogArticle">
 {{ content }}
+                <footer class="ArticleEnd">
+                    <img src="/assets/logo.svg" alt="" width="56" height="56" loading="lazy">
+                    <p><strong>Lenny Gadroy</strong>Designer UI/UX et développeur freelance, basé à Poitiers. Je conçois des interfaces web qui convertissent.</p>
+                    <a href="/about" class="ArrowBtn Inline">À propos <span class="Arrow" aria-hidden="true">→</span></a>
+                </footer>
             </article>
         </div>
     </section>
+    {%- if _more.size > 0 %}
+    <section class="ArticleMore" aria-labelledby="MoreTitle">
+        <div class="Wrap">
+            <h2 id="MoreTitle">À lire ensuite</h2>
+            <ul>
+                {%- for post in _more limit: 2 %}
+                <li><a href="{{ post.url | relative_url }}" class="CursorHover">
+                    <span class="Cat">{{ post.category }}</span>
+                    <span class="Main"><strong>{{ post.title }}</strong><span>{{ post.excerpt }}</span></span>
+                    <span class="Meta">{{ post.readingTime }}</span>
+                </a></li>
+                {%- endfor %}
+            </ul>
+        </div>
+    </section>
+    {%- endif %}
     <div class="BlogCTA">
-        <h2>{{ page.cta.title }}</h2>
-        <p>{{ page.cta.text }}</p>
+        <div class="CtaCopy">
+            <h2>{{ page.cta.title }}</h2>
+            <p>{{ page.cta.text }}</p>
+            <div class="CTAButtons">
+                <a href="/contact" class="ButtonSolid CursorHover">{{ page.cta.primary }}</a>
+                <a href="{{ page.cta.secondary_href }}" class="ButtonGhost CursorHover">{{ page.cta.secondary_label }}</a>
+            </div>
+        </div>
         <ul class="Recap">
             {%- for item in page.cta.recap %}
             <li>{{ item }}</li>
             {%- endfor %}
         </ul>
-        <div class="CTAButtons">
-            <a href="/contact" class="ButtonSolid">{{ page.cta.primary }}</a>
-            <a href="{{ page.cta.secondary_href }}" class="ButtonGhost">{{ page.cta.secondary_label }}</a>
-        </div>
     </div>
     {% include footer.html %}
 </main>

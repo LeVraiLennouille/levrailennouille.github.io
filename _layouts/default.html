@@ -73,6 +73,9 @@
     <meta name="theme-color" content="#1c1c1e">
     {% include theme-init.html %}
     <link href="/style.css" rel="stylesheet">
+    {%- if page.layout == "posts" %}
+    <link href="/assets/css/blog-article.css" rel="stylesheet">
+    {%- endif %}
     {%- for css in page.head_styles %}
     <link href="{{ css }}" rel="stylesheet">
     {%- endfor %}
