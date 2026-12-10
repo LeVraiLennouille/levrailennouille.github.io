@@ -1,14 +1,28 @@
+{%- comment -%} Page Blog : barre de filtres + article « À la une » + liste numérotée (pagination et filtres : /assets/js/blog-pagination.js) {%- endcomment -%}
 {%- assign _per = include.per_page | default: 8 -%}
 {%- assign _posts = site.data.posts | where_exp: "p", "p.draft != true" | sort: "date" | reverse -%}
 {%- if _posts.size == 0 -%}
   {%- include posts-coming-soon.html wide=true title="Le blog arrive bientôt" text="Les premiers articles sur le design, le développement et la stratégie web sont en cours d'écriture. Revenez très vite !" -%}
 {%- else -%}
-  {%- for post in _posts -%}
-    {%- assign _page = forloop.index0 | divided_by: _per | plus: 1 -%}
-    {%- if forloop.first -%}
-      {%- include posts-card.html post=post featured=true page=_page -%}
-    {%- else -%}
-      {%- include posts-card.html post=post page=_page -%}
-    {%- endif -%}
-  {%- endfor -%}
+  {%- assign _total = _posts.size -%}
+  {%- assign _cats = _posts | map: "category" | uniq -%}
+<div class="BlogToolbar">
+    <div class="BlogFilters" role="group" aria-label="Filtrer les articles par catégorie">
+        <button type="button" class="BlogFilter Active CursorHover" data-filter="all" aria-pressed="true">Tous <span class="Qty">{{ _total }}</span></button>
+        {%- for c in _cats %}
+        {%- assign _n = _posts | where: "category", c | size %}
+        <button type="button" class="BlogFilter CursorHover" data-filter="{{ c | slugify }}" aria-pressed="false">{{ c }} <span class="Qty">{{ _n }}</span></button>
+        {%- endfor %}
+    </div>
+    <p class="BlogCount" aria-live="polite"><span data-blog-count>{{ _total }}</span> article{% if _total > 1 %}s{% endif %}</p>
+</div>
+  {%- assign _f = _posts.first %}
+{% include posts-featured.html post=_f num=_total %}
+<ol class="BlogList">
+  {%- for post in _posts offset: 1 %}
+    {%- assign _num = _total | minus: forloop.index %}
+    {% include posts-row.html post=post num=_num %}
+  {%- endfor %}
+</ol>
+<p class="BlogEmpty" hidden>Aucun article dans cette catégorie pour l'instant. <button type="button" class="CursorHover" data-filter="all">Voir tous les articles</button></p>
 {%- endif -%}

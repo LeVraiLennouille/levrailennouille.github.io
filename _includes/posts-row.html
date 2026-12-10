@@ -1,0 +1,12 @@
+<li class="BlogRow" data-category="{{ include.post.category | slugify }}">
+    <a href="{{ include.post.url | relative_url }}" class="CursorHover">
+        <span class="RowNum" aria-hidden="true">N°{% if include.num < 10 %}0{% endif %}{{ include.num }}</span>
+        <span class="RowCat">{{ include.post.category }}</span>
+        <div class="RowMain">
+            <h3>{{ include.post.title }}</h3>
+            <p>{{ include.post.excerpt }}</p>
+        </div>
+        <span class="RowMeta"><time datetime="{{ include.post.date }}">{% include date-fr.html date=include.post.date %}</time><span>{{ include.post.readingTime }}</span></span>
+        <span class="RowArrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+</li>

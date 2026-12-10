@@ -1,0 +1,19 @@
+<a href="{{ include.post.url | relative_url }}" class="BlogFeature CursorHover" data-category="{{ include.post.category | slugify }}">
+    <div class="FeatureText">
+        <div class="FeatureMeta">
+            <span class="FeatureTag"><span class="Dot" aria-hidden="true"></span>À la une</span>
+            <span class="FeatureCat">{{ include.post.category }}</span>
+        </div>
+        <h2>{{ include.post.title }}</h2>
+        <p>{{ include.post.excerpt }}</p>
+        <div class="FeatureFoot">
+            <span class="FeatureInfo"><time datetime="{{ include.post.date }}">{% include date-fr.html date=include.post.date %}</time><span aria-hidden="true">·</span><span>{{ include.post.readingTime }} de lecture</span></span>
+            <span class="FeatureCta">Lire l'article<svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h25M20 1l6 6-6 6"/></svg></span>
+        </div>
+    </div>
+    <div class="FeatureArt" aria-hidden="true">
+        <span class="Ring R1"></span><span class="Ring R2"></span><span class="Ring R3"></span>
+        <span class="ArtCat">{{ include.post.category }}</span>
+        <span class="ArtNum"><small>N°</small>{% if include.num < 10 %}0{% endif %}{{ include.num }}</span>
+    </div>
+</a>

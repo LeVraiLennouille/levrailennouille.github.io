@@ -61,7 +61,7 @@ hero: blog
         {% include secondary-hero.html %}
         <section class="BlogListing">
             <div class="Wrap">
-                <div class="BlogGrid" id="BlogGrid" aria-live="polite">{% include posts-grid.html %}</div>
+                <div class="BlogFeed" id="BlogGrid" data-per-page="8">{% include posts-grid.html %}</div>
                 <nav class="Pagination" id="Pagination" aria-label="Pagination du blog">{% include posts-pagination.html %}</nav>
             </div>
         </section>
