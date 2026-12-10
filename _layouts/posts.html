@@ -86,7 +86,7 @@ layout: default
   {%- if p.url == _self -%}{%- assign art_num = forloop.index -%}{%- assign art_cat = p.category -%}{%- endif -%}
 {%- endfor -%}
 {%- if art_num < 10 -%}{%- assign art_num_label = art_num | prepend: "0" -%}{%- else -%}{%- assign art_num_label = art_num -%}{%- endif -%}
-{%- assign _more = site.data.posts | where_exp: "p", "p.draft != true and p.title != ''" | where_exp: "p", "p.url != _self" | sort: "date" | reverse -%}
+{%- assign _more = site.data.posts | where_exp: "p", "p.draft != true" | where_exp: "p", "p.title != ''" | where_exp: "p", "p.url != _self" | sort: "date" | reverse -%}
 
 {% include header.html %}
 <main class="Blog Post">
