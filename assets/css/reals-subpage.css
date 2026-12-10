@@ -1,0 +1,279 @@
+/* ==========================================================================
+   Subpages Réalisations — redesign (layout _layouts/reals.html)
+   Chargé après style.css, uniquement sur les pages /reals/*. Tout est préfixé
+   « main.Reals.SubPage » pour passer devant les anciennes règles de style.css.
+   Aucune couleur en dur hors zones sombres : jetons du site (THEME.md).
+   Mêmes codes que Services / Portfolio / Blog : bandeau sombre + panneau bleu
+   à anneaux, filets noirs, sections numérotées, cartes sans ombre lourde.
+========================================================================== */
+
+main.Reals.SubPage {
+    --Wrap: 1240px;
+    --Gutter: clamp(20px, 5vw, 56px);
+    --Col: min(var(--Wrap), calc(100% - 2 * var(--Gutter)));
+    --Rule: rgba(var(--LineRGB), 0.18);
+    --Soft: rgba(var(--LineRGB), 0.06);
+    --Space: clamp(64px, 8vw, 104px);
+    color: var(--Ink);
+}
+
+/* ---------- Hero : même bandeau sombre, plus court, panneau « N° » ---------- */
+main.Reals.SubPage .SecondaryHero.ProjectHeroBand {
+    min-height: 0;
+    padding-block: clamp(96px, 11vw, 140px) clamp(150px, 16vw, 230px);
+}
+main.Reals.SubPage .ProjectHeroBand .HeroInner {grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);}
+main.Reals.SubPage .SecondaryHero h1.Title {
+    max-width: none; padding: 0; text-align: left;
+    font-size: clamp(2rem, 4vw, 3.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 0 0 28px;
+    text-wrap: balance;
+}
+main.Reals.SubPage .ProjectHeroBand .Category {text-transform: none; font-size: 0.82rem; padding: 7px 16px; max-width: 100%;}
+main.Reals.SubPage .ProjectHeroBand .ArrowBtn {margin-top: 4px;}
+main.Reals.SubPage .ProjectHeroBand .Meta {margin-top: 28px;}
+
+main.Reals.SubPage .RealArt {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: clamp(260px, 30vw, 420px);
+    border-radius: 28px;
+    color: #fff;
+    background:
+        radial-gradient(70% 90% at 70% 0%, #4fa0ee 0%, rgba(79, 160, 238, 0) 70%),
+        linear-gradient(140deg, #002599 0%, #0a4ab5 55%, #207EDE 100%);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+main.Reals.SubPage .RealArt .Ring {position: absolute; border: 1.5px solid rgba(255,255,255,.32); border-radius: 50%;}
+main.Reals.SubPage .RealArt .R1 {width: 120%; aspect-ratio: 1; right: -45%; top: -40%;}
+main.Reals.SubPage .RealArt .R2 {width: 75%; aspect-ratio: 1; right: -18%; top: -14%; border-color: rgba(255,255,255,.22);}
+main.Reals.SubPage .RealArt .R3 {width: 22%; aspect-ratio: 1; left: 14%; top: 40%; background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.45);}
+main.Reals.SubPage .RealArt .ArtHead {
+    position: absolute; top: clamp(22px, 3vw, 34px); left: clamp(22px, 3vw, 34px); right: clamp(22px, 3vw, 34px);
+    display: flex; flex-direction: column; gap: 8px;
+}
+main.Reals.SubPage .RealArt .ArtCat {font-size: 0.78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; opacity: .85;}
+main.Reals.SubPage .RealArt .ArtName {max-width: 14ch; font-size: clamp(1.4rem, 2.6vw, 2.2rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance;}
+main.Reals.SubPage .RealArt .ArtNum {
+    position: absolute; right: clamp(20px, 3vw, 34px); bottom: clamp(6px, 1.2vw, 16px);
+    font-size: clamp(6rem, 12vw, 10.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.04em;
+}
+main.Reals.SubPage .RealArt .ArtNum small {margin-right: 6px; font-size: .24em; letter-spacing: 0; vertical-align: top;}
+
+/* ---------- Maquette : remonte à cheval sur le bandeau sombre ---------- */
+main.Reals.SubPage .ProjectShot {
+    position: relative; z-index: 3;
+    width: var(--Col);
+    margin: calc(-1 * clamp(96px, 12vw, 170px)) auto clamp(40px, 6vw, 72px);
+    aspect-ratio: 21 / 9;
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--Surface);
+    border: 1px solid var(--Rule);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.28);
+}
+main.Reals.SubPage .ProjectShot img {display: block; width: 100%; height: 100%; object-fit: cover;}
+
+/* ---------- Fiche projet : rôle, durée, outils… sous un filet ---------- */
+main.Reals.SubPage .ProjectFacts {
+    width: var(--Col); max-width: none; margin: 0 auto clamp(56px, 7vw, 88px); padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); column-gap: clamp(20px, 3vw, 40px); row-gap: 0;
+    border-top: 1.5px solid var(--Ink);
+}
+main.Reals.SubPage .ProjectFacts > div {
+    background: none; border-radius: 0; box-shadow: none;
+    padding: 20px 0 22px; border-bottom: 1px solid var(--Rule);
+}
+main.Reals.SubPage .ProjectFacts dt {
+    font-size: 0.82rem; font-weight: 800; letter-spacing: 0; text-transform: none;
+    color: var(--PrimaryDeep); margin: 0 0 6px;
+}
+main.Reals.SubPage .ProjectFacts dd {margin: 0; font-size: 1rem; line-height: 1.5; font-weight: 600; color: var(--Ink);}
+
+/* ---------- Intro : Brief / Objectif / Livrables en trois colonnes numérotées ---------- */
+main.Reals.SubPage .ProjectIntro {
+    counter-reset: intro;
+    width: var(--Col); margin: 0 auto var(--Space);
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px);
+}
+main.Reals.SubPage .ProjectIntro .IntroItem {counter-increment: intro; border-top: 1.5px solid var(--Ink); padding-top: 18px;}
+main.Reals.SubPage .ProjectIntro .IntroLabel {
+    display: flex; gap: 10px; margin-bottom: 12px;
+    font-size: 0.95rem; font-weight: 800; color: var(--PrimaryDeep);
+}
+main.Reals.SubPage .ProjectIntro .IntroLabel::before {content: counter(intro, decimal-leading-zero);}
+main.Reals.SubPage .ProjectIntro p {margin: 0; font-size: 1.0625rem; line-height: 1.7; font-weight: 500; color: var(--Muted); text-wrap: pretty;}
+
+/* ---------- Corps : colonne commune à tous les blocs ---------- */
+main.Reals.SubPage .ProjectBody {counter-reset: sec;}
+main.Reals.SubPage :is(.ProjectSplit, .ProjectBloc, .FullWidthBanner, .ProjectGallery, .ComparisonsGrid, .FolderSection, .RelatedProjects),
+main.Reals.SubPage .ProjectBody > .Label {
+    box-sizing: border-box; width: var(--Col); max-width: none; margin-inline: auto; padding-inline: 0;
+}
+
+/* Légendes « Label » : pastille + texte, plus d'étiquette en capitales */
+main.Reals.SubPage .Label {margin: 0 auto 16px; padding: 0;}
+main.Reals.SubPage .Label span, main.Reals.SubPage .Label span:last-child {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 0.86rem; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--Ink);
+}
+main.Reals.SubPage .Label span:first-child::before {content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--Primary);}
+main.Reals.SubPage .Label span:first-child:not(:last-child) {color: var(--Muted); font-weight: 700;}
+main.Reals.SubPage .Label span:last-child:not(:first-child) {margin-left: 4px;}
+
+/* Blocs texte : partie numérotée (titre à gauche, texte à droite) */
+main.Reals.SubPage .ProjectBloc {
+    counter-increment: sec;
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(28px, 5vw, 80px); align-items: start;
+    margin-block: 0 var(--Space);
+    padding-top: 26px; border-top: 1.5px solid var(--Ink);
+}
+main.Reals.SubPage .ProjectBloc > h4 {
+    grid-column: 1; grid-row: 1 / span 6; position: sticky; top: 96px;
+    margin: 0; padding: 0;
+    font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.12; font-weight: 800; letter-spacing: -0.015em;
+    color: var(--Ink); text-wrap: balance;
+}
+main.Reals.SubPage .ProjectBloc > h4::before {
+    content: counter(sec, decimal-leading-zero);
+    position: static; display: block; width: auto; height: auto; background: none; border-radius: 0;
+    margin-bottom: 12px; font-size: 0.95rem; font-weight: 800; letter-spacing: 0; color: var(--PrimaryDeep);
+}
+main.Reals.SubPage .ProjectBloc > :not(h4) {grid-column: 2;}
+main.Reals.SubPage .ProjectBloc p {
+    margin: 0 0 1.1em; max-width: 44rem;
+    font-size: 1.0625rem; line-height: 1.8; font-weight: 500; color: var(--Muted); text-align: left; text-wrap: pretty;
+}
+main.Reals.SubPage .ProjectBloc p:last-child {margin-bottom: 0;}
+main.Reals.SubPage .ProjectBloc :is(strong, b) {color: var(--Ink); font-weight: 800;}
+main.Reals.SubPage .ProjectBloc ul {max-width: 44rem; margin: 0.4em 0 0; gap: 10px;}
+main.Reals.SubPage .ProjectBloc ul li {font-size: 1.0625rem; line-height: 1.7; font-weight: 500; color: var(--Muted);}
+main.Reals.SubPage .ProjectBloc ul li::before {content: ""; left: 4px; top: 0.72em; width: 7px; height: 7px; border-radius: 50%; background: var(--Primary);}
+
+/* Texte + visuels côte à côte */
+main.Reals.SubPage .ProjectSplit {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px);
+    align-items: start; margin-block: 0 var(--Space);
+}
+main.Reals.SubPage .ProjectSplit > .SplitItem {width: 100%; min-width: 0;}
+main.Reals.SubPage .ProjectSplit .ProjectBloc {width: auto; display: block; margin: 0 0 44px;}
+main.Reals.SubPage .ProjectSplit .ProjectBloc:last-child {margin-bottom: 0;}
+main.Reals.SubPage .ProjectSplit .ProjectBloc > h4 {position: static; margin-bottom: 18px;}
+main.Reals.SubPage .ProjectSplit .ProjectBloc p {max-width: none;}
+main.Reals.SubPage .ProjectSplit .SplitItem > :is(.ProjectGallery, .Label) {width: 100%; margin-inline: 0;}
+
+/* Galeries et bannières : coins arrondis, filet fin au lieu de l'ombre */
+main.Reals.SubPage .ProjectGallery {gap: clamp(14px, 2vw, 24px); margin-block: 0 var(--Space);}
+main.Reals.SubPage .ProjectGallery.Row {grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none;}
+main.Reals.SubPage .ProjectGallery img {
+    border-radius: 20px; background: var(--Surface); border: 1px solid var(--Rule); box-shadow: none;
+}
+main.Reals.SubPage .ProjectGallery img:hover {transform: none;}
+main.Reals.SubPage .ProjectGallery.Circle img {border-radius: 999px;}
+main.Reals.SubPage .FullWidthBanner {margin-block: 0 var(--Space);}
+main.Reals.SubPage .FullWidthBanner .Label {margin-bottom: 16px;}
+main.Reals.SubPage .FullWidthBanner img {border-radius: 24px; border: 1px solid var(--Rule); box-shadow: none;}
+main.Reals.SubPage .FullWidthBanner .ProjectGallery {width: 100%; margin: 0;}
+
+/* Avant / Après : chaque comparaison dans sa carte, le slider ne bouge pas */
+main.Reals.SubPage .ComparisonsGrid {margin-block: 0 var(--Space); gap: clamp(20px, 3vw, 32px);}
+main.Reals.SubPage .ComparisonsGrid .CompItem {
+    min-width: 0; padding: 20px 20px 22px;
+    background: var(--Surface); border: 1px solid var(--Rule); border-radius: 24px;
+}
+main.Reals.SubPage .ComparisonsGrid .Label {margin: 0 0 16px;}
+main.Reals.SubPage .ComparisonsGrid .Comparaisons {
+    max-width: 100%; margin: 0; border-radius: 14px; background: var(--SurfaceAlt2); box-shadow: inset 0 0 0 1px var(--Rule);
+}
+main.Reals.SubPage .ComparisonsGrid .Comparaisons:hover {transform: none; box-shadow: inset 0 0 0 1px var(--Rule);}
+main.Reals.SubPage .ComparisonsGrid .CompItem .ProjectVisual {max-width: none; margin: 0; padding: 0;}
+main.Reals.SubPage .ComparisonsGrid .CompItem .ProjectVisual img {border-radius: 14px; box-shadow: none; box-shadow: inset 0 0 0 1px var(--Rule);}
+
+/* Résultats : panneau sombre, chiffres en grand */
+main.Reals.SubPage .ProjectBloc.ProjectResults {
+    --Ink: #f3f0e9; --InkRGB: 243, 240, 233; --Muted: #cbc7be; --MinMuted: #a19d95; --PrimaryDeep: #7ab8f5;
+    counter-increment: none;
+    position: relative; overflow: hidden; isolation: isolate;
+    display: block; padding: clamp(32px, 5vw, 64px); border-top: 0; border-radius: 28px; background: var(--Charcoal);
+}
+main.Reals.SubPage .ProjectBloc.ProjectResults::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: radial-gradient(ellipse 60% 90% at 100% 0%, rgba(var(--PrimaryRGB), .38) 0%, transparent 70%), radial-gradient(ellipse 50% 70% at 0% 100%, rgba(var(--DarkPrimaryRGB), .5) 0%, transparent 65%);
+}
+main.Reals.SubPage .ProjectBloc.ProjectResults > h4 {position: static; margin: 0 0 clamp(24px, 3vw, 36px); font-size: clamp(1.5rem, 2.6vw, 2rem); color: #fff;}
+main.Reals.SubPage .ProjectBloc.ProjectResults > h4::before {display: none;}
+main.Reals.SubPage .ProjectResults .ResultsGrid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: clamp(20px, 3vw, 40px);
+    border-top: 1px solid rgba(255, 255, 255, .16);
+}
+main.Reals.SubPage .ProjectResults .ResultItem {background: none; border-radius: 0; box-shadow: none; padding: 26px 0 0;}
+main.Reals.SubPage .ProjectResults .ResultItem strong {
+    display: block; margin: 0 0 12px; font-size: clamp(1.8rem, 3.2vw, 2.8rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em;
+    color: #fff; overflow-wrap: anywhere;
+}
+main.Reals.SubPage .ProjectResults .ResultItem > span {display: block; font-size: 0.95rem; line-height: 1.55; font-weight: 500; color: #cbc7be;}
+main.Reals.SubPage .ProjectResults .ResultItem strong span {display: inline; font: inherit; color: inherit; letter-spacing: inherit;}
+
+/* Dossier PDF */
+main.Reals.SubPage .FolderSection {margin-block: 0 var(--Space);}
+
+/* ---------- Projets similaires : titre sous filet, trois vignettes ---------- */
+main.Reals.SubPage .RelatedProjects {margin-block: clamp(24px, 4vw, 48px) clamp(56px, 8vw, 96px);}
+main.Reals.SubPage .RelatedProjects .RelatedBlock .RelatedHeader {
+    display: flex; flex-direction: column; gap: 8px; text-align: left; margin: 0 0 28px; padding-top: 26px; border-top: 1.5px solid var(--Ink);
+}
+main.Reals.SubPage .RelatedProjects .RelatedBlock .RelatedHeader .RelatedEyebrow {margin: 0; font-size: 0.95rem; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--PrimaryDeep);}
+main.Reals.SubPage .RelatedProjects .RelatedBlock .RelatedHeader .RelatedTitle {margin: 0; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.12; font-weight: 800; letter-spacing: -0.015em; color: var(--Ink);}
+main.Reals.SubPage .RelatedProjects .RelatedBlock .RelatedGrid {grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px);}
+main.Reals.SubPage .RelatedProjects .RelatedBlock .RelatedGrid .RelatedCard {gap: 16px;}
+main.Reals.SubPage .RelatedProjects .RelatedBlock .RelatedGrid .RelatedCard .RelatedImage {
+    border-radius: 20px; border: 1px solid var(--Rule); box-shadow: none;
+}
+main.Reals.SubPage .RelatedProjects .RelatedBlock .RelatedGrid .RelatedCard:hover .RelatedImage {box-shadow: none; border-color: var(--Primary);}
+main.Reals.SubPage .RelatedProjects .RelatedBlock .RelatedGrid .RelatedCard .RelatedMeta {padding: 0;}
+main.Reals.SubPage .RelatedProjects .RelatedBlock .RelatedGrid .RelatedCard .RelatedMeta .RelatedCategory {margin: 0 0 6px; font-size: 0.86rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--PrimaryDeep);}
+main.Reals.SubPage .RelatedProjects .RelatedBlock .RelatedGrid .RelatedCard .RelatedMeta .RelatedName {font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.3; font-weight: 800;}
+main.Reals.SubPage .RelatedProjects .RelatedBlock .RelatedGrid .RelatedCard:hover .RelatedMeta .RelatedName {color: var(--PrimaryDeep);}
+main.Reals.SubPage .RelatedProjects .RelatedFooter {text-align: left; margin-top: 32px;}
+main.Reals.SubPage .RelatedProjects .RelatedFooter .BtnSolid {
+    display: inline-block; padding: 13px 24px; border-radius: 999px; text-decoration: none;
+    background: var(--Ink); color: var(--Background); border: 0; font-size: .9rem; font-weight: 700; transition: background .25s ease, color .25s ease;
+}
+main.Reals.SubPage .RelatedProjects .RelatedFooter .BtnSolid:hover {background: var(--Primary); color: #fff;}
+
+/* ---------- Focus clavier ---------- */
+main.Reals.SubPage :is(a, button, summary):focus-visible {outline: 3px solid var(--Primary); outline-offset: 3px; border-radius: 4px;}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+    main.Reals.SubPage .ProjectBloc {grid-template-columns: minmax(0, 1fr); row-gap: 16px;}
+    main.Reals.SubPage .ProjectBloc > h4 {grid-row: auto; position: static;}
+    main.Reals.SubPage .ProjectBloc > :not(h4) {grid-column: 1;}
+}
+@media (max-width: 900px) {
+    main.Reals.SubPage .ProjectHeroBand .HeroInner {grid-template-columns: minmax(0, 1fr);}
+    main.Reals.SubPage .RealArt {min-height: 200px; order: -1;}
+    main.Reals.SubPage .RealArt .ArtNum {font-size: 5.5rem;}
+    main.Reals.SubPage .SecondaryHero.ProjectHeroBand {padding-bottom: clamp(120px, 24vw, 170px);}
+    main.Reals.SubPage .ProjectShot {margin-top: calc(-1 * clamp(80px, 16vw, 120px)); aspect-ratio: 16 / 10; border-radius: 20px;}
+    main.Reals.SubPage .ProjectIntro {grid-template-columns: minmax(0, 1fr);}
+    main.Reals.SubPage .ProjectSplit {grid-template-columns: minmax(0, 1fr);}
+    main.Reals.SubPage .RelatedProjects .RelatedBlock .RelatedGrid {grid-template-columns: repeat(2, minmax(0, 1fr));}
+}
+@media (max-width: 720px) {
+    main.Reals.SubPage .ProjectBloc p, main.Reals.SubPage .ProjectBloc ul li, main.Reals.SubPage .ProjectIntro p {font-size: 1rem;}
+    main.Reals.SubPage .ProjectGallery {grid-template-columns: repeat(2, minmax(0, 1fr));}
+    main.Reals.SubPage .ComparisonsGrid {grid-template-columns: minmax(0, 1fr);}
+    main.Reals.SubPage .ComparisonsGrid .CompItem {padding: 14px 14px 16px; border-radius: 20px;}
+    main.Reals.SubPage .RelatedProjects .RelatedBlock .RelatedGrid {grid-template-columns: minmax(0, 1fr);}
+}
+@media (prefers-reduced-motion: reduce) {
+    main.Reals.SubPage * {transition: none !important;}
+}
+@media print {
+    main.Reals.SubPage .RelatedProjects, main.Reals.SubPage .CallToAction {display: none;}
+    main.Reals.SubPage .ProjectBloc > h4 {position: static;}
+}

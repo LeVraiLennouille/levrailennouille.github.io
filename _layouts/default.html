@@ -75,6 +75,8 @@
     <link href="/style.css" rel="stylesheet">
     {%- if page.layout == "posts" %}
     <link href="/assets/css/blog-article.css" rel="stylesheet">
+    {%- elsif page.layout == "reals" %}
+    <link href="/assets/css/reals-subpage.css" rel="stylesheet">
     {%- endif %}
     {%- for css in page.head_styles %}
     <link href="{{ css }}" rel="stylesheet">

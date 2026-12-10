@@ -83,53 +83,35 @@ layout: default
 }
 </script>
 
+{%- comment -%} N° du projet = rang par date parmi les projets publiés (le plus ancien = 01), comme les articles du Blog {%- endcomment -%}
+{%- assign _all = site.data.reals | where_exp: "p", "p.comingSoon != true" | sort: "date" -%}
+{%- assign art_num = 0 -%}
+{%- for p in _all -%}{%- if p.id == page.real_id -%}{%- assign art_num = forloop.index -%}{%- endif -%}{%- endfor -%}
+{%- if art_num < 10 -%}{%- assign art_num_label = art_num | prepend: "0" -%}{%- else -%}{%- assign art_num_label = art_num -%}{%- endif -%}
+{%- assign art_cat = page.eyebrow | split: " · " | first -%}
+{%- assign art_name = page.client | default: page.heading -%}
+{%- assign hero_title = page.heading | replace: " : ", "&nbsp;: " -%}
+
 {% include header.html %}
 <main class="Reals SubPage">
-    {%- assign _h = page.heading | strip -%}
-    {%- assign _first = _h | split: " " | first -%}
-    {%- if page.hero_script -%}
-        {%- assign hero_script = page.hero_script -%}
-        {%- assign hero_name = _h -%}
-        {%- assign script_decor = true -%}
-    {%- elsif _first == "Création" or _first == "Refonte" -%}
-        {%- assign hero_script = _first -%}
-        {%- assign hero_name = _h | remove_first: _first | strip -%}
-        {%- assign script_decor = false -%}
-    {%- else -%}
-        {%- assign _cat = page.eyebrow | split: " · " | first -%}
-        {%- if _cat.size > 14 -%}{%- assign _cat = "Projet" -%}{%- endif -%}
-        {%- assign hero_script = _cat -%}
-        {%- assign hero_name = _h -%}
-        {%- assign script_decor = true -%}
-    {%- endif -%}
-    {%- assign hero_roles = page.facts.role | split: ", " -%}
-    <section class="ProjectHero" aria-labelledby="ProjectHeroTitle">
-        <p class="HeroEyebrow"><span class="Dot" aria-hidden="true"></span>{{ page.eyebrow }}</p>
-        <div class="HeroStage" style="--HeroImg: url('/img/reals/{{ page.real_id }}/mockup.webp'); --n: {{ hero_name | size }};">
-            <h1 class="HeroHeading" id="ProjectHeroTitle">
-                <span class="HeroScript"{% if script_decor %} aria-hidden="true"{% endif %}>{{ hero_script }}</span>
-                <span class="HeroName">{{ hero_name }}</span>
-            </h1>
-            {%- if hero_roles.size > 0 %}
-            <p class="HeroRoles" aria-hidden="true">
-                {%- for r in hero_roles %}{{ r | strip }}&nbsp;• {% endfor -%}
-            </p>
-            {%- endif %}
-        </div>
-    </section>
-    <section class="TopBanner">
-        <img src="/img/reals/{{ page.real_id }}/mockup.webp" alt="{{ page.banner_alt }}">
-    </section>
+    {%- capture hero_cta %}
     {%- if page.link %}
-    <a class="LinkField" href="{{ page.link }}" target="_blank">
-        <span class="LinkPrefix">https://</span>
-        <span class="LinkUrl">{{ visit_url }}</span>
-        <span class="LinkArrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-            <span class="LinkTooltip">Visiter</span>
-        </span>
-    </a>
+    <a class="ArrowBtn" href="{{ page.link }}" target="_blank" rel="noopener noreferrer">Visiter {{ visit_url }} <span class="Arrow" aria-hidden="true">↗</span></a>
     {%- endif %}
+    {%- endcapture %}
+    {%- capture hero_meta %}
+    {%- if page.facts.duree or page.facts.contexte %}
+    <div class="Meta">
+        {%- if page.facts.duree %}<span>{{ page.facts.duree }}</span>{% endif %}
+        {%- if page.facts.duree and page.facts.contexte %}<span class="Dot" aria-hidden="true"></span>{% endif %}
+        {%- if page.facts.contexte %}<span>{{ page.facts.contexte }}</span>{% endif %}
+    </div>
+    {%- endif %}
+    {%- endcapture %}
+    {% include secondary-hero.html class="ProjectHeroBand" crumbs=site.data.crumbs.reals current=art_name category=page.eyebrow title=hero_title visual="real" cta=hero_cta meta=hero_meta %}
+    <figure class="ProjectShot">
+        <img src="/img/reals/{{ page.real_id }}/mockup.webp" alt="{{ page.banner_alt }}" fetchpriority="high">
+    </figure>
     <dl class="ProjectFacts">
         {%- if page.facts.role %}
         <div><dt>Rôle</dt><dd>{{ page.facts.role }}</dd></div>
@@ -147,25 +129,27 @@ layout: default
         <div><dt>Résultat</dt><dd>{{ page.facts.resultat }}</dd></div>
         {%- endif %}
     </dl>
-    <div class="Intro">
+    <section class="ProjectIntro" aria-label="Présentation du projet">
         {%- if page.intro.brief %}
-        <p><b>Brief :</b> {{ page.intro.brief }}</p>
+        <div class="IntroItem"><span class="IntroLabel">Brief</span><p>{{ page.intro.brief }}</p></div>
         {%- endif %}
         {%- if page.intro.objectif %}
-        <p><b>Objectif :</b> {{ page.intro.objectif }}</p>
+        <div class="IntroItem"><span class="IntroLabel">Objectif</span><p>{{ page.intro.objectif }}</p></div>
         {%- endif %}
         {%- if page.intro.livrables %}
-        <p><b>Livrables :</b> {{ page.intro.livrables }}</p>
+        <div class="IntroItem"><span class="IntroLabel">Livrables</span><p>{{ page.intro.livrables }}</p></div>
         {%- endif %}
-    </div>
-    <hr>
+    </section>
+    <div class="ProjectBody">
 {{ content }}
+    </div>
     {%- if page.folder %}
     <div class="FolderSection">
         {% include reals-folder.html %}
     </div>
     {%- endif %}
     {% include related-projects.html %}
+    {% include cta.html %}
     {% include footer.html %}
 </main>
 <!-- Anims -->

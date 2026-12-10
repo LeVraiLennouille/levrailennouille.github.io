@@ -9,3 +9,7 @@ home:
 ux:
   - {label: "Accueil", href: "/"}
   - {label: "UX", href: "/ux"}
+
+reals:
+  - {label: "Accueil", href: "/"}
+  - {label: "Réalisations", href: "/reals"}
