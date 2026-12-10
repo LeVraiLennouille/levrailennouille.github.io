@@ -15,13 +15,17 @@
             <kbd aria-hidden="true">/</kbd>
             <button type="button" class="SearchClear CursorHover" aria-label="Effacer la recherche" hidden data-blog-clear><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </div>
-        <div class="BlogSort">
-            <label for="BlogSortSelect">Trier</label>
-            <select id="BlogSortSelect" class="CursorHover" data-blog-sort>
-                <option value="new">Plus récents</option>
-                <option value="old">Plus anciens</option>
-                <option value="az">Titre (A → Z)</option>
-            </select>
+        <div class="BlogSort" data-blog-sort>
+            <button type="button" class="SortBtn CursorHover" id="BlogSortBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="BlogSortMenu">
+                <span class="SortLabel">Trier</span>
+                <span class="SortValue" data-sort-value>Plus récents</span>
+                <svg class="SortChevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <ul class="SortMenu" id="BlogSortMenu" role="listbox" tabindex="-1" aria-labelledby="BlogSortBtn" hidden>
+                <li role="option" class="CursorHover" data-value="new" aria-selected="true">Plus récents<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></li>
+                <li role="option" class="CursorHover" data-value="old" aria-selected="false">Plus anciens<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></li>
+                <li role="option" class="CursorHover" data-value="az" aria-selected="false">Titre (A → Z)<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></li>
+            </ul>
         </div>
     </div>
     <div class="BlogFilterRow">

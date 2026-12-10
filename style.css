@@ -11488,27 +11488,77 @@ main.Blog.Index .BlogListing {
     .BlogSort {
         position: relative;
         display: flex;
-        align-items: center;
 
-        label {position: absolute; left: 22px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--MinMuted); pointer-events: none;}
-
-        select {
+        .SortBtn {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
             height: 60px;
-            padding: 0 48px 0 84px;
+            padding: 0 20px 0 24px;
             border: 1.5px solid rgba(var(--LineRGB), 0.16);
             border-radius: 999px;
-            background: var(--Surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23777' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 20px center / 16px;
+            background: var(--Surface);
             color: var(--Ink);
             font: inherit;
-            font-size: 0.9rem;
-            font-weight: 700;
+            white-space: nowrap;
             cursor: pointer;
-            -webkit-appearance: none;
-            appearance: none;
-            transition: border-color 0.25s ease;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
 
             &:hover {border-color: rgba(var(--LineRGB), 0.32);}
             &:focus-visible {outline: none; border-color: var(--Primary); box-shadow: 0 0 0 4px rgba(var(--PrimaryRGB), 0.16);}
+        }
+        .SortLabel {
+            padding-right: 14px;
+            border-right: 1px solid rgba(var(--LineRGB), 0.14);
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--MinMuted);
+        }
+        .SortValue {min-width: 9.5em; text-align: left; font-size: 0.9rem; font-weight: 700;}
+        .SortChevron {width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);}
+        &.Open .SortBtn {border-color: var(--Ink);}
+        &.Open .SortChevron {transform: rotate(180deg);}
+
+        .SortMenu {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            z-index: 20;
+            min-width: 100%;
+            margin: 0;
+            padding: 6px;
+            list-style: none;
+            border: 1.5px solid rgba(var(--LineRGB), 0.1);
+            border-radius: 20px;
+            background: var(--Surface);
+            box-shadow: 0 18px 50px rgba(var(--PureBlackRGB), 0.14);
+            outline: none;
+            transform-origin: top right;
+            animation: SortMenuIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+
+            &[hidden] {display: none;}
+
+            li {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+                padding: 12px 14px 12px 16px;
+                border-radius: 14px;
+                font-size: 0.9rem;
+                font-weight: 600;
+                color: var(--Ink);
+                white-space: nowrap;
+                cursor: pointer;
+                transition: background-color 0.15s ease;
+
+                svg {width: 16px; height: 16px; fill: none; stroke: var(--PrimaryDeep); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0;}
+                &.Focus {background: rgba(var(--LineRGB), 0.06);}
+                &[aria-selected="true"] {font-weight: 800;}
+                &[aria-selected="true"] svg {opacity: 1;}
+            }
         }
     }
 
@@ -11799,6 +11849,11 @@ main.Blog.Index .BlogListing {
     }
 }
 
+@keyframes SortMenuIn {
+    from {opacity: 0; transform: translateY(-6px) scale(0.97);}
+    to {opacity: 1; transform: none;}
+}
+
 @keyframes BlogRowIn {
     from {opacity: 0; transform: translateY(14px);}
     to {opacity: 1; transform: none;}
@@ -11822,8 +11877,10 @@ main.Blog.Index .BlogListing {
 @media (max-width: 600px) {
     main.Blog.Index .BlogListing {padding-inline: 20px;}
     main.Blog.Index .BlogListing .BlogSearchRow {flex-direction: column;}
-    main.Blog.Index .BlogListing .BlogSearch input, main.Blog.Index .BlogListing .BlogSort select {height: 54px;}
-    main.Blog.Index .BlogListing .BlogSort select {width: 100%;}
+    main.Blog.Index .BlogListing .BlogSearch input, main.Blog.Index .BlogListing .BlogSort .SortBtn {height: 54px;}
+    main.Blog.Index .BlogListing .BlogSort .SortBtn {width: 100%;}
+    main.Blog.Index .BlogListing .BlogSort .SortValue {flex: 1;}
+    main.Blog.Index .BlogListing .BlogSort .SortMenu {left: 0;}
     main.Blog.Index .BlogListing .BlogSearch kbd {display: none;}
     main.Blog.Index .BlogListing .BlogSearch input {padding-right: 60px;}
     main.Blog.Index .BlogListing .BlogFilters {flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding: 2px 20px; scrollbar-width: none;}

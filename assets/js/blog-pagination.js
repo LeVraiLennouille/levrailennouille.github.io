@@ -14,7 +14,7 @@
     var filters = [].slice.call(feed.querySelectorAll(".BlogFilter"));
     var search = feed.querySelector("[data-blog-search]");
     var clear = feed.querySelector("[data-blog-clear]");
-    var sort = feed.querySelector("[data-blog-sort]");
+    var sortBox = feed.querySelector("[data-blog-sort]");
     var count = feed.querySelector("[data-blog-count]");
     var empty = feed.querySelector(".BlogEmpty");
     var emptyMsg = feed.querySelector("[data-blog-empty]");
@@ -141,7 +141,7 @@
         if (e.target.closest("[data-blog-reset]")) {
             state = {filter: "all", query: "", sort: "new", page: 1};
             if (search) search.value = "";
-            if (sort) sort.value = "new";
+            setSort("new", false);
             render(false);
         }
     });
@@ -157,7 +157,68 @@
         });
     }
     if (clear) clear.addEventListener("click", function () {search.value = ""; state.query = ""; state.page = 1; render(false); search.focus();});
-    if (sort) sort.addEventListener("change", function () {state.sort = sort.value; state.page = 1; render(false);});
+
+    // ----- Menu de tri sur mesure (listbox accessible) -----
+    var sortBtn = sortBox && sortBox.querySelector(".SortBtn");
+    var sortMenu = sortBox && sortBox.querySelector(".SortMenu");
+    var sortValue = sortBox && sortBox.querySelector("[data-sort-value]");
+    var options = sortMenu ? [].slice.call(sortMenu.querySelectorAll("[role=option]")) : [];
+    var activeIdx = 0;
+
+    function setSort(v, rerender) {
+        options.forEach(function (o) {
+            var on = o.dataset.value === v;
+            o.setAttribute("aria-selected", String(on));
+            if (on && sortValue) sortValue.textContent = o.textContent;
+        });
+        state.sort = v;
+        if (rerender) {state.page = 1; render(false);}
+    }
+    function focusOpt(i) {
+        activeIdx = (i + options.length) % options.length;
+        options.forEach(function (o, k) {o.classList.toggle("Focus", k === activeIdx);});
+        sortMenu.setAttribute("aria-activedescendant", options[activeIdx].id);
+    }
+    function openMenu() {
+        sortMenu.hidden = false;
+        sortBtn.setAttribute("aria-expanded", "true");
+        sortBox.classList.add("Open");
+        focusOpt(Math.max(0, options.findIndex(function (o) {return o.getAttribute("aria-selected") === "true";})));
+        sortMenu.focus();
+    }
+    function closeMenu(refocus) {
+        sortMenu.hidden = true;
+        sortBtn.setAttribute("aria-expanded", "false");
+        sortBox.classList.remove("Open");
+        if (refocus) sortBtn.focus();
+    }
+    if (sortBtn && sortMenu) {
+        options.forEach(function (o, i) {o.id = "BlogSortOpt" + i;});
+        sortBtn.addEventListener("click", function () {sortMenu.hidden ? openMenu() : closeMenu(true);});
+        sortBtn.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {e.preventDefault(); openMenu();}
+        });
+        sortMenu.addEventListener("click", function (e) {
+            var o = e.target.closest("[role=option]");
+            if (!o) return;
+            setSort(o.dataset.value, true);
+            closeMenu(true);
+        });
+        sortMenu.addEventListener("mousemove", function (e) {
+            var o = e.target.closest("[role=option]");
+            if (o) focusOpt(options.indexOf(o));
+        });
+        sortMenu.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowDown") {e.preventDefault(); focusOpt(activeIdx + 1);}
+            else if (e.key === "ArrowUp") {e.preventDefault(); focusOpt(activeIdx - 1);}
+            else if (e.key === "Home") {e.preventDefault(); focusOpt(0);}
+            else if (e.key === "End") {e.preventDefault(); focusOpt(options.length - 1);}
+            else if (e.key === "Enter" || e.key === " ") {e.preventDefault(); setSort(options[activeIdx].dataset.value, true); closeMenu(true);}
+            else if (e.key === "Escape") {e.preventDefault(); closeMenu(true);}
+            else if (e.key === "Tab") {closeMenu(false);}
+        });
+        document.addEventListener("click", function (e) {if (!sortMenu.hidden && !sortBox.contains(e.target)) closeMenu(false);});
+    }
 
     // raccourci « / » pour aller dans la recherche
     document.addEventListener("keydown", function (e) {
