@@ -36,6 +36,7 @@
     {% include theme-init.html %}
     <link href="/style.css" rel="stylesheet">
     <link href="/ux/laws/laws.css" rel="stylesheet">
+    <link href="/assets/css/law-subpage.css" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     {%- assign page_url = biz.url | append: "/ux/laws/" | append: page.law_slug | append: "/" -%}
     <script type="application/ld+json">
@@ -112,10 +113,15 @@
     </script>
 </head>
 <body>
-    <main class="UX SubPage" id="top">
+    <main class="UX SubPage Law" id="top">
         {% include header.html %}
         {%- assign hero_data = site.data.heroes.laws[page.law_slug] %}
-        {% include secondary-hero.html data=hero_data decor=site.data.heroes.laws_decor %}
+        {%- comment -%} Panneau « N° » du hero : mêmes variables que les articles du Blog (art_cat / art_num_label) {%- endcomment -%}
+        {%- assign _law = site.data.laws.laws | where: "slug", page.law_slug | first -%}
+        {%- assign _cat = site.data.laws.cats | where: "id", _law.cat | first -%}
+        {%- assign art_cat = _cat.label -%}
+        {%- assign art_num_label = _law.code -%}
+        {% include secondary-hero.html data=hero_data class="LawHero" visual="law" %}
         {{ content }}
         {% include footer.html %}
     </main>

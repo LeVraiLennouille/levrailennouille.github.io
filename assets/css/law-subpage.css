@@ -1,0 +1,328 @@
+/* ==========================================================================
+   Fiches UX Laws — redesign (layout _layouts/law.html)
+   Chargé après style.css et ux/laws/laws.css, uniquement sur les fiches /ux/laws/*.
+   Tout est préfixé « main.UX.SubPage.Law » pour passer devant les anciennes règles.
+   Aucune couleur en dur hors zones sombres : jetons du site (THEME.md).
+   Mêmes codes que Services / Portfolio / Blog / Réalisations : bandeau sombre
+   + panneau bleu à anneaux, filets noirs, sections numérotées, cartes sans
+   ombre lourde, panneau sombre pour l'essentiel.
+
+   Pensé pour accueillir beaucoup plus de texte : aucune hauteur fixe, colonne de
+   lecture limitée à 44rem, titre de section collant, listes / sous-titres /
+   citations déjà stylés (voir « Texte courant » plus bas).
+========================================================================== */
+
+main.UX.SubPage.Law {
+    --Wrap: 1240px;
+    --Gutter: clamp(20px, 5vw, 56px);
+    --Col: min(var(--Wrap), calc(100% - 2 * var(--Gutter)));
+    --ReadW: 44rem;
+    --Rule: rgba(var(--LineRGB), 0.18);
+    --Soft: rgba(var(--LineRGB), 0.06);
+    --Space: clamp(64px, 8vw, 104px);
+    counter-reset: sec;
+    color: var(--Ink);
+}
+
+/* ---------- Hero : même bandeau sombre, plus court, panneau « N° » ---------- */
+main.UX.SubPage.Law .SecondaryHero.LawHero {
+    min-height: 0;
+    padding-block: clamp(96px, 11vw, 140px) clamp(56px, 7vw, 88px);
+}
+main.UX.SubPage.Law .LawHero .HeroInner {grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);}
+main.UX.SubPage.Law .LawHero h1.Title {
+    max-width: none; padding: 0; text-align: left;
+    font-size: clamp(2rem, 4vw, 3.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 0 0 24px;
+    text-wrap: balance;
+}
+main.UX.SubPage.Law .LawHero .Category {text-transform: none; font-size: 0.82rem; padding: 7px 16px; max-width: 100%;}
+main.UX.SubPage.Law .LawHero .SubTitle {max-width: 40rem; text-wrap: pretty;}
+
+main.UX.SubPage.Law .LawArt {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: clamp(240px, 28vw, 380px);
+    border-radius: 28px;
+    color: #fff;
+    background:
+        radial-gradient(70% 90% at 70% 0%, #4fa0ee 0%, rgba(79, 160, 238, 0) 70%),
+        linear-gradient(140deg, #002599 0%, #0a4ab5 55%, #207EDE 100%);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+main.UX.SubPage.Law .LawArt .Ring {position: absolute; border: 1.5px solid rgba(255,255,255,.32); border-radius: 50%;}
+main.UX.SubPage.Law .LawArt .R1 {width: 120%; aspect-ratio: 1; right: -45%; top: -40%;}
+main.UX.SubPage.Law .LawArt .R2 {width: 75%; aspect-ratio: 1; right: -18%; top: -14%; border-color: rgba(255,255,255,.22);}
+main.UX.SubPage.Law .LawArt .R3 {width: 22%; aspect-ratio: 1; left: 14%; top: 40%; background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.45);}
+main.UX.SubPage.Law .LawArt .ArtCat {
+    position: absolute; top: clamp(22px, 3vw, 34px); left: clamp(22px, 3vw, 34px); right: clamp(22px, 3vw, 34px);
+    font-size: 0.8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; opacity: .9;
+}
+main.UX.SubPage.Law .LawArt .ArtNum {
+    position: absolute; right: clamp(20px, 3vw, 34px); bottom: clamp(6px, 1.2vw, 16px);
+    font-size: clamp(6rem, 12vw, 10.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.04em;
+}
+main.UX.SubPage.Law .LawArt .ArtNum small {margin-right: 6px; font-size: .2em; letter-spacing: 0; vertical-align: top; white-space: nowrap;}
+
+/* ---------- Sections : colonne commune, titre à gauche (collant), texte à droite ---------- */
+main.UX.SubPage.Law .Block,
+main.UX.SubPage.Law .Block:first-of-type {
+    box-sizing: border-box;
+    width: var(--Col); max-width: none; margin: var(--Space) auto 0; padding: 26px 0 0;
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(28px, 5vw, 80px); align-items: start;
+    background: none; border-radius: 0; box-shadow: none;
+    border-top: 1.5px solid var(--Ink);
+}
+main.UX.SubPage.Law .Block > .SectionTitle {
+    grid-column: 1; grid-row: 1 / span 12; position: sticky; top: 96px;
+    margin: 0; padding: 0; text-align: left;
+}
+main.UX.SubPage.Law .Block > :not(.SectionTitle) {grid-column: 2; min-width: 0;}
+
+main.UX.SubPage.Law .SectionTitle span.Eyebrow {
+    display: flex; gap: 10px; margin: 0 0 12px;
+    font-size: 0.95rem; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--PrimaryDeep);
+}
+main.UX.SubPage.Law .Block:is(#principe, #origines, #pratique, #demo) {counter-increment: sec;}
+main.UX.SubPage.Law .Block:is(#principe, #origines, #pratique, #demo) .SectionTitle span.Eyebrow::before {
+    content: counter(sec, decimal-leading-zero);
+}
+main.UX.SubPage.Law .SectionTitle h2.Title {
+    margin: 0; padding: 0; text-align: left;
+    font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.12; font-weight: 800; letter-spacing: -0.015em;
+    color: var(--Ink); text-wrap: balance;
+}
+
+/* Démonstration et lois liées : pleine largeur, titre au-dessus */
+main.UX.SubPage.Law .Block:is(#demo, #liees) {grid-template-columns: minmax(0, 1fr); row-gap: 28px;}
+main.UX.SubPage.Law .Block:is(#demo, #liees) > .SectionTitle {grid-column: 1; grid-row: auto; position: static;}
+main.UX.SubPage.Law .Block:is(#demo, #liees) > :not(.SectionTitle) {grid-column: 1;}
+
+/* ---------- Texte courant (prêt pour des contenus plus longs) ---------- */
+main.UX.SubPage.Law .Block p.Intro,
+main.UX.SubPage.Law .Block > p {
+    max-width: var(--ReadW); margin: 0 0 1.1em;
+    font-size: 1.0625rem; line-height: 1.8; font-weight: 500; color: var(--Muted);
+    text-align: left; text-wrap: pretty;
+}
+main.UX.SubPage.Law .Block p.Intro:last-child,
+main.UX.SubPage.Law .Block > p:last-child {margin-bottom: 0;}
+main.UX.SubPage.Law .Block p.Intro:last-of-type {margin-bottom: 0;}
+main.UX.SubPage.Law .Block#principe p.Intro:first-of-type {
+    font-size: clamp(1.2rem, 1.9vw, 1.45rem); line-height: 1.55; font-weight: 600; color: var(--Ink);
+}
+/* Le chapeau n'écrase pas les paragraphes suivants quand le texte s'allonge */
+main.UX.SubPage.Law .Block#principe p.Intro:first-of-type:not(:last-of-type) {margin-bottom: 1.4em;}
+main.UX.SubPage.Law .Block :is(strong, b) {color: var(--Ink); font-weight: 800;}
+main.UX.SubPage.Law .Block p.Intro a,
+main.UX.SubPage.Law .Block > p a {
+    color: var(--PrimaryDeep); font-weight: 700; text-decoration: none; box-shadow: 0 1.5px 0 0 currentColor;
+}
+main.UX.SubPage.Law .Block p.Intro a:hover,
+main.UX.SubPage.Law .Block > p a:hover {color: var(--Primary);}
+
+main.UX.SubPage.Law .Block > h3 {
+    max-width: var(--ReadW); margin: 1.8em 0 0.6em;
+    font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.3; font-weight: 800; color: var(--Ink);
+}
+main.UX.SubPage.Law .Block > h3:first-child {margin-top: 0;}
+main.UX.SubPage.Law .Block > :is(ul, ol):not(.Takeaways) {
+    max-width: var(--ReadW); margin: 0 0 1.1em; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px;
+}
+main.UX.SubPage.Law .Block > ol:not(.Takeaways) {counter-reset: li;}
+main.UX.SubPage.Law .Block > :is(ul, ol):not(.Takeaways) > li {
+    position: relative; padding-left: 28px; font-size: 1.0625rem; line-height: 1.7; font-weight: 500; color: var(--Muted);
+}
+main.UX.SubPage.Law .Block > ul:not(.Takeaways) > li::before {
+    content: ""; position: absolute; left: 4px; top: 0.72em; width: 7px; height: 7px; border-radius: 50%; background: var(--Primary);
+}
+main.UX.SubPage.Law .Block > ol:not(.Takeaways) > li {counter-increment: li;}
+main.UX.SubPage.Law .Block > ol:not(.Takeaways) > li::before {
+    content: counter(li, decimal-leading-zero); position: absolute; left: 0; top: 0; font-weight: 800; font-size: .9rem; line-height: 1.9; color: var(--PrimaryDeep);
+}
+main.UX.SubPage.Law .Block > blockquote {
+    max-width: var(--ReadW); margin: 1.4em 0; padding: 4px 0 4px 22px; border-left: 3px solid var(--Primary);
+    font-size: 1.15rem; line-height: 1.6; font-weight: 600; color: var(--Ink);
+}
+
+/* ---------- Exemple : carte claire, pastille + libellé ---------- */
+main.UX.SubPage.Law .Block .Highlight {
+    display: block; margin: 0; padding: clamp(22px, 3vw, 32px);
+    background: var(--Surface); border: 1px solid var(--Rule); border-radius: 24px; box-shadow: none;
+}
+main.UX.SubPage.Law .Block .Highlight p {margin: 0; max-width: var(--ReadW); font-size: 1.0625rem; line-height: 1.7; font-weight: 600; color: var(--Ink);}
+main.UX.SubPage.Law .Block .Highlight p + p {margin-top: 0.9em;}
+main.UX.SubPage.Law .Block .Highlight .HighlightLabel {
+    display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px;
+    font-size: 0.86rem; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--Ink);
+}
+main.UX.SubPage.Law .Block .Highlight .HighlightLabel::before {content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--Primary);}
+
+/* ---------- Démonstration : carte claire, boutons pleins comme le reste du site ---------- */
+main.UX.SubPage.Law .Block .DemoBox {
+    padding: clamp(22px, 4vw, 40px);
+    background: var(--Surface); border: 1px solid var(--Rule); border-radius: 28px; box-shadow: none;
+}
+main.UX.SubPage.Law .Block .DemoBox .DemoActions {margin-top: 0; gap: 12px;}
+main.UX.SubPage.Law .Block .DemoBox .DemoActions + :not(.DemoActions) {margin-top: 20px;}
+main.UX.SubPage.Law .Block .DemoBox .DemoActions .DemoBtn {
+    padding: 13px 24px; border: 0; border-radius: 999px;
+    font-size: .9rem; font-weight: 700; text-transform: none; letter-spacing: 0;
+    background: var(--Ink); color: var(--Background); box-shadow: none;
+    transition: background .25s ease, color .25s ease, opacity .15s ease;
+}
+main.UX.SubPage.Law .Block .DemoBox .DemoActions .DemoBtn:hover {background: var(--Primary); color: #fff; transform: none; box-shadow: none;}
+main.UX.SubPage.Law .Block .DemoBox .DemoActions .DemoBtn:disabled {background: var(--Ink); color: var(--Background); opacity: .35; cursor: not-allowed;}
+main.UX.SubPage.Law .Block .DemoBox .DemoActions .DemoBtnGhost {
+    padding: 12px 22px; border: 1.5px solid var(--Rule); border-radius: 999px;
+    font-size: .9rem; font-weight: 700; color: var(--Ink); background: transparent;
+}
+main.UX.SubPage.Law .Block .DemoBox .DemoActions .DemoBtnGhost:hover {border-color: var(--Primary); color: var(--PrimaryDeep);}
+main.UX.SubPage.Law .Block .DemoBox .DemoStudyList {background: var(--SurfaceAlt2); border-radius: 18px;}
+main.UX.SubPage.Law .Block .DemoBox .DemoStudyList .SpList li {box-shadow: none; border: 1px solid var(--Rule);}
+main.UX.SubPage.Law .Block .DemoBox .DemoRecall .DemoRecallLabel {font-size: .9rem;}
+main.UX.SubPage.Law .Block .DemoBox .DemoRecall .DemoRecallLabel .DemoTextarea {border: 1.5px solid var(--Rule); border-radius: 14px;}
+main.UX.SubPage.Law .Block .DemoBox .DemoRecall .DemoRecallLabel .DemoTextarea:focus {border-color: var(--Primary);}
+
+main.UX.SubPage.Law .Block .DemoBox .DemoScores {gap: 10px; margin-top: 22px;}
+main.UX.SubPage.Law .Block .DemoBox .DemoScores > span {
+    padding: 10px 18px; border: 1px solid var(--Rule); border-radius: 999px; background: var(--SurfaceAlt);
+    font-size: .9rem; font-weight: 600; color: var(--Muted);
+}
+main.UX.SubPage.Law .Block .DemoBox .DemoScores strong {color: var(--PrimaryDeep); font-weight: 800;}
+
+main.UX.SubPage.Law .Block .DemoBox .DemoResult {
+    margin-top: 22px; padding: 18px 22px;
+    background: rgba(var(--PrimaryRGB), 0.07); border: 1px solid rgba(var(--PrimaryRGB), 0.28); border-left-width: 1px; border-radius: 18px;
+    font-size: 1.0625rem; line-height: 1.7; font-weight: 600; color: var(--Ink);
+}
+main.UX.SubPage.Law .Block .DemoBox .DemoResult strong {color: var(--PrimaryDeep);}
+
+/* Zones de jeu internes : coins plus doux, fond cohérent avec la carte */
+main.UX.SubPage.Law .DemoBox :is(.FtArea, .FlZone, .CcStage .CcGrid, .ChkStage, .MlStage, .VrGrid, .UcRow, .RcGrid, .PxRow, .PgStage, .MmDesk, .PeBarTrack, .DtStage, .OcPreview, .ZgList, .PrCard, .TlBox, .JkRow) {
+    background: var(--SurfaceAlt2);
+}
+main.UX.SubPage.Law .DemoBox :is(.FtArea, .FlZone, .ChkStage, .MlStage, .VrGrid, .UcRow, .RcGrid, .PxRow, .PgStage, .MmDesk, .PeBarTrack, .DtStage, .OcPreview, .ZgList, .TlBox, .JkRow) {
+    border-radius: 18px;
+}
+main.UX.SubPage.Law .DemoBox .PaInstructions {background: var(--SurfaceAlt2); border-radius: 18px;}
+main.UX.SubPage.Law .DemoBox :is(.VrItem, .JkIcon, .HkBtn, .WmChip) {border-color: var(--Rule);}
+
+/* ---------- Points clés : panneau sombre, après la démonstration ---------- */
+main.UX.SubPage.Law .Block#cles {
+    --Ink: #f3f0e9; --InkRGB: 243, 240, 233; --Muted: #cbc7be; --MinMuted: #a19d95; --PrimaryDeep: #7ab8f5;
+    position: relative; overflow: hidden; isolation: isolate;
+    grid-template-columns: minmax(0, 1fr); row-gap: clamp(24px, 3vw, 40px);
+    padding: clamp(32px, 5vw, 64px); border-top: 0; border-radius: 28px; background: var(--Charcoal);
+}
+main.UX.SubPage.Law .Block#cles::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background:
+        radial-gradient(ellipse 60% 90% at 100% 0%, rgba(var(--PrimaryRGB), .38) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 70% at 0% 100%, rgba(var(--DarkPrimaryRGB), .5) 0%, transparent 65%);
+}
+main.UX.SubPage.Law .Block#cles > .SectionTitle {grid-column: 1; grid-row: auto; position: static;}
+main.UX.SubPage.Law .Block#cles > :not(.SectionTitle) {grid-column: 1;}
+main.UX.SubPage.Law .Block#cles .SectionTitle h2.Title {color: #fff;}
+
+main.UX.SubPage.Law .Block#cles .Takeaways {
+    counter-reset: tk;
+    max-width: none; margin: 0; padding: 0; list-style: none;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: clamp(20px, 3vw, 40px);
+    border-top: 1px solid rgba(255, 255, 255, .16);
+}
+main.UX.SubPage.Law .Block#cles .Takeaways li {
+    counter-increment: tk;
+    position: static; padding: 26px 0 0;
+    font-size: 1.0625rem; line-height: 1.7; font-weight: 500; color: #cbc7be; text-wrap: pretty;
+}
+main.UX.SubPage.Law .Block#cles .Takeaways li::before {
+    content: counter(tk, decimal-leading-zero);
+    position: static; display: block; margin-bottom: 14px;
+    font-size: clamp(1.8rem, 3.2vw, 2.8rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: #fff;
+}
+main.UX.SubPage.Law .Block#cles .Takeaways li :is(strong, b) {color: #fff;}
+
+/* ---------- Lois liées : titre sous filet, trois cartes ---------- */
+main.UX.SubPage.Law .Block#liees .RelatedGrid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; gap: clamp(16px, 2.4vw, 28px); margin: 0;
+}
+main.UX.SubPage.Law .Block#liees .RelatedGrid .Card.RelatedCard {
+    position: relative; overflow: visible; gap: 10px; padding: 26px 26px 64px;
+    background: var(--Surface); border: 1px solid var(--Rule); border-radius: 24px; box-shadow: none;
+    text-decoration: none; transition: border-color .25s ease, transform .25s ease;
+}
+main.UX.SubPage.Law .Block#liees .RelatedGrid .Card.RelatedCard::before {display: none;}
+main.UX.SubPage.Law .Block#liees .RelatedGrid .Card.RelatedCard::after {
+    content: "→"; position: absolute; left: 26px; bottom: 24px;
+    font-size: 1.2rem; font-weight: 800; color: var(--PrimaryDeep); transition: transform .25s ease;
+}
+main.UX.SubPage.Law .Block#liees .RelatedGrid .Card.RelatedCard:hover {border-color: var(--Primary); transform: translateY(-3px);}
+main.UX.SubPage.Law .Block#liees .RelatedGrid .Card.RelatedCard:hover::after {transform: translateX(6px);}
+main.UX.SubPage.Law .Block#liees .RelatedGrid .Card.RelatedCard .RelatedCode {
+    margin: 0; font-size: 0.86rem; font-weight: 800; letter-spacing: 0; color: var(--PrimaryDeep);
+}
+main.UX.SubPage.Law .Block#liees .RelatedGrid .Card.RelatedCard h3 {margin: 0; font-size: clamp(1.1rem, 1.7vw, 1.3rem); line-height: 1.25; font-weight: 800; color: var(--Ink);}
+main.UX.SubPage.Law .Block#liees .RelatedGrid .Card.RelatedCard:hover h3 {color: var(--PrimaryDeep);}
+main.UX.SubPage.Law .Block#liees .RelatedGrid .Card.RelatedCard p {margin: 0; font-size: 0.98rem; line-height: 1.6; font-weight: 500; color: var(--Muted);}
+
+/* ---------- Navigation précédent / suivant ---------- */
+main.UX.SubPage.Law .PageNav {
+    box-sizing: border-box; width: var(--Col); max-width: none; margin: var(--Space) auto clamp(64px, 9vw, 110px);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px;
+    padding-top: 26px; border-top: 1.5px solid var(--Ink);
+}
+main.UX.SubPage.Law .PageNav .PageNavLink {
+    max-width: none; padding: 13px 24px; border-radius: 999px; box-shadow: none;
+    font-size: .9rem; font-weight: 700; line-height: 1.3; text-decoration: none;
+    background: transparent; border: 1.5px solid var(--Rule); color: var(--Ink);
+    transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
+main.UX.SubPage.Law .PageNav .PageNavLink.Prev {justify-self: start;}
+main.UX.SubPage.Law .PageNav .PageNavLink.Next {justify-self: end; text-align: right;}
+main.UX.SubPage.Law .PageNav .PageNavLink:hover {border-color: var(--Primary); color: var(--PrimaryDeep);}
+main.UX.SubPage.Law .PageNav .PageNavLink.Home {
+    justify-self: center; max-width: none; border-color: transparent; background: var(--Ink); color: var(--Background);
+}
+main.UX.SubPage.Law .PageNav .PageNavLink.Home:hover {background: var(--Primary); color: #fff; border-color: transparent;}
+
+/* ---------- Focus clavier ---------- */
+main.UX.SubPage.Law :is(a, button, summary, input, select, textarea):focus-visible {outline: 3px solid var(--Primary); outline-offset: 3px; border-radius: 6px;}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+    main.UX.SubPage.Law .Block {grid-template-columns: minmax(0, 1fr); row-gap: 16px;}
+    main.UX.SubPage.Law .Block > .SectionTitle {grid-row: auto; position: static;}
+    main.UX.SubPage.Law .Block > :not(.SectionTitle) {grid-column: 1;}
+}
+@media (max-width: 900px) {
+    main.UX.SubPage.Law .LawHero .HeroInner {grid-template-columns: minmax(0, 1fr);}
+    main.UX.SubPage.Law .LawArt {min-height: 200px; order: -1;}
+    main.UX.SubPage.Law .LawArt .ArtNum {font-size: 5.5rem;}
+    main.UX.SubPage.Law .Block#liees .RelatedGrid {grid-template-columns: repeat(2, minmax(0, 1fr));}
+}
+@media (max-width: 720px) {
+    main.UX.SubPage.Law .Block p.Intro, main.UX.SubPage.Law .Block > p,
+    main.UX.SubPage.Law .Block .Highlight p, main.UX.SubPage.Law .Block#cles .Takeaways li {font-size: 1rem;}
+    main.UX.SubPage.Law .Block .DemoBox {border-radius: 22px;}
+    main.UX.SubPage.Law .Block#cles {border-radius: 22px;}
+    main.UX.SubPage.Law .Block#liees .RelatedGrid {grid-template-columns: minmax(0, 1fr);}
+    main.UX.SubPage.Law .PageNav {grid-template-columns: minmax(0, 1fr); justify-items: stretch;}
+    main.UX.SubPage.Law .PageNav .PageNavLink {justify-self: stretch !important; text-align: center !important;}
+    main.UX.SubPage.Law .PageNav .PageNavLink.Home {order: -1;}
+}
+@media (hover: none), (pointer: coarse) {
+    main.UX.SubPage.Law .Block .DemoBox .DemoActions .DemoBtn, main.UX.SubPage.Law .PageNav .PageNavLink {min-height: 44px;}
+}
+@media (prefers-reduced-motion: reduce) {
+    main.UX.SubPage.Law * {transition: none !important;}
+    main.UX.SubPage.Law .Block#liees .RelatedGrid .Card.RelatedCard:hover {transform: none;}
+}
+@media print {
+    main.UX.SubPage.Law .Block {display: block; break-inside: avoid-page;}
+    main.UX.SubPage.Law .Block > .SectionTitle {position: static;}
+    main.UX.SubPage.Law .PageNav, main.UX.SubPage.Law .Block#liees {display: none;}
+}
