@@ -6,6 +6,7 @@ schema_type: CollectionPage
 robots: "index, follow, max-image-preview:large"
 og_image_alt: "Animation texte : aperçu des 30 effets CSS et JavaScript par Lennouille"
 hero: ux-animation-texte
+head_styles: ["/assets/css/ux-guides.css"]
 ---
 {%- assign biz = site.data.business -%}
 {%- assign page_url = biz.url | append: "/ux/animation-texte" -%}
@@ -97,7 +98,7 @@ hero: ux-animation-texte
 }
 </script>
 
-<main class="TextAnims" id="top">
+<main class="TextAnims Guide" id="top">
     {% include header.html %}
     {% include secondary-hero.html %}
     <section class="Intro" aria-labelledby="intro-title">
