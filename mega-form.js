@@ -51,7 +51,7 @@
 
   /* ========== Suivi Google Tag Manager (via dataLayer) ========== */
   // Aucune donnée personnelle n'est envoyée : uniquement des étapes, des identifiants de prestation et des fourchettes.
-  // GTM n'étant chargé qu'après consentement (tarteaucitron), ces événements restent inertes sans accord.
+  // Aucun GTM n'est chargé sur le site : ces événements restent inertes tant qu'un conteneur n'est pas ajouté.
   const STEP_NAMES = { 1: 'identite', 2: 'besoin', 3: 'details', 4: 'envoi' };
   const TIME_NOTES = {
     1: 'Environ 2 minutes',
