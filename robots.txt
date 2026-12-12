@@ -1,12 +1,4 @@
-# ============================================================
-# robots.txt — https://lennouille.fr
-# Lenny Gadroy — UI/UX Designer freelance
-# Dernière mise à jour : 17 septembre 2026
-# ============================================================
 
-# ------------------------------------------------------------
-# 1. MOTEURS DE RECHERCHE CLASSIQUES
-# ------------------------------------------------------------
 User-agent: Googlebot
 Allow: /
 Disallow: /.git/
@@ -25,9 +17,6 @@ Disallow: /.git/
 Disallow: /.github/
 Disallow: /node_modules/
 
-# ------------------------------------------------------------
-# 2. ROBOTS D'INTELLIGENCE ARTIFICIELLE
-# ------------------------------------------------------------
 User-agent: GPTBot
 User-agent: ChatGPT-User
 User-agent: OAI-SearchBot
@@ -47,7 +36,4 @@ User-agent: Diffbot
 Disallow: /contact
 Disallow: /simu
 
-# ------------------------------------------------------------
-# 3. SITEMAP
-# ------------------------------------------------------------
 Sitemap: https://lennouille.fr/sitemap.xml

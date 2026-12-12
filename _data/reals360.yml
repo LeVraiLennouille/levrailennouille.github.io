@@ -1,6 +1,3 @@
-# Section « Quatre projets à 360° » (haut de la page Reals) : _includes/reals-360.html
-# Chaque projet associe une identité, des supports et une interface. `url` mène à la page du projet.
-# images : big = grand visuel carré, a et b = les deux visuels empilés (voir img/reals/360/).
 title: "Quatre projets à 360°."
 lead: "Quand une seule personne pense l’identité, les supports et le site, la marque reste cohérente d’un bout à l’autre."
 projects:

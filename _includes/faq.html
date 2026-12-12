@@ -1,6 +1,3 @@
-{%- comment -%}
-  Options : page (clé de _data/faq.yml > pages), anchor (id d'ancre), inline=true (version compacte pour les articles de blog).
-{%- endcomment -%}
 {%- assign faq = site.data.faq.pages[include.page] -%}
 {%- if faq -%}
 {%- assign items = "" | split: "" -%}

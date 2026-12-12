@@ -1,28 +1,21 @@
-/* MegaForm Lennouille : formulaire de demande de projet en 4 étapes (page /mega-form).
-   Le balisage est dans mega-form.html, le style dans style.css (main.MegaForm). */
 (() => {
   'use strict';
 
-  /* ========== Configuration ========== */
   const CONFIG = {
-    // Même endpoint Formspree que la page Contact. Tant qu'il contient « XXXX »,
-    // le formulaire ouvre le client e-mail du visiteur avec la demande pré-remplie.
     endpoint: 'https://formspree.io/f/moeqlegb',
     email: 'contact@lennouille.fr',
-    replyDelay: '48\u00A0h ouvrées',   // À CONFIRMER : délai de réponse annoncé aux visiteurs
-    maxSends: 3,                       // messages maximum…
-    windowMs: 15 * 60 * 1000,          // …par tranche de 15 minutes
-    minFillMs: 4000,                   // en dessous, on suspecte un robot
+    replyDelay: '48\u00A0h ouvrées',
+    maxSends: 3,
+    windowMs: 15 * 60 * 1000,
+    minFillMs: 4000,
     minMessage: 15,
-    slowSendMs: 8000,                  // au-delà, on indique que l'envoi se poursuit
-    undoMs: 10000,                     // durée de l'option « Annuler » après effacement du brouillon
+    slowSendMs: 8000,
+    undoMs: 10000,
     storageKeys: { draft: 'lennouille_megaform_draft', sends: 'lennouille_megaform_sends' }
   };
 
-  // Mots bannis (minuscules, sans accents).
   const BANNED_WORDS = ['viagra', 'casino', 'bitcoin', 'crypto-monnaie', 'porno', 'xxx', 'seo gratuit', 'pret rapide'];
 
-  // Mêmes prestations et mêmes tarifs de départ que la page Services (_data/offers.yml).
   const SERVICES = [
     { id: 'vitrine',   label: 'Sites Web & Landing Pages',          desc: 'Un site clair, rapide et fait pour convertir.', from: 1000 },
     { id: 'identite',  label: 'Identité Visuelle & Design System',  desc: 'Logo, couleurs, typographies et composants.', from: 750 },
@@ -32,7 +25,6 @@
     { id: 'autre',     label: 'Autre besoin',                       desc: 'Dis-m’en plus dans la description.', from: 0 }
   ];
 
-  /* ========== Raccourcis ========== */
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const form = $('#form');
@@ -49,9 +41,6 @@
   let current = 1;
   let maxReached = 1;
 
-  /* ========== Suivi Google Tag Manager (via dataLayer) ========== */
-  // Aucune donnée personnelle n'est envoyée : uniquement des étapes, des identifiants de prestation et des fourchettes.
-  // Aucun GTM n'est chargé sur le site : ces événements restent inertes tant qu'un conteneur n'est pas ajouté.
   const STEP_NAMES = { 1: 'identite', 2: 'besoin', 3: 'details', 4: 'envoi' };
   const TIME_NOTES = {
     1: 'Environ 2 minutes',
@@ -71,7 +60,6 @@
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') reportAbandon(); });
   addEventListener('pagehide', reportAbandon);
 
-  /* ========== Cartes prestations ========== */
   const servicesBox = $('#services');
   SERVICES.forEach(s => {
     const label = document.createElement('label');
@@ -98,7 +86,6 @@
     });
   }
 
-  /* ========== Estimation et budget ========== */
   const BUDGETS = [
     { v: 'Moins de 500 €',   min: 0,    max: 500 },
     { v: '500 à 1 000 €',    min: 500,  max: 1000 },
@@ -143,7 +130,6 @@
       if (o.dataset.label === undefined) o.dataset.label = o.textContent;
       o.textContent = o.dataset.label + (suggested && o.value === suggested.v ? ' (suggéré)' : '');
     });
-    // Tant que le visiteur n'a pas choisi lui-même, le budget suit ses prestations
     if (!budgetTouched) select.value = suggested ? suggested.v : '';
     const chosen = BUDGETS.find(b => b.v === select.value);
     let msg = '', warn = false;
@@ -159,7 +145,6 @@
     if ($('[data-field="budget"]').classList.contains('Invalid')) check('budget');
   }
 
-  /* ========== Pré-remplissage par URL (?service=audit) ========== */
   const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const ALIASES = {
     vitrine: 'vitrine', site: 'vitrine', landing: 'vitrine',
@@ -177,7 +162,6 @@
     return ids;
   }
 
-  /* ========== Validation ========== */
   const hasBanned = v => {
     const t = norm(v);
     return BANNED_WORDS.some(w => new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z0-9]|$)').test(t));
@@ -267,7 +251,6 @@
     return !errs.length;
   }
 
-  /* ========== Navigation ========== */
   function show(n, focus = true) {
     current = n;
     maxReached = Math.max(maxReached, n);
@@ -307,7 +290,6 @@
     }
   }));
 
-  /* ========== Récapitulatif ========== */
   function buildRecap() {
     const sel = chosenServices().map(s => s.label);
     const radio = n => $(`input[name="${n}"]:checked`, form)?.value || '';
@@ -359,11 +341,10 @@
     });
   }
 
-  /* ========== Brouillon automatique, avec annulation de l'effacement ========== */
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch { /* stockage indisponible */ } },
-    del(k) { try { localStorage.removeItem(k); } catch { /* idem */ } }
+    set(k, v) { try { localStorage.setItem(k, v); } catch { } },
+    del(k) { try { localStorage.removeItem(k); } catch { } }
   };
   const DRAFT_KEY = CONFIG.storageKeys.draft;
 
@@ -422,7 +403,6 @@
     }
   });
 
-  /* ========== Limite d'envoi (3 messages / 15 min) ========== */
   function recentSends() {
     let list = [];
     try { list = JSON.parse(store.get(CONFIG.storageKeys.sends) || '[]'); } catch { list = []; }
@@ -435,7 +415,6 @@
     return `Limite de ${CONFIG.maxSends} messages par tranche de 15\u00A0minutes atteinte. Réessaie dans ${wait}\u00A0min, ou écris à ${CONFIG.email}.`;
   }
 
-  /* ========== Envoi ========== */
   function payload() {
     const radio = n => $(`input[name="${n}"]:checked`, form)?.value || '';
     const name = `${text(val('firstName'))} ${text(val('lastName'))}`;
@@ -499,7 +478,6 @@
     const limit = rateLimitMessage();
     if (limit) { formErr.textContent = limit; return; }
 
-    // Anti-spam silencieux : champ piège rempli ou formulaire rempli trop vite
     if (form.elements.website_hp.value || Date.now() - loadedAt < CONFIG.minFillMs) { finish(false, true); return; }
 
     const btn = $('#send');
@@ -534,7 +512,6 @@
     }
   });
 
-  /* ========== Événements de saisie ========== */
   function refresh() {
     updateConditionals();
     updateEstimate();
@@ -549,22 +526,19 @@
     if (name === 'budget') budgetTouched = true;
     refresh();
     saveDraft();
-    // efface l'erreur dès que la saisie devient valide
     if (name && rules[name] && $(`[data-field="${name}"]`)?.classList.contains('Invalid')) check(name);
     if (name === 'services') setError('services', selectedServices().length ? '' : 'Sélectionne au moins une prestation.');
     if (name === 'contactPref') check('phone');
   });
   form.addEventListener('focusout', e => {
     const name = e.target.name;
-    // pas d'erreur prématurée : on ne vérifie un champ que s'il contient déjà une saisie
     if (name && rules[name] && name !== 'consent' && name !== 'services' && e.target.value) check(name);
   });
 
-  /* ========== Initialisation ========== */
   $$('[data-reply]').forEach(el => { el.textContent = CONFIG.replyDelay; });
   const saved = store.get(DRAFT_KEY);
   if (saved) {
-    try { if (applyData(JSON.parse(saved))) showBar('restored'); } catch { /* brouillon illisible : ignoré */ }
+    try { if (applyData(JSON.parse(saved))) showBar('restored'); } catch { }
   }
   budgetTouched = !!val('budget');
   const prefilled = applyUrlParams();

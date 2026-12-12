@@ -1,5 +1,3 @@
-# Outils et méthodes (page Services) : mêmes groupes que la section « Compétences » de la page À propos.
-# Pour chaque outil : « role » = la phrase affichée à droite dans l'accordéon (à ajuster librement).
 groups:
   - title: "Design d'interface (UI)"
     items:

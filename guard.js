@@ -17,18 +17,12 @@ const Guard = (() => {
             .toLowerCase();
     }
 
-    /**
-     * @param {Array<{value: string, [key: string]: any}>} fields
-     * @returns {(object & {word: string}) | null}
-     */
-
     function findBannedWord(fields) {
         for (const entry of fields) {
             if (!entry.value) continue;
 
             const normalizedValue = normalizeText(entry.value);
             for (const word of BANNED_WORDS) {
-                // Les caractères spéciaux (ex. "eval(") sont échappés, sinon la RegExp lève une erreur
                 const escaped = normalizeText(word).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
                 const pattern = new RegExp(`(^|[^a-z0-9])${escaped}($|[^a-z0-9])`, "i");
                 if (pattern.test(normalizedValue)) return {...entry, word};
@@ -45,13 +39,6 @@ const Guard = (() => {
     };
     const TOAST_MAX = 3;
 
-    /**
-     * Affiche un toast.
-     * @param {string} message
-     * @param {string} [title]
-     * @param {{type?: "success"|"error"|"warning"|"info", link?: {text: string, href: string}, duration?: number}} [options]
-     * @returns {HTMLElement|null}
-     */
     function showToast(message, title = "Erreur", options = {}) {
         const container = document.getElementById("ToastContainer");
         if (!container) return null;
@@ -60,7 +47,6 @@ const Guard = (() => {
         const duration = options.duration || (type === "success" ? 6000 : 8000);
         const key = `${type}|${title}|${message}`;
 
-        // Évite d'empiler deux fois le même toast
         const duplicate = [...container.children].find((t) => t.dataset.key === key && !t.classList.contains("ToastOut"));
         if (duplicate) return duplicate;
         while (container.children.length >= TOAST_MAX) container.firstElementChild.remove();
@@ -107,7 +93,6 @@ const Guard = (() => {
 
         toast.querySelector(".ToastClose").addEventListener("click", remove);
 
-        // La barre de progression pilote la fermeture (elle se met en pause au survol / focus)
         const bar = toast.querySelector(".ToastProgress");
         if (getComputedStyle(bar).animationName === "none") {
             setTimeout(remove, duration);
@@ -117,11 +102,6 @@ const Guard = (() => {
         return toast;
     }
 
-    /**
-     * @param {string} key
-     * @param {number} max
-     * @param {number} windowMs
-     */
     function createRateLimiter(key, max, windowMs) {
         function getRecentSubmissions() {
             let timestamps;
@@ -140,7 +120,6 @@ const Guard = (() => {
         }
 
         return {
-            /** @returns {number|null} */
             isLimited() {
                 const recent = getRecentSubmissions();
                 if (recent.length < max) return null;

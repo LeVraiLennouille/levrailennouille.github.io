@@ -1,5 +1,3 @@
-# Section « Mes 5 services » (page Services) : _includes/offers.html
-# Un bloc par service : numéro, titre, accroche, bouton à gauche ; besoins, livrables et bénéfices à droite.
 button_url: "/contact"
 offers:
   - title: "Sites Web & Landing Pages"

@@ -83,7 +83,6 @@ layout: default
 }
 </script>
 
-{%- comment -%} N° du projet = rang par date parmi les projets publiés (le plus ancien = 01), comme les articles du Blog {%- endcomment -%}
 {%- assign _all = site.data.reals | where_exp: "p", "p.comingSoon != true" | sort: "date" -%}
 {%- assign art_num = 0 -%}
 {%- for p in _all -%}{%- if p.id == page.real_id -%}{%- assign art_num = forloop.index -%}{%- endif -%}{%- endfor -%}
@@ -152,9 +151,7 @@ layout: default
     {% include cta.html %}
     {% include footer.html %}
 </main>
-<!-- Anims -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<!-- Scripts -->
     <script src="/script.js"></script>
     <script src="/anims.js" defer></script>

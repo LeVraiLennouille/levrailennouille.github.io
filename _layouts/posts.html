@@ -77,7 +77,6 @@ layout: default
 }
 </script>
 
-{%- comment -%} N° de l'article = rang par date (le plus ancien = 01), comme sur la page Blog {%- endcomment -%}
 {%- assign _all = site.data.posts | where_exp: "p", "p.title != ''" | sort: "date" -%}
 {%- assign _self = page.url | replace: ".html", "" -%}
 {%- assign art_num = 0 -%}
@@ -159,10 +158,8 @@ layout: default
     </div>
     {% include footer.html %}
 </main>
-<!-- Anims -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<!-- Scripts -->
     <script src="/blog/blog.js"></script>
     <script src="/script.js"></script>
     <script src="/anims.js" defer></script>

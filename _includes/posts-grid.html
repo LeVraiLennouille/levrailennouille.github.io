@@ -1,4 +1,3 @@
-{%- comment -%} Page Blog : barre de filtres + article « À la une » + liste numérotée (pagination et filtres : /assets/js/blog-pagination.js) {%- endcomment -%}
 {%- assign _per = include.per_page | default: 8 -%}
 {%- assign _posts = site.data.posts | where_exp: "p", "p.draft != true" | sort: "date" | reverse -%}
 {%- if _posts.size == 0 -%}

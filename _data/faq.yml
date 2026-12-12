@@ -1,10 +1,3 @@
-# FAQ du site : _includes/faq.html
-# 1) `questions` : la banque de questions / réponses (texte brut). `link` est facultatif (bouton sous la réponse).
-# 2) `pages` : pour chaque page, le titre de la section et la liste ordonnée des `id` de questions à afficher.
-#    Dans une page : {% include faq.html page="index" %} (la clé correspond à celle de `pages`).
-#    Options : anchor="faq" (ancre #faq), inline=true (version compacte pour les articles de blog).
-#    Champs facultatifs d’une page : label (petit libellé au-dessus du titre), intro (texte sous le titre, version inline).
-#    Le balisage Google FAQPage (JSON-LD) est généré automatiquement avec les mêmes questions.
 questions:
   - id: prix
     q: "Combien coûtent tes prestations ?"
@@ -60,7 +53,6 @@ questions:
   - id: ux-lois
     q: "À quoi servent les lois de l’UX ?"
     a: "Ce sont des principes issus de la psychologie qui expliquent comment les gens perçoivent et utilisent une interface. Je m’en sers pour appuyer mes choix de design sur du concret plutôt que sur le goût de chacun."
-  # ---- Questions migrées depuis les anciennes FAQ (pages villes, guides UX, articles de blog) ----
   - id: poitiers-1
     q: "Combien coûte un site web avec un webdesigner à Poitiers ?"
     a: "Mes prestations démarrent à 500 € pour un audit UX et une refonte, 750 € pour une identité visuelle et un design system, 1 000 € pour un site vitrine ou une landing page, et 1 500 € pour un e-commerce. Le tarif final dépend de ton besoin : je te remets un devis après un premier échange."

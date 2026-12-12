@@ -1,10 +1,3 @@
-# Section « clients » (accueil et Services) : _includes/clients.html
-# Une carte par marque, dans l'ordre de la liste. Logo neutre au repos, couleur de marque au survol / focus.
-#   name  : nom de la marque (lu par les lecteurs d'écran, le logo n'a pas de texte)
-#   logo  : SVG sur fond transparent, une seule couleur suffit (seule la forme est utilisée, voir img/clients/)
-#   color : couleur de marque affichée au survol / focus (fond de la carte)
-#   logo_color : couleur du logo sur cette couleur (choisir un contraste d'au moins 3:1)
-#   url   : page projet (optionnel). Sans url, la carte reste focalisable mais n'est pas un lien.
 title: "Ils m’ont fait confiance"
 brands:
   - name: "Mü-Être"

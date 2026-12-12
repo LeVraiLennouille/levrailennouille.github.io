@@ -1,4 +1,3 @@
-/* Diagramme « méthode en cycle » (_includes/cycle.html) : rotation auto toutes les 5 s, survol ou clic sur un quart de cercle. */
 (() => {
   'use strict';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -28,7 +27,6 @@
       items.forEach((it, k) => { it.hidden = k !== idx; });
       num.textContent = '0' + (idx + 1);
       cap.textContent = tabs[idx].querySelector('.Name').textContent;
-      // relance l'animation de la barre de progression
       root.classList.remove('Run'); void root.offsetWidth; root.classList.add('Run');
       remaining = INTERVAL;
       if (timer) { clearTimeout(timer); timer = null; startedAt = 0; schedule(); }
@@ -48,7 +46,6 @@
       paused ? halt() : schedule();
     }
 
-    // survol / clic d'un quart de cercle
     segs.forEach((s, k) => {
       s.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') set(k); });
       s.addEventListener('click', () => set(k));
@@ -64,7 +61,6 @@
       });
     });
 
-    // pause pendant la lecture (souris ou clavier) et hors écran
     root.querySelector('.CycleBody').addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovering = true; sync(); } });
     root.querySelector('.CycleBody').addEventListener('pointerleave', () => { hovering = false; sync(); });
     root.addEventListener('focusin', () => { focusing = true; sync(); });

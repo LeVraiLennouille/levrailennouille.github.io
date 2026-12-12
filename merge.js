@@ -1,4 +1,3 @@
-/* « Ma méthode » (_includes/merge.html) : l'étape au centre de l'écran s'éclaire et son détail s'affiche dans le panneau fixe. */
 (() => {
   'use strict';
   document.querySelectorAll('[data-merge]').forEach(root => {

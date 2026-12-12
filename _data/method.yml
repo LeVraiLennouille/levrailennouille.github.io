@@ -1,5 +1,3 @@
-# Section « Ma méthode » (accueil et Reals) : _includes/merge.html, animée par merge.js
-# La liste défile ; au centre de l'écran, l'étape active s'éclaire et son détail s'affiche dans le panneau fixe.
 eyebrow: "Ma méthode"
 title: "Du premier audit à la mise en ligne."
 steps:

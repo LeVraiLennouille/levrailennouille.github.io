@@ -1,5 +1,3 @@
-/* Filtre du catalogue de lois UX — les 30 cartes sont déjà rendues par Jekyll
-   (_includes/laws-grid.html). Ce script ne fait que masquer / révéler. */
 (function () {
     var grid = document.getElementById("grid");
     if (!grid) return;

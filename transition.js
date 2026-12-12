@@ -1,28 +1,13 @@
-/*
-  transition.js — transition "coups de pinceau" entre pages (site statique multi-pages).
-
-  À charger dans le <head>, SANS defer :
-    <script src="/transition.js"></script>
-
-  Principe (une page = un vrai chargement HTML) :
-    page A : clic sur un lien interne → les traits recouvrent l'écran → navigation
-    page B : au chargement, l'écran est déjà couvert → les traits se retirent
-
-  Budget de durée (hors temps réseau) : 600 ms (couvrir) + ≤ 600 ms (attente
-  d'arrivée) + 700 ms (révéler) = 1,9 s maximum.
-*/
 (function () {
   "use strict";
 
-  var IN_MS = 600;            // couvrir l'écran
-  var OUT_MS = 700;           // révéler la page
-  var ARRIVAL_MIN_MS = 200;   // pause minimale écran couvert à l'arrivée
-  var ARRIVAL_MAX_MS = 600;   // attente maximale du chargement de la page
+  var IN_MS = 600;
+  var OUT_MS = 700;
+  var ARRIVAL_MIN_MS = 200;
+  var ARRIVAL_MAX_MS = 600;
   var SW_MIN = 200;
   var SW_MAX = 700;
 
-  // Nouveau logo (assets/logo.svg) : emblème centré quand l'écran est couvert.
-  // Les coordonnées sont celles du logo (viewBox 500×500, centré sur 250,250).
   var LOGO_SIZE = "clamp(150px, 24vw, 300px)";
   var MARK_SMALL = "M319.671 167.337C306.584 208.215 337.081 250 380.002 250L428.5 99.9998H341.229L319.671 167.337Z";
   var MARK_MAIN = "M182.409 325L255.812 100H169.014C169.014 100 144.368 174.464 144.1 175.268C120.525 245.982 182.409 325 182.409 325ZM182.409 325C182.409 325 234.917 400 291.71 400H347.434L371.545 325H182.409ZM182.409 325H95.6106L71.5 400H158.298L182.409 325Z";
@@ -30,7 +15,6 @@
   var RING_LEN = 2 * Math.PI * RING_R;
   var PARTICLES = 18;
 
-  // Dégradé identique à celui du logo (Logo.svg), recalé sur le viewBox 2453×2535
   var GRADIENT_ID = "trace-grad";
   var GRADIENT = { x1: -294, y1: 913, x2: 2747, y2: 1622 };
   var GRADIENT_STOPS = [
@@ -38,7 +22,7 @@
     { offset: "0.55", color: "#0A4AB5" },
     { offset: "1", color: "#207EDE" }
   ];
-  var BG_FALLBACK = "#0A4AB5"; // masque la page à l'arrivée avant que l'overlay existe
+  var BG_FALLBACK = "#0A4AB5";
 
   var FLAG = "trace-transition";
   var FLAG_TTL_MS = 8000;
@@ -51,7 +35,6 @@
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  // ── Drapeau de navigation (avec expiration) ──
   function readFlag() {
     try {
       var t = parseInt(sessionStorage.getItem(FLAG), 10);
@@ -73,12 +56,11 @@
   }
 
   var overlay, paths = [], lengths = [], hlPaths = [], busy = false, raf = 0;
-  var emblem = null;            // références SVG de l'emblème animé
-  var presence = 0;             // 0 = absent … 1 = pleinement affiché
-  var leaving = false;          // vrai pendant le balayage de sortie
+  var emblem = null;
+  var presence = 0;
+  var leaving = false;
   var loopRaf = 0;
 
-  // ── Normalisation des URLs : /contact, /contact/, /contact.html, /contact/index.html ──
   function normPath(p) {
     p = p.replace(/\/index\.html$/i, "/").replace(/\.html$/i, "");
     if (p.length > 1) p = p.replace(/\/+$/, "");
@@ -88,7 +70,6 @@
     return normPath(url.pathname) === normPath(location.pathname) && url.search === location.search;
   }
 
-  // ── Overlay ──
   function buildOverlay() {
     overlay = document.createElement("div");
     overlay.setAttribute("aria-hidden", "true");
@@ -131,7 +112,6 @@
       paths.push(p);
     });
 
-    // Reflets : trait clair plus fin, légèrement décalé et qui suit avec un temps de retard
     PATHS.forEach(function (d) {
       var h = document.createElementNS(NS, "path");
       h.setAttribute("d", d);
@@ -154,7 +134,6 @@
     reset();
   }
 
-  // ── Emblème : halo, anneau + loader, particules, logo et éclat ──
   function svgEl(name, attrs, parent) {
     var n = document.createElementNS(NS, name);
     for (var k in attrs) n.setAttribute(k, attrs[k]);
@@ -168,7 +147,6 @@
       "position:absolute;top:50%;left:50%;width:" + LOGO_SIZE + ";aspect-ratio:1/1;" +
       "transform:translate(-50%,-50%);opacity:0;pointer-events:none;user-select:none";
 
-    // Halo lumineux derrière le logo
     var glow = document.createElement("div");
     glow.style.cssText =
       "position:absolute;inset:-45%;border-radius:50%;opacity:0;will-change:transform,opacity;" +
@@ -179,7 +157,6 @@
     svg.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible";
     box.appendChild(svg);
 
-    // Dégradés (mêmes couleurs que le logo) + zone de découpe pour l'éclat
     var defs = svgEl("defs", {}, svg);
     var gMain = svgEl("linearGradient", { id: "tl-main", gradientUnits: "userSpaceOnUse", x1: 71.5, y1: 100, x2: 371.5, y2: 400 }, defs);
     svgEl("stop", { "stop-color": "#ffffff" }, gMain);
@@ -195,7 +172,6 @@
     svgEl("path", { d: MARK_MAIN }, clip);
     svgEl("path", { d: MARK_SMALL }, clip);
 
-    // Anneau : tracé qui se dessine, anneau pointillé, deux arcs « loader », satellites
     var ringG = svgEl("g", {}, svg);
     var ringBase = svgEl("circle", {
       cx: 250, cy: 250, r: RING_R, stroke: "#ffffff", "stroke-opacity": "0.28", "stroke-width": 2,
@@ -224,7 +200,6 @@
       }, orbit));
     });
 
-    // Particules : petites bulles et losanges qui scintillent autour du logo
     var partG = svgEl("g", {}, svg);
     var parts = [];
     for (var i = 0; i < PARTICLES; i++) {
@@ -235,19 +210,17 @@
         : svgEl("circle", { r: size, fill: i % 2 ? "#ffffff" : "#8EC0F3" }, partG);
       parts.push({
         node: node, diamond: diamond,
-        a: i * 2.39996,                       // angle d'or → répartition régulière
-        r: 150 + ((i * 53) % 110),            // distance au centre (unités du logo)
-        w: (i % 2 ? 1 : -1) * (0.00004 + (i % 5) * 0.000012), // vitesse orbitale
-        ph: i * 1.7, sp: 0.0014 + (i % 4) * 0.0004            // phase / vitesse du scintillement
+        a: i * 2.39996,
+        r: 150 + ((i * 53) % 110),
+        w: (i % 2 ? 1 : -1) * (0.00004 + (i % 5) * 0.000012),
+        ph: i * 1.7, sp: 0.0014 + (i % 4) * 0.0004
       });
     }
 
-    // Logo : deux pièces, la petite arrive avec un temps de retard
     var markG = svgEl("g", {}, svg);
     svgEl("path", { d: MARK_MAIN, fill: "url(#tl-main)" }, markG);
     var smallG = svgEl("g", {}, markG);
     svgEl("path", { d: MARK_SMALL, fill: "url(#tl-small)" }, smallG);
-    // Éclat qui balaie le logo
     var shineG = svgEl("g", { "clip-path": "url(#tl-clip)" }, markG);
     var shine = svgEl("rect", { x: 0, y: 40, width: 90, height: 380, fill: "url(#tl-shine)" }, shineG);
 
@@ -262,7 +235,6 @@
   function easeOutBack(t) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
   function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
 
-  // Dessine un instant de l'emblème (appelé à chaque image tant qu'il est visible)
   function drawEmblem(t) {
     if (!emblem) return;
     var p = clamp01(presence);
@@ -270,12 +242,10 @@
 
     e.box.style.opacity = String(clamp01(p * 1.3));
 
-    // Halo qui respire
     var pulse = Math.sin(t / 420);
     e.glow.style.opacity = String(p * (0.8 + 0.2 * pulse));
     e.glow.style.transform = "scale(" + (0.85 + 0.15 * p + 0.05 * pulse) + ")";
 
-    // Anneau qui se dessine, puis arcs qui tournent (aspect « chargement »)
     e.ringBase.style.strokeDashoffset = String(RING_LEN * (1 - clamp01(p * 1.15)));
     e.ringDots.setAttribute("transform", "rotate(" + (-(t * 0.012) % 360) + " 250 250)");
     e.ringDots.setAttribute("stroke-opacity", String(0.22 * p));
@@ -287,7 +257,6 @@
     e.orbit.setAttribute("transform", "rotate(" + ((t * 0.035) % 360) + " 250 250)");
     e.sats.forEach(function (s) { s.setAttribute("fill-opacity", String(clamp01((p - 0.3) / 0.7))); });
 
-    // Particules : orbite lente + scintillement
     e.parts.forEach(function (q) {
       var ang = q.a + t * q.w;
       var rr = q.r + Math.sin(t * 0.0009 + q.ph) * 8;
@@ -300,7 +269,6 @@
       q.node.setAttribute("fill-opacity", String((p * tw * 0.9).toFixed(3)));
     });
 
-    // Logo : apparition avec rebond, respiration, légère flottaison
     var pop = easeOutBack(clamp01(p));
     var breathe = 1 + 0.018 * Math.sin(t / 330);
     var outBoost = leaving ? 1 + 0.25 * (1 - p) : 1;
@@ -309,7 +277,6 @@
     e.markG.setAttribute("transform",
       "translate(250 " + (250 + bob).toFixed(2) + ") scale(" + s.toFixed(4) + ") translate(-250 -250)");
 
-    // La petite pièce arrive depuis le coin haut-droit, puis se balance un peu
     var q2 = easeOutCubic(clamp01((p - 0.2) / 0.8));
     var wig = Math.sin(t / 430) * 1.6 * q2;
     e.smallG.setAttribute("transform",
@@ -317,7 +284,6 @@
       "rotate(" + (((1 - q2) * 18) + wig).toFixed(2) + " 375 175)");
     e.smallG.setAttribute("opacity", String(q2));
 
-    // Éclat : un passage toutes les 2,6 s
     var cyc = (t % 2600) / 2600;
     e.shine.setAttribute("transform",
       "translate(" + (-140 + cyc * 700).toFixed(1) + " 0) skewX(-18)");
@@ -383,7 +349,6 @@
             p.setAttribute("stroke-width", String(SW_MAX - (SW_MAX - SW_MIN) * e));
           }
         });
-        // Reflets : même trajet que les traits, avec un léger retard
         var eh = ease(Math.max(0, Math.min((t - (dir === "in" ? 0.15 : 0.1)) / (dir === "in" ? 0.85 : 0.9), 1)));
         hlPaths.forEach(function (h, i) {
           var len = lengths[i];
@@ -395,8 +360,6 @@
             h.setAttribute("stroke-width", String(150 - 90 * eh));
           }
         });
-        // Logo : apparaît sur la seconde moitié du balayage d'entrée,
-        // disparaît sur le début du balayage de sortie
         if (dir === "in") setLogo((e - 0.4) / 0.6);
         else setLogo(1 - e / 0.4);
 
@@ -407,7 +370,6 @@
     });
   }
 
-  // ── Verrouillage des interactions pendant la transition ──
   function lock() {
     busy = true;
     if (overlay) { overlay.style.pointerEvents = "all"; overlay.style.cursor = "progress"; }
@@ -420,13 +382,12 @@
 
   function onKeydown(e) {
     if (!busy) return;
-    // On laisse passer Tab, F5, raccourcis navigateur… on bloque l'activation des éléments
     if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") stop(e);
   }
   function onSubmit(e) { if (busy) stop(e); }
 
   function onClick(e) {
-    if (busy) { stop(e); return; } // bloque liens ET boutons
+    if (busy) { stop(e); return; }
 
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
     if (!a) return;
@@ -439,7 +400,7 @@
     if (!href || /^(mailto:|tel:|javascript:)/i.test(href)) return;
     var url = new URL(a.href, location.href);
     if (url.origin !== location.origin) return;
-    if (samePage(url)) return; // même page (variantes d'URL comprises) ou simple ancre
+    if (samePage(url)) return;
 
     e.preventDefault();
     lock();
@@ -447,7 +408,6 @@
     sweep("in").then(function () {
       setFlag(true);
       location.href = url.href;
-      // Filet de sécurité : si la navigation n'a pas eu lieu, on libère l'écran
       setTimeout(function () {
         if (document.hidden) return;
         setFlag(false);
@@ -465,7 +425,7 @@
     if (arriving) {
       lock();
       cover();
-      if (hideStyle) hideStyle.remove(); // l'overlay couvre déjà tout
+      if (hideStyle) hideStyle.remove();
 
       var t0 = performance.now();
       var loaded = document.readyState === "complete"
@@ -485,7 +445,6 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 
-  // Retour arrière via le cache navigateur (bfcache) : on remet tout à zéro
   window.addEventListener("pageshow", function (e) {
     if (e.persisted) {
       cancelAnimationFrame(raf);

@@ -1,7 +1,3 @@
-/* Blog : recherche + filtres par catégorie + tri + pagination.
-   Tout est déjà rendu par Jekyll (_includes/posts-grid.html) ; ce script masque, trie et surligne.
-   Vue par défaut (aucune recherche, tri « récents », filtre compatible) : l'article le plus récent
-   est affiché en grande carte « À la une ». Sinon, il redevient une ligne comme les autres. */
 (function () {
     var feed = document.getElementById("BlogGrid");
     var pagination = document.getElementById("Pagination");
@@ -22,7 +18,6 @@
 
     var state = {filter: "all", query: "", sort: "new", page: 1};
 
-    // texte sans accents ni majuscules, pour chercher « theorie » et trouver « Théorie »
     function norm(s) {return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();}
     function esc(s) {return s.replace(/[&<>"]/g, function (c) {return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c];});}
 
@@ -40,7 +35,6 @@
     function matchesQuery(row, t) {return t.every(function (w) {return row._hay.indexOf(w) !== -1;});}
     function matchesFilter(row) {return state.filter === "all" || row.dataset.category === state.filter;}
 
-    // surligne les mots cherchés sans casser les accents d'origine
     function highlight(text, t) {
         if (!t.length) return esc(text);
         var n = norm(text);
@@ -86,7 +80,6 @@
         var bySearch = rows.filter(function (r) {return matchesQuery(r, t);});
         var matched = sorted(bySearch.filter(matchesFilter));
 
-        // carte « À la une » seulement dans la vue par défaut
         var featuredRow = rows.filter(function (r) {return r.classList.contains("IsFeatured");})[0];
         var showFeature = !!(feature && featuredRow && !t.length && state.sort === "new" && matched.indexOf(featuredRow) !== -1);
         feed.classList.toggle("Flat", !showFeature);
@@ -96,7 +89,6 @@
         state.page = Math.min(Math.max(1, state.page), total);
         if (feature) feature.hidden = !(showFeature && state.page === 1);
 
-        // ordre + visibilité + surlignage
         sorted(rows).forEach(function (r) {list.appendChild(r);});
         rows.forEach(function (r) {r.hidden = true; r.classList.remove("In");});
         listed.forEach(function (r, i) {
@@ -111,7 +103,6 @@
             }
         });
 
-        // compteurs : la recherche met à jour le nombre d'articles de chaque catégorie
         filters.forEach(function (b) {
             var on = b.dataset.filter === state.filter;
             b.classList.toggle("Active", on);
@@ -158,7 +149,6 @@
     }
     if (clear) clear.addEventListener("click", function () {search.value = ""; state.query = ""; state.page = 1; render(false); search.focus();});
 
-    // ----- Menu de tri sur mesure (listbox accessible) -----
     var sortBtn = sortBox && sortBox.querySelector(".SortBtn");
     var sortMenu = sortBox && sortBox.querySelector(".SortMenu");
     var sortValue = sortBox && sortBox.querySelector("[data-sort-value]");
@@ -220,7 +210,6 @@
         document.addEventListener("click", function (e) {if (!sortMenu.hidden && !sortBox.contains(e.target)) closeMenu(false);});
     }
 
-    // raccourci « / » pour aller dans la recherche
     document.addEventListener("keydown", function (e) {
         if (e.key !== "/" || !search) return;
         var tag = (document.activeElement && document.activeElement.tagName) || "";

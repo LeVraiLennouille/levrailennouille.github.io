@@ -1,14 +1,3 @@
-/* ==========================================================================
-   Subpages UX — redesign (guides : comprendre-ux, difference-ui-ux, iso,
-   principes-web-design) + animation-texte.
-   Chargé après style.css via « head_styles » ; tout est préfixé
-   « main.UX.SubPage.Guide » / « main.TextAnims.Guide » pour passer devant
-   les anciennes règles. Mêmes codes que les fiches lois, Services, Blog :
-   filet noir, sections numérotées à titre collant, cartes plates sans
-   ombre, panneaux sombres pour l'essentiel, boutons en pilule.
-   Jetons du site uniquement (THEME.md) ; zones sombres « par conception »
-   redéfinissent leurs jetons localement.
-========================================================================== */
 
 main.UX.SubPage.Guide {
     --Wrap: 1240px;
@@ -22,7 +11,6 @@ main.UX.SubPage.Guide {
 }
 main.UX.SubPage.Guide .SubPageBody {max-width: none; margin: 0; padding: 0;}
 
-/* ---------- Sections : titre collant à gauche, contenu à droite ---------- */
 main.UX.SubPage.Guide .Block,
 main.UX.SubPage.Guide .Block:first-of-type,
 main.UX.SubPage.Guide .Block.Alt,
@@ -41,7 +29,6 @@ main.UX.SubPage.Guide .Block > .SectionTitle {
 main.UX.SubPage.Guide .Block > :not(.SectionTitle) {grid-column: 2; min-width: 0;}
 main.UX.SubPage.Guide .Block > :not(.SectionTitle) + :not(.SectionTitle) {margin-top: 28px;}
 
-/* Sections à grille / démo : titre au-dessus, contenu pleine largeur */
 main.UX.SubPage.Guide .Block:has(> :is(.CardGrid, .FeatureGrid, .ProcessGrid, .PillarGrid, .MythGrid, .CompareGrid, .NormsTable, .EssentielLayout, .UiUxDemo, .LawsCTA)) {
     grid-template-columns: minmax(0, 1fr); row-gap: 28px;
 }
@@ -52,7 +39,6 @@ main.UX.SubPage.Guide .Block:has(> :is(.CardGrid, .FeatureGrid, .ProcessGrid, .P
     grid-column: 1; margin-top: 0;
 }
 
-/* ---------- Titres de section ---------- */
 main.UX.SubPage.Guide .SectionTitle span.Eyebrow {
     display: block; margin: 0 0 12px;
     font-size: 0.95rem; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--PrimaryDeep);
@@ -68,7 +54,6 @@ main.UX.SubPage.Guide .SectionTitle p.Subtitle {
     font-size: 1.0625rem; line-height: 1.7; font-weight: 500; color: var(--Muted); text-wrap: pretty;
 }
 
-/* ---------- Texte courant ---------- */
 main.UX.SubPage.Guide .Block p.Intro,
 main.UX.SubPage.Guide .Block .Prose p,
 main.UX.SubPage.Guide .Block > p.CompareNote,
@@ -85,7 +70,6 @@ main.UX.SubPage.Guide .Block :is(p.Intro, .Prose, .Highlight, .CompareNote, li) 
     color: var(--PrimaryDeep); font-weight: 700; text-decoration: none; box-shadow: 0 1.5px 0 0 currentColor;
 }
 main.UX.SubPage.Guide .Block :is(p.Intro, .Prose, .Highlight, .CompareNote, li) a:hover {color: var(--Primary);}
-/* Chapeau de la première section */
 main.UX.SubPage.Guide .Block:first-of-type .EssentielText p.Intro:first-child,
 main.UX.SubPage.Guide .Block:first-of-type .Prose > p:first-child {
     font-size: clamp(1.15rem, 1.7vw, 1.35rem); line-height: 1.6; font-weight: 600; color: var(--Ink);
@@ -108,7 +92,6 @@ main.UX.SubPage.Guide .Block .Cases ul > li::before {
     content: ""; position: absolute; left: 4px; top: 0.72em; width: 7px; height: 7px; border-radius: 50%; background: var(--Primary);
 }
 
-/* ---------- Cartes plates ---------- */
 main.UX.SubPage.Guide .Block .Card {
     position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 12px;
     padding: clamp(22px, 2.6vw, 32px); margin: 0;
@@ -134,7 +117,6 @@ main.UX.SubPage.Guide .Block .MythGrid {grid-template-columns: repeat(2, minmax(
 main.UX.SubPage.Guide .Block .FeatureGrid .Card.Featured,
 main.UX.SubPage.Guide .Block .ProcessGrid .Card.Featured {grid-column: span 2; padding: clamp(26px, 3.4vw, 44px); justify-content: center;}
 
-/* Cartes sombres « par conception » */
 main.UX.SubPage.Guide .Block :is(.Card.Featured, .Highlight.Quote) {
     --Ink: #f3f0e9; --InkRGB: 243, 240, 233; --Muted: #cbc7be; --PrimaryDeep: #7ab8f5;
     isolation: isolate; border-color: transparent;
@@ -147,7 +129,6 @@ main.UX.SubPage.Guide .Block .Card.Featured:hover {border-color: transparent;}
 main.UX.SubPage.Guide .Block .Card.Featured h3 {color: #fff; font-size: clamp(1.3rem, 2.2vw, 1.8rem);}
 main.UX.SubPage.Guide .Block .Card.Featured p {color: #cbc7be; font-size: 1.02rem;}
 
-/* Étiquettes */
 main.UX.SubPage.Guide .Block .Card .Tag,
 main.UX.SubPage.Guide .Block .Card .MythTag {
     display: inline-flex; align-self: flex-start; padding: 5px 14px; margin: 0;
@@ -156,7 +137,6 @@ main.UX.SubPage.Guide .Block .Card .MythTag {
 }
 main.UX.SubPage.Guide .Block .Card.Featured .Tag {background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); color: #fff;}
 
-/* Pastilles numérotées / icônes */
 main.UX.SubPage.Guide .Block .CardHead {display: flex; align-items: center; gap: 14px; margin: 0 0 4px;}
 main.UX.SubPage.Guide .Block .IconBox {
     flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px;
@@ -169,7 +149,6 @@ main.UX.SubPage.Guide .Block .StepNum {
     background: var(--Ink); color: var(--Background); font-size: 1rem; font-weight: 800;
 }
 
-/* Idées reçues */
 main.UX.SubPage.Guide .Block .Myth .IconBox {background: transparent; border: 1.5px solid var(--Danger); color: var(--Danger); box-shadow: none;}
 main.UX.SubPage.Guide .Block .Myth .CardHead p {
     margin: 4px 0 0; font-size: .82rem; font-weight: 800; letter-spacing: 0; text-transform: none;
@@ -177,7 +156,6 @@ main.UX.SubPage.Guide .Block .Myth .CardHead p {
 }
 main.UX.SubPage.Guide .Block .Myth .MythTag {margin-top: 6px;}
 
-/* Lois liées / comparatifs */
 main.UX.SubPage.Guide .Block .CompareGrid {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); max-width: none; margin: 0; position: relative;
 }
@@ -205,7 +183,6 @@ main.UX.SubPage.Guide .Block .LawSimilar a {
 }
 main.UX.SubPage.Guide .Block .LawSimilar a:hover {background: var(--Ink); color: var(--Background); border-color: var(--Ink);}
 
-/* ---------- Encadrés ---------- */
 main.UX.SubPage.Guide .Block .Highlight {
     display: flex; gap: 16px; align-items: flex-start; margin: 0; max-width: none;
     padding: clamp(22px, 3vw, 32px);
@@ -233,7 +210,6 @@ main.UX.SubPage.Guide .Block .EssentielLayout {display: grid; grid-template-colu
 main.UX.SubPage.Guide .Block .EssentielLayout .Highlight {position: sticky; top: 96px; margin: 0;}
 main.UX.SubPage.Guide .AuthorBox {width: var(--Col); max-width: none; margin: var(--Space) auto 0; box-sizing: border-box;}
 
-/* ---------- Points clés (Takeaways) : colonnes numérotées sous filet ---------- */
 main.UX.SubPage.Guide .Block .Takeaways.Cards {
     counter-reset: tk; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px);
     max-width: none; margin: 0; padding: 0; list-style: none;
@@ -248,7 +224,6 @@ main.UX.SubPage.Guide .Block .Takeaways.Cards li::before {
     background: none; border-radius: 0; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--Ink);
 }
 
-/* ---------- Tableau ISO ---------- */
 main.UX.SubPage.Guide .Block > p.TableCaption {margin: 0; font-size: .86rem; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--PrimaryDeep); text-align: left;}
 main.UX.SubPage.Guide .Block .NormsTable {
     max-width: none; margin: 0; overflow-x: auto; background: var(--Surface); border: 1px solid var(--Rule); border-radius: 24px; box-shadow: none;
@@ -265,7 +240,6 @@ main.UX.SubPage.Guide .Block .NormsTable tbody tr:first-child td {border-top: 0;
 main.UX.SubPage.Guide .Block .NormsTable td:first-child {font-weight: 800;}
 main.UX.SubPage.Guide .Block .NormsTable td:last-child {text-align: right; color: var(--PrimaryDeep); font-weight: 800;}
 
-/* ---------- Bouton « Explorer » ---------- */
 main.UX.SubPage.Guide .Block .LawsCTA {display: flex; justify-content: flex-start; margin: 0;}
 main.UX.SubPage.Guide .Block .LawsCTA .ArrowBtn {
     padding: 14px 26px; border-radius: 999px; border: 0; box-shadow: none; background: var(--Ink); color: var(--Background);
@@ -273,7 +247,6 @@ main.UX.SubPage.Guide .Block .LawsCTA .ArrowBtn {
 }
 main.UX.SubPage.Guide .Block .LawsCTA .ArrowBtn:hover {background: var(--Primary); color: #fff;}
 
-/* ---------- Sommaire (difference-ui-ux) ---------- */
 main.UX.SubPage.Guide .Toc {
     box-sizing: border-box; width: var(--Col); margin: var(--Space) auto 0;
     background: var(--Surface); border: 1px solid var(--Rule); border-radius: 24px;
@@ -301,7 +274,6 @@ main.UX.SubPage.Guide .Toc li a::before {content: counter(toc, decimal-leading-z
 main.UX.SubPage.Guide .Toc li a:hover {color: var(--PrimaryDeep);}
 main.UX.SubPage.Guide .Toc + .Block {margin-top: var(--Space);}
 
-/* ---------- Démo UI / UX ---------- */
 main.UX.SubPage.Guide .Block .DemoIntro {margin-top: 28px;}
 main.UX.SubPage.Guide .UiUxDemo {
     margin: 0; padding: clamp(22px, 4vw, 40px);
@@ -347,7 +319,6 @@ main.UX.SubPage.Guide .DemoCaption {
     background: rgba(var(--PrimaryRGB), 0.07); border: 1px solid rgba(var(--PrimaryRGB), 0.28); border-radius: 18px;
     font-size: 1.0625rem; line-height: 1.7; font-weight: 600; color: var(--Ink);
 }
-/* Logique des couches : UX = contenu et clarté, UI = apparence */
 main.UX.SubPage.Guide .DemoStage[data-ux="off"] [data-show="ux"],
 main.UX.SubPage.Guide .DemoStage[data-ux="on"] [data-show="noux"] {display: none;}
 main.UX.SubPage.Guide .DemoStage[data-ui="off"] .DemoForm {
@@ -360,7 +331,6 @@ main.UX.SubPage.Guide .DemoStage[data-ui="off"] .DemoField input, main.UX.SubPag
 main.UX.SubPage.Guide .DemoStage[data-ui="off"] .DemoField.Invalid input {border-color: #aaa;}
 main.UX.SubPage.Guide .DemoStage[data-ui="off"] .DemoSubmit {padding: 2px 10px; border: 1px solid #aaa; border-radius: 0; background: #cfcfcf; color: #8d8d8d; font-family: "Times New Roman", serif; font-size: .9rem; font-weight: 400;}
 
-/* ---------- Avant / Après ---------- */
 main.UX.SubPage.Guide .BeforeAfter {margin-top: 36px; display: flex; flex-direction: column; gap: 14px;}
 main.UX.SubPage.Guide .BeforeAfter .BALabel {margin: 0; font-size: .95rem; font-weight: 800; color: var(--Ink);}
 main.UX.SubPage.Guide .BAPair {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px);}
@@ -370,10 +340,8 @@ main.UX.SubPage.Guide .BAPair figcaption {margin: 12px 4px 2px; font-size: .86re
 main.UX.SubPage.Guide .BeforeAfter .BANote {margin: 0; max-width: var(--ReadW); font-size: 1rem; line-height: 1.7; font-weight: 500; color: var(--Muted); text-align: left;}
 main.UX.SubPage.Guide .Block .Cases {margin-bottom: 0;}
 
-/* ---------- Focus clavier ---------- */
 main.UX.SubPage.Guide :is(a, button, summary, input, select, textarea):focus-visible {outline: 3px solid var(--Primary); outline-offset: 3px; border-radius: 6px;}
 
-/* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
     main.UX.SubPage.Guide .Block {grid-template-columns: minmax(0, 1fr); row-gap: 16px;}
     main.UX.SubPage.Guide .Block > .SectionTitle {grid-row: auto; position: static;}
@@ -404,7 +372,6 @@ main.UX.SubPage.Guide :is(a, button, summary, input, select, textarea):focus-vis
     main.UX.SubPage.Guide .Block > .SectionTitle {position: static;}
 }
 
-/* ---------- Correctifs de spécificité (anciennes règles de style.css) ---------- */
 main.UX.SubPage.Guide .SubPageBody .Block .MythGrid .Myth .IconBox,
 main.UX.SubPage.Guide .Block .MythGrid .Card.Myth .IconBox {background: transparent; border: 1.5px solid var(--Danger); color: var(--Danger); box-shadow: none;}
 main.UX.SubPage.Guide .SubPageBody .Block .MythGrid .Myth .CardHead p {margin: 4px 0 0; font-size: .82rem; font-weight: 800; text-transform: none; letter-spacing: 0; color: color-mix(in srgb, var(--Danger) 70%, var(--Ink));}
@@ -424,13 +391,11 @@ main.UX.SubPage.Guide .SubPageBody .Block .Highlight:not(.Quote) {background: va
 main.UX.SubPage.Guide .SubPageBody .Block .Highlight .HighlightLabel {font-size: .86rem; text-transform: none; letter-spacing: 0; color: var(--PrimaryDeep);}
 main.UX.SubPage.Guide .SubPageBody .Block .Highlight.Quote .HighlightLabel {color: #cbc7be;}
 
-/* Lois similaires : spécificité */
 main.UX.SubPage.Guide .SubPageBody .Block .CompareGrid .LawSimilar .Label {font-size: .82rem; font-weight: 800; text-transform: none; letter-spacing: 0; color: var(--Ink);}
 main.UX.SubPage.Guide .SubPageBody .Block .CompareGrid .LawSimilar a {background: transparent; border: 1px solid var(--Rule); color: var(--Ink); font-size: .82rem; font-weight: 700;}
 main.UX.SubPage.Guide .SubPageBody .Block .CompareGrid .LawSimilar a:hover {background: var(--Ink); color: var(--Background); border-color: var(--Ink);}
 main.UX.SubPage.Guide .SubPageBody .Block .CompareGrid .LawNum {color: var(--PrimaryDeep); font-size: .95rem;}
 
-/* Bloc auteur (hors .Block) */
 main.UX.SubPage.Guide .Highlight.AuthorBox {
     display: flex; gap: 16px; align-items: flex-start;
     padding: clamp(22px, 3vw, 32px); margin: var(--Space) auto 0;
@@ -442,15 +407,11 @@ main.UX.SubPage.Guide .AuthorBox .HighlightLabel {margin: 0 0 8px; font-size: .8
 main.UX.SubPage.Guide .AuthorBox strong {color: var(--Ink); font-weight: 800;}
 main.UX.SubPage.Guide .AuthorBox a {color: var(--PrimaryDeep); font-weight: 700; text-decoration: none; box-shadow: 0 1.5px 0 0 currentColor;}
 
-/* Liens dans les cartes, espacement des encadrés insérés dans le texte */
 main.UX.SubPage.Guide .Block .Card p a {color: var(--PrimaryDeep); font-weight: 700; text-decoration: none; box-shadow: 0 1.5px 0 0 currentColor;}
 main.UX.SubPage.Guide .Block .Card p a:hover {color: var(--Primary);}
 main.UX.SubPage.Guide .Block .Prose > .Highlight {margin: 28px 0;}
 main.UX.SubPage.Guide .Block .Prose > .Highlight + p {margin-top: 0;}
 
-/* ==========================================================================
-   Animation texte (main.TextAnims.Guide)
-========================================================================== */
 main.TextAnims.Guide {
     --Wrap: 1240px;
     --Gutter: clamp(20px, 5vw, 56px);
@@ -513,7 +474,6 @@ main.TextAnims.Guide .Stage {border-radius: 18px;}
     main.TextAnims.Guide .Layout {grid-template-columns: minmax(0, 1fr);}
 }
 
-/* Blocs « Alt » à grille : même mise en page empilée (spécificité) */
 main.UX.SubPage.Guide .SubPageBody .Block.Alt:has(> :is(.CardGrid, .FeatureGrid, .ProcessGrid, .PillarGrid, .MythGrid, .CompareGrid, .NormsTable, .EssentielLayout, .UiUxDemo, .LawsCTA)) {
     grid-template-columns: minmax(0, 1fr); row-gap: 28px;
 }

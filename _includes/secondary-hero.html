@@ -1,21 +1,3 @@
-{%- comment -%}
-  SecondaryHero : bandeau d'en-tête sombre, IDENTIQUE sur toutes les pages (design de la page Services).
-  Deux colonnes : texte à gauche, visuel à droite. Tant qu'une page n'a pas son visuel, ses mots « decor » (en contour) le remplacent.
-
-  Source des valeurs, par priorité : paramètres de l'include > données de la page.
-  Données de la page : _data/heroes.yml, clé = front matter « hero: <clé> » (ou paramètre data=… pour les layouts).
-
-    title, subtitle   HTML autorisé (<em>, <br>, &nbsp;) ; subtitle facultatif
-    category          pastille au-dessus du titre (facultatif)
-    crumbs            fil d'Ariane : clé de _data/crumbs.yml (ex. ux) OU liste [{label, href}] ; puis current: libellé de la page
-    current_aria      true : ajoute aria-current="page" sur le libellé courant
-    decor             mots en contour affichés à droite tant qu'il n'y a pas de visual
-    visual            clé d'un visuel SVG = fichier _includes/hero-visuals/<clé>.html (ex. hexagone)
-    cta               {label, href, arrow}  ou  {label, arrow, action: print, aria_label} pour un bouton « imprimer »
-    meta              liste : texte simple, ou {text, id}, ou {include: "fichier.html", id}, ou {updated: true}
-    class             classe CSS supplémentaire sur la section
-  Paramètres « slots » (layouts blog / CGU, valeurs dynamiques) : cta="<html>", meta="<html>".
-{%- endcomment -%}
 {%- assign h = include.data -%}
 {%- if h == nil and page.hero -%}
   {%- assign h = site.data.heroes.pages[page.hero] -%}

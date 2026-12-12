@@ -1,16 +1,3 @@
-/* ==========================================================================
-   Fiches UX Laws — redesign (layout _layouts/law.html)
-   Chargé après style.css et ux/laws/laws.css, uniquement sur les fiches /ux/laws/*.
-   Tout est préfixé « main.UX.SubPage.Law » pour passer devant les anciennes règles.
-   Aucune couleur en dur hors zones sombres : jetons du site (THEME.md).
-   Mêmes codes que Services / Portfolio / Blog / Réalisations : bandeau sombre
-   + panneau bleu à anneaux, filets noirs, sections numérotées, cartes sans
-   ombre lourde, panneau sombre pour l'essentiel.
-
-   Pensé pour accueillir beaucoup plus de texte : aucune hauteur fixe, colonne de
-   lecture limitée à 44rem, titre de section collant, listes / sous-titres /
-   citations déjà stylés (voir « Texte courant » plus bas).
-========================================================================== */
 
 main.UX.SubPage.Law {
     --Wrap: 1240px;
@@ -24,7 +11,6 @@ main.UX.SubPage.Law {
     color: var(--Ink);
 }
 
-/* ---------- Hero : même bandeau sombre, plus court, panneau « N° » ---------- */
 main.UX.SubPage.Law .SecondaryHero.LawHero {
     min-height: 0;
     padding-block: clamp(96px, 11vw, 140px) clamp(56px, 7vw, 88px);
@@ -67,7 +53,6 @@ main.UX.SubPage.Law .LawArt .ArtNum {
 }
 main.UX.SubPage.Law .LawArt .ArtNum small {margin-right: 6px; font-size: .2em; letter-spacing: 0; vertical-align: top; white-space: nowrap;}
 
-/* ---------- Sections : colonne commune, titre à gauche (collant), texte à droite ---------- */
 main.UX.SubPage.Law .Block,
 main.UX.SubPage.Law .Block:first-of-type {
     box-sizing: border-box;
@@ -96,12 +81,10 @@ main.UX.SubPage.Law .SectionTitle h2.Title {
     color: var(--Ink); text-wrap: balance;
 }
 
-/* Démonstration et lois liées : pleine largeur, titre au-dessus */
 main.UX.SubPage.Law .Block:is(#demo, #liees) {grid-template-columns: minmax(0, 1fr); row-gap: 28px;}
 main.UX.SubPage.Law .Block:is(#demo, #liees) > .SectionTitle {grid-column: 1; grid-row: auto; position: static;}
 main.UX.SubPage.Law .Block:is(#demo, #liees) > :not(.SectionTitle) {grid-column: 1;}
 
-/* ---------- Texte courant (prêt pour des contenus plus longs) ---------- */
 main.UX.SubPage.Law .Block p.Intro,
 main.UX.SubPage.Law .Block > p {
     max-width: var(--ReadW); margin: 0 0 1.1em;
@@ -114,7 +97,6 @@ main.UX.SubPage.Law .Block p.Intro:last-of-type {margin-bottom: 0;}
 main.UX.SubPage.Law .Block#principe p.Intro:first-of-type {
     font-size: clamp(1.2rem, 1.9vw, 1.45rem); line-height: 1.55; font-weight: 600; color: var(--Ink);
 }
-/* Le chapeau n'écrase pas les paragraphes suivants quand le texte s'allonge */
 main.UX.SubPage.Law .Block#principe p.Intro:first-of-type:not(:last-of-type) {margin-bottom: 1.4em;}
 main.UX.SubPage.Law .Block :is(strong, b) {color: var(--Ink); font-weight: 800;}
 main.UX.SubPage.Law .Block p.Intro a,
@@ -148,7 +130,6 @@ main.UX.SubPage.Law .Block > blockquote {
     font-size: 1.15rem; line-height: 1.6; font-weight: 600; color: var(--Ink);
 }
 
-/* ---------- Exemple : carte claire, pastille + libellé ---------- */
 main.UX.SubPage.Law .Block .Highlight {
     display: block; margin: 0; padding: clamp(22px, 3vw, 32px);
     background: var(--Surface); border: 1px solid var(--Rule); border-radius: 24px; box-shadow: none;
@@ -161,7 +142,6 @@ main.UX.SubPage.Law .Block .Highlight .HighlightLabel {
 }
 main.UX.SubPage.Law .Block .Highlight .HighlightLabel::before {content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--Primary);}
 
-/* ---------- Démonstration : carte claire, boutons pleins comme le reste du site ---------- */
 main.UX.SubPage.Law .Block .DemoBox {
     padding: clamp(22px, 4vw, 40px);
     background: var(--Surface); border: 1px solid var(--Rule); border-radius: 28px; box-shadow: none;
@@ -201,7 +181,6 @@ main.UX.SubPage.Law .Block .DemoBox .DemoResult {
 }
 main.UX.SubPage.Law .Block .DemoBox .DemoResult strong {color: var(--PrimaryDeep);}
 
-/* Zones de jeu internes : coins plus doux, fond cohérent avec la carte */
 main.UX.SubPage.Law .DemoBox :is(.FtArea, .FlZone, .CcStage .CcGrid, .ChkStage, .MlStage, .VrGrid, .UcRow, .RcGrid, .PxRow, .PgStage, .MmDesk, .PeBarTrack, .DtStage, .OcPreview, .ZgList, .PrCard, .TlBox, .JkRow) {
     background: var(--SurfaceAlt2);
 }
@@ -211,7 +190,6 @@ main.UX.SubPage.Law .DemoBox :is(.FtArea, .FlZone, .ChkStage, .MlStage, .VrGrid,
 main.UX.SubPage.Law .DemoBox .PaInstructions {background: var(--SurfaceAlt2); border-radius: 18px;}
 main.UX.SubPage.Law .DemoBox :is(.VrItem, .JkIcon, .HkBtn, .WmChip) {border-color: var(--Rule);}
 
-/* ---------- Points clés : panneau sombre, après la démonstration ---------- */
 main.UX.SubPage.Law .Block#cles {
     --Ink: #f3f0e9; --InkRGB: 243, 240, 233; --Muted: #cbc7be; --MinMuted: #a19d95; --PrimaryDeep: #7ab8f5;
     position: relative; overflow: hidden; isolation: isolate;
@@ -246,7 +224,6 @@ main.UX.SubPage.Law .Block#cles .Takeaways li::before {
 }
 main.UX.SubPage.Law .Block#cles .Takeaways li :is(strong, b) {color: #fff;}
 
-/* ---------- Lois liées : titre sous filet, trois cartes ---------- */
 main.UX.SubPage.Law .Block#liees .RelatedGrid {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; gap: clamp(16px, 2.4vw, 28px); margin: 0;
 }
@@ -269,7 +246,6 @@ main.UX.SubPage.Law .Block#liees .RelatedGrid .Card.RelatedCard h3 {margin: 0; f
 main.UX.SubPage.Law .Block#liees .RelatedGrid .Card.RelatedCard:hover h3 {color: var(--PrimaryDeep);}
 main.UX.SubPage.Law .Block#liees .RelatedGrid .Card.RelatedCard p {margin: 0; font-size: 0.98rem; line-height: 1.6; font-weight: 500; color: var(--Muted);}
 
-/* ---------- Navigation précédent / suivant ---------- */
 main.UX.SubPage.Law .PageNav {
     box-sizing: border-box; width: var(--Col); max-width: none; margin: var(--Space) auto clamp(64px, 9vw, 110px);
     display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px;
@@ -289,10 +265,8 @@ main.UX.SubPage.Law .PageNav .PageNavLink.Home {
 }
 main.UX.SubPage.Law .PageNav .PageNavLink.Home:hover {background: var(--Primary); color: #fff; border-color: transparent;}
 
-/* ---------- Focus clavier ---------- */
 main.UX.SubPage.Law :is(a, button, summary, input, select, textarea):focus-visible {outline: 3px solid var(--Primary); outline-offset: 3px; border-radius: 6px;}
 
-/* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
     main.UX.SubPage.Law .Block {grid-template-columns: minmax(0, 1fr); row-gap: 16px;}
     main.UX.SubPage.Law .Block > .SectionTitle {grid-row: auto; position: static;}

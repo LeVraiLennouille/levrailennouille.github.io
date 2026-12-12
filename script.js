@@ -1,5 +1,3 @@
-// ! Functions ! //
-// * Header * //
 var path = window.location.pathname.split('/').pop() || 'index';
 
 (function () {
@@ -53,7 +51,6 @@ function initHamburger() {
     });
 }
 
-// * Tab title * //
 const originalTitle = document.title;
 const tabHiddenMessages = [
     "On t'attend...",
@@ -106,7 +103,6 @@ document.addEventListener("visibilitychange", () => {
     }
 });
 
-// * Reals * //
 document.querySelectorAll('.FolderCard').forEach((card) => {
     card.addEventListener('click', (e) => {
         if (e.target.closest('a')) return;
@@ -121,7 +117,6 @@ document.querySelectorAll('.FolderCard').forEach((card) => {
     });
 });
 
-// * Form * //
 const inputs = document.querySelectorAll('input[type="text"], input[type="email"], textarea');
 
 function toggleValueClass(event) {
@@ -137,7 +132,6 @@ inputs.forEach(input => {
   }
 });
 
-// * Terms * //
 document.addEventListener('DOMContentLoaded', function () {if (typeof initHamburger === 'function') initHamburger();});
 (function () {
     var sections = document.querySelectorAll('.TermsArticle[id]');
@@ -165,8 +159,6 @@ document.querySelectorAll('.Nav a[href^="#"]').forEach(function (anchor) {
     });
 });
 
-// ! Animations ! //
-// * Hero * //
 (function () {
     var root = document.documentElement;
     var hero = document.querySelector('main.Index section.Hero');
@@ -189,7 +181,6 @@ document.querySelectorAll('.Nav a[href^="#"]').forEach(function (anchor) {
     });
 })();
 
-// * Scroll * //
 const textElement = document.getElementById('TextReveal');
 
 if (textElement) {
@@ -224,7 +215,6 @@ function handleScroll() {
 window.addEventListener('scroll', handleScroll);
 handleScroll();
 
-// * Posts * //
 (function () {
     const grid = document.getElementById("LatestPostsGrid");
     if (!grid || !window.LennouilleBlog) return;
@@ -235,7 +225,6 @@ handleScroll();
         .join("");
 })();
 
-// * Comparaisons * //
 document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll(".Comparaisons").forEach(function (wrap) {
         var overlay = wrap.querySelector(".Overlay");
@@ -278,7 +267,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 
-// * Lois UX : filtre + recherche * //
 (function () {
     const grid  = document.getElementById("grid");
     const input = document.getElementById("search");
@@ -331,11 +319,10 @@ document.addEventListener("DOMContentLoaded", function () {
 })();
 
 
-// * Theme (Light / Dark) * //
 (function () {
     var root = document.documentElement;
     var KEY = 'theme';
-    var META_COLORS = {light: '#1c1c1e', dark: '#1c1c1e'}; // la barre du haut (NavBar) est toujours sombre
+    var META_COLORS = {light: '#1c1c1e', dark: '#1c1c1e'};
     var toggles = document.querySelectorAll('[data-theme-toggle]');
     var flashTimer = null;
 
@@ -375,19 +362,16 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // Tant que le visiteur n'a rien choisi, on suit le thème de son système
     var mq = window.matchMedia('(prefers-color-scheme: dark)');
     var onSystemChange = function (e) {if (!stored()) setTheme(e.matches ? 'dark' : 'light', false);};
     if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
     else if (mq.addListener) mq.addListener(onSystemChange);
 
-    // Synchronisation entre onglets
     window.addEventListener('storage', function (e) {
         if (e.key === KEY && (e.newValue === 'light' || e.newValue === 'dark')) paint(e.newValue);
     });
 })();
 
-// * Search * //
 (function () {
     var overlay = document.getElementById('SearchOverlay');
     var input = document.getElementById('SearchInput');
@@ -407,7 +391,6 @@ document.addEventListener("DOMContentLoaded", function () {
     var active = -1;
     var lastFocus = null;
 
-    // Normalisation 1:1 (sans accents, minuscules) : les positions restent alignées avec le texte d'origine
     function foldChar(c) {
         if (c === '’' || c === '‘') return "'";
         var d = c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -484,7 +467,6 @@ document.addEventListener("DOMContentLoaded", function () {
         return res.slice(0, MAX_RESULTS).map(function (r) {return r.entry;});
     }
 
-    // Surlignage (insensible aux accents) construit sans innerHTML
     function highlight(text, tokens) {
         var frag = document.createDocumentFragment();
         var folded = fold(text);
@@ -734,7 +716,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 })();
 
-// * Galerie : carrousel * //
 (function () {
     document.querySelectorAll('[data-gallery-carousel]').forEach(function (card) {
         var track = card.querySelector('.Slides');
@@ -761,7 +742,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 })();
 
-// * Réalisations : slider centré, défilement automatique toutes les 5 s * //
 (function () {
     document.querySelectorAll('[data-showcase]').forEach(function (root) {
         var slides = [].slice.call(root.querySelectorAll('.ProjectCard'));
@@ -773,7 +753,7 @@ document.addEventListener("DOMContentLoaded", function () {
         var active = 0, userPaused = false, away = false, hovered = false, focused = false;
         var prevOff = [];
         var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduceMotion) userPaused = true; // pas de défilement automatique si l'utilisateur a demandé moins d'animations
+        if (reduceMotion) userPaused = true;
 
         function offset(i) {
             var d = ((i - active) % n + n) % n;
@@ -784,7 +764,7 @@ document.addEventListener("DOMContentLoaded", function () {
         function layout(first) {
             slides.forEach(function (s, i) {
                 var o = offset(i);
-                var jump = !first && Math.abs(o - prevOff[i]) > 1; // carte qui passe d'un bord à l'autre : sans animation
+                var jump = !first && Math.abs(o - prevOff[i]) > 1;
                 if (jump) s.style.transition = 'none';
                 s.style.setProperty('--off', o);
                 if (jump) {void s.offsetWidth; s.style.transition = '';}
@@ -800,7 +780,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 d.classList.remove('Active');
                 d.setAttribute('aria-current', 'false');
             });
-            void root.offsetWidth; // relance l'animation de la barre (5 s)
+            void root.offsetWidth;
             if (dots[active]) {
                 dots[active].classList.add('Active');
                 dots[active].setAttribute('aria-current', 'true');
@@ -822,7 +802,6 @@ document.addEventListener("DOMContentLoaded", function () {
             restartProgress();
         }
 
-        // la barre de progression pilote le minuteur : quand elle atteint 100 %, on passe à la réalisation suivante
         root.addEventListener('animationend', function (e) {
             if (e.animationName === 'ShowcaseFill') goTo(active + 1);
         });
@@ -846,7 +825,6 @@ document.addEventListener("DOMContentLoaded", function () {
             if (e.key === 'ArrowLeft') {goTo(active - 1);}
         });
 
-        // balayage tactile
         var startX = null;
         viewport.addEventListener('touchstart', function (e) {startX = e.touches[0].clientX;}, {passive: true});
         viewport.addEventListener('touchend', function (e) {
@@ -856,7 +834,6 @@ document.addEventListener("DOMContentLoaded", function () {
             startX = null;
         });
 
-        // pause hors écran / onglet masqué
         if ('IntersectionObserver' in window) {
             new IntersectionObserver(function (entries) {away = !entries[0].isIntersecting; syncPause();}, {threshold: 0.2}).observe(root);
         }
@@ -869,7 +846,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 })();
 
-// * Cartes : carrousel avec points (affiché seulement si les cartes débordent) * //
 (function () {
     document.querySelectorAll('[data-cards-carousel]').forEach(function (root) {
         var track = root.querySelector('.CardsTrack');
@@ -911,7 +887,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 })();
 
-// * Définition (accueil) : surligne dans le sommaire la carte visible * //
 (function () {
     var root = document.querySelector('section.Definition');
     if (!root || !('IntersectionObserver' in window)) return;
@@ -926,7 +901,6 @@ document.addEventListener("DOMContentLoaded", function () {
     cards.forEach(function (c) {io.observe(c);});
 })();
 
-// * Accordéon (page Services : « Mes outils ») : un seul panneau ouvert à la fois * //
 (function () {
     document.querySelectorAll('[data-accordion]').forEach(function (root) {
         var items = [].slice.call(root.querySelectorAll('.ToolsItem'));
@@ -961,7 +935,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 })();
 
-// * Services : animation au défilement (point bleu -> « Mes réalisations ») * //
 (function () {
     document.querySelectorAll('[data-services-scroll]').forEach(function (scene) {
         var stage = scene.querySelector('.SsStage');
@@ -979,18 +952,18 @@ document.addEventListener("DOMContentLoaded", function () {
         function render(p) {
             var vw = stage.clientWidth, vh = stage.clientHeight;
             var D = Math.min(vh * 0.64, vw * 0.7), dot = 16;
-            var a = easeIO(clamp((p - 0.08) / 0.42));   // le point grandit
-            var b = easeIO(clamp((p - 0.55) / 0.33));   // le cercle envahit l'écran
-            var c = clamp((p - 0.88) / 0.12);           // le plein écran devient un panneau arrondi
+            var a = easeIO(clamp((p - 0.08) / 0.42));
+            var b = easeIO(clamp((p - 0.55) / 0.33));
+            var c = clamp((p - 0.88) / 0.12);
             var R = Math.hypot(vw, vh) / 2 + 20;
             var d = dot + (D - dot) * a;
-            var gap = 52 * (1 - easeO(clamp(a * 3)));   // l'espace autour du point se referme
+            var gap = 52 * (1 - easeO(clamp(a * 3)));
             var rr = d / 2 + (R - d / 2) * b;
             ring.style.width = ring.style.height = (d + gap * 2) + 'px';
             blue.style.clipPath = c > 0
                 ? 'inset(' + (9 * c) + 'px round ' + (10 * c) + 'px)'
                 : 'circle(' + rr + 'px at 50% ' + (vh * 0.51) + 'px)';
-            var lineOp = 1 - clamp((p - 0.5) / 0.3); // la croix s'efface avant le panneau final
+            var lineOp = 1 - clamp((p - 0.5) / 0.3);
             lines.forEach(function (l) {l.style.opacity = lineOp;});
             var op = easeO(clamp((p - 0.8) / 0.12));
             cases.style.opacity = op;

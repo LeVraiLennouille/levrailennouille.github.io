@@ -1,9 +1,3 @@
-/* ==========================================================================
-   Articles de blog — redesign (layout _layouts/posts.html)
-   Chargé après style.css, uniquement sur les articles. Tout est préfixé
-   « main.Blog.Post » pour passer devant les anciennes règles de style.css.
-   Aucune couleur en dur hors zones sombres : jetons du site (THEME.md).
-========================================================================== */
 
 main.Blog.Post {
     --ReadW: 44rem;
@@ -12,7 +6,6 @@ main.Blog.Post {
     color: var(--Ink);
 }
 
-/* ---------- Hero : même bandeau sombre, plus court, panneau « N° » du Blog ---------- */
 main.Blog.Post .SecondaryHero.ArticleHero {
     min-height: min(80svh, 780px);
     padding-block: clamp(96px, 11vw, 140px) clamp(56px, 7vw, 88px);
@@ -53,7 +46,6 @@ main.Blog.Post .ArticleArt .ArtNum {
 }
 main.Blog.Post .ArticleArt .ArtNum small {margin-right: 6px; font-size: .24em; letter-spacing: 0; vertical-align: top;}
 
-/* ---------- Corps : colonne de lecture centrée + sommaire collant ---------- */
 main.Blog.Post .BlogContent {
     background: var(--Background);
     margin: 0;
@@ -70,7 +62,6 @@ main.Blog.Post .BlogContent .Container {
     margin: 0 auto;
 }
 
-/* Sommaire : liste numérotée sous un filet, pas de carte */
 main.Blog.Post .BlogContent .Container .Nav {
     position: sticky; top: 96px;
     background: none; box-shadow: none; border-radius: 0; padding: 14px 0 0;
@@ -100,7 +91,6 @@ main.Blog.Post .BlogContent .Container .Nav .SideCTA a {
 }
 main.Blog.Post .BlogContent .Container .Nav .SideCTA a:hover {background: var(--Primary); color: #fff;}
 
-/* ---------- Texte ---------- */
 main.Blog.Post .BlogArticle {counter-reset: sec; min-width: 0;}
 main.Blog.Post .BlogArticle p {
     font-size: 1.0625rem; line-height: 1.8; color: var(--Muted); font-weight: 500;
@@ -117,7 +107,6 @@ main.Blog.Post .BlogArticle a {
 main.Blog.Post .BlogArticle a:hover {color: var(--Primary);}
 main.Blog.Post .BlogArticle a:focus-visible {outline: 3px solid var(--Primary); outline-offset: 3px; border-radius: 3px;}
 
-/* h2 = parties numérotées, comme les « 01 » de Services et le numéro du TOC */
 main.Blog.Post .BlogArticle h2 {
     counter-increment: sec;
     position: relative; padding: 26px 0 0; margin: clamp(64px, 9vw, 104px) 0 26px;
@@ -139,7 +128,6 @@ main.Blog.Post .BlogArticle > ul, main.Blog.Post .BlogArticle > ol {margin: 0 0 
 main.Blog.Post .BlogArticle > ul li {position: relative; padding-left: 26px; font-size: 1.0625rem; line-height: 1.7; color: var(--Muted); font-weight: 500;}
 main.Blog.Post .BlogArticle > ul li::before {content: ""; position: absolute; left: 4px; top: 0.72em; width: 7px; height: 7px; border-radius: 50%; background: var(--Primary);}
 
-/* Encadré */
 main.Blog.Post .BlogArticle .Highlight {
     display: flex; gap: 16px; align-items: flex-start;
     background: var(--Soft); border: 0; border-radius: 20px; padding: 24px 26px; margin: 2em 0;
@@ -147,9 +135,6 @@ main.Blog.Post .BlogArticle .Highlight {
 main.Blog.Post .BlogArticle .Highlight svg {flex: none; width: 22px; height: 22px; margin-top: 3px; stroke: var(--PrimaryDeep);}
 main.Blog.Post .BlogArticle .Highlight p {margin: 0; font-size: 0.98rem; line-height: 1.65; color: var(--Ink); font-weight: 500;}
 
-/* ---------- Composants ---------- */
-
-/* Liste de méthodes / couleurs : titre + pastille à gauche, texte à droite, filets */
 main.Blog.Post .BudgetGrid {display: flex; flex-direction: column; gap: 0; margin: 1.5em 0 2.2em; border-top: 1px solid var(--Rule);}
 main.Blog.Post .BudgetCard {
     display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); column-gap: 32px; row-gap: 10px; grid-template-rows: auto 1fr;
@@ -165,7 +150,6 @@ main.Blog.Post .BlogArticle .Pill {
     background: rgba(var(--PrimaryRGB), 0.13); color: var(--PrimaryDeep); font-size: 0.78rem; font-weight: 800; line-height: 1.3;
 }
 
-/* Pièges / à éviter */
 main.Blog.Post .TrapGrid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 1.5em 0 2.2em;}
 main.Blog.Post .TrapCard {
     background: var(--Surface); border: 1px solid var(--Rule); border-left: 4px solid var(--Danger);
@@ -177,7 +161,6 @@ main.Blog.Post .TrapCard ul {list-style: none; padding: 0; margin: 12px 0 0; dis
 main.Blog.Post .TrapCard ul li {position: relative; padding-left: 16px; font-size: 0.9rem; line-height: 1.5; color: var(--Muted);}
 main.Blog.Post .TrapCard ul li::before {content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--Danger);}
 
-/* Boucle d'étapes : vraie séquence, donc numérotée et verticale */
 main.Blog.Post .LoopFlow {display: flex; flex-direction: column; gap: 0; margin: 1.8em 0 0.8em;}
 main.Blog.Post .LoopFlow .Arrow {display: none;}
 main.Blog.Post .LoopStep {
@@ -192,7 +175,6 @@ main.Blog.Post .LoopStep h3 {margin: 8px 0 6px; font-size: 1.1rem;}
 main.Blog.Post .LoopStep p {grid-column: 2; margin: 0; font-size: 0.98rem; line-height: 1.65; text-align: left;}
 main.Blog.Post .LoopCaption, main.Blog.Post .ColorWheelVisual .Caption {font-size: .88rem; font-style: normal; font-weight: 600; color: var(--MinMuted); text-align: left; margin: 0 0 2em;}
 
-/* Tableaux */
 main.Blog.Post .PriceTable {margin: 1.6em 0 2.2em; background: none; box-shadow: none; border-radius: 0; overflow-x: auto; border-top: 1.5px solid var(--Ink);}
 main.Blog.Post .PriceTable table {width: 100%; min-width: 440px; border-collapse: collapse;}
 main.Blog.Post .PriceTable thead th {
@@ -207,7 +189,6 @@ main.Blog.Post .PriceTable tr.Total td {background: var(--Soft); color: var(--In
 main.Blog.Post .PriceTable tr.Total td:last-child {color: var(--PrimaryDeep);}
 main.Blog.Post .TableCaption {font-size: .85rem; font-weight: 700; text-transform: none; color: var(--PrimaryDeep); margin: 2em 0 8px;}
 
-/* Avantages / inconvénients */
 main.Blog.Post .ProsConsGrid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 1.5em 0 2.2em;}
 main.Blog.Post .ProsCard, main.Blog.Post .ConsCard {background: var(--Surface); border: 1px solid var(--Rule); border-radius: 18px; padding: 22px 22px 24px;}
 main.Blog.Post .ProsCard {border-top: 4px solid var(--Success);}
@@ -218,7 +199,6 @@ main.Blog.Post .ProsCard li, main.Blog.Post .ConsCard li {position: relative; pa
 main.Blog.Post .ProsCard li::before {content: "+"; position: absolute; left: 0; top: 0; font-weight: 800; color: var(--Success);}
 main.Blog.Post .ConsCard li::before {content: "–"; position: absolute; left: 0; top: 0; font-weight: 800; color: var(--Danger);}
 
-/* Couleurs */
 main.Blog.Post .HarmonyGrid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 1.5em 0 2.2em;}
 main.Blog.Post .HarmonyCard {background: var(--Surface); border: 1px solid var(--Rule); border-radius: 18px; padding: 22px; box-shadow: none;}
 main.Blog.Post .HarmonyCard h3 {margin: 0 0 14px; font-size: 1.05rem;}
@@ -233,7 +213,6 @@ main.Blog.Post .RatioBar span {color: #fff;}
 main.Blog.Post .RatioBar .Secondary {color: var(--Background);}
 main.Blog.Post .ColorDot {box-shadow: inset 0 0 0 1px rgba(var(--LineRGB), .25);}
 
-/* FAQ : filets + plus/moins */
 main.Blog.Post .FAQList {margin: 1.4em 0 2em; border-top: 1.5px solid var(--Ink);}
 main.Blog.Post .FAQList details {border-bottom: 1px solid var(--Rule);}
 main.Blog.Post .FAQList summary {
@@ -250,7 +229,6 @@ main.Blog.Post .FAQList details[open] summary::after {transform: rotate(0);}
 main.Blog.Post .FAQList summary:focus-visible {outline: 3px solid var(--Primary); outline-offset: 2px; border-radius: 4px;}
 main.Blog.Post .FAQList details p {margin: 0 0 22px; padding-right: 44px; font-size: 1rem;}
 
-/* Signature de fin d'article */
 main.Blog.Post .ArticleEnd {
     display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 20px; align-items: center;
     margin-top: clamp(56px, 8vw, 88px); padding-top: 28px; border-top: 1.5px solid var(--Ink);
@@ -261,7 +239,6 @@ main.Blog.Post .ArticleEnd p strong {display: block; font-size: 1.05rem;}
 main.Blog.Post .BlogArticle .ArticleEnd .ArrowBtn {padding: 12px 20px; border-radius: 999px; white-space: nowrap; font-size: .88rem; text-decoration: none; color: var(--Ink); border: 1.5px solid var(--Ink); background: none;}
 main.Blog.Post .BlogArticle .ArticleEnd .ArrowBtn:hover {background: var(--Ink); color: var(--Background);}
 
-/* ---------- À lire ensuite : mêmes lignes numérotées que l'index du Blog ---------- */
 main.Blog.Post .ArticleMore {background: var(--Background); max-width: none; margin: 0; padding: 0 clamp(20px, 5vw, 56px) clamp(56px, 8vw, 96px);}
 main.Blog.Post .ArticleMore .Wrap {max-width: 1240px; margin: 0 auto;}
 main.Blog.Post .ArticleMore h2 {font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 800; margin: 0 0 20px; color: var(--Ink);}
@@ -279,7 +256,6 @@ main.Blog.Post .ArticleMore .Main strong {font-size: clamp(1.05rem, 1.6vw, 1.3re
 main.Blog.Post .ArticleMore .Main span {font-size: .92rem; line-height: 1.55; color: var(--Muted); max-width: 64ch;}
 main.Blog.Post .ArticleMore .Meta {font-size: .88rem; font-weight: 600; color: var(--MinMuted);}
 
-/* ---------- CTA final : panneau sombre, texte à gauche, récap à droite ---------- */
 main.Blog.Post .BlogCTA {
     --Ink: #f3f0e9; --InkRGB: 243, 240, 233; --Muted: #cbc7be; --MinMuted: #a19d95; --PrimaryDeep: #7ab8f5;
     position: relative; overflow: hidden; isolation: isolate;
@@ -308,7 +284,6 @@ main.Blog.Post .BlogCTA .Recap li {
 main.Blog.Post .BlogCTA .Recap li:last-child {border-bottom: 1px solid rgba(255,255,255,.16);}
 main.Blog.Post .BlogCTA .Recap li::before {content: ""; position: absolute; left: 4px; top: 1.35em; width: 8px; height: 8px; border-radius: 50%; background: var(--Primary);}
 
-/* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
     main.Blog.Post .BlogContent .Container {grid-template-columns: minmax(0, var(--ReadW)); row-gap: 40px;}
     main.Blog.Post .BlogContent .Container .Nav {position: static; order: -1;}

@@ -1,6 +1,3 @@
-# Section « méthode en cycle » (accueil et Services) : _includes/cycle.html
-# Le diagramme change de phase toutes les 5 s, ou au survol / clic d'une partie du cercle (voir cycle.js).
-# Il faut exactement 4 phases (un quart de cercle chacune).
 eyebrow: "Ma méthode"
 title: "Une méthode qui s’adapte à ton projet."
 lead: "Quelle que soit la taille de ton projet, je suis toujours le même cycle : il garde tout cohérent, du premier échange à la mise en ligne, puis repart sur de meilleures bases."

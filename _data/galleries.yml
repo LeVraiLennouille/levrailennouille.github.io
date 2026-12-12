@@ -1,6 +1,3 @@
-# Galeries photo (accueil et à propos) : utilisées par _includes/gallery.html
-# Mosaïque : 6 photos. 1re = grande (2 lignes), 2e à 5e = petites, 6e = large (bas gauche). `pos` (facultatif) = object-position du recadrage.
-# `link` (facultatif) = lien en haut à droite ; `cta` = carte « à découvrir » avec les liens vers tes réseaux perso.
 home:
   eyebrow: "La gallerie"
   title: "Toujours dans la joie et la bonne humeur !"
