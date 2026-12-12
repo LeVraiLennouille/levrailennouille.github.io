@@ -1210,9 +1210,9 @@ section.Me {
     margin: clamp(80px, 12vh, 140px) auto;
     padding: 28px clamp(24px, 5vw, 72px) clamp(16px, 3vh, 32px);
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: clamp(24px, 5vw, 80px);
-    row-gap: clamp(24px, 4vh, 40px);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(32px, 6vw, 96px);
+    row-gap: clamp(20px, 3vh, 32px);
 
     /* filet du haut, aligné sur le contenu */
     &::after {content: ""; position: absolute; top: 0; left: clamp(24px, 5vw, 72px); right: clamp(24px, 5vw, 72px); height: 2px; background: var(--Ink);}
@@ -1233,9 +1233,9 @@ section.Me {
     }
 
     .MeLead {
-        grid-column: 2;
-        grid-row: 1;
-        max-width: 18ch;
+        grid-column: 1 / -1; /* peut empiéter sur la colonne photo, qui démarre plus bas */
+        grid-row: 2;
+        max-width: 15em;
         margin: 0;
         font-size: clamp(1.8rem, 3.2vw, 3rem);
         font-weight: 800;
@@ -1245,47 +1245,11 @@ section.Me {
 
     .MeBody {display: contents;}
 
-    /* photo : colonne de gauche, reste visible pendant la lecture du texte */
-    svg {
-        grid-column: 1;
-        grid-row: 2;
-        position: sticky;
-        top: 120px;
-        align-self: start;
-        justify-self: start;
-        width: 100%;
-        max-width: 440px;
-        height: auto;
-        aspect-ratio: 1 / 1;
-
-        #LennouilleClip {
-            transform-origin: center;
-            transition: ease-out transform .5s;
-        }
-
-        &:hover {
-            #LennouilleClip {transform: scale(1.15) translate(0%, 0%);}
-
-            .TextContent {
-                fill: var(--PureWhite);
-                mix-blend-mode: overlay;
-            }
-        }
-
-        .TextContent {
-            font-weight: 900;
-            font-size: 0.38rem;
-            letter-spacing: 1.5px;
-            fill: var(--DarkPrimary);
-            mix-blend-mode: normal;
-            transition: ease fill .5s;
-        }
-    }
-
+    /* texte : colonne de gauche, sous le titre */
     .Text {
-        grid-column: 2;
-        grid-row: 2;
-        max-width: 64ch;
+        grid-column: 1;
+        grid-row: 3;
+        max-width: 62ch;
         display: flex;
         flex-direction: column;
         gap: 28px;
@@ -1319,6 +1283,61 @@ section.Me {
             &:hover {color: var(--PureWhite);}
         }
     }
+
+    /* photo : colonne de droite, coins arrondis, contours du logo par-dessus */
+    .MePhoto {
+        grid-column: 2;
+        grid-row: 2 / span 2;
+        align-self: end;
+        justify-self: end;
+        position: relative;
+        width: 100%;
+        max-width: 440px;
+        margin: 0;
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            object-position: 50% 20%;
+            border-radius: 28px;
+            transition: transform .6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* contours du logo : fine ligne bleue, en grand, qui déborde de la photo */
+        .MeMark {
+            position: absolute;
+            z-index: 1;
+            top: -19%;
+            right: -10%;
+            width: 96%;
+            height: auto;
+            overflow: visible;
+            pointer-events: none;
+            fill: none;
+            stroke: var(--Primary);
+            stroke-width: 2.4;
+            stroke-linejoin: round;
+            stroke-linecap: round;
+            transition: transform .7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        &:hover {
+            img {transform: scale(1.02);}
+            .MeMark {transform: translate(8px, -8px);}
+        }
+    }
+
+    /* dessin progressif des contours (activé par le script de myself.html) */
+    &.MeAnim .MeMark path {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        transition: stroke-dashoffset 1.8s cubic-bezier(0.22, 1, 0.36, 1) .15s;
+    }
+    &.MeAnim .MeMark .MeMarkSmall {transition-delay: .55s; transition-duration: 1.2s;}
+    &.MeAnim.InView .MeMark path {stroke-dashoffset: 0;}
 }
 
 /* ==========================================================================
@@ -8623,12 +8642,16 @@ html {background: var(--Charcoal);}
         grid-template-columns: 1fr;
         row-gap: 24px;
 
-        .MeLabel, .MeLead, svg, .Text {grid-column: 1;}
+        .MeLabel, .MeLead, .MePhoto, .Text {grid-column: 1;}
         .MeLabel {grid-row: 1;}
         .MeLead {grid-row: 2; max-width: none;}
-        svg {grid-row: 3; position: static; width: min(60vw, 260px);}
+        .MePhoto {grid-row: 3; justify-self: center; max-width: min(78vw, 380px); margin-top: 64px;}
         .Text {grid-row: 4; max-width: none;}
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    section.Me .MePhoto :is(img, .MeMark) {transition: none;}
 }
 
 /* ==========================================================================
