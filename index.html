@@ -229,19 +229,39 @@ og_image: /assets/icon.svg
             </div>
             <div class="BlogGrid" id="LatestPostsGrid">{% include posts-latest.html %}</div>
         </section>
-        <section class="Pepite">
-            <div class="Content">
-                <div class="Logos">
-                    <img class="PepiteLogo" src="/img/pepite.svg" alt="Logo Pépite France" loading="lazy">
-                    <img class="UPLogo" src="/img/universite-poitiers.svg" alt="Logo Université de Poitiers" loading="lazy">
+        <section class="PepiteSection" aria-labelledby="PepiteTitle">
+            <div class="PepiteInner">
+                <div class="PepiteHead">
+                    <div>
+                        <div class="SectionTitle Left">
+                            <h2 class="Title" id="PepiteTitle">Officiellement entrepreneur&nbsp;!</h2>
+                        </div>
+                        <p>Lennouille passe un cap : je suis désormais accompagné par Pépite Nord-Aquitain, le pôle qui soutient les étudiants porteurs d’un projet d’entreprise. Un cadre pour faire grandir mon activité de freelance en parallèle de mes études.</p>
+                    </div>
+                    <div class="Logos">
+                        <img class="PepiteLogo" src="/img/pepite.svg" alt="Logo Pépite France" loading="lazy">
+                        <img class="UPLogo" src="/img/universite-poitiers.svg" alt="Logo Université de Poitiers" loading="lazy">
+                    </div>
                 </div>
-                <div class="SectionTitle Left">
-                    <h2 class="Title">Officiellement entrepreneur !</h2>
-                </div>
-                <p>Lennouille passe un cap : désormais accompagné par Pépite Nord-Aquitain, le pôle soutennant les étudiants porteurs d'un projet d'entreprise. Un cadre pour faire grandir mon activité de freelance en parallèle de mes études.</p>
-                <a href="/pepite" class="BtnSolid">Découvrir Pépite et mon parcours <span aria-hidden="true">→</span></a>
+                <ol class="PepiteSteps">
+                    <li>
+                        <span class="StepDate">La découverte</span>
+                        <h3>Un ancien client m’en parle</h3>
+                        <p>Lui-même incubé par Pépite Champagne-Ardenne, il me fait connaître le statut d’étudiant-entrepreneur.</p>
+                    </li>
+                    <li>
+                        <span class="StepDate">16 octobre 2026</span>
+                        <h3>J’obtiens le statut</h3>
+                        <p>Je défends Lennouille et LeBlindtestFrançais devant la commission de Pépite Nord-Aquitain.</p>
+                    </li>
+                    <li>
+                        <span class="StepDate">Objectif 2027</span>
+                        <h3>Ouvrir LeBlindtestFrançais à tous</h3>
+                        <p>Avec un réseau d’entrepreneurs, un lieu de coworking et un suivi sous forme de mentorat.</p>
+                    </li>
+                </ol>
+                <a href="/pepite" class="BtnSolid">Découvrir Pépite et mon parcours</a>
             </div>
-            {% include cta-art.html %}
         </section>
         {% include cta.html %}
         {% include faq.html page="index" %}
