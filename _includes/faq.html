@@ -16,7 +16,6 @@
 {%- else %}
 <section class="Faq"{% if include.anchor %} id="{{ include.anchor }}"{% endif %} aria-labelledby="{{ title_id }}">
     <div class="FaqHead">
-        <span class="FaqLabel"><span class="Dot" aria-hidden="true"></span>{{ faq.label | default: "FAQ" }}</span>
         <h2 class="FaqTitle" id="{{ title_id }}">{{ faq.title | default: "Questions fréquentes" }}</h2>
         <p class="FaqLead">Une question qui n'est pas là&nbsp;? <a href="/contact">Écris-moi</a>.</p>
     </div>
