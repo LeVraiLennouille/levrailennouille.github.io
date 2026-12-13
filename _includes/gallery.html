@@ -13,7 +13,8 @@
     <div class="GalleryGrid">
         {%- for img in imgs limit: 6 %}
         <figure class="GalleryItem Item{{ forloop.index }}">
-            <img src="{{ img.src }}" alt="{{ img.alt }}" loading="lazy"{% if img.pos %} style="object-position: {{ img.pos }}"{% endif %}>
+            {%- capture _pos %}{% if img.pos %}style="object-position: {{ img.pos }}"{% endif %}{% endcapture %}
+            <img src="{{ img.src }}" alt="{{ img.alt }}" loading="lazy" {{ _pos }}>
             <figcaption>{{ img.alt }}</figcaption>
         </figure>
         {%- endfor %}
