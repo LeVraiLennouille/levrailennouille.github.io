@@ -10320,45 +10320,31 @@ main.MegaForm {
 }
 
 section.AboutIntro {
-    --AiLine: rgba(var(--LineRGB), 0.16);
-    max-width: 1400px;
-    margin: clamp(80px, 12vh, 140px) auto 0;
-    padding: 0 clamp(24px, 5vw, 72px);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
-    gap: clamp(32px, 6vw, 96px);
-    align-items: start;
+    max-width: none;
+    margin: clamp(80px, 12vh, 140px) 0 0;
+    padding: clamp(64px, 10vh, 110px) clamp(24px, 5vw, 72px);
+    background: var(--DarkPrimary);
+    color: var(--PureWhite);
 
-    .AiHead {position: sticky; top: 120px;}
-    .AiTitle {font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; color: var(--Ink);}
-    .AiTag {margin-top: 16px; font-size: 0.95rem; font-weight: 700; color: var(--Primary);}
+    .AiInner {max-width: 1200px; margin-inline: auto;}
+    .AiHead {display: grid; grid-template-columns: minmax(0, 1fr) clamp(180px, 22vw, 300px); gap: 48px; align-items: end;}
+    .AiTitle {max-width: 17ch; font-size: clamp(2rem, 4.2vw, 3.6rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance;}
+    .AiKicker {display: block; margin-bottom: 24px; font-size: 1.05rem; letter-spacing: 0; color: rgba(var(--PureWhiteRGB), 0.75);}
+    .AiMark {display: block; width: 100%; height: auto; fill: rgba(var(--PureWhiteRGB), 0.22);}
 
-    .AiBody {max-width: 860px;}
-    .AiBody > p {max-width: 62ch; font-size: 1rem; font-weight: 500; line-height: 1.75; color: var(--Muted);}
-    .AiBody > p + p {margin-top: 20px;}
-    .AiBody a {color: var(--Primary); font-weight: 700; text-decoration: none;}
-    .AiBody a:hover {text-decoration: underline; text-underline-offset: 3px;}
-
-    .AiBody > .AiLead {margin-bottom: 28px; font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 700; line-height: 1.4; color: var(--Ink);}
-    .AiBody > .AiMore {margin-top: 28px;}
-
-    .AiStack {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: clamp(40px, 6vw, 64px);}
-
-    .AiCol h3 {padding-bottom: 14px; border-bottom: 1px solid var(--AiLine); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.4; color: var(--MinMuted);}
-    .AiCol ul {list-style: none; display: grid; gap: 12px; margin-top: 18px;}
-    .AiCol li {font-size: 0.95rem; font-weight: 500; line-height: 1.4; color: var(--Ink);}
+    .AiText {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(40px, 6vw, 88px); margin-top: clamp(40px, 6vh, 64px); padding-top: clamp(32px, 5vh, 48px); border-top: 1px solid rgba(var(--PureWhiteRGB), 0.3);}
+    .AiLead {font-size: clamp(1.2rem, 1.8vw, 1.5rem); font-weight: 700; line-height: 1.55;}
+    .AiDetail p {max-width: 62ch; font-size: 1rem; line-height: 1.75; color: rgba(var(--PureWhiteRGB), 0.85);}
+    .AiDetail p + p {margin-top: 20px;}
+    .AiText a {color: var(--PureWhite); font-weight: 700; text-underline-offset: 4px;}
+    .AiText a:focus-visible {outline: 3px solid var(--PureWhite); outline-offset: 3px;}
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 900px) {
     section.AboutIntro {
-        grid-template-columns: 1fr;
-        .AiHead {position: static;}
-        .AiStack {grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px;}
+        .AiHead, .AiText {grid-template-columns: minmax(0, 1fr);}
+        .AiMark {display: none;}
     }
-}
-
-@media (max-width: 480px) {
-    section.AboutIntro .AiStack {grid-template-columns: 1fr;}
 }
 
 section.Faq {
