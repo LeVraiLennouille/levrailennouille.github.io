@@ -11408,3 +11408,12 @@ main.About section.Timeline {
 @media (prefers-reduced-motion: reduce) {
     main.About section.Timeline .TimelineRow::before, main.About section.Timeline h3 {transition: none;}
 }
+
+/* ===== About : Compétences + Philosophie réutilisent le design Timeline ===== */
+main.About section.Timeline {
+    .RowMain .Tags {list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0;}
+    .RowMain .Tags li {font-size: 0.78rem; font-weight: 700; color: var(--PrimaryDeep); background: rgba(var(--PrimaryRGB), 0.08); border: 1px solid rgba(var(--PrimaryRGB), 0.2); padding: 5px 14px; border-radius: 999px;}
+    .Footnote {margin: 40px auto 0; max-width: 640px; text-align: center; color: var(--MinMuted); font-size: 0.95rem;}
+}
+main.About section.Timeline .SectionTitle p.Subtitle {max-width: 60ch; margin: 12px auto 0; font-size: 1.05rem; line-height: 1.6; color: var(--Muted);}
+main.About section.Timeline.Philosophy .RowMain p {max-width: 62ch;}
