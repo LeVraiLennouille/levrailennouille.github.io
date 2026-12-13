@@ -36,6 +36,16 @@ jobs:
           PAGES_REPO_NWO: ${{ github.repository }}
           JEKYLL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Vérifier les lastmod du sitemap
+        run: |
+          total=$(grep -c "<loc>" _site/sitemap.xml)
+          withdate=$(grep -c "<lastmod>" _site/sitemap.xml || true)
+          echo "Sitemap : ${withdate} lastmod pour ${total} URL"
+          if [ "${withdate}" -eq 0 ]; then
+            echo "::error::Aucun lastmod dans le sitemap (plugin jekyll-last-modified-at non chargé ?)"
+            exit 1
+          fi
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
