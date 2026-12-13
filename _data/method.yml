@@ -1,5 +1,6 @@
 eyebrow: "Ma méthode"
 title: "Du premier audit à la mise en ligne."
+cta: {label: "Lancer mon projet", href: "/mega-form"}
 steps:
   - verb: "Auditer."
     phase: "Analyse"

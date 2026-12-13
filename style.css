@@ -11041,7 +11041,9 @@ section.Merge {
     .MergeTitle {max-width: 14ch; margin-top: 16px; font-size: clamp(1.7rem, 2.8vw, 2.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; color: var(--Ink);}
 
     .MergeNow {margin-top: clamp(24px, 4vh, 44px); padding-top: 24px; border-top: 1px solid rgba(var(--LineRGB), 0.18);}
-    .MergeNow.Swap .MgNum, .MergeNow.Swap .MgText {animation: MergeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);}
+    .MergeNow.Swap .MgNum, .MergeNow.Swap .MgText, .MergeNow.Swap .MgPhase {animation: MergeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);}
+
+    .MgPhase {min-height: 1.2em; margin: 0 0 14px; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--PrimaryDeep);}
 
     .MgCount {display: flex; align-items: baseline; gap: 12px; margin: 0;}
     .MgNum {font-size: clamp(3.4rem, 7vw, 6rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--Primary); font-variant-numeric: tabular-nums;}
@@ -11059,12 +11061,19 @@ section.Merge {
         align-items: baseline;
         gap: clamp(12px, 2vw, 24px);
         margin-bottom: 0.18em;
-        color: rgba(var(--InkRGB), 0.16);
+        color: var(--Ink);
         transition: color 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .List li .Idx {flex: none; min-width: 2.2ch; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; font-variant-numeric: tabular-nums;}
-    .List li.Past {color: rgba(var(--InkRGB), 0.34);}
-    .List li.Active {color: var(--Primary); transform: translateX(14px);}
+
+    &.Live .List li {color: rgba(var(--InkRGB), 0.5);}
+    &.Live .List li .Idx {color: rgba(var(--InkRGB), 0.7);}
+    &.Live .List li.Past {color: rgba(var(--InkRGB), 0.56);}
+    &.Live .List li.Active {color: var(--Primary); transform: translateX(14px);}
+    &.Live .List li.Active .Idx {color: var(--PrimaryDeep);}
+
+    .MergeCtaPanel {margin-top: clamp(20px, 4vh, 36px);}
+    .MergeCtaEnd {display: none;}
 }
 
 @keyframes MergeIn {from {opacity: 0; transform: translateY(8px);} to {opacity: 1; transform: none;}}
@@ -11075,18 +11084,21 @@ section.Merge {
         .MergePanel {top: calc(var(--TopH, 64px) + 8px); height: auto; display: block; z-index: 2; padding: 16px 0 12px; background: var(--Background); border-bottom: 1px solid rgba(var(--LineRGB), 0.18);}
         .MergeTitle {display: none;}
         .MergeNow {margin-top: 12px; padding-top: 0; border-top: 0;}
+        .MgPhase {margin-bottom: 6px;}
         .MgNum {font-size: 2.6rem;}
         .MgCount {display: inline-flex;}
         .MgText {min-height: 4.8em; margin-top: 8px; font-size: 0.95rem;}
         .MgBar {margin-top: 12px;}
         .List {padding: 20vh 0; font-size: clamp(1.9rem, 8vw, 2.8rem);}
+        .MergeCtaPanel {display: none;}
+        .MergeCtaEnd {display: flex; justify-content: center; margin-top: 8px;}
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     section.Merge .List li, section.Merge .MgBar b {transition: none;}
-    section.Merge .MergeNow.Swap .MgNum, section.Merge .MergeNow.Swap .MgText {animation: none;}
-    section.Merge .List li.Active {transform: none;}
+    section.Merge .MergeNow.Swap .MgNum, section.Merge .MergeNow.Swap .MgText, section.Merge .MergeNow.Swap .MgPhase {animation: none;}
+    section.Merge.Live .List li.Active {transform: none;}
 }
 
 @keyframes HeroAnchorIn {from {opacity: 0; transform: scale(0.4);} to {opacity: 1; transform: none;}}

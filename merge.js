@@ -6,7 +6,9 @@
     const text = root.querySelector('.MgText');
     const bar = root.querySelector('.MgBar b');
     const now = root.querySelector('.MergeNow');
+    const phase = root.querySelector('.MgPhase');
     if (!items.length) return;
+    root.classList.add('Live');
     let active = -1, ticking = false;
 
     function set(i) {
@@ -15,10 +17,12 @@
       items.forEach((li, k) => {
         li.classList.toggle('Active', k === i);
         li.classList.toggle('Past', k < i);
+        if (k === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
       });
       const li = items[i];
       num.textContent = String(i + 1).padStart(2, '0');
       text.textContent = li.dataset.text;
+      if (phase) phase.textContent = li.dataset.phase || '';
       bar.style.transform = 'scaleX(' + ((i + 1) / items.length).toFixed(3) + ')';
       now.classList.remove('Swap'); void now.offsetWidth; now.classList.add('Swap');
     }
