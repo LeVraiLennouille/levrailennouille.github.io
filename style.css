@@ -7478,30 +7478,6 @@ main.Reals.SubPage {
         .Block .Grid {grid-template-columns: repeat(2, 1fr); gap: 20px;}
     }
 
-    main.About section.Timeline {
-        padding: 130px 24px 100px;
-
-        .TimelineHeader {margin-bottom: 64px;}
-        .TimelineList {max-width: 440px;}
-
-        .TimelineItem {
-            grid-template-columns: 56px 1fr;
-            column-gap: 24px;
-
-            .Rail {grid-column: 1;}
-            .Line {left: 50%;}
-
-            .Circle {width: 48px; height: 48px;}
-
-            &:nth-child(odd) .Content, &:nth-child(even) .Content {
-            grid-column: 2;
-            text-align: left;
-            margin: 0;
-            max-width: none;
-            }
-        }
-    }
-
     main.CV {
         section.Profile .Grid {grid-template-columns: 1fr;}
 
@@ -7639,30 +7615,6 @@ main.Reals.SubPage {
     }
 
     main.About {
-        section.Timeline {
-            padding: 130px 24px 100px;
-
-            .TimelineHeader {margin-bottom: 64px;}
-            .TimelineList {max-width: 440px;}
-
-            .TimelineItem {
-                grid-template-columns: 56px 1fr;
-                column-gap: 24px;
-
-                .Rail {grid-column: 1;}
-                .Line {left: 50%;}
-
-                .Circle {width: 48px; height: 48px;}
-
-                &:nth-child(odd) .Content, &:nth-child(even) .Content {
-                grid-column: 2;
-                text-align: left;
-                margin: 0;
-                max-width: none;
-                }
-            }
-        }
-
         section.Skills, section.Values, section.Anchor {
             padding: 70px 24px;
 
@@ -7855,23 +7807,6 @@ main.Reals.SubPage {
 }
 
 @media (max-width: 420px) {
-    main.About section.Timeline {
-        padding-right: 16px;
-        padding-left: 16px;
-
-        .TimelineItem {
-            grid-template-columns: 40px 1fr;
-            column-gap: 16px;
-
-            .Circle {
-                width: 40px;
-                height: 40px;
-
-                svg {width: 18px; height: 18px;}
-            }
-        }
-    }
-
     main.CV {
         section.Profile, section.Skills, section.Timeline, section.Interests {padding: 0 16px;}
 
@@ -11614,4 +11549,82 @@ main.Blog.Index .BlogListing {
 @media (prefers-reduced-motion: reduce) {
     main.Blog.Index .BlogListing .BlogRow.In {animation: none;}
     main.Blog.Index .BlogListing .BlogRow a::before, main.Blog.Index .BlogListing .Ring, main.Blog.Index .BlogListing .BlogRow h3, main.Blog.Index .BlogListing .RowArrow {transition: none;}
+}
+
+main.About section.Timeline {
+    max-width: 1400px;
+    margin: clamp(80px, 12vh, 140px) auto 0;
+    padding: 0 clamp(24px, 5vw, 72px);
+
+    .TimelineList {margin: clamp(40px, 6vw, 72px) 0 0; padding: 0; list-style: none; border-top: 1.5px solid var(--Ink);}
+
+    .TimelineRow {
+        position: relative;
+        display: grid;
+        grid-template-columns: 72px 120px minmax(0, 1fr) 150px 48px;
+        align-items: center;
+        gap: clamp(16px, 2.4vw, 32px);
+        padding: clamp(22px, 2.6vw, 32px) clamp(8px, 1.2vw, 20px);
+        border-bottom: 1px solid rgba(var(--LineRGB), 0.14);
+        color: var(--Ink);
+        isolation: isolate;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            border-radius: 14px;
+            background: var(--Surface);
+            transform: scaleY(0.6);
+            opacity: 0;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+        }
+        &:hover::before, &:focus-within::before {transform: scaleY(1); opacity: 1;}
+        &:hover h3 {transform: translateX(6px);}
+        &:hover .RowIcon {background: var(--Primary); border-color: var(--Primary); color: #fff;}
+    }
+
+    .RowNum {font-size: 0.9rem; font-weight: 800; letter-spacing: 0.02em; color: var(--MinMuted);}
+    .RowCat {justify-self: start; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--PrimaryDeep);}
+    h3 {margin: 0 0 8px; font-size: clamp(1.1rem, 1.7vw, 1.45rem); font-weight: 800; line-height: 1.25; color: var(--Ink); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);}
+    p {max-width: 70ch; margin: 0; font-size: 0.9rem; line-height: 1.55; color: var(--Muted);}
+    .RowMeta {justify-self: end; text-align: right; font-size: 0.8rem; font-weight: 700; color: var(--Muted);}
+
+    .RowIcon {
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border: 1.5px solid rgba(var(--LineRGB), 0.22);
+        border-radius: 50%;
+        transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+
+        svg {width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;}
+    }
+}
+
+@media (max-width: 950px) {
+    main.About section.Timeline {
+        .TimelineRow {grid-template-columns: 60px minmax(0, 1fr) 46px; row-gap: 8px;}
+        .RowNum {grid-column: 1; grid-row: 1 / span 3; align-self: start;}
+        .RowCat, .RowMain, .RowMeta {grid-column: 2;}
+        .RowMeta {justify-self: start; text-align: left;}
+        .RowIcon {grid-column: 3; grid-row: 1 / span 3;}
+    }
+}
+
+@media (max-width: 560px) {
+    main.About section.Timeline {
+        padding: 0 16px;
+
+        .TimelineRow {grid-template-columns: minmax(0, 1fr) 40px; padding-inline: 4px;}
+        .RowNum {display: none;}
+        .RowCat, .RowMain, .RowMeta {grid-column: 1;}
+        .RowIcon {grid-column: 2; width: 40px; height: 40px;}
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main.About section.Timeline .TimelineRow::before, main.About section.Timeline h3 {transition: none;}
 }
