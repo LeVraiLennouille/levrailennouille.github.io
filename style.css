@@ -1495,6 +1495,7 @@ main.Services {
     section.Why {
         max-width: 1400px;
         margin: 200px auto 0;
+        counter-reset: WhyN;
 
         .Header {
             display: flex;
@@ -1502,6 +1503,8 @@ main.Services {
             align-items: flex-end;
             gap: 60px;
             margin-bottom: 56px;
+
+            .SectionTitle {margin-bottom: 0;}
 
             .Lead {
                 max-width: 380px;
@@ -1512,24 +1515,85 @@ main.Services {
             }
         }
 
+        /* Bento : une grande carte vedette à gauche, deux cartes empilées à droite */
         .Grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
             gap: 24px;
+        }
 
-            .Card {
-                position: relative;
-                &:first-of-type {border-color: rgba(var(--PrimaryRGB), 0.5);}
-                &.Featured {margin-top: -32px;}
-                &:nth-child(2), &:nth-child(3) {margin-top: 16px;}
+        .Card {
+            position: relative;
+            isolation: isolate;
+            counter-increment: WhyN;
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            grid-template-rows: auto auto 1fr;
+            column-gap: 24px;
+            row-gap: 10px;
+            align-content: center;
+            padding: clamp(26px, 3vw, 36px);
 
-                .Link::after {
-                    content: "";
-                    position: absolute;
-                    inset: 0;
-                    z-index: 1;
-                }
+            /* Numéro d'étape, comme dans les TimelineRow */
+            &::after {
+                content: "N°0" counter(WhyN);
+                position: absolute;
+                bottom: 30px;
+                right: 32px;
+                font-size: 0.85rem;
+                font-weight: 800;
+                letter-spacing: 0.04em;
+                color: var(--MinMuted);
             }
+
+            .IconBox {grid-column: 1; grid-row: 1 / span 3; align-self: start;}
+            h3 {grid-column: 2; font-size: 1.3rem; line-height: 1.25; text-wrap: balance;}
+            > p {grid-column: 2; flex: none; font-size: 0.95rem; line-height: 1.6;}
+
+            .Link {
+                grid-column: 2;
+                align-self: end;
+                justify-self: start;
+                margin-top: 8px;
+                font-size: 0.9rem;
+
+                &::after {content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit;}
+                &:focus-visible {outline: none;}
+                &:focus-visible::after {outline: 3px solid var(--Primary); outline-offset: 3px; border-radius: 20px;}
+            }
+
+            &:hover .Link .Arrow {transform: translateX(4px);}
+        }
+
+        /* Carte vedette : dégradé bleu, anneaux décoratifs, texte blanc */
+        .Card.Featured {
+            grid-row: span 2;
+            grid-template-columns: 1fr;
+            grid-template-rows: auto 1fr auto auto auto;
+            row-gap: 14px;
+            padding: clamp(32px, 4vw, 52px);
+            min-height: 420px;
+            border-color: transparent;
+            background: linear-gradient(135deg, var(--Primary) 0%, var(--DarkPrimary) 100%);
+            box-shadow: 0 16px 40px rgba(var(--PrimaryRGB), 0.28);
+
+            &::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                z-index: -1;
+                border-radius: inherit;
+                background: repeating-radial-gradient(circle at 100% 100%, transparent 0 58px, rgba(255, 255, 255, 0.09) 58px 60px);
+                -webkit-mask-image: radial-gradient(circle at 100% 100%, #000 0%, transparent 75%);
+                mask-image: radial-gradient(circle at 100% 100%, #000 0%, transparent 75%);
+            }
+            &::after {color: rgba(255, 255, 255, 0.75); top: 34px; bottom: auto; right: 38px;}
+
+            .IconBox {grid-column: 1; grid-row: 1; width: 64px; height: 64px; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: none; svg {width: 28px; height: 28px;}}
+            h3 {grid-column: 1; grid-row: 3; font-size: clamp(1.55rem, 2.2vw, 2.1rem); line-height: 1.12; color: #fff;}
+            > p {grid-column: 1; grid-row: 4; max-width: 44ch; font-size: 1rem; color: rgba(255, 255, 255, 0.85);}
+            .Link {grid-column: 1; grid-row: 5; color: #fff;}
+            &:hover {box-shadow: 0 20px 48px rgba(var(--PrimaryRGB), 0.36);}
         }
     }
 
@@ -7133,7 +7197,13 @@ main.Reals.SubPage {
                 grid-template-columns: 1fr;
                 gap: 20px;
 
-                .Card.Featured, .Card:nth-child(2), .Card:nth-child(3) {margin-top: 0;}
+                .Card {grid-template-columns: 1fr; grid-template-rows: auto; padding: 26px;}
+                .Card .IconBox {grid-column: 1; grid-row: auto; margin-bottom: 8px;}
+                .Card h3, .Card > p, .Card .Link {grid-column: 1;}
+                .Card::after {bottom: auto; top: 24px; right: 26px;}
+                .Card.Featured {grid-row: auto; min-height: 0; grid-template-rows: auto; padding: 30px 26px;}
+                .Card.Featured .IconBox {grid-row: auto;}
+                .Card.Featured h3, .Card.Featured > p, .Card.Featured .Link {grid-row: auto;}
             }
         }
 
@@ -8817,21 +8887,22 @@ section.Evolution {
 
     .EvoCols {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--EvoLine);}
 
-    /* Chaque colonne partage ses 4 lignes (étape, titre, description, liste) : tout reste aligné */
+    /* Chaque colonne partage 3 lignes (étape, titre + description, liste) : les listes restent alignées */
     .EvoCol {
         position: relative;
         display: grid;
-        grid-row: span 4;
+        grid-row: span 3;
         grid-template-rows: subgrid;
         align-content: start;
-        padding: clamp(28px, 4vw, 44px) var(--EvoPadX) clamp(32px, 4vw, 48px);
+        padding: clamp(32px, 4vw, 48px) var(--EvoPadX) clamp(36px, 4vw, 52px);
     }
     .EvoCol + .EvoCol {border-left: 1px solid var(--EvoLine);}
 
     /* Rail de progression : rouge → ambre → bleu */
-    .EvoStep {display: grid; gap: 14px; margin-bottom: 28px;}
-    .EvoNum {font-size: 0.9rem; font-weight: 800; letter-spacing: 0.02em; color: var(--MinMuted);}
-    .EvoRail {position: relative; display: block; height: 14px; --EvoTone: var(--Danger); --EvoToneRGB: var(--DangerRGB);}
+    .EvoStep {display: grid; gap: 16px; margin-bottom: 32px;}
+    .EvoNum {font-size: 0.85rem; font-weight: 800; letter-spacing: 0.04em; color: var(--EvoTone, var(--MinMuted));}
+    .EvoRail {position: relative; display: block; height: 16px; --EvoTone: var(--Danger); --EvoToneRGB: var(--DangerRGB);}
+    .EvoStep {--EvoTone: var(--Danger);}
     .EvoRail::before {
         content: "";
         position: absolute;
@@ -8840,39 +8911,45 @@ section.Evolution {
         right: calc(-1 * var(--EvoPadX));
         height: 2px;
         transform: translateY(-50%);
-        background: rgba(var(--EvoToneRGB), 0.35);
+        background: rgba(var(--EvoToneRGB), 0.45);
     }
     .EvoRail::after {
         content: "";
         position: absolute;
         top: 0;
         left: 0;
-        width: 14px;
-        height: 14px;
+        width: 16px;
+        height: 16px;
         box-sizing: border-box;
         border-radius: 50%;
-        border: 2px solid var(--EvoTone);
+        border: 2.5px solid var(--EvoTone);
         background: var(--Surface);
     }
+    .EvoCol:nth-child(2) .EvoStep {--EvoTone: #d97706;}
     .EvoCol:nth-child(2) .EvoRail {--EvoTone: #d97706; --EvoToneRGB: 217, 119, 6;}
-    .EvoCol:nth-child(2) .EvoRail::before {left: calc(-1 * var(--EvoPadX)); background: linear-gradient(90deg, rgba(var(--DangerRGB), 0.35), rgba(217, 119, 6, 0.35) 40%, rgba(var(--PrimaryRGB), 0.55));}
+    .EvoCol:nth-child(2) .EvoRail::before {left: calc(-1 * var(--EvoPadX)); background: linear-gradient(90deg, rgba(var(--DangerRGB), 0.45), rgba(217, 119, 6, 0.5) 40%, rgba(var(--PrimaryRGB), 0.7));}
+    .EvoCol:nth-child(3) .EvoStep {--EvoTone: var(--Primary);}
     .EvoCol:nth-child(3) .EvoRail {--EvoTone: var(--Primary); --EvoToneRGB: var(--PrimaryRGB);}
-    .EvoCol:nth-child(3) .EvoRail::before {left: calc(-1 * var(--EvoPadX)); right: auto; width: calc(var(--EvoPadX) + 7px); background: rgba(var(--PrimaryRGB), 0.55);}
-    .EvoCol:nth-child(3) .EvoRail::after {background: var(--Primary); box-shadow: 0 0 0 5px rgba(var(--PrimaryRGB), 0.16);}
+    .EvoCol:nth-child(3) .EvoRail::before {left: calc(-1 * var(--EvoPadX)); right: auto; width: calc(var(--EvoPadX) + 8px); background: rgba(var(--PrimaryRGB), 0.7);}
+    .EvoCol:nth-child(3) .EvoRail::after {background: var(--Primary); box-shadow: 0 0 0 6px rgba(var(--PrimaryRGB), 0.18);}
 
-    .EvoCol h3 {font-size: 1.3rem; font-weight: 800; line-height: 1.2;}
-    .EvoDesc {margin-top: 12px; font-size: 0.95rem; line-height: 1.55; color: var(--Muted);}
+    .EvoHead {align-self: start;}
+    .EvoCol h3 {font-size: clamp(1.15rem, 1.6vw, 1.35rem); font-weight: 800; line-height: 1.2; text-wrap: balance;}
+    .EvoDesc {margin-top: 10px; font-size: 1rem; line-height: 1.55; color: var(--Muted);}
 
-    .EvoList {list-style: none; display: grid; gap: 14px; margin-top: 28px; align-content: start;}
+    .EvoList {list-style: none; display: grid; gap: 16px; margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--EvoLine); align-content: start;}
 
-    .EvoList li {display: flex; align-items: flex-start; gap: 12px; font-size: 0.95rem; font-weight: 600; line-height: 1.4;}
+    .EvoList li {display: flex; align-items: flex-start; gap: 12px; font-size: 0.95rem; font-weight: 600; line-height: 1.4; color: var(--Muted);}
+    .EvoList .Yes {color: var(--Ink);}
     .EvoList svg {flex: none; box-sizing: content-box; width: 11px; height: 11px; padding: 5px; margin-top: -1px; border-radius: 50%; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;}
     .EvoList .No svg {stroke: var(--Danger); background: rgba(var(--DangerRGB), 0.1);}
-    .EvoList .Yes svg {stroke: #16a34a; background: rgba(22, 163, 74, 0.13);}
+    .EvoList .Yes svg {stroke: #fff; background: #16a34a;}
 
     /* Colonne finale mise en avant */
-    .EvoWin {background: linear-gradient(180deg, rgba(var(--PrimaryRGB), 0.08), rgba(var(--PrimaryRGB), 0.02) 70%);}
+    .EvoWin {background: linear-gradient(180deg, rgba(var(--PrimaryRGB), 0.1), rgba(var(--PrimaryRGB), 0.02) 75%);}
+    .EvoWin::after {content: ""; position: absolute; inset: -1px 0 auto 0; height: 3px; background: var(--Primary);}
     .EvoWin h3 {color: var(--PrimaryDeep);}
+    .EvoWin .EvoList {border-top-color: rgba(var(--PrimaryRGB), 0.25);}
 }
 
 section.Compare {
@@ -8886,42 +8963,53 @@ section.Compare {
     .CompareWrap {
         position: relative;
         margin-top: clamp(32px, 6vh, 52px);
-        border: 1px solid rgba(var(--LineRGB), 0.14);
+        border-radius: 20px;
         background: var(--Surface);
+        box-shadow: 0 4px 24px rgba(var(--PureBlackRGB), 0.06), 0 0 0 1px rgba(var(--LineRGB), 0.08);
         overflow-x: auto;
         &:focus-visible {outline: 2px solid var(--PrimaryDeep); outline-offset: 3px;}
     }
 
-    .CompareTable {width: 100%; min-width: 760px; border-collapse: separate; border-spacing: 0; font-size: 0.92rem;}
+    .CompareTable {width: 100%; min-width: 800px; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 0.95rem;}
 
-    .CompareTable th, .CompareTable td {padding: 20px 24px; border-bottom: 1px solid rgba(var(--LineRGB), 0.1); line-height: 1.4; transition: background-color 0.25s ease;}
+    .CompareTable th, .CompareTable td {padding: 22px 24px; border-bottom: 1px solid rgba(var(--LineRGB), 0.08); line-height: 1.4; transition: background-color 0.25s ease;}
     .CompareTable tbody tr:last-child > * {border-bottom: 0;}
 
-    /* En-tête : étiquette « Critère », colonnes concurrentes sobres, colonne Lennouille pleine */
-    .CompareTable thead th {padding-block: 26px; font-size: 0.9rem; font-weight: 800; text-align: center; border-bottom: 1.5px solid var(--Ink);}
-    .CompareTable thead .ColCrit {text-align: left; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--MinMuted);}
-    .CompareTable thead .ColMe {background: var(--Primary); color: #fff; font-size: 1rem; border-bottom-color: var(--Primary);}
+    /* Largeurs équilibrées : la colonne Lennouille est un peu plus large */
+    .CompareTable thead .ColCrit {width: 29%;}
+    .CompareTable thead .ColMe {width: 27%;}
 
-    .CompareTable tbody th {width: 32%; text-align: left; font-weight: 700; color: var(--Ink);}
+    /* En-tête */
+    .CompareTable thead th {padding-block: 28px; font-size: 0.95rem; font-weight: 800; text-align: center; vertical-align: middle; border-bottom: 1.5px solid var(--Ink);}
+    .CompareTable thead .ColCrit {text-align: left; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--MinMuted);}
+    .CompareTable thead .ColMe {background: linear-gradient(135deg, var(--Primary) 0%, var(--DarkPrimary) 100%); color: #fff; font-size: 1.05rem; border-bottom-color: var(--DarkPrimary); border-top-left-radius: 16px; border-top-right-radius: 16px;}
+
+    .CompareTable tbody th {text-align: left; font-weight: 700; color: var(--Ink);}
     .CompareTable td {text-align: center; font-weight: 500; color: var(--Muted);}
 
-    /* Colonne Lennouille : panneau teinté refermé par un filet bleu */
-    .CompareTable td.ColMe {background: linear-gradient(180deg, rgba(var(--PrimaryRGB), 0.08), rgba(var(--PrimaryRGB), 0.04)); font-weight: 700; color: var(--Ink);}
-    .CompareTable tbody tr:last-child td.ColMe {border-bottom: 3px solid var(--Primary);}
+    /* Faits (3 premières lignes) puis critères : un filet plus marqué les sépare */
+    .CompareTable tbody tr:nth-child(3) > * {border-bottom: 1.5px solid rgba(var(--LineRGB), 0.2);}
+
+    /* Colonne Lennouille : panneau teinté refermé par un arrondi */
+    .CompareTable td.ColMe {background: linear-gradient(180deg, rgba(var(--PrimaryRGB), 0.09), rgba(var(--PrimaryRGB), 0.05)); font-weight: 700; color: var(--Ink);}
+    .CompareTable tbody tr:last-child td.ColMe {border-bottom: 4px solid var(--Primary); border-bottom-left-radius: 16px; border-bottom-right-radius: 16px;}
 
     .CompareTable tbody tr:hover > th, .CompareTable tbody tr:hover > td {background-color: var(--SurfaceAlt);}
-    .CompareTable tbody tr:hover > td.ColMe {background: rgba(var(--PrimaryRGB), 0.14);}
+    .CompareTable tbody tr:hover > td.ColMe {background: rgba(var(--PrimaryRGB), 0.15);}
 
     /* Pastilles Oui / Non */
-    .Mark {display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%;}
-    .Mark svg {width: 14px; height: 14px; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;}
+    .Mark {display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%;}
+    .Mark svg {width: 15px; height: 15px; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;}
     .Mark.Yes {border: 1.5px solid rgba(var(--InkRGB), 0.45);}
     .Mark.Yes svg {stroke: var(--Ink);}
-    .ColMe .Mark.Yes {border-color: var(--Primary); background: var(--Primary);}
+    .ColMe .Mark.Yes {border-color: var(--Primary); background: var(--Primary); box-shadow: 0 4px 12px rgba(var(--PrimaryRGB), 0.35);}
     .ColMe .Mark.Yes svg {stroke: #fff;}
     .Mark.No {background: rgba(var(--InkRGB), 0.06);}
     .Mark.No svg {stroke: rgba(var(--InkRGB), 0.4);}
     .Txt {color: inherit;}
+
+    /* Valeurs partielles (« Variable », « Limité ») : pastille discrète plutôt que du texte répété */
+    .Txt.Soft {display: inline-block; padding: 5px 14px; border-radius: 999px; background: rgba(var(--InkRGB), 0.06); font-size: 0.8rem; font-weight: 600; color: var(--Muted);}
 
     .CompareNote {margin-top: 28px; font-size: 0.95rem; text-align: center; color: var(--Muted);}
     .CompareNote a {color: var(--PrimaryDeep); font-weight: 700; text-decoration: underline; text-underline-offset: 3px;}
@@ -8935,6 +9023,7 @@ section.Compare {
         .EvoCol {display: block; grid-row: auto;}
         .EvoCol + .EvoCol {border-left: 0; border-top: 1px solid var(--EvoLine);}
         .EvoCol + .EvoCol::before {display: none;}
+        .EvoCol {padding-block: 28px 32px;}
         .EvoStep {margin-bottom: 14px;}
         .EvoRail {display: none;}
     }
@@ -8944,7 +9033,8 @@ section.Compare {
 /* Petit écran : le tableau défile horizontalement, la colonne « Critère » reste collée à gauche */
 @media (max-width: 700px) {
     section.Compare {
-        .CompareTable {min-width: 560px;}
+        .CompareTable {min-width: 600px;}
+        .CompareTable thead .ColMe {width: 150px;}
         .CompareTable th, .CompareTable td {padding: 16px 14px;}
         .CompareTable thead .ColCrit, .CompareTable tbody th {
             position: sticky;
@@ -8956,7 +9046,7 @@ section.Compare {
             box-shadow: 1px 0 0 rgba(var(--LineRGB), 0.1);
         }
         .CompareTable tbody th {font-size: 0.8rem;}
-        .CompareTable .ColMe {width: 140px; min-width: 140px;}
+        .CompareTable thead .ColMe {font-size: 0.9rem; padding-inline: 8px;}
         .CompareTable td {font-size: 0.85rem;}
         .CompareTable tbody tr:hover > th {background-color: var(--SurfaceAlt);}
     }
