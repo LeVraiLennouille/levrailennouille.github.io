@@ -1,0 +1,91 @@
+# Contenu propre à chaque page ville (layout city).
+# Pour ajouter une ville : une entrée ici + une entrée dans cities.yml et city_faq.yml + un fichier villes/<slug>.html (front matter seul).
+# intro.paragraphs accepte du HTML (liens). map = plans de fond (grand écran / mobile).
+
+poitiers:
+  region: Vienne
+  map:
+    large: /img/maps/poitiers-2200.webp
+    small: /img/maps/poitiers-1400.webp
+  hero_sub: 'Je conçois et je code des sites clairs pour les entreprises de Poitiers et de la Vienne : design sur-mesure, parcours pensés pour la conversion, rendez-vous en présentiel ou en visio.'
+  intro:
+    eyebrow: Basé à Poitiers
+    title: Un webdesigner à Poitiers, pas une agence à distance
+    paragraphs:
+    - 'Je suis installé à Poitiers depuis mon entrée en Master Web éditorial et stratégie UX à l''Université de Poitiers. Lennouille est mon activité de freelance : je dessine les interfaces, puis je les code moi-même, sans intermédiaire.'
+    - Pour un projet web à Poitiers, cela veut dire un premier échange en face à face si tu le souhaites, un site pensé pour la façon dont tes clients te cherchent sur Google, et un seul interlocuteur du brief à la mise en ligne.
+    - 'Je travaille aussi à distance avec des clients dans toute la France : la visio remplace le café quand les agendas ne s''y prêtent pas.'
+    - 'À Poitiers, l''économie s''appuie sur les services, l''enseignement supérieur (l''Université de Poitiers a été fondée en 1431) et la technopole du Futuroscope, ouverte en 1987 (source : <a href="https://www.insee.fr/fr/statistiques/fichier/1292004/dec2013328.pdf" target="_blank" rel="noopener">Insee</a>). Commerçants, structures de formation et jeunes entreprises y ont besoin d''un site qui se comprend vite.'
+  zone: '{city}, Vienne (86) et visio dans toute la France'
+  audience:
+  - title: Commerçants et artisans
+    text: 'Un site qui donne l''essentiel en quelques secondes : adresse, horaires, savoir-faire, prise de contact.'
+  - title: TPE et indépendants
+    text: Une vitrine crédible qui rassure avant même le premier appel.
+  - title: Associations et structures de formation
+    text: Des parcours clairs pour s'informer, s'inscrire ou adhérer, accessibles à tous les publics.
+  - title: Jeunes entreprises
+    text: Un design system et un site évolutifs, qui suivent la croissance sans tout refaire.
+  other:
+    title: Je travaille aussi à Reims et à Paris.
+    links:
+    - reims
+    - paris
+reims:
+  region: Marne
+  map:
+    large: /img/maps/reims-2200.webp
+    small: /img/maps/reims-1400.webp
+  hero_sub: 'Je conçois et je code des sites clairs pour les entreprises de Reims et de la Marne : design sur-mesure, parcours pensés pour la conversion, rendez-vous sur place ou en visio.'
+  intro:
+    eyebrow: Présent à Reims
+    title: Un webdesigner qui connaît Reims
+    paragraphs:
+    - 'Reims est la ville où j''ai appris à analyser le comportement d''un client : j''y ai préparé mon BTS NDRC au lycée Jean-Baptiste Colbert (2023–2025, mention Bien). Cette base commerciale nourrit encore chacun de mes projets UX.'
+    - 'J''interviens auprès des entreprises de Reims et de la Marne : je dessine les interfaces et je les code moi-même, pour que le site livré ressemble exactement à la maquette validée.'
+    - 'Les rendez-vous peuvent se tenir à Reims sur demande, ou en visio. Ma base principale est à Poitiers, ce qui ne change rien au suivi : un seul interlocuteur, des échanges directs.'
+    - 'À Reims, les maisons de champagne restent un pilier de l''économie locale, aux côtés de l''enseignement supérieur : l''Université de Reims Champagne-Ardenne y est reconnue en bioéconomie (<a href="https://www.cnrs.fr/sites/default/files/press_info/2023-07/CP_LYNNA-ATMOSFERE.pdf" target="_blank" rel="noopener">source CNRS</a>). Pour les entreprises du territoire, un site clair est souvent la première image donnée aux clients et aux partenaires.'
+  zone: '{city}, Marne (51) et visio dans toute la France'
+  audience:
+  - title: Commerçants et restaurateurs
+    text: 'Un site qui donne l''essentiel en quelques secondes : adresse, horaires, carte ou catalogue, contact.'
+  - title: Producteurs et acteurs du champagne
+    text: Un site qui raconte un savoir-faire et facilite la réservation d'une visite ou d'une dégustation.
+  - title: TPE et indépendants
+    text: Une vitrine crédible qui rassure avant même le premier appel.
+  - title: Associations et structures de formation
+    text: Des parcours clairs pour s'informer, s'inscrire ou adhérer, accessibles à tous les publics.
+  other:
+    title: Mon activité est basée à Poitiers.
+    links:
+    - poitiers
+    - paris
+paris:
+  region: Île-de-France
+  map:
+    large: /img/maps/paris-1800.webp
+    small: /img/maps/paris-1400.webp
+  hero_sub: 'Je conçois et je code des sites clairs pour les entreprises de Paris et d''Île-de-France : design sur-mesure, parcours pensés pour la conversion, suivi en visio de A à Z.'
+  intro:
+    eyebrow: À distance depuis Poitiers
+    title: Un webdesigner pour ton projet à Paris
+    paragraphs:
+    - 'Je suis basé à Poitiers et j''accompagne les entreprises de Paris et d''Île-de-France à distance : un premier échange en visio, puis des points réguliers jusqu''à la mise en ligne. Lennouille est mon activité de freelance : je dessine les interfaces, puis je les code moi-même, sans intermédiaire.'
+    - 'L''Île-de-France pèse environ 30 % du PIB français (<a href="https://www.insee.fr/fr/statistiques/fichier/2017579/if_CC_2026_2027.pdf" target="_blank" rel="noopener">Insee</a>) et concentre 36 % des start-up de France, dont plus de la moitié à Paris (<a href="https://www.insee.fr/fr/statistiques/8647906" target="_blank" rel="noopener">Insee, 2022</a>). Dans un marché aussi dense, un site doit se comprendre en quelques secondes : c''est le travail sur le parcours, la hiérarchie de l''information et la vitesse d''affichage qui fait la différence.'
+    - Pour un projet web à Paris, cela veut dire un site pensé pour la façon dont tes clients te cherchent sur Google, et un seul interlocuteur du brief à la mise en ligne.
+  zone: '{city}, Île-de-France et visio dans toute la France'
+  mode: À distance, en visio, depuis Poitiers
+  audience:
+  - title: Startups et scale-ups
+    text: Un site et un design system évolutifs, qui suivent la croissance sans tout refaire.
+  - title: Commerces, restaurants et boutiques
+    text: 'Un site qui donne l''essentiel en quelques secondes : adresse, horaires, offre, contact.'
+  - title: Indépendants, consultants et professions libérales
+    text: Une vitrine crédible qui rassure avant même le premier appel.
+  - title: Associations et structures culturelles
+    text: Des parcours clairs pour s'informer, s'inscrire ou adhérer, accessibles à tous les publics.
+  other:
+    title: Mon activité est basée à Poitiers.
+    links:
+    - poitiers
+    - reims
