@@ -13921,3 +13921,37 @@ main.CV {
         }
     }
 }
+
+/* Promenade : même langage visuel que les listes Timeline */
+main.Promenade .PromenadeContent .Container {
+    .Nav {padding: 0; background: none; box-shadow: none; border-radius: 0; border-top: 1.5px solid var(--Ink);
+        .Title {margin: 0; padding: 14px 0; font-size: 0.9rem; text-transform: none;}
+        ul {gap: 0;}
+        li {border-top: 1px solid rgba(var(--LineRGB), 0.14);}
+        li a {padding: 14px 4px; border: 0; border-radius: 10px;}
+        li a:hover {background: var(--Surface); padding-left: 12px;}
+    }
+    .PromenadeArticle {max-width: 860px; min-width: 0;
+        > .Lead {font-size: 1.3rem; line-height: 1.6;}
+        p {text-align: left;}
+        > h2 {margin: 96px 0 32px; padding: 24px 0 0; background: none; box-shadow: none; border-radius: 0; border-top: 1.5px solid var(--Ink);}
+        > .Lead + h2 {margin-top: 48px;}
+        .StepTag {padding: 0; background: none;}
+        .H2Title {font-size: clamp(1.6rem, 3.2vw, 2.4rem);}
+        hr {height: 0; margin: 48px 0; &::before, &::after {display: none;}}
+        .TimelineList {counter-reset: row; list-style: none; margin: 32px 0 40px; padding: 0; border-top: 1.5px solid var(--Ink);}
+        .TimelineRow {counter-increment: row; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; padding: 28px 8px; border-bottom: 1px solid rgba(var(--LineRGB), 0.14); border-radius: 14px; transition: background-color 0.3s ease;
+            &:hover {background: var(--Surface);}
+        }
+        .RowNum {font-size: 0.9rem; font-weight: 800; color: var(--MinMuted); &::before {content: "N°" counter(row, decimal-leading-zero);}}
+        .RowMain {overflow-wrap: anywhere;
+            .RowCat {display: block; margin-bottom: 8px; font-size: 0.8rem; font-weight: 800; color: var(--PrimaryDeep);}
+            h3 {margin: 0 0 12px; font-size: clamp(1.1rem, 1.7vw, 1.35rem); font-weight: 800; line-height: 1.3; color: var(--Ink);}
+            p {margin: 0 0 12px; font-size: 0.93rem; line-height: 1.7;}
+            > :last-child {margin-bottom: 0;}
+        }
+    }
+}
+@media (max-width: 560px) {
+    main.Promenade .PromenadeContent .Container .PromenadeArticle .TimelineRow {grid-template-columns: minmax(0, 1fr); gap: 6px; padding-inline: 4px;}
+}
