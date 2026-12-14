@@ -8887,32 +8887,41 @@ section.Compare {
         position: relative;
         margin-top: clamp(32px, 6vh, 52px);
         border: 1px solid rgba(var(--LineRGB), 0.14);
-        border-radius: 12px;
         background: var(--Surface);
         overflow-x: auto;
         &:focus-visible {outline: 2px solid var(--PrimaryDeep); outline-offset: 3px;}
     }
 
-    .CompareTable {width: 100%; min-width: 720px; border-collapse: collapse; font-size: 0.92rem;}
+    .CompareTable {width: 100%; min-width: 760px; border-collapse: separate; border-spacing: 0; font-size: 0.92rem;}
 
-    .CompareTable th, .CompareTable td {padding: 18px 20px; border-bottom: 1px solid rgba(var(--LineRGB), 0.1); line-height: 1.35;}
+    .CompareTable th, .CompareTable td {padding: 20px 24px; border-bottom: 1px solid rgba(var(--LineRGB), 0.1); line-height: 1.4; transition: background-color 0.25s ease;}
     .CompareTable tbody tr:last-child > * {border-bottom: 0;}
-    .CompareTable tbody tr:nth-child(even) {background: rgba(var(--InkRGB), 0.03);}
 
-    .CompareTable thead th {font-size: 0.85rem; font-weight: 800; text-align: center;}
-    .CompareTable thead .ColCrit {text-align: left; font-weight: 700; color: var(--Muted);}
-    .CompareTable thead .ColMe {color: var(--PrimaryDeep);}
+    /* En-tête : étiquette « Critère », colonnes concurrentes sobres, colonne Lennouille pleine */
+    .CompareTable thead th {padding-block: 26px; font-size: 0.9rem; font-weight: 800; text-align: center; border-bottom: 1.5px solid var(--Ink);}
+    .CompareTable thead .ColCrit {text-align: left; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--MinMuted);}
+    .CompareTable thead .ColMe {background: var(--Primary); color: #fff; font-size: 1rem; border-bottom-color: var(--Primary);}
 
-    .CompareTable tbody th {width: 34%; text-align: left; font-weight: 700;}
-    .CompareTable td {text-align: center; font-weight: 500;}
-    .CompareTable td.ColMe {background: rgba(var(--PrimaryRGB), 0.07); font-weight: 700;}
+    .CompareTable tbody th {width: 32%; text-align: left; font-weight: 700; color: var(--Ink);}
+    .CompareTable td {text-align: center; font-weight: 500; color: var(--Muted);}
 
-    .Mark {display: inline-flex; align-items: center; justify-content: center;}
-    .Mark svg {width: 20px; height: 20px; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;}
+    /* Colonne Lennouille : panneau teinté refermé par un filet bleu */
+    .CompareTable td.ColMe {background: linear-gradient(180deg, rgba(var(--PrimaryRGB), 0.08), rgba(var(--PrimaryRGB), 0.04)); font-weight: 700; color: var(--Ink);}
+    .CompareTable tbody tr:last-child td.ColMe {border-bottom: 3px solid var(--Primary);}
+
+    .CompareTable tbody tr:hover > th, .CompareTable tbody tr:hover > td {background-color: var(--SurfaceAlt);}
+    .CompareTable tbody tr:hover > td.ColMe {background: rgba(var(--PrimaryRGB), 0.14);}
+
+    /* Pastilles Oui / Non */
+    .Mark {display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%;}
+    .Mark svg {width: 14px; height: 14px; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;}
+    .Mark.Yes {border: 1.5px solid rgba(var(--InkRGB), 0.45);}
     .Mark.Yes svg {stroke: var(--Ink);}
-    .ColMe .Mark.Yes svg {stroke: var(--Primary);}
-    .Mark.No svg {stroke: rgba(var(--InkRGB), 0.3);}
-    .Txt {color: var(--Ink);}
+    .ColMe .Mark.Yes {border-color: var(--Primary); background: var(--Primary);}
+    .ColMe .Mark.Yes svg {stroke: #fff;}
+    .Mark.No {background: rgba(var(--InkRGB), 0.06);}
+    .Mark.No svg {stroke: rgba(var(--InkRGB), 0.4);}
+    .Txt {color: inherit;}
 
     .CompareNote {margin-top: 28px; font-size: 0.95rem; text-align: center; color: var(--Muted);}
     .CompareNote a {color: var(--PrimaryDeep); font-weight: 700; text-decoration: underline; text-underline-offset: 3px;}
@@ -8930,6 +8939,27 @@ section.Compare {
         .EvoRail {display: none;}
     }
     section.Compare {padding-inline: 20px;}
+}
+
+/* Petit écran : le tableau défile horizontalement, la colonne « Critère » reste collée à gauche */
+@media (max-width: 700px) {
+    section.Compare {
+        .CompareTable {min-width: 560px;}
+        .CompareTable th, .CompareTable td {padding: 16px 14px;}
+        .CompareTable thead .ColCrit, .CompareTable tbody th {
+            position: sticky;
+            left: 0;
+            z-index: 1;
+            width: 118px;
+            min-width: 118px;
+            background: var(--Surface);
+            box-shadow: 1px 0 0 rgba(var(--LineRGB), 0.1);
+        }
+        .CompareTable tbody th {font-size: 0.8rem;}
+        .CompareTable .ColMe {width: 140px; min-width: 140px;}
+        .CompareTable td {font-size: 0.85rem;}
+        .CompareTable tbody tr:hover > th {background-color: var(--SurfaceAlt);}
+    }
 }
 
 section.Tools {
