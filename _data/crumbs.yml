@@ -2,6 +2,10 @@ blog:
   - {label: "Accueil", href: "/"}
   - {label: "Blog", href: "/blog"}
 
+villes:
+  - {label: "Accueil", href: "/"}
+  - {label: "Villes", href: "/villes"}
+
 home:
   - {label: "Accueil", href: "/"}
 

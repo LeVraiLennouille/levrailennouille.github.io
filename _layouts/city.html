@@ -123,30 +123,9 @@ layout: default
 }
 </script>
 
-    <link rel="preload" as="image" href="{{ d.map.large }}" type="image/webp" media="(min-width: 901px)" fetchpriority="high">
-    <link rel="preload" as="image" href="{{ d.map.small }}" type="image/webp" media="(max-width: 900px)" fetchpriority="high">
-    <main class="City {{ N }}" style="--HeroMap: url('{{ d.map.large }}'); --HeroMapSm: url('{{ d.map.small }}')">
+    <main class="City {{ N }}">
         {% include header.html %}
-        <section class="SecondaryHero">
-            <div class="HeroMapLabel" role="img" aria-label="Plan stylisé de {{ N }}, en fond de page"></div>
-            <div class="Decor" aria-hidden="true">
-                <span>{{ N }}</span>
-                <span>UX</span>
-            </div>
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <a href="/villes">Villes</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">{{ N }}</span>
-                </nav>
-                <h1 class="Title">UX Designer &amp; Webdesigner<br><em>à {{ N }}</em></h1>
-                <p class="SubTitle">{{ d.hero_sub | escape }}</p>
-                <a href="/contact?ville={{ page.city }}" class="ArrowBtn">Demander un devis <span class="Arrow" aria-hidden="true">→</span></a>
-            </div>
-            <p class="HeroCredit">Plan © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a></p>
-        </section>
+        {% include secondary-hero.html data=site.data.heroes.pages[page.city] %}
         <section class="Local">
             <div class="Layout">
                 <div class="Intro">

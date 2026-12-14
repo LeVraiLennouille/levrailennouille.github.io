@@ -13690,3 +13690,47 @@ main.Terms {
         }
     }
 }
+
+/* Villes : refonte des sections (listes aérées, filets fins, sans cartes répétées) */
+main.City {
+    --Rule: rgba(var(--PrimaryRGB), 0.22);
+    section.Local .Layout {display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start;}
+    aside.Facts {position: sticky; top: 110px; padding: 32px; border: 0; border-radius: 24px; background: var(--Charcoal); color: var(--PureWhite); box-shadow: none;
+        h3, dd, a {color: var(--PureWhite);}
+        dt {color: var(--Primary); font-weight: 800;}
+        dl div {display: block; padding: 14px 0; border-top: 1px solid rgba(var(--PureWhiteRGB), 0.14);}
+        dd {margin: 4px 0 0;}
+    }
+    .OfferGrid {display: block; max-width: 1100px; margin: 0 auto; border-top: 1px solid var(--Rule);
+        article.Card {display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 8px 24px; align-items: start; text-align: left; padding: 32px 0; border: 0; border-bottom: 1px solid var(--Rule); border-radius: 0; background: none; box-shadow: none; transform: none;
+            .IconBox {grid-column: 1; grid-row: 1 / span 3; margin: 0;}
+            h3 {grid-column: 2; grid-row: 1; margin: 0;}
+            p {grid-column: 2; grid-row: 2; margin: 0; max-width: 65ch;}
+            .Link {grid-column: 2; grid-row: 3; justify-self: start;}
+            .Badge {grid-column: 3; grid-row: 1; position: static; margin: 0;}
+        }
+    }
+    .AudienceList {list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px;
+        li {padding: 24px 0; border: 0; border-top: 2px solid var(--Rule); border-radius: 0; background: none; box-shadow: none;}
+    }
+    .StepList {list-style: none; counter-reset: step; max-width: 1400px; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px 0;
+        li {counter-increment: step; position: relative; padding: 68px 28px 0 0; border: 0; background: none; box-shadow: none; text-align: left;
+            &::before {content: counter(step); position: absolute; inset: 0 auto auto 0; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--Primary); color: var(--PureWhite); font-weight: 800;}
+            &::after {content: ""; position: absolute; top: 22px; left: 56px; right: 12px; height: 2px; background: var(--Rule);}
+        }
+    }
+    .FAQList {max-width: 900px; margin: 0 auto;
+        details {border: 0; border-bottom: 1px solid var(--Rule); border-radius: 0; background: none; box-shadow: none; margin: 0; padding: 22px 0;}
+        summary {cursor: pointer; font-weight: 800;}
+    }
+    @media (max-width: 900px) {
+        section.Local .Layout, .AudienceList {grid-template-columns: minmax(0, 1fr);}
+        aside.Facts {position: static;}
+    }
+    @media (max-width: 600px) {
+        .OfferGrid article.Card {grid-template-columns: 44px minmax(0, 1fr);
+            .Badge {grid-column: 2; grid-row: auto; justify-self: start;}
+            h3, p, .Link {grid-row: auto;}
+        }
+    }
+}

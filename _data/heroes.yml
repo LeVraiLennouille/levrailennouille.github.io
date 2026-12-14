@@ -54,20 +54,36 @@ pages:
 
   poitiers:
     decor: ["Poitiers", "UX"]
-    crumbs: home
+    crumbs: villes
     current: "Poitiers"
     title: "UX Designer &amp; Webdesigner<br><em>à Poitiers</em>"
     subtitle: "Je conçois et je code des sites clairs pour les entreprises de Poitiers et de la Vienne : design sur-mesure, parcours pensés pour la conversion, rendez-vous en présentiel ou en visio."
     visual: "poitiers"
-    cta: {label: "Demander un devis", href: "/contact", arrow: "→"}
+    cta: {label: "Demander un devis", href: "/contact?ville=poitiers", arrow: "→"}
 
   reims:
     decor: ["Reims", "UX"]
-    crumbs: home
+    crumbs: villes
     current: "Reims"
     title: "UX Designer &amp; Webdesigner<br><em>à Reims</em>"
     subtitle: "Je conçois et je code des sites clairs pour les entreprises de Reims et de la Marne : design sur-mesure, parcours pensés pour la conversion, rendez-vous sur place ou en visio."
     visual: "reims"
+    cta: {label: "Demander un devis", href: "/contact?ville=reims", arrow: "→"}
+
+  paris:
+    crumbs: villes
+    current: "Paris"
+    title: "UX Designer &amp; Webdesigner<br><em>à Paris</em>"
+    subtitle: "Je conçois et je code des sites clairs pour les entreprises de Paris et d'Île-de-France : design sur-mesure, parcours pensés pour la conversion, suivi en visio de A à Z."
+    visual: "paris"
+    cta: {label: "Demander un devis", href: "/contact?ville=paris", arrow: "→"}
+
+  villes:
+    decor: ["Villes", "France"]
+    crumbs: home
+    current: "Villes"
+    title: "UX Designer &amp; Webdesigner<br><em>par ville</em>"
+    subtitle: "Je suis basé à Poitiers et j’accompagne aussi des entreprises de Reims et de Paris, en visio partout en France. Choisis ta ville pour retrouver mes références et mes prestations."
     cta: {label: "Demander un devis", href: "/contact", arrow: "→"}
 
   reals:

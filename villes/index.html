@@ -55,18 +55,7 @@ description: "UX Designer et webdesigner freelance basé à Poitiers : mes pages
 </script>
 <main class="CityHub">
     {% include header.html %}
-    <section class="SecondaryHero">
-        <div class="HeroInner">
-            <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                <a href="/">Accueil</a>
-                <span class="Sep">/</span>
-                <span class="Current">Villes</span>
-            </nav>
-            <h1 class="Title">UX Designer &amp; Webdesigner<br><em>par ville</em></h1>
-            <p class="SubTitle">Je suis basé à Poitiers et j&#x27;accompagne aussi des entreprises de Reims et de Paris, en visio partout en France. Choisis ta ville pour retrouver mes références et mes prestations.</p>
-            <a href="/contact" class="ArrowBtn">Demander un devis <span class="Arrow" aria-hidden="true">→</span></a>
-        </div>
-    </section>
+    {% include secondary-hero.html data=site.data.heroes.pages.villes %}
     <section class="CitiesList">
         <div class="CitiesMap">
             <div class="FranceMap">{% include france-map.html %}</div>
