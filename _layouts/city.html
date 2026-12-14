@@ -8,9 +8,9 @@ layout: default
 {%- assign biz = site.data.business -%}
 {%- assign city = site.data.cities | where: "slug", page.city | first -%}
 {%- assign N = city.name -%}
-{%- assign d = site.data.city_pages[page.city] -%}
-{%- assign common = site.data.city_common -%}
-{%- assign faq_list = site.data.city_faq[page.city] -%}
+{%- assign d = site.data.city.pages[page.city] -%}
+{%- assign common = site.data.city.common -%}
+{%- assign faq_list = site.data.city.faq[page.city] -%}
 {%- assign page_url = biz.url | append: page.url | replace: '.html', '' -%}
 <script type="application/ld+json">
 {
@@ -104,7 +104,7 @@ layout: default
       "mainEntity": [
         {%- for item in faq_list %}
         {%- if item.use -%}
-          {%- assign it = site.data.city_faq.common | where: "id", item.use | first -%}
+          {%- assign it = site.data.city.faq.common | where: "id", item.use | first -%}
         {%- else -%}
           {%- assign it = item -%}
         {%- endif %}
@@ -233,7 +233,7 @@ layout: default
             <div class="FAQList">
                 {%- for item in faq_list %}
                 {%- if item.use -%}
-                  {%- assign it = site.data.city_faq.common | where: "id", item.use | first -%}
+                  {%- assign it = site.data.city.faq.common | where: "id", item.use | first -%}
                 {%- else -%}
                   {%- assign it = item -%}
                 {%- endif %}
