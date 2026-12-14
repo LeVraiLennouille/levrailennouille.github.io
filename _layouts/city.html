@@ -125,7 +125,8 @@ layout: default
 
     <main class="City {{ N }}">
         {% include header.html %}
-        {% include secondary-hero.html data=site.data.heroes.pages[page.city] %}
+        {%- assign city_hero = site.data.heroes.pages[page.city] %}
+        {% include secondary-hero.html data=city_hero %}
         <section class="Local">
             <div class="Layout">
                 <div class="Intro">
