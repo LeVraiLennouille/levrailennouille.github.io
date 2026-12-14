@@ -52,9 +52,7 @@ main.Blog.Post .ArticleArt .ArtNum small {margin-right: 6px; font-size: .24em; l
    ========================================================================== */
 
 main.Blog.Post .BlogContent {
-    --Card: var(--Surface);
     --Hair: rgba(var(--LineRGB), 0.12);
-    --Lift: 0 1px 0 rgba(var(--LineRGB), 0.04), 0 22px 44px -30px rgba(0, 0, 0, 0.28);
     --Warn: color-mix(in srgb, var(--Danger) 72%, var(--Ink));
     --Good: color-mix(in srgb, var(--Success) 62%, var(--Ink));
     background: var(--Background);
@@ -102,7 +100,7 @@ main.Blog.Post .BlogContent .Container .Nav ol li a {
 main.Blog.Post .BlogContent .Container .Nav ol li a .N {
     display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
     font-size: 0.6rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
-    background: var(--Card); color: var(--Muted); box-shadow: inset 0 0 0 1.5px var(--Hair);
+    background: none; color: var(--Muted); box-shadow: inset 0 0 0 1.5px rgba(var(--LineRGB), .28);
     transition: background .2s ease, color .2s ease, box-shadow .2s ease;
 }
 main.Blog.Post .BlogContent .Container .Nav ol li a .T {padding-top: 2px;}
@@ -112,20 +110,12 @@ main.Blog.Post .BlogContent .Container .Nav ol li a.active {color: var(--Ink); b
 main.Blog.Post .BlogContent .Container .Nav ol li a.active .N {background: var(--DarkPrimary); color: #fff; box-shadow: none;}
 main.Blog.Post .BlogContent .Container .Nav ol li a:focus-visible {outline: 3px solid var(--Primary); outline-offset: 3px; border-radius: 6px;}
 
-/* Carte d'appel à l'action latérale : zone sombre par conception */
-main.Blog.Post .BlogContent .Container .Nav .SideCTA {
-    --Ink: #f3f0e9; --Muted: #cbc7be;
-    position: relative; overflow: hidden; isolation: isolate;
-    border: 0; padding: 22px 20px 20px; border-radius: 20px; background: var(--Charcoal);
-}
-main.Blog.Post .BlogContent .Container .Nav .SideCTA::before {
-    content: ""; position: absolute; inset: 0; z-index: -1;
-    background: radial-gradient(120% 90% at 100% 0%, rgba(var(--PrimaryRGB), .42) 0%, transparent 65%);
-}
-main.Blog.Post .BlogContent .Container .Nav .SideCTA p {font-size: 0.9rem; line-height: 1.5; font-weight: 700; color: #fff; margin: 0 0 16px; text-align: left;}
+/* Appel à l'action latéral : à plat, séparé par un filet */
+main.Blog.Post .BlogContent .Container .Nav .SideCTA {border-top: 1px solid var(--Hair); padding: 22px 0 0;}
+main.Blog.Post .BlogContent .Container .Nav .SideCTA p {font-size: 0.9rem; line-height: 1.5; font-weight: 700; color: var(--Ink); margin: 0 0 16px; text-align: left;}
 main.Blog.Post .BlogContent .Container .Nav .SideCTA a {
     display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
-    background: #fff; color: #1c1c1e; font-size: 0.82rem; font-weight: 800; text-decoration: none;
+    background: var(--Ink); color: var(--Background); font-size: 0.82rem; font-weight: 800; text-decoration: none;
     transition: background .25s ease, color .25s ease;
 }
 main.Blog.Post .BlogContent .Container .Nav .SideCTA a::after {content: "→"; transition: transform .25s ease;}
@@ -216,29 +206,26 @@ main.Blog.Post .BlogArticle .CTAButtons {display: flex; flex-wrap: wrap; gap: 12
    Encart « à retenir »
    -------------------------------------------------------------------------- */
 main.Blog.Post .BlogArticle .Highlight {
-    display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 18px; align-items: start;
-    background: var(--Card); border: 1px solid var(--Hair); border-radius: 24px;
-    padding: 24px 26px; margin: 2.4em 0; box-shadow: var(--Lift);
+    display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 16px; align-items: start;
+    background: none; border: 0; border-left: 3px solid var(--Primary); border-radius: 0;
+    padding: 4px 0 4px 22px; margin: 2.4em 0; box-shadow: none;
 }
-main.Blog.Post .BlogArticle .Highlight svg {
-    width: 44px; height: 44px; padding: 11px; margin: 0; border-radius: 50%; box-sizing: border-box;
-    background: rgba(var(--PrimaryRGB), 0.14); stroke: var(--PrimaryDeep);
-}
-main.Blog.Post .BlogArticle .Highlight p {margin: 0; padding-top: 2px; font-size: 1rem; line-height: 1.65; color: var(--Muted); font-weight: 500;}
+main.Blog.Post .BlogArticle .Highlight svg {width: 26px; height: 26px; padding: 0; margin: 2px 0 0; background: none; stroke: var(--PrimaryDeep);}
+main.Blog.Post .BlogArticle .Highlight p {margin: 0; font-size: 1.02rem; line-height: 1.7; color: var(--Muted); font-weight: 500;}
 main.Blog.Post .BlogArticle .Highlight p strong {color: var(--Ink);}
 
 /* --------------------------------------------------------------------------
-   Cartes détaillées (BudgetGrid / BudgetCard)
+   Entrées détaillées (BudgetGrid / BudgetCard) : lignes séparées par des filets
    -------------------------------------------------------------------------- */
-main.Blog.Post .BudgetGrid {display: flex; flex-direction: column; gap: 14px; margin: 1.6em 0 2.4em; border: 0;}
+main.Blog.Post .BudgetGrid {display: flex; flex-direction: column; gap: 0; margin: 1.6em 0 2.4em; border-top: 1px solid var(--Ink);}
 main.Blog.Post .BudgetCard {
     display: grid; grid-template-columns: 12rem minmax(0, 1fr); column-gap: 32px; row-gap: 12px; grid-template-rows: auto 1fr;
-    padding: 26px 28px; background: var(--Card); border: 1px solid var(--Hair); border-radius: 24px; box-shadow: none;
+    padding: 28px 0; background: none; border: 0; border-bottom: 1px solid var(--Hair); border-radius: 0; box-shadow: none;
 }
 main.Blog.Post .BudgetCard h3 {grid-column: 1; margin: 0; font-size: 1.15rem; line-height: 1.25;}
 main.Blog.Post .BudgetCard .Pill {grid-column: 1; grid-row: 2; justify-self: start; align-self: start;}
 main.Blog.Post .BudgetCard > p {grid-column: 2; grid-row: 1 / span 2; margin: 0; font-size: 1rem; line-height: 1.75;}
-main.Blog.Post .BudgetCard .CardImage {grid-column: 2; margin: 8px 0 0; border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; background: var(--Soft);}
+main.Blog.Post .BudgetCard .CardImage {grid-column: 2; margin: 10px 0 0; border-radius: 12px; overflow: hidden; aspect-ratio: 4/3;}
 main.Blog.Post .BudgetCard .CardImage img {display: block; width: 100%; height: 100%; object-fit: cover;}
 main.Blog.Post .BlogArticle .Pill {
     display: inline-block; padding: 5px 12px; border-radius: 999px; margin: 0;
@@ -246,21 +233,16 @@ main.Blog.Post .BlogArticle .Pill {
 }
 
 /* --------------------------------------------------------------------------
-   Pièges / erreurs (TrapGrid / TrapCard)
+   Pièges / erreurs (TrapGrid / TrapCard) : colonnes avec filet supérieur
    -------------------------------------------------------------------------- */
-main.Blog.Post .TrapGrid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 1.6em 0 2.4em; counter-reset: trap;}
-main.Blog.Post .TrapCard {
-    position: relative; background: var(--Card); border: 1px solid var(--Hair); border-radius: 22px;
-    padding: 22px 22px 24px; box-shadow: none;
-}
+main.Blog.Post .TrapGrid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; row-gap: 36px; margin: 1.8em 0 2.4em; counter-reset: trap;}
+main.Blog.Post .TrapCard {position: relative; background: none; border: 0; border-top: 1px solid var(--Ink); border-radius: 0; padding: 18px 0 0; box-shadow: none;}
 main.Blog.Post .TrapCard::before {
     counter-increment: trap; content: counter(trap, decimal-leading-zero);
-    display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+    display: block; margin-bottom: 12px;
     font-size: 0.74rem; font-weight: 800; letter-spacing: .08em; color: var(--Warn);
 }
-main.Blog.Post .TrapCard::after {
-    content: ""; position: absolute; top: 31px; left: 54px; width: 28px; height: 2px; background: var(--Danger); border-radius: 2px; opacity: .7;
-}
+main.Blog.Post .TrapCard::after {content: none;}
 main.Blog.Post .TrapCard h3 {margin: 0 0 10px; font-size: 1.05rem; line-height: 1.3;}
 main.Blog.Post .TrapCard p {margin: 0; font-size: 0.94rem; line-height: 1.65;}
 main.Blog.Post .TrapCard ul {list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 6px;}
@@ -294,34 +276,33 @@ main.Blog.Post .LoopCaption, main.Blog.Post .ColorWheelVisual .Caption {
 /* --------------------------------------------------------------------------
    Tableaux (PriceTable)
    -------------------------------------------------------------------------- */
-main.Blog.Post .PriceTable {
-    margin: 1.8em 0 2.4em; background: var(--Card); border: 1px solid var(--Hair); border-radius: 22px; box-shadow: none; overflow-x: auto;
-}
+main.Blog.Post .PriceTable {margin: 1.8em 0 2.4em; background: none; border: 0; border-top: 1px solid var(--Ink); border-radius: 0; box-shadow: none; overflow-x: auto;}
 main.Blog.Post .PriceTable table {width: 100%; min-width: 520px; border-collapse: collapse;}
 main.Blog.Post .PriceTable thead th {
-    background: var(--SurfaceAlt2); color: var(--Muted); font-size: 0.78rem; font-weight: 800; letter-spacing: .02em; text-transform: none; text-align: left;
-    padding: 14px 20px; border-bottom: 1px solid var(--Hair);
+    background: none; color: var(--MinMuted); font-size: 0.8rem; font-weight: 700; letter-spacing: .02em; text-transform: none; text-align: left;
+    padding: 14px 20px 14px 0; border-bottom: 1px solid var(--Hair);
 }
 main.Blog.Post .PriceTable td {
-    padding: 16px 20px; font-size: 0.97rem; line-height: 1.5; font-weight: 500; color: var(--Muted); vertical-align: top;
+    padding: 16px 20px 16px 0; font-size: 0.97rem; line-height: 1.5; font-weight: 500; color: var(--Muted); vertical-align: top;
     border-top: 0; border-bottom: 1px solid var(--Hair); text-align: left;
 }
 main.Blog.Post .PriceTable td:first-child {color: var(--Ink); font-weight: 800;}
-main.Blog.Post .PriceTable tbody tr:last-child td {border-bottom: 0;}
 main.Blog.Post .PriceTable tbody tr:nth-child(even) {background: none;}
 main.Blog.Post .PriceTable tbody tr:hover {background: var(--Soft);}
 /* Tableaux à deux colonnes (ex. prestation / prix) : valeur alignée à droite */
-main.Blog.Post .PriceTable th:last-child:nth-child(2), main.Blog.Post .PriceTable td:last-child:nth-child(2) {text-align: right;}
+main.Blog.Post .PriceTable th:last-child:nth-child(2), main.Blog.Post .PriceTable td:last-child:nth-child(2) {text-align: right; padding-right: 0;}
 main.Blog.Post .PriceTable td:last-child:nth-child(2) {color: var(--PrimaryDeep); font-weight: 800; white-space: nowrap;}
-main.Blog.Post .PriceTable tr.Total td {background: rgba(var(--PrimaryRGB), 0.12); color: var(--Ink); font-weight: 800; border-bottom: 0;}
+main.Blog.Post .PriceTable tr.Total td {background: var(--Soft); color: var(--Ink); font-weight: 800; padding-left: 12px;}
 main.Blog.Post .PriceTable tr.Total td:last-child:nth-child(2) {color: var(--PrimaryDeep);}
 main.Blog.Post .TableCaption {font-size: .85rem; font-weight: 800; text-transform: none; color: var(--PrimaryDeep); margin: 2em 0 10px;}
 
 /* --------------------------------------------------------------------------
    Pour / contre
    -------------------------------------------------------------------------- */
-main.Blog.Post .ProsConsGrid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 1.6em 0 2.4em;}
-main.Blog.Post .ProsCard, main.Blog.Post .ConsCard {background: var(--Card); border: 1px solid var(--Hair); border-radius: 22px; padding: 24px 22px 26px;}
+main.Blog.Post .ProsConsGrid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; row-gap: 32px; margin: 1.8em 0 2.4em;}
+main.Blog.Post .ProsCard, main.Blog.Post .ConsCard {background: none; border: 0; border-radius: 0; padding: 18px 0 0;}
+main.Blog.Post .ProsCard {border-top: 3px solid var(--Success);}
+main.Blog.Post .ConsCard {border-top: 3px solid var(--Danger);}
 main.Blog.Post .ProsCard h3, main.Blog.Post .ConsCard h3 {display: flex; align-items: center; gap: 12px; margin: 0 0 16px; font-size: 1.1rem;}
 main.Blog.Post .ProsCard h3::before, main.Blog.Post .ConsCard h3::before {
     display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; font-size: 1.05rem; font-weight: 800; line-height: 1;
@@ -337,18 +318,18 @@ main.Blog.Post .ConsCard li::before {background: var(--Danger);}
 /* --------------------------------------------------------------------------
    Couleurs : harmonies, roue, ratio 60-30-10
    -------------------------------------------------------------------------- */
-main.Blog.Post .HarmonyGrid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 1.6em 0 2.4em;}
-main.Blog.Post .HarmonyCard {background: var(--Card); border: 1px solid var(--Hair); border-radius: 22px; padding: 22px; box-shadow: none;}
+main.Blog.Post .HarmonyGrid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; row-gap: 36px; margin: 1.8em 0 2.4em;}
+main.Blog.Post .HarmonyCard {background: none; border: 0; border-top: 1px solid var(--Ink); border-radius: 0; padding: 18px 0 0; box-shadow: none;}
 main.Blog.Post .HarmonyCard h3 {margin: 0 0 14px; font-size: 1.08rem;}
 main.Blog.Post .HarmonyCard .SwatchRow {display: flex; flex-wrap: nowrap; gap: 0; margin-bottom: 16px; border-radius: 14px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--Hair);}
 main.Blog.Post .HarmonyCard .Swatch {flex: 1; width: auto; max-width: none; height: 56px; border-radius: 0; box-shadow: none;}
 main.Blog.Post .HarmonyCard p {margin: 0; font-size: .94rem; line-height: 1.65;}
 
 main.Blog.Post .ColorWheelVisual {
-    display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px 32px;
-    margin: 2em 0 2.2em; padding: 28px; background: var(--Card); border: 1px solid var(--Hair); border-radius: 24px;
+    display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px 36px;
+    margin: 2em 0 2.2em; padding: 0; background: none; border: 0;
 }
-main.Blog.Post .ColorWheelVisual .Wheel {box-shadow: 0 14px 36px -10px rgba(0,0,0,.3), inset 0 0 0 5px var(--Card);}
+main.Blog.Post .ColorWheelVisual .Wheel {box-shadow: 0 14px 36px -10px rgba(0,0,0,.3), inset 0 0 0 5px var(--Background);}
 main.Blog.Post .ColorWheelVisual .Caption {margin: 0;}
 
 main.Blog.Post .RatioBar {display: flex; height: 60px; border-radius: 16px; overflow: hidden; margin: 1.6em 0; box-shadow: inset 0 0 0 1px var(--Hair);}
@@ -361,21 +342,19 @@ main.Blog.Post .ColorDot {box-shadow: inset 0 0 0 1px rgba(var(--LineRGB), .25);
 /* --------------------------------------------------------------------------
    FAQ : accordéon en cartes
    -------------------------------------------------------------------------- */
-main.Blog.Post .FAQList {display: flex; flex-direction: column; gap: 10px; margin: 1.6em 0 2em; border: 0;}
-main.Blog.Post .FAQList details {background: var(--Card); border: 1px solid var(--Hair); border-radius: 20px; transition: border-color .25s ease, box-shadow .25s ease;}
-main.Blog.Post .FAQList details:hover {border-color: rgba(var(--LineRGB), .26);}
-main.Blog.Post .FAQList details[open] {border-color: rgba(var(--PrimaryRGB), .55); box-shadow: var(--Lift);}
+main.Blog.Post .FAQList {display: flex; flex-direction: column; gap: 0; margin: 1.6em 0 2em; border-top: 1px solid var(--Ink);}
+main.Blog.Post .FAQList details {background: none; border: 0; border-bottom: 1px solid var(--Hair); border-radius: 0;}
 main.Blog.Post .FAQList summary {
-    list-style: none; cursor: pointer; position: relative; padding: 20px 68px 20px 24px;
-    font-size: 1.06rem; line-height: 1.4; font-weight: 800; color: var(--Ink); border-radius: 20px;
+    list-style: none; cursor: pointer; position: relative; padding: 22px 56px 22px 0;
+    font-size: 1.06rem; line-height: 1.4; font-weight: 800; color: var(--Ink); border-radius: 4px;
 }
 main.Blog.Post .FAQList summary::-webkit-details-marker {display: none;}
 main.Blog.Post .FAQList summary::before {
-    content: ""; position: absolute; right: 20px; top: 50%; width: 30px; height: 30px; margin-top: -15px; border-radius: 50%;
+    content: ""; position: absolute; right: 0; top: 50%; width: 30px; height: 30px; margin-top: -15px; border-radius: 50%;
     background: rgba(var(--PrimaryRGB), .13); transition: background .25s ease;
 }
 main.Blog.Post .FAQList summary::after {
-    content: ""; position: absolute; right: 29px; top: 50%; width: 12px; height: 12px; margin-top: -6px;
+    content: ""; position: absolute; right: 9px; top: 50%; width: 12px; height: 12px; margin-top: -6px;
     background:
         linear-gradient(var(--PrimaryDeep), var(--PrimaryDeep)) center / 12px 2px no-repeat,
         linear-gradient(var(--PrimaryDeep), var(--PrimaryDeep)) center / 2px 12px no-repeat;
@@ -383,14 +362,14 @@ main.Blog.Post .FAQList summary::after {
 }
 main.Blog.Post .FAQList details[open] summary::after {transform: rotate(135deg);}
 main.Blog.Post .FAQList summary:focus-visible {outline: 3px solid var(--Primary); outline-offset: 2px;}
-main.Blog.Post .FAQList details p {margin: 0; padding: 0 68px 24px 24px; font-size: 1rem; line-height: 1.75;}
+main.Blog.Post .FAQList details p {margin: 0; padding: 0 56px 24px 0; font-size: 1rem; line-height: 1.75;}
 
 /* --------------------------------------------------------------------------
    Signature de fin d'article
    -------------------------------------------------------------------------- */
 main.Blog.Post .ArticleEnd {
     display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 22px; align-items: center;
-    margin-top: clamp(56px, 8vw, 88px); padding: 24px 26px; background: var(--Card); border: 1px solid var(--Hair); border-radius: 26px; box-shadow: var(--Lift);
+    margin-top: clamp(56px, 8vw, 88px); padding: 28px 0 0; background: none; border: 0; border-top: 1px solid var(--Ink); border-radius: 0; box-shadow: none;
 }
 main.Blog.Post .ArticleEnd img {width: 64px; height: 64px; padding: 8px; box-sizing: border-box; border-radius: 50%; background: rgba(var(--PrimaryRGB), .12);}
 main.Blog.Post .ArticleEnd p {margin: 0; font-size: .95rem; line-height: 1.55;}
@@ -445,7 +424,7 @@ main.Blog.Post .BlogCTA .Recap li::before {content: ""; position: absolute; left
 @media (max-width: 1100px) {
     main.Blog.Post .BlogContent .Container {grid-template-columns: minmax(0, var(--ReadW)); row-gap: 40px;}
     main.Blog.Post .BlogContent .Container .Nav {
-        position: static; order: -1; padding: 22px; background: var(--Card); border: 1px solid var(--Hair); border-radius: 24px;
+        position: static; order: -1; padding: 0; background: none; border: 0;
     }
     main.Blog.Post .BlogContent .Container .Nav .SideCTA {display: none;}
     main.Blog.Post .BlogContent .Container .Nav .Title {margin-bottom: 14px;}
@@ -462,13 +441,12 @@ main.Blog.Post .BlogCTA .Recap li::before {content: ""; position: absolute; left
 }
 @media (max-width: 720px) {
     main.Blog.Post .BlogContent .Container .Nav ol {grid-template-columns: minmax(0, 1fr);}
-    main.Blog.Post .BudgetCard {grid-template-columns: 1fr; padding: 22px 20px;}
+    main.Blog.Post .BudgetCard {grid-template-columns: 1fr; padding: 24px 0;}
     main.Blog.Post .BudgetCard > p, main.Blog.Post .BudgetCard .CardImage {grid-column: 1; grid-row: auto;}
     main.Blog.Post .BudgetCard .Pill {grid-row: auto;}
     main.Blog.Post .BudgetCard > p {margin-top: 2px;}
     main.Blog.Post .TrapGrid, main.Blog.Post .ProsConsGrid, main.Blog.Post .HarmonyGrid {grid-template-columns: 1fr;}
-    main.Blog.Post .Highlight {padding: 20px;}
-    main.Blog.Post .BlogArticle .Highlight {grid-template-columns: 1fr; gap: 14px; padding: 20px;}
+    main.Blog.Post .BlogArticle .Highlight {grid-template-columns: 1fr; gap: 10px; padding: 2px 0 2px 18px;}
     main.Blog.Post .LoopFlow {grid-auto-flow: row; grid-auto-columns: auto; row-gap: 0;}
     main.Blog.Post .LoopStep {display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 18px; padding-bottom: 26px;}
     main.Blog.Post .LoopStep:not(:last-of-type)::after {
@@ -479,15 +457,13 @@ main.Blog.Post .BlogCTA .Recap li::before {content: ""; position: absolute; left
     main.Blog.Post .LoopStep .Num {grid-row: 1 / span 2; margin: 0;}
     main.Blog.Post .LoopStep h3 {margin: 9px 0 4px;}
     main.Blog.Post .LoopStep p {grid-column: 2;}
-    main.Blog.Post .ColorWheelVisual {grid-template-columns: 1fr; justify-items: start; padding: 22px;}
+    main.Blog.Post .ColorWheelVisual {grid-template-columns: 1fr; justify-items: start;}
     main.Blog.Post .ColorWheelVisual .Wheel {width: 170px; height: 170px;}
     main.Blog.Post .RatioBar {height: 52px;}
     main.Blog.Post .RatioBar span {font-size: .66rem; padding: 0 3px;}
-    main.Blog.Post .FAQList summary {padding: 18px 60px 18px 20px; font-size: 1rem;}
-    main.Blog.Post .FAQList summary::before {right: 16px;}
-    main.Blog.Post .FAQList summary::after {right: 25px;}
-    main.Blog.Post .FAQList details p {padding: 0 20px 22px;}
-    main.Blog.Post .ArticleEnd {grid-template-columns: 56px minmax(0, 1fr); padding: 20px;}
+    main.Blog.Post .FAQList summary {padding: 18px 48px 18px 0; font-size: 1rem;}
+    main.Blog.Post .FAQList details p {padding: 0 0 22px;}
+    main.Blog.Post .ArticleEnd {grid-template-columns: 56px minmax(0, 1fr); padding: 22px 0 0;}
     main.Blog.Post .ArticleEnd img {width: 56px; height: 56px;}
     main.Blog.Post .ArticleEnd .ArrowBtn {grid-column: 1 / -1; justify-self: start;}
     main.Blog.Post .ArticleMore li a {grid-template-columns: minmax(0, 1fr); gap: 6px;}
