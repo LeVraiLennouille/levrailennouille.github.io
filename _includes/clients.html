@@ -4,7 +4,7 @@
     <ul class="ClientsGrid">
         {%- for b in d.brands %}
         <li>
-            {%- capture _style %}style="--Brand: {{ b.color }}; --On: {{ b.logo_color }}; --Logo: url('{{ b.logo | relative_url }}')"{% endcapture %}
+            {%- capture _style %}style="--Brand: {{ b.color }}; --On: {{ b.logo_color }}; --Logo: url('{{ b.logo | relative_url }}'); --LogoHover: {% if b.logo_color == '#FFFFFF' %}brightness(0) invert(1){% else %}brightness(0){% endif %}"{% endcapture %}
             {%- if b.url %}
             <a class="ClientCard CursorHover" href="{{ b.url | relative_url }}" {{ _style }}><span class="ClientLogo" aria-hidden="true"></span><span class="ClientName">{{ b.name }}</span></a>
             {%- else %}

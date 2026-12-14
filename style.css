@@ -10004,12 +10004,13 @@ section.Clients {
     }
 
     .ClientLogo {
-        width: 60%;
-        height: 44%;
-        background-color: currentColor;
-        -webkit-mask: var(--Logo) center / contain no-repeat;
-        mask: var(--Logo) center / contain no-repeat;
+        position: absolute;
+        inset: 26% 12%;
+        background: var(--Logo) center / contain no-repeat;
+        transition: filter 0.35s ease;
     }
+
+    .ClientCard:hover .ClientLogo, .ClientCard:focus-visible .ClientLogo {filter: var(--LogoHover, none);}
 
     .ClientName {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;}
 }
@@ -10019,7 +10020,7 @@ section.Clients {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    section.Clients .ClientCard {transition: none;}
+    section.Clients .ClientCard, section.Clients .ClientLogo {transition: none;}
 }
 
 @media (max-width: 900px) {
