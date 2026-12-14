@@ -6559,259 +6559,6 @@ main.Terms {
     }
 }
 
-main.CV {
-    section.Profile, section.Skills, section.Timeline, section.Interests {padding: 0 40px;}
-    section.Profile {margin-top: 100px;}
-    section.Skills, section.Timeline, section.Interests {margin-top: 140px;}
-    section.Timeline {scroll-margin-top: 90px;}
-    .SecondaryHero {
-        .SubTitle {max-width: 760px;}
-        .ArrowBtn .Arrow {transform: translate(0, -3px)}
-        .ArrowBtn:hover .Arrow {transform: translate(0, 0)}
-    }
-
-    .Grid {
-        max-width: 1200px;
-        margin: 0 auto;
-        display: grid;
-        gap: 28px;
-    }
-
-    section.Profile .Grid {grid-template-columns: 1fr;}
-    section.Skills .Grid {grid-template-columns: 1.35fr 1fr; align-items: start;}
-    section.Skills .Side {display: flex; flex-direction: column; gap: 28px;}
-    section.Interests .Grid {grid-template-columns: repeat(3, 1fr);}
-
-    .Card {
-        h2, h3 {
-            font-size: 1.15rem;
-            font-weight: 800;
-            line-height: 1.25;
-            color: var(--Ink);
-        }
-
-        .CardHead {margin-bottom: 6px;}
-
-        a:not(.Link) {
-            color: var(--PrimaryDeep);
-            font-weight: 700;
-            text-decoration: none;
-            overflow-wrap: anywhere;
-            transition: color 0.2s ease;
-
-            &:hover {
-                color: var(--Primary);
-                text-decoration: underline;
-                text-underline-offset: 3px;
-            }
-        }
-    }
-
-    section.Skills .Card {border-color: rgba(var(--PrimaryRGB), 0.5);}
-
-    .InfoList {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-
-        li {
-            display: grid;
-            grid-template-columns: 150px 1fr;
-            column-gap: 16px;
-            align-items: baseline;
-            padding: 12px 0;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--Ink);
-            overflow-wrap: anywhere;
-
-            &:first-child {padding-top: 0;}
-            &:last-child {padding-bottom: 0;}
-            &:not(:last-child) {border-bottom: 1px solid rgba(var(--LineRGB), 0.08);}
-
-            .Label {
-                font-size: 0.72rem;
-                font-weight: 800;
-                text-transform: uppercase;
-                color: rgba(var(--InkRGB), 0.6);
-            }
-        }
-    }
-
-    .PlainList, .Points {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-
-        li {
-            position: relative;
-            padding-left: 20px;
-            font-size: 0.95rem;
-            line-height: 1.55;
-            color: var(--Muted);
-
-            &::before {
-                content: "";
-                position: absolute;
-                left: 0;
-                top: 0.6em;
-                width: 7px;
-                height: 7px;
-                border-radius: 50%;
-                background: var(--Primary);
-            }
-        }
-    }
-
-    .Points {
-        gap: 8px;
-        margin-top: 2px;
-
-        li {font-size: 0.92rem;}
-    }
-
-    .SkillGroup {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-
-        & + .SkillGroup {
-            padding-top: 18px;
-            border-top: 1px dashed rgba(var(--LineRGB), 0.14);
-        }
-
-        h4 {
-            font-size: 0.78rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            color: rgba(var(--InkRGB), 0.6);
-        }
-    }
-
-    .Tags {
-        list-style: none;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-
-        li {
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--PrimaryDeep);
-            background: rgba(var(--PrimaryRGB), 0.08);
-            border: 1px solid rgba(var(--PrimaryRGB), 0.2);
-            padding: 6px 15px;
-            border-radius: 50px;
-        }
-    }
-
-    section.Timeline {
-        .TimelineList {
-            max-width: 1200px;
-            margin: 0 auto;
-            list-style: none;
-        }
-
-        .TimelineItem {
-            display: grid;
-            grid-template-columns: 1fr 90px 1fr;
-            column-gap: 32px;
-            position: relative;
-
-            &:not(:last-child) {padding-bottom: 40px;}
-
-            .Rail {
-                grid-column: 2;
-                grid-row: 1;
-                position: relative;
-                display: flex;
-                justify-content: center;
-                align-items: flex-start;
-            }
-
-            .Line {
-                position: absolute;
-                top: 0;
-                bottom: -40px;
-                left: 50%;
-                width: 2px;
-                background: var(--Primary);
-                transform: translateX(-50%);
-                z-index: 0;
-            }
-
-            &:first-child .Line {top: 48px;}
-            &:last-child .Line {bottom: auto; height: 48px;}
-
-            .Circle {
-                position: relative;
-                z-index: 1;
-                width: 56px;
-                height: 56px;
-                margin-top: 20px;
-                flex-shrink: 0;
-                border-radius: 50%;
-                background: var(--Primary);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                box-shadow: 0 0 0 10px rgba(var(--PrimaryRGB), 0.1), 0 0 38px 4px rgba(var(--PrimaryRGB), 0.45);
-
-                svg {
-                    width: 22px;
-                    height: 22px;
-                    stroke: var(--PureWhite);
-                }
-            }
-
-            .Content {
-                grid-column: 3;
-                grid-row: 1;
-                align-self: start;
-                gap: 12px;
-            }
-
-            &:nth-child(odd) .Content {grid-column: 1;}
-
-            .Badge {
-                align-self: flex-start;
-                padding: 5px 16px;
-                border-radius: 50px;
-                background: rgba(var(--PrimaryRGB), 0.12);
-                border: 1px solid rgba(var(--PrimaryRGB), 0.3);
-                color: var(--PrimaryDeep);
-                font-size: 0.8rem;
-                font-weight: 700;
-            }
-
-            h3 {
-                font-size: 1.35rem;
-                line-height: 1.25;
-            }
-
-            .Place {
-                flex: none;
-                font-size: 1rem;
-                font-weight: 700;
-                color: var(--PrimaryDeep);
-            }
-
-            .Desc {
-                flex: none;
-                font-size: 0.95rem;
-                line-height: 1.6;
-                color: var(--Muted);
-            }
-
-            .Link {
-                align-self: flex-start;
-                margin-top: 4px;
-            }
-        }
-    }
-}
-
 main.Promenade {
     color: var(--Ink);
 
@@ -7265,27 +7012,6 @@ main.Reals.SubPage {
         .Block .Grid {grid-template-columns: repeat(2, 1fr); gap: 20px;}
     }
 
-    main.CV {
-        section.Profile .Grid {grid-template-columns: 1fr;}
-
-        section.Timeline {
-            .TimelineList {max-width: 640px;}
-
-            .TimelineItem {
-                grid-template-columns: 56px 1fr;
-                column-gap: 24px;
-
-                .Rail {grid-column: 1;}
-                .Circle {width: 48px; height: 48px;}
-
-                &:first-child .Line {top: 44px;}
-                &:last-child .Line {height: 44px;}
-
-                &:nth-child(odd) .Content, &:nth-child(even) .Content {grid-column: 2;}
-            }
-        }
-    }
-
     main.Reals {
         section.Why {
             margin: 130px auto 60px;
@@ -7415,19 +7141,6 @@ main.Reals.SubPage {
 
     }
 
-    main.CV {
-        section.Profile, section.Skills, section.Timeline, section.Interests {padding: 0 24px;}
-
-        section.Profile {margin-top: 70px;}
-        section.Skills, section.Timeline, section.Interests {margin-top: 100px;}
-
-        .SectionTitle {margin-bottom: 40px;}
-        .Grid {gap: 20px;}
-
-        section.Profile .Grid, section.Skills .Grid, section.Interests .Grid {grid-template-columns: 1fr;}
-        section.Profile .Grid .Card:first-child {grid-column: auto;}
-    }
-
     main.Terms {
         .TermsHero {
             padding: 130px 24px 60px;
@@ -7551,12 +7264,6 @@ main.Reals.SubPage {
 
     }
 
-    main.CV {
-        .Card {padding: 26px 22px;}
-        .InfoList li {grid-template-columns: 1fr; row-gap: 2px;}
-        section.Timeline .TimelineItem h3 {font-size: 1.2rem;}
-    }
-
     .ToastContainer {
         left: 20px;
         right: 16px;
@@ -7581,26 +7288,6 @@ main.Reals.SubPage {
 }
 
 @media (max-width: 420px) {
-    main.CV {
-        section.Profile, section.Skills, section.Timeline, section.Interests {padding: 0 16px;}
-
-        section.Timeline .TimelineItem {
-            grid-template-columns: 40px 1fr;
-            column-gap: 16px;
-
-            .Circle {
-                width: 40px;
-                height: 40px;
-                margin-top: 22px;
-
-                svg {width: 18px; height: 18px;}
-            }
-
-            &:first-child .Line {top: 42px;}
-            &:last-child .Line {height: 42px;}
-        }
-    }
-
     main.Services section.Method {
         padding-right: 16px;
         padding-left: 16px;
@@ -7761,107 +7448,6 @@ main.NotFound {
     main.CV .HamburgerBtn, main.CV .NavMenu,
     main.CV .BtnMain, main.CV .BtnSolid, main.CV .BtnGhost {display: none !important;}
 
-    main.CV {
-        * {
-            opacity: 1 !important;
-            transform: none !important;
-            visibility: visible !important;
-            animation: none !important;
-            transition: none !important;
-        }
-
-        .SecondaryHero {
-            min-height: 0;
-            padding: 0 0 14px;
-            background: none;
-
-            &::before, &::after {display: none;}
-
-            .HeroInner {
-                display: block;
-                max-width: none;
-                text-align: left;
-                animation: none;
-
-                h1.Title {font-size: 2rem; margin-bottom: 8px; color: #000;}
-                h1.Title em {color: var(--PrimaryDeep);}
-                P.SubTitle {max-width: none; margin: 0; font-size: 1rem; color: #333;}
-            }
-        }
-
-        section {max-width: none; margin: 0 0 16px !important; padding: 0 !important;}
-
-        .SectionTitle {
-            margin: 0 0 10px;
-            text-align: left;
-            break-after: avoid;
-            page-break-after: avoid;
-
-            h2.Title {font-size: 1.5rem;}
-        }
-
-        p, li {orphans: 3; widows: 3;}
-
-        .Grid {gap: 10px;}
-        section.Profile .Grid {grid-template-columns: 1fr;}
-        section.Profile .Grid .Card:first-child {grid-column: auto;}
-        section.Skills .Grid {grid-template-columns: 1.35fr 1fr;}
-        section.Interests .Grid {grid-template-columns: repeat(3, 1fr);}
-
-        .Card {
-            gap: 6px;
-            padding: 10px 14px;
-            border-radius: 12px;
-            border: 1px solid #ccc;
-            box-shadow: none;
-            break-inside: avoid;
-            page-break-inside: avoid;
-        }
-
-        .CardHead {margin-bottom: 2px;}
-        .PlainList {gap: 4px;}
-        .Points {gap: 3px; margin-top: 0;}
-        .InfoList li {padding: 6px 0;}
-        .SkillGroup {gap: 6px;}
-        .SkillGroup + .SkillGroup {padding-top: 8px;}
-        .Tags {gap: 6px;}
-
-        .IconBox {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            box-shadow: none;
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
-
-            svg {width: 18px; height: 18px;}
-        }
-
-        .Badge, .Tags li {
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
-        }
-
-        a {text-decoration: none !important;}
-
-        section.Timeline {
-            .TimelineList {max-width: none; margin: 0;}
-
-            .TimelineItem {
-                display: block;
-                padding-bottom: 6px !important;
-                break-inside: avoid;
-                page-break-inside: avoid;
-
-                .Rail {display: none;}
-                .Content {max-width: none; gap: 6px;}
-                .Badge {padding: 3px 12px;}
-                h3 {font-size: 1.25rem;}
-            }
-
-            .Card .Link {display: none;}
-        }
-    }
 }
 
 html.ThemeSwitching, html.ThemeSwitching *:not(#CursorDot):not(#CursorBall):not(.ThemeThumb) {
@@ -11367,13 +10953,13 @@ main.Blog.Index .BlogListing {
     main.Blog.Index .BlogListing .BlogRow a::before, main.Blog.Index .BlogListing .Ring, main.Blog.Index .BlogListing .BlogRow h3, main.Blog.Index .BlogListing .RowArrow {transition: none;}
 }
 
-main.About section.Timeline {
+main.About section.Timeline, main.CV section.Timeline {
     max-width: 1400px;
     margin: clamp(80px, 12vh, 140px) auto 0;
     padding: 0 clamp(24px, 5vw, 72px);
 }
 
-main.About section.Timeline, main.Services section.Method {
+main.About section.Timeline, main.CV section.Timeline, main.Services section.Method {
     .TimelineList {margin: clamp(40px, 6vw, 72px) 0 0; padding: 0; list-style: none; border-top: 1.5px solid var(--Ink);}
 
     .TimelineRow {
@@ -11423,7 +11009,7 @@ main.About section.Timeline, main.Services section.Method {
 }
 
 @media (max-width: 950px) {
-    main.About section.Timeline, main.Services section.Method {
+    main.About section.Timeline, main.CV section.Timeline, main.Services section.Method {
         .TimelineRow {grid-template-columns: 60px minmax(0, 1fr) 46px; row-gap: 8px;}
         .RowNum {grid-column: 1; grid-row: 1 / span 3; align-self: start;}
         .RowCat, .RowMain, .RowMeta {grid-column: 2;}
@@ -11433,9 +11019,9 @@ main.About section.Timeline, main.Services section.Method {
 }
 
 @media (max-width: 560px) {
-    main.About section.Timeline {padding: 0 16px;}
+    main.About section.Timeline, main.CV section.Timeline {padding: 0 16px;}
 
-    main.About section.Timeline, main.Services section.Method {
+    main.About section.Timeline, main.CV section.Timeline, main.Services section.Method {
         .TimelineRow {grid-template-columns: minmax(0, 1fr) 40px; padding-inline: 4px;}
         .RowNum {display: none;}
         .RowCat, .RowMain, .RowMeta {grid-column: 1;}
@@ -11444,10 +11030,10 @@ main.About section.Timeline, main.Services section.Method {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    main.About section.Timeline .TimelineRow::before, main.About section.Timeline .RowMain h3, main.Services section.Method .TimelineRow::before, main.Services section.Method .RowMain h3 {transition: none;}
+    main.About section.Timeline .TimelineRow::before, main.CV section.Timeline .TimelineRow::before, main.CV section.Timeline .RowMain h3, main.About section.Timeline .RowMain h3, main.Services section.Method .TimelineRow::before, main.Services section.Method .RowMain h3 {transition: none;}
 }
 
-main.About section.Timeline {
+main.About section.Timeline, main.CV section.Timeline {
     .RowMain .Tags {list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0;}
     .RowMain .Tags li {font-size: 0.78rem; font-weight: 700; color: var(--PrimaryDeep); background: rgba(var(--PrimaryRGB), 0.08); border: 1px solid rgba(var(--PrimaryRGB), 0.2); padding: 5px 14px; border-radius: 999px;}
     .Footnote {margin: 40px auto 0; max-width: 640px; text-align: center; color: var(--MinMuted); font-size: 0.95rem;}
@@ -14286,4 +13872,52 @@ main.UX.SubPage.Guide .SubPageBody .Block.Alt:has(> :is(.CardGrid, .FeatureGrid,
     main.UX.SubPage.Guide .Block,
     main.UX.SubPage.Guide .Block:first-of-type,
     main.UX.SubPage.Guide .SubPageBody .Block {grid-template-columns: minmax(0, 1fr); row-gap: 16px;}
+}
+
+/* CV : compléments à la liste Timeline */
+main.CV {
+    .SecondaryHero .SubTitle {max-width: 760px;}
+    section.Timeline {scroll-margin-top: 90px;}
+    .TimelineRow {align-items: start;}
+    .RowMain {min-width: 0; overflow-wrap: anywhere;}
+    .RowMain .RowPlace {margin-bottom: 6px; font-weight: 800; color: var(--PrimaryDeep);}
+    .RowMain .Points {max-width: 70ch; margin: 12px 0 0; padding-left: 18px; font-size: 0.9rem; line-height: 1.6; color: var(--Muted);}
+    .RowMain .Link {display: inline-block; margin-top: 14px; font-size: 0.85rem; font-weight: 800; color: var(--PrimaryDeep);}
+    .RowMain a:not(.Link) {color: var(--PrimaryDeep); font-weight: 700; text-decoration: none;}
+    .RowMain .Tags {display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none;}
+    .RowMain .Tags li {padding: 5px 13px; border-radius: 50px; border: 1px solid rgba(var(--PrimaryRGB), 0.25); font-size: 0.8rem; font-weight: 700; color: var(--PrimaryDeep);}
+    .RowInfo {margin: 0; font-size: 0.9rem;}
+    .RowInfo div {display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 4px 0;}
+    .RowInfo dt {color: var(--MinMuted); font-weight: 700;}
+    .RowInfo dd {margin: 0; color: var(--Ink);}
+}
+
+@media (max-width: 420px) {
+    main.CV .RowInfo div {grid-template-columns: 1fr; gap: 0;}
+}
+
+@media print {
+    main.CV {
+        * {opacity: 1 !important; transform: none !important; visibility: visible !important; animation: none !important; transition: none !important;}
+        .SecondaryHero {min-height: 0; padding: 0 0 14px; background: none;
+            &::before, &::after {display: none;}
+            .HeroInner {display: block; max-width: none; text-align: left;}
+            h1.Title {font-size: 2rem; margin-bottom: 8px; color: #000;}
+            .SubTitle {max-width: none; margin: 0; font-size: 1rem; color: #333;}
+        }
+        section.Timeline {max-width: none; margin: 0 0 14px; padding: 0;
+            .SectionTitle {margin: 0; text-align: left; break-after: avoid;}
+            .Eyebrow, .RowNum, .RowCat, .RowIcon, .Link {display: none;}
+            h2.Title {font-size: 1.3rem;}
+            .TimelineList {margin-top: 6px;}
+            .TimelineRow {grid-template-columns: minmax(0, 1fr) 150px; gap: 2px 12px; padding: 7px 0; break-inside: avoid;
+                &::before {display: none;}
+            }
+            .RowMain {grid-column: 1; grid-row: 1;}
+            .RowMeta {grid-column: 2; grid-row: 1; justify-self: end; text-align: right;}
+            .RowMain h3 {margin-bottom: 2px; font-size: 1rem;}
+            .RowMain p, .Points, .RowInfo {margin-top: 2px; font-size: 0.8rem; line-height: 1.4;}
+            a {text-decoration: none;}
+        }
+    }
 }
