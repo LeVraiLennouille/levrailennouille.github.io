@@ -48,17 +48,30 @@ layout: default
 
 <main class="Terms {{ page.terms_class }}">
     {% include header.html %}
-    {% include secondary-hero.html decor=page.decor title=page.heading subtitle=page.subtitle visual=page.hero_visual %}
-    <section class="TermsContent">
-        <div class="Container">
-            <nav class="Nav" aria-label="Sommaire">
-                <p class="Title">Sommaire</p>
-                <ul>
-                    {%- for item in page.toc %}
-                    <li><a href="#{{ item.id }}">{{ item.label }}</a></li>
-                    {%- endfor %}
-                </ul>
+    <header class="LegalHead">
+        <div class="LegalWrap">
+            <h1>{{ page.heading }}</h1>
+            <p>{{ page.subtitle }}</p>
+            <nav class="LegalTabs" aria-label="Documents légaux">
+                <a href="/terms/mentions-legales"{% if page.url contains "mentions" %} aria-current="page"{% endif %}>Mentions légales</a>
+                <a href="/terms/politique-confidentialite"{% if page.url contains "confidentialite" %} aria-current="page"{% endif %}>Confidentialité</a>
+                <a href="/terms/cgu"{% if page.url contains "cgu" %} aria-current="page"{% endif %}>CGU</a>
             </nav>
+        </div>
+    </header>
+    <section class="TermsContent">
+        <div class="LegalWrap LegalSheet">
+            <details class="LegalToc" open>
+                <summary>Sommaire</summary>
+                <nav class="Nav" aria-label="Sommaire">
+                    <ol>
+                        {%- for item in page.toc %}
+                        <li><a href="#{{ item.id }}">{{ item.label | split: ". " | last }}</a></li>
+                        {%- endfor %}
+                    </ol>
+                </nav>
+            </details>
+            <script>if (matchMedia('(max-width: 900px)').matches) document.querySelector('.LegalToc').open = false;</script>
             <div class="TermsArticles">
 {{ content }}
             </div>

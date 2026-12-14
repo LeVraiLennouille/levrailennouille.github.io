@@ -6262,303 +6262,6 @@ main.City {
     to   {transform: scale(1); opacity: 1;}
 }
 
-main.Terms {
-    .TermsContent {
-        background-color: var(--Background);
-        padding: 80px 40px 120px;
-
-        .Container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 240px 1fr;
-            gap: 80px;
-            align-items: start;
-
-            .Nav {
-            position: sticky;
-            top: 88px;
-            background-color: var(--Surface);
-            border-radius: 16px;
-            padding: 28px 24px;
-            box-shadow: 0 4px 24px rgba(var(--PureBlackRGB), 0.07);
-
-                .Title {
-                    font-size: 0.7rem;
-                    font-weight: 800;
-                    text-transform: uppercase;
-                    color: var(--Ink);
-                    margin-bottom: 16px;
-                    padding-bottom: 12px;
-                    border-bottom: 1px solid rgba(var(--LineRGB), 0.07);
-                }
-
-                ul {
-                    list-style: none;
-                    padding: 0;
-                    margin: 0;
-                    display: flex;
-                    flex-direction: column;
-                    gap: 4px;
-
-                    li a {
-                        display: block;
-                        font-size: 0.82rem;
-                        font-weight: 600;
-                        color: var(--Ink);
-                        text-decoration: none;
-                        padding: 7px 0;
-                        border-radius: 8px;
-                        transition: background 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
-                        border-left: 2px solid transparent;
-
-                        &:hover {
-                            background: rgba(var(--PrimaryRGB), 0.06);
-                            color: var(--Primary);
-                            padding-left: 10px;
-                        }
-
-                        &.active {
-                            background: rgba(var(--PrimaryRGB), 0.1);
-                            color: var(--Primary);
-                            border-left-color: var(--Primary);
-                            padding-left: 10px;
-                        }
-                    }
-                }
-            }
-
-            .TermsArticles {
-                display: flex;
-                flex-direction: column;
-            }
-
-            .TermsArticle {
-                display: grid;
-                grid-template-columns: 56px 1fr;
-                gap: 24px;
-                padding: 48px 0;
-                border-bottom: 1px solid rgba(var(--LineRGB), 0.08);
-
-                &:first-child {padding-top: 0;}
-                &:last-child  {border-bottom: none;}
-
-                .Num {
-                    font-size: 1rem;
-                    font-weight: 800;
-                    color: var(--Primary);
-                    padding-top: 6px;
-                }
-
-                .SecondContainer {
-                    h2 {
-                        font-size: 1.55rem;
-                        font-weight: 800;
-                        color: var(--Primary);
-                        margin-bottom: 20px;
-                    }
-
-                    h3 {
-                        font-size: 1rem;
-                        font-weight: 700;
-                        color: var(--PrimaryDeep);
-                        margin: 24px 0 10px;
-                    }
-
-                    p {
-                        font-size: 0.95rem;
-                        line-height: 1.75;
-                        color: var(--Ink);
-                        margin-bottom: 14px;
-                        font-weight: 500;
-                        text-transform: none;
-                        text-align: justify;
-
-                        &:last-child {margin-bottom: 0;}
-                    }
-
-                    a {
-                        color: var(--Primary);
-                        position: relative;
-                        text-decoration: none;
-                        width: fit-content;
-                        transition: all 0.3s ease;
-
-                        &:hover::before {transform: scaleX(1);}
-
-                        &::before {
-                            content: "";
-                            position: absolute;
-                            display: block;
-                            width: 100%;
-                            height: 2px;
-                            bottom: 0;
-                            left: 0;
-                            background-color: var(--Primary);
-                            transform: scaleX(0);
-                            transition: transform 0.3s ease;
-                        }
-                    }
-
-                    strong {color: var(--Ink);}
-
-                    .Card {
-                        background-color: var(--Surface);
-                        border-radius: 12px;
-                        padding: 6px 0;
-                        margin: 20px 0;
-                        box-shadow: 0 2px 16px rgba(var(--PureBlackRGB), 0.06);
-                        overflow: hidden;
-
-                        .CardRow {
-                            display: flex;
-                            align-items: baseline;
-                            gap: 16px;
-                            padding: 12px 20px;
-                            border-bottom: 1px solid rgba(var(--LineRGB), 0.05);
-                            transition: background 0.2s ease;
-
-                            &:last-child {border-bottom: none;}
-                            &:hover {background: rgba(var(--PrimaryRGB), 0.04);}
-
-                            .Label {
-                                font-size: 0.78rem;
-                                font-weight: 800;
-                                text-transform: uppercase;
-                                color: var(--Primary);
-                                flex-shrink: 0;
-                                width: 200px;
-                            }
-
-                            .Value {
-                                font-size: 0.9rem;
-                                font-weight: 600;
-                                color: var(--Ink);
-                                text-transform: none;
-                                overflow-wrap: anywhere;
-
-                                a {color: var(--Primary);}
-                            }
-                        }
-                    }
-
-                    .List {
-                        list-style: none;
-                        padding: 0;
-                        margin: 12px 0 16px;
-                        display: flex;
-                        flex-direction: column;
-                        gap: 6px;
-
-                        li {
-                            font-size: 0.92rem;
-                            font-weight: 500;
-                            color: var(--Ink);
-                            padding-left: 20px;
-                            position: relative;
-                            text-transform: none;
-                            line-height: 1.65;
-
-                            >a {color: inherit; text-decoration: none;}
-
-                            &::before {
-                                content: "";
-                                position: absolute;
-                                left: 0;
-                                top: 10px;
-                                width: 6px;
-                                height: 6px;
-                                border-radius: 50%;
-                                background-color: var(--Charcoal);
-                            }
-                        }
-                    }
-
-                    .Highlight {
-                        display: flex;
-                        gap: 14px;
-                        align-items: flex-start;
-                        background: rgba(var(--PrimaryRGB), 0.07);
-                        border-left: 3px solid var(--Primary);
-                        border-radius: 0 10px 10px 0;
-                        padding: 16px 20px;
-                        margin: 20px 0;
-
-                        svg {
-                            width: 18px;
-                            height: 18px;
-                            stroke: var(--Primary);
-                            flex-shrink: 0;
-                            margin-top: 2px;
-                        }
-
-                        p {
-                            margin: 0;
-                            font-size: 0.9rem;
-                            color: var(--Ink);
-                            font-weight: 600;
-                        }
-                    }
-
-                    .Button {
-                        display: inline-block;
-                        padding: .75rem 1.25rem;
-                        border-radius: 10rem;
-                        color: var(--PureWhite);
-                        text-transform: uppercase;
-                        font-size: 1rem;
-                        text-decoration: none;
-                        transition: all .3s;
-                        position: relative;
-                        overflow: hidden;
-                        z-index: 1;
-
-                        &::after {
-                            content: '';
-                            position: absolute;
-                            bottom: 0;
-                            left: 0;
-                            width: 100%;
-                            height: 100%;
-                            background-color: var(--Primary);
-                            border-radius: 10rem;
-                            z-index: -2;
-                        }
-
-                        &::before {
-                            content: '';
-                            position: absolute;
-                            bottom: 0;
-                            left: 0;
-                            width: 0%;
-                            height: 100%;
-                            background-color: var(--DarkPrimary);
-                            transition: all .3s;
-                            border-radius: 10rem;
-                            z-index: -1;
-                        }
-
-                        &:hover {
-                            color: var(--PureWhite);
-
-                            &::before {width: 100%;}
-                        }
-                    }
-
-                    .Update {
-                        font-size: 0.8rem ;
-                        color: var(--Ink);
-                        font-style: italic;
-                        margin-top: 20px;
-
-                        strong {color: var(--Primary);}
-                    }
-                }
-            }
-        }
-    }
-}
-
 main.Promenade {
     color: var(--Ink);
 
@@ -7033,7 +6736,6 @@ main.Reals.SubPage {
 
     main.Blog .BlogContent .Container {grid-template-columns: 180px 1fr; gap: 32px;}
 
-    main.Terms .TermsContent .Container {grid-template-columns: 180px 1fr; gap: 32px;}
 }
 
 @media (min-width: 601px) and (max-width: 950px) {
@@ -7141,37 +6843,6 @@ main.Reals.SubPage {
 
     }
 
-    main.Terms {
-        .TermsHero {
-            padding: 130px 24px 60px;
-            min-height: 300px;
-
-            .Decor {display: none;}
-        }
-
-        .TermsContent {
-            padding: 48px 24px 80px;
-
-            .Container {
-                grid-template-columns: 1fr;
-                gap: 0;
-
-                .Nav {
-                    position: static;
-                    margin-bottom: 40px;
-                }
-
-                .TermsArticles .TermsArticle {
-                    grid-template-columns: 1fr;
-                    gap: 8px;
-                    padding: 32px 0;
-
-                    .Num {padding-top: 0;}
-                    .SecondContainer .Card .CardRow .Label {width: 90px;}
-                }
-            }
-        }
-    }
 }
 
 @media (max-width: 600px) {
@@ -7271,20 +6942,6 @@ main.Reals.SubPage {
         width: auto;
     }
 
-    main.Terms .TermsContent {
-        padding: 40px 16px 64px;
-
-        .Container .TermsArticles .TermsArticle {
-            padding: 24px 0;
-
-            .SecondContainer .Card .CardRow {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 4px;
-        }
-            .Label {width: auto;}
-        }
-    }
 }
 
 @media (max-width: 420px) {
@@ -13954,4 +13611,81 @@ main.Promenade .PromenadeContent .Container {
 }
 @media (max-width: 560px) {
     main.Promenade .PromenadeContent .Container .PromenadeArticle .TimelineRow {grid-template-columns: minmax(0, 1fr); gap: 6px; padding-inline: 4px;}
+}
+
+/* Pages légales : un dossier à trois onglets */
+main.Terms {
+    .LegalWrap {max-width: 1120px; margin: 0 auto;}
+    .LegalHead {
+        background: var(--Charcoal); color: var(--PureWhite);
+        padding: calc(var(--TopH) + clamp(56px, 10vh, 112px)) clamp(16px, 5vw, 64px) 0;
+        h1 {font-size: clamp(2rem, 5.5vw, 4.2rem); font-weight: 800; line-height: 1.05; overflow-wrap: anywhere; hyphens: auto;}
+        p {margin-top: 16px; max-width: 56ch; line-height: 1.6; color: rgba(var(--PureWhiteRGB), 0.72);}
+    }
+    .LegalTabs {
+        display: flex; gap: 4px; margin-top: clamp(40px, 7vh, 72px);
+        a {
+            padding: 14px clamp(12px, 2.5vw, 28px); border-radius: 14px 14px 0 0;
+            background: rgba(var(--PureWhiteRGB), 0.08); color: var(--PureWhite);
+            font-size: 0.9rem; font-weight: 700; text-decoration: none;
+            &:hover {background: rgba(var(--PureWhiteRGB), 0.16);}
+            &[aria-current="page"] {background: var(--Surface); color: var(--Ink);}
+            &:focus-visible {outline: 2px solid var(--Primary); outline-offset: -4px;}
+        }
+    }
+    .TermsContent {padding: 0 clamp(16px, 5vw, 64px) 96px;}
+    .LegalSheet {
+        display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start;
+        background: var(--Surface); border-radius: 0 0 24px 24px; padding: clamp(24px, 5vw, 64px);
+    }
+    .LegalToc {
+        position: sticky; top: 32px; max-height: calc(100vh - 64px); overflow-y: auto;
+        summary {font-weight: 800; color: var(--Ink); cursor: pointer; margin-bottom: 12px;}
+        ol {list-style: none; counter-reset: toc;}
+        li {counter-increment: toc;}
+        a {
+            display: grid; grid-template-columns: 26px 1fr; padding: 7px 10px; border-radius: 8px;
+            font-size: 0.85rem; line-height: 1.4; color: var(--Muted); text-decoration: none;
+            &::before {content: counter(toc); font-variant-numeric: tabular-nums;}
+            &:hover {color: var(--PrimaryDeep);}
+            &.active {background: rgba(var(--PrimaryRGB), 0.1); color: var(--PrimaryDeep); font-weight: 700;}
+        }
+    }
+    .TermsArticle {
+        display: grid; grid-template-columns: 44px minmax(0, 1fr); max-width: 76ch; scroll-margin-top: 96px;
+        padding: 40px 0; border-top: 1px solid rgba(var(--LineRGB), 0.1); color: var(--Ink);
+        &:first-child {padding-top: 0; border-top: 0;}
+        .Num {font-size: 1rem; font-weight: 800; line-height: 1.9rem; color: var(--PrimaryDeep);}
+        h2 {font-size: 1.45rem; line-height: 1.9rem; font-weight: 800; margin-bottom: 16px;}
+        h3 {font-size: 1.05rem; font-weight: 700; margin: 28px 0 8px;}
+        p, li {font-size: 0.97rem; line-height: 1.75;}
+        p {margin-bottom: 14px;}
+        .List {margin: 0 0 16px 20px; li {margin-bottom: 4px;} li::marker {color: var(--Primary);}}
+        a:not(.Button) {color: var(--PrimaryDeep); text-underline-offset: 3px; overflow-wrap: anywhere;}
+        .Card {margin: 16px 0 20px; padding: 4px 20px; border-radius: 14px; background: var(--SurfaceAlt);}
+        .CardRow {
+            display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 12px 0;
+            border-bottom: 1px solid rgba(var(--LineRGB), 0.08);
+            &:last-child {border-bottom: 0;}
+            .Label {width: 180px; font-size: 0.85rem; color: var(--MinMuted);}
+            .Value {font-size: 0.92rem; font-weight: 600; line-height: 1.6; min-width: 0; overflow-wrap: anywhere;}
+            .Label + .Value {max-width: 100%;}
+        }
+        .Button {display: inline-block; margin-top: 4px; padding: 12px 24px; border-radius: 999px; background: var(--PrimaryDeep); color: var(--Surface); font-weight: 700; text-decoration: none;}
+        .Update {margin-top: 28px; font-size: 0.85rem; color: var(--MinMuted);}
+    }
+    @media (max-width: 900px) {
+        .LegalSheet {grid-template-columns: minmax(0, 1fr); gap: 32px;}
+        .LegalToc {position: static; max-height: none; padding: 14px 16px; border-radius: 14px; background: var(--SurfaceAlt);
+            summary {margin: 0;}
+            &[open] summary {margin-bottom: 10px;}
+        }
+    }
+    @media (max-width: 600px) {
+        .LegalTabs a {flex: 1; padding: 12px 6px; text-align: center; font-size: 0.78rem;}
+        .TermsContent {padding-bottom: 64px;}
+        .TermsArticle {grid-template-columns: minmax(0, 1fr); padding: 32px 0;
+            .CardRow {flex-direction: column;}
+        }
+    }
 }

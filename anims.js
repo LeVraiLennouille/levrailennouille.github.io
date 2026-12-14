@@ -15,7 +15,6 @@
         ".Column",
         ".ProjectBloc",
         ".CompItem",
-        ".TermsArticle",
         ".Highlight",
         ".DemoBox",
         ".SourceGroup",
