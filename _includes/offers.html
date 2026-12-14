@@ -1,5 +1,5 @@
 <section class="Offers" aria-labelledby="OffersTitle">
-    <h2 class="CmpSr" id="OffersTitle">Mes 5 services</h2>
+    <h2 class="CmpSr" id="OffersTitle">{{ include.title | default: "Mes 5 services" }}</h2>
     {%- for o in site.data.offers.offers %}
     <article class="Offer">
         <div class="OfferMain">

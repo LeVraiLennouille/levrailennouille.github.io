@@ -2,15 +2,14 @@
 layout: default
 ---
 {%- comment -%}
-  Layout des pages villes. Contenu : _data/city_pages.yml (propre à la ville), city_common.yml (commun), city_faq.yml, cities.yml.
-  Le front matter de la page (villes/<slug>.html) ne contient que : city, title, description, og_image, og_image_alt, redirect_from.
+  Layout des pages villes, assemblé à partir des composants du site.
+  Données : city.yml (intro, publics), faq.yml (FAQ), city_clients.yml (projets), avis.yml, cities.yml.
 {%- endcomment -%}
 {%- assign biz = site.data.business -%}
 {%- assign city = site.data.cities | where: "slug", page.city | first -%}
 {%- assign N = city.name -%}
-{%- assign d = site.data.city.pages[page.city] -%}
+{%- assign cp = site.data.city.pages[page.city] -%}
 {%- assign common = site.data.city.common -%}
-{%- assign faq_list = site.data.city.faq[page.city] -%}
 {%- assign page_url = biz.url | append: page.url | replace: '.html', '' -%}
 <script type="application/ld+json">
 {
@@ -56,8 +55,8 @@ layout: default
         "@type": "OfferCatalog",
         "name": {{ "Prestations de webdesign à " | append: N | jsonify }},
         "itemListElement": [
-          {%- for o in common.offers %}
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": {{ o.name | jsonify }} } }{% unless forloop.last %},{% endunless %}
+          {%- for o in site.data.offers.offers %}
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": {{ o.title | jsonify }} } }{% unless forloop.last %},{% endunless %}
           {%- endfor %}
         ]
       },
@@ -68,7 +67,7 @@ layout: default
         },
         {
           "@type": "AdministrativeArea",
-          "name": {{ d.region | jsonify }}
+          "name": {{ cp.region | jsonify }}
         },
         {
           "@type": "Country",
@@ -98,148 +97,87 @@ layout: default
           "item": "{{ page_url }}"
         }
       ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {%- for item in faq_list %}
-        {%- if item.use -%}
-          {%- assign it = site.data.city.faq.common | where: "id", item.use | first -%}
-        {%- else -%}
-          {%- assign it = item -%}
-        {%- endif %}
-        {
-          "@type": "Question",
-          "name": {{ it.q | replace: '[city]', N | jsonify }},
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": {{ it.a | replace: '[city]', N | jsonify }}
-          }
-        }{% unless forloop.last %},{% endunless %}
-        {%- endfor %}
-      ]
     }
   ]
 }
 </script>
 
-    <main class="City {{ N }}">
+    <main class="Ville">
         {% include header.html %}
         {%- assign city_hero = site.data.heroes.pages[page.city] %}
         {% include secondary-hero.html data=city_hero %}
-        <section class="Local">
-            <div class="Layout">
-                <div class="Intro">
-                    <div class="SectionTitle Left">
-                        <span class="Eyebrow">{{ d.intro.eyebrow | escape }}</span>
-                        <h2 class="Title">{{ d.intro.title | escape }}</h2>
+
+        <section class="AboutIntro" aria-labelledby="AboutIntroTitle">
+            <div class="AiInner">
+                <div class="AiHead">
+                    <h2 class="AiTitle" id="AboutIntroTitle"><span class="AiKicker">{{ cp.intro.eyebrow | escape }}</span> {{ cp.intro.title | escape }}</h2>
+                    <svg class="AiMark" viewBox="60 90 380 320" aria-hidden="true" focusable="false"><path d="M182.409 325L255.812 100H169.014C169.014 100 144.368 174.464 144.1 175.268C120.525 245.982 182.409 325 182.409 325ZM182.409 325C182.409 325 234.917 400 291.71 400H347.434L371.545 325H182.409ZM182.409 325H95.6106L71.5 400H158.298L182.409 325Z"/><path d="M319.671 167.337C306.584 208.215 337.081 250 380.002 250L428.5 99.9998H341.229L319.671 167.337Z"/></svg>
+                </div>
+                <div class="AiText">
+                    <p class="AiLead">{{ cp.intro.paragraphs[0] }}</p>
+                    <div class="AiDetail">
+                        {%- for p in cp.intro.paragraphs offset: 1 %}
+                        <p>{{ p }}</p>
+                        {%- endfor %}
                     </div>
-                    {%- for p in d.intro.paragraphs %}
-                    <p>{{ p }}</p>
-                    {%- endfor %}
                 </div>
-                <aside class="Card Facts" aria-label="Informations pratiques">
-                    <h3>En bref</h3>
-                    <dl>
-                        <div><dt>Zone d'intervention</dt><dd>{{ d.zone | replace: '[city]', N | escape }}</dd></div>
-                        {%- if d.mode %}
-                        <div><dt>Mode de travail</dt><dd>{{ d.mode | escape }}</dd></div>
-                        {%- endif %}
-                        <div><dt>Expertises</dt><dd>{{ common.facts.expertises | escape }}</dd></div>
-                        <div><dt>Statut</dt><dd>{{ common.facts.statut | escape }}</dd></div>
-                        <div><dt>Contact</dt><dd><a href="mailto:{{ common.facts.contact }}">{{ common.facts.contact }}</a></dd></div>
-                    </dl>
-                </aside>
-            </div>
-        </section>
-        {% include city-case.html city=page.city label=N %}
-        <section class="Offers">
-            <div class="SectionTitle">
-                <span class="Eyebrow">{{ common.offers_head.eyebrow }}</span>
-                <h2 class="Title">{{ common.offers_head.title | replace: '[city]', N | escape }}</h2>
-                <p class="Subtitle">{{ common.offers_head.subtitle | escape }}</p>
-            </div>
-            <div class="OfferGrid">
-                {%- for o in common.offers %}
-                <article class="Card">
-                    <div class="IconBox" aria-hidden="true">{{ o.icon }}</div>
-                    <span class="Badge">{{ o.price | escape }}</span>
-                    <h3>{{ o.title | replace: '[city]', N | escape }}</h3>
-                    <p>{{ o.text | escape }}</p>
-                    <a href="/services" class="Link">Voir la prestation <span class="Arrow" aria-hidden="true">→</span></a>
-                </article>
-                {%- endfor %}
-            </div>
-        </section>
-        <section class="Audience">
-            <div class="Layout">
-                <div class="SectionTitle Left">
-                    <span class="Eyebrow">{{ common.audience_head.eyebrow }}</span>
-                    <h2 class="Title">{{ common.audience_head.title | replace: '[city]', N | escape }}</h2>
-                </div>
-                <ul class="AudienceList">
-                {%- for a in d.audience %}
-                <li>
-                    <h3>{{ a.title | escape }}</h3>
-                    <p>{{ a.text | escape }}</p>
-                </li>
-                {%- endfor %}
-                </ul>
             </div>
         </section>
 
-        {% include city-clients.html city=page.city label=N %}
-        {% include city-avis.html city=page.city %}
-        <section class="Steps">
-            <div class="SectionTitle">
-                <span class="Eyebrow">{{ common.steps_head.eyebrow }}</span>
-                <h2 class="Title">{{ common.steps_head.title }}</h2>
-                <p class="Subtitle">{{ common.steps_head.subtitle_html }}</p>
-            </div>
-            <ol class="StepList">
-                {%- for s in common.steps %}
-                <li>
-                    <h3>{{ s.title | escape }}</h3>
-                    <p>{{ s.text | escape }}</p>
-                </li>
-                {%- endfor %}
-            </ol>
-        </section>
-        <section class="CityFAQ">
-            <div class="SectionTitle">
-                <span class="Eyebrow">{{ common.faq_head.eyebrow }}</span>
-                <h2 class="Title">{{ common.faq_head.title | replace: '[city]', N | escape }}</h2>
-            </div>
-            <div class="FAQList">
-                {%- for item in faq_list %}
-                {%- if item.use -%}
-                  {%- assign it = site.data.city.faq.common | where: "id", item.use | first -%}
-                {%- else -%}
-                  {%- assign it = item -%}
-                {%- endif %}
-                <details>
-                    <summary>{{ it.q | replace: '[city]', N | escape }}</summary>
-                    <p>{{ it.a | replace: '[city]', N | escape }}</p>
-                </details>
-                {%- endfor %}
-            </div>
-        </section>
-        <section class="OtherCity">
-            <div class="Band">
-                <div>
-                    <h2>{{ d.other.title | escape }}</h2>
-                    <p>{{ common.band_text | escape }}</p>
-                </div>
-                <div class="BandLinks">
-                    {%- for slug in d.other.links %}
-                    {%- assign oc = site.data.cities | where: "slug", slug | first %}
-                    <a href="/villes/{{ slug }}" class="BtnSolid">Webdesigner à {{ oc.name }} <span aria-hidden="true">→</span></a>
+        {%- capture urls %},{% for c in site.data.city_clients[page.city] %}{{ c.url }},{% endfor %}{% endcapture %}
+        {%- assign work_title = "Mes projets liés à " | append: N %}
+        {% include showcase.html urls=urls title=work_title %}
+
+        {%- assign offers_title = "Mes 5 services à " | append: N %}
+        {% include offers.html title=offers_title %}
+
+        <section class="Tools" aria-labelledby="ToolsTitle">
+            <div class="ToolsInner">
+                <h2 class="ToolsTitle" id="ToolsTitle">Pour qui je travaille à {{ N }}</h2>
+                <p class="ToolsLead">Choisis le profil qui te ressemble.</p>
+                <div class="ToolsAccordion" data-accordion>
+                    {%- for a in cp.audience %}
+                    <div class="ToolsItem">
+                        <h3 class="ToolsHeading">
+                            <button type="button" class="ToolsToggle CursorHover" id="ToolsBtn-{{ forloop.index }}" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="ToolsPanel-{{ forloop.index }}">
+                                <span class="ToolsName">{{ a.title | escape }}</span>
+                                <span class="ToolsIcon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="ToolsPanel" id="ToolsPanel-{{ forloop.index }}" role="region" aria-labelledby="ToolsBtn-{{ forloop.index }}">
+                            <div class="ToolsPanelInner">
+                                <dl class="ToolsSpecs">
+                                    <div class="Spec"><dt>Ce qu'il te faut</dt><dd>{{ a.text | escape }}</dd></div>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
                     {%- endfor %}
-                    <a href="/villes" class="BackLink"><span aria-hidden="true">←</span> Toutes les villes</a>
                 </div>
             </div>
         </section>
-        {% include cta.html %}
+
+        {%- assign merge_title = "Ton projet à " | append: N | append: ", de l'audit à la mise en ligne." %}
+        {% include merge.html title=merge_title %}
+
+        {% include recommendations.html page=page.city title="Ce qu'on dit de mon travail" desc="Des retours de personnes qui m'ont vu travailler." %}
+
+        {%- assign quote_title = "Un projet à " | append: N | append: " ?" %}
+        {%- assign quote_href = "/contact?ville=" | append: page.city %}
+        {% include cta-card.html title=quote_title em="Parlons-en." text="Premier échange offert. Réponse sous 24h. Devis clair avant tout engagement." label1="Demander un devis" href1=quote_href %}
+
+        {% include faq.html page=page.city anchor="faq" %}
+
+        {%- assign first_slug = cp.other.links[0] %}
+        {%- assign second_slug = cp.other.links[1] %}
+        {%- assign first = site.data.cities | where: "slug", first_slug | first %}
+        {%- assign second = site.data.cities | where: "slug", second_slug | first %}
+        {%- assign l2 = "Webdesigner à " | append: first.name %}
+        {%- assign h2 = "/villes/" | append: first_slug %}
+        {%- assign l1 = "Webdesigner à " | append: second.name %}
+        {%- assign h1 = "/villes/" | append: second_slug %}
+        {% include cta-card.html variant="Cities" title=cp.other.title text=common.band_text label1=l2 href1=h2 label2=l1 href2=h1 %}
+
         {% include footer.html %}
     </main>
 <!-- Anims -->

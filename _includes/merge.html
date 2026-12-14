@@ -2,7 +2,7 @@
 <section class="Merge" id="Merge" aria-labelledby="MergeTitle" data-merge>
     <div class="ListContainer">
         <div class="MergePanel">
-            <h2 class="MergeTitle" id="MergeTitle">{{ d.title }}</h2>
+            <h2 class="MergeTitle" id="MergeTitle">{{ include.title | default: d.title }}</h2>
             <div class="MergeNow" aria-hidden="true">
                 <p class="MgPhase">{{ d.steps[0].phase }}</p>
                 <p class="MgCount"><span class="MgNum">01</span><span class="MgTotal">/ {{ d.steps.size }}</span></p>

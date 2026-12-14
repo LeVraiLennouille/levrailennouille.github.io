@@ -53,30 +53,6 @@ questions:
   - id: ux-lois
     q: "À quoi servent les lois de l’UX ?"
     a: "Ce sont des principes issus de la psychologie qui expliquent comment les gens perçoivent et utilisent une interface. Je m’en sers pour appuyer mes choix de design sur du concret plutôt que sur le goût de chacun."
-  - id: poitiers-1
-    q: "Combien coûte un site web avec un webdesigner à Poitiers ?"
-    a: "Mes prestations démarrent à 500 € pour un audit UX et une refonte, 750 € pour une identité visuelle et un design system, 1 000 € pour un site vitrine ou une landing page, et 1 500 € pour un e-commerce. Le tarif final dépend de ton besoin : je te remets un devis après un premier échange."
-  - id: poitiers-2
-    q: "Peut-on se rencontrer à Poitiers ?"
-    a: "Oui. Je propose un rendez-vous en présentiel à Poitiers pour cadrer ton projet, ou en visio si tu préfères. Tu peux réserver un créneau depuis la page de contact."
-  - id: poitiers-3
-    q: "Quelle est la différence entre UX Design et webdesign ?"
-    a: "Le webdesign donne forme au site : couleurs, typographies, mise en page. L'UX Design s'occupe du parcours : que la personne trouve ce qu'elle cherche et accomplisse son objectif sans effort superflu. Je travaille les deux, puis j'intègre le résultat en code."
-  - id: poitiers-4
-    q: "Travailles-tu uniquement avec des entreprises de Poitiers ?"
-    a: "Non. Je suis basé à Poitiers, mais j'accompagne aussi des projets à distance partout en France, de l'audit à la mise en ligne."
-  - id: reims-1
-    q: "Combien coûte un site web avec un webdesigner à Reims ?"
-    a: "Mes prestations démarrent à 500 € pour un audit UX et une refonte, 750 € pour une identité visuelle et un design system, 1 000 € pour un site vitrine ou une landing page, et 1 500 € pour un e-commerce. Le tarif final dépend de ton besoin : je te remets un devis après un premier échange."
-  - id: reims-2
-    q: "Es-tu basé à Reims ?"
-    a: "Ma base principale est à Poitiers, et je suis également présent à Reims, où j'ai fait mes études. Je peux te rencontrer sur place sur demande, et tout le reste du projet se déroule sans friction à distance."
-  - id: reims-3
-    q: "Quelle est la différence entre UX Design et webdesign ?"
-    a: "Le webdesign donne forme au site : couleurs, typographies, mise en page. L'UX Design s'occupe du parcours : que la personne trouve ce qu'elle cherche et accomplisse son objectif sans effort superflu. Je travaille les deux, puis j'intègre le résultat en code."
-  - id: reims-4
-    q: "Peux-tu refaire un site existant à Reims sans perdre mon référencement ?"
-    a: "Oui. Mon audit UX inclut l'analyse de la structure et des URL existantes, afin de moderniser ton image tout en sécurisant ton historique technique et SEO."
   - id: pepite-1
     q: "Qu’est-ce que Pépite ?"
     a: "Pépite signifie « Pôles étudiants pour l’innovation, le transfert et l’entrepreneuriat ». Ce réseau national accompagne les étudiants et les jeunes diplômés qui portent un projet de création d’entreprise, et donne accès au statut national d’étudiant-entrepreneur."
@@ -287,6 +263,61 @@ questions:
   - id: blog-ux-design-pour-les-nuls-5
     q: "L'UX design, c'est seulement pour les sites web et les applications ?"
     a: "Pas du tout. Les mêmes principes s'appliquent à un distributeur de billets, à la signalétique d'un aéroport ou au mode d'emploi d'un four à micro-ondes. Dès qu'une personne interagit avec quelque chose, il y a de l'UX."
+  - id: poitiers-1
+    q: 'Combien faut-il prévoir pour un site web à Poitiers ?'
+    a: 'Un audit UX avec refonte démarre à 500 €, une identité visuelle à 750 €, un site vitrine ou une landing page à 1 000 € et un e-commerce à 1 500 €. Tu reçois un devis détaillé après notre premier échange, avant tout engagement.'
+  - id: poitiers-2
+    q: 'On peut se voir en vrai à Poitiers ?'
+    a: 'Oui, c’est ma base. On peut cadrer ton projet autour d’une table à Poitiers, ou en visio si ton agenda s’y prête mieux.'
+  - id: poitiers-3
+    q: 'J’ai besoin d’un webdesigner ou d’un UX designer ?'
+    a: 'Souvent des deux. Le webdesign règle l’apparence, l’UX vérifie que tes clients trouvent l’information et passent à l’action. Je fais les deux, puis je code le site.'
+  - id: poitiers-4
+    q: 'Tu travailles seulement avec des entreprises de la Vienne ?'
+    a: 'Non. Je suis installé à Poitiers, et j’accompagne aussi des projets à distance partout en France.'
+  - id: poitiers-5
+    q: 'Comment apparaître sur Google quand on cherche à Poitiers ?'
+    a: 'Avec une page claire par service, des textes qui nomment ton métier et ta ville, des données structurées et une fiche Google Business Profile à jour. Je m’occupe de la partie technique et je te conseille pour la fiche.'
+  - id: poitiers-6
+    q: 'Je lance mon activité : par où commencer ?'
+    a: 'Par l’essentiel. Je suis moi-même étudiant-entrepreneur avec Pépite Nord-Aquitain : on choisit ensemble ce qui doit être en ligne en premier, selon ton budget et ton temps.'
+  - id: reims-1
+    q: 'Combien faut-il prévoir pour un site web à Reims ?'
+    a: 'Un audit UX avec refonte démarre à 500 €, une identité visuelle à 750 €, un site vitrine ou une landing page à 1 000 € et un e-commerce à 1 500 €. Le devis s’ajuste à ton besoin et t’est remis avant de démarrer.'
+  - id: reims-2
+    q: 'Tu es vraiment présent à Reims ?'
+    a: 'J’y ai fait mon BTS NDRC et j’y suis toujours présent, même si ma base principale est à Poitiers. Les rendez-vous sur place se font sur demande, le reste en visio.'
+  - id: reims-3
+    q: 'J’ai besoin d’un webdesigner ou d’un UX designer ?'
+    a: 'Souvent des deux. Le webdesign règle l’apparence, l’UX vérifie que tes clients trouvent l’information et passent à l’action. Je fais les deux, puis je code le site.'
+  - id: reims-4
+    q: 'Refaire mon site va-t-il me faire perdre ma place sur Google ?'
+    a: 'L’audit commence par l’inventaire de tes pages et de leurs adresses. La refonte préserve cet historique technique et SEO.'
+  - id: reims-5
+    q: 'Tu as déjà travaillé pour des structures rémoises ?'
+    a: 'Oui : Mü-Être (audit, refonte et design system), Primaire Média (site e-commerce, +24 % de taux de conversion) et La Repousse (identité et UI/UX, +50 % de bénévoles inscrits).'
+  - id: reims-6
+    q: 'Comment apparaître sur Google quand on cherche à Reims ?'
+    a: 'Avec une page claire par service, des textes qui nomment ton métier et ta ville, des données structurées et une fiche Google Business Profile à jour. Je m’occupe de la partie technique et je te conseille pour la fiche.'
+  - id: paris-1
+    q: 'Combien faut-il prévoir pour un site web à Paris ?'
+    a: 'Un audit UX avec refonte démarre à 500 €, une identité visuelle à 750 €, un site vitrine ou une landing page à 1 000 € et un e-commerce à 1 500 €. Les tarifs de départ sont les mêmes pour toutes les villes, et le devis s’ajuste à ton besoin.'
+  - id: paris-2
+    q: 'Comment se passe un projet à distance ?'
+    a: 'Je suis basé à Poitiers. Cadrage, présentation des maquettes et recette se font en visio, avec des points réguliers jusqu’à la mise en ligne.'
+  - id: paris-3
+    q: 'J’ai besoin d’un webdesigner ou d’un UX designer ?'
+    a: 'Souvent des deux. Le webdesign règle l’apparence, l’UX vérifie que tes clients trouvent l’information et passent à l’action. Je fais les deux, puis je code le site.'
+  - id: paris-4
+    q: 'Peux-tu refondre mon site sans casser son référencement ?'
+    a: 'Oui. J’analyse d’abord la structure et les adresses de tes pages, pour moderniser le site en préservant son historique technique et SEO.'
+  - id: paris-5
+    q: 'Quels projets as-tu menés pour Paris ?'
+    a: 'GeopTime pour une entreprise cliente (identité et site B2B développé en full-stack). Le Blindtest Français et Mytho Mytho sont des projets personnels, à découvrir plus haut sur cette page.'
+  - id: paris-6
+    q: 'Comment exister sur Google face à la concurrence parisienne ?'
+    a: 'En visant des recherches précises (un métier, une spécialité, un quartier) plutôt que « webdesigner Paris », avec une page par service et des réponses aux vraies questions de tes clients.'
+
 pages:
   index:
     title: "Tes questions, mes réponses."
@@ -304,13 +335,14 @@ pages:
     title: "L’UX en questions."
     items: [ux-def, ux-ui, ux-enjeu, ux-diagnostic, ux-lois, demarrer]
   poitiers:
-    label: "Questions fréquentes"
-    title: "UX Design et webdesign à Poitiers : tes questions"
-    items: [poitiers-1, poitiers-2, poitiers-3, poitiers-4]
+    title: 'On en parle à Poitiers ?'
+    items: [poitiers-1, poitiers-2, poitiers-3, poitiers-4, poitiers-5, poitiers-6]
   reims:
-    label: "Questions fréquentes"
-    title: "UX Design et webdesign à Reims : tes questions"
-    items: [reims-1, reims-2, reims-3, reims-4]
+    title: 'Avant qu’on se lance à Reims.'
+    items: [reims-1, reims-2, reims-3, reims-4, reims-5, reims-6]
+  paris:
+    title: 'À distance, mais pas dans le flou.'
+    items: [paris-1, paris-2, paris-3, paris-4, paris-5, paris-6]
   pepite:
     label: "Questions fréquentes"
     title: "Pépite et étudiant-entrepreneur : tes questions"

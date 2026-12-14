@@ -1,13 +1,22 @@
 {%- assign _showcase = site.data.reals | where_exp: "p", "p.comingSoon != true" | sort: "date" | reverse -%}
+{%- if include.urls -%}
+  {%- assign _only = "" | split: "" -%}
+  {%- for p in _showcase -%}
+    {%- assign _key = p.url | prepend: "," | append: "," -%}
+    {%- if include.urls contains _key -%}{%- assign _only = _only | push: p -%}{%- endif -%}
+  {%- endfor -%}
+  {%- assign _showcase = _only -%}
+{%- endif -%}
+{%- assign _title = include.title | default: "Mes dernières réalisations" -%}
 <section class="Showcase" aria-labelledby="ShowcaseTitle">
     <div class="ShowcaseHeader">
         <div class="ShowcaseHead">
-            <h2 class="ShowcaseTitle" id="ShowcaseTitle">Mes dernières réalisations</h2>
+            <h2 class="ShowcaseTitle" id="ShowcaseTitle">{{ _title }}</h2>
         </div>
         <a class="ShowcaseAll CursorHover" href="{{ '/reals' | relative_url }}">Voir tous les projets</a>
     </div>
 
-    <div class="ShowcaseSlider" data-showcase role="region" aria-roledescription="carrousel" aria-label="Mes dernières réalisations">
+    <div class="ShowcaseSlider" data-showcase role="region" aria-roledescription="carrousel" aria-label="{{ _title }}">
         <div class="ShowcaseViewport">
             {%- for p in _showcase %}
             <a class="ProjectCard" href="{{ p.url | relative_url }}" role="group" aria-roledescription="diapositive" aria-label="{{ forloop.index }} sur {{ _showcase.size }} : {{ p.label | escape }}">
