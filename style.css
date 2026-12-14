@@ -3709,47 +3709,80 @@ main.TextAnims {
 
 main.Reals {
     section.Why {
-        background-color: var(--Background);
-        display: flex;
-        flex-direction: column;
         margin: 200px auto 100px;
-
-        .Layout {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 32px;
-
-            .Card {
-                .CardIndex {
-                    display: inline-flex;
-                    align-items: center;
-                    justify-content: center;
-                    width: 42px;
-                    height: 42px;
-                    border-radius: 12px;
-                    background: linear-gradient(135deg, var(--Primary) 0%, var(--DarkPrimary) 100%);
-                    color: var(--PureWhite);
-                    font-size: 1rem;
-                    font-weight: 800;
-                    box-shadow: 0 8px 20px rgba(var(--PrimaryRGB), 0.25);
-                    margin-bottom: 4px;
-                }
-
-                h4 {
-                    font-size: 1.1rem;
-                    font-weight: 800;
-                    color: var(--Ink);
-                    line-height: 1.3;
-                }
-
-                p {
-                    font-size: 0.95rem;
-                    font-weight: 400;
-                    color: var(--Muted);
-                    line-height: 1.6;
-                }
+        .Layout {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;}
+        .Card {
+            padding: 8px; gap: 0;
+            .Scene {
+                height: 230px; border-radius: 14px; display: grid; place-items: center; overflow: hidden;
+                background: rgba(var(--PrimaryRGB), .09);
+                i {display: block; border-radius: 6px; transition: all .6s cubic-bezier(.2,.8,.2,1);}
             }
+            .Body {padding: 24px 24px 20px;}
+            .Situation {font-size: .9rem; font-weight: 700; color: var(--PrimaryDeep); margin-bottom: 8px;}
+            h3 {font-size: 1.25rem; line-height: 1.3; color: var(--Ink); margin-bottom: 12px;}
+            h3 + p {font-size: .95rem; line-height: 1.65; color: var(--Muted);}
         }
+
+        /* 1. La maquette fil de fer devient une interface */
+        .Win {
+            width: 240px; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+            background: var(--Surface); border-radius: 12px; box-shadow: 0 10px 30px rgba(var(--PrimaryRGB), .18);
+            i {height: 52px; border: 2px dashed rgba(var(--PrimaryRGB), .45);}
+            i:nth-child(1) {grid-column: span 2; height: 18px;}
+            i:nth-child(2) {grid-column: span 2; height: 64px;}
+            i:nth-child(5) {grid-column: span 2; height: 26px; width: 50%; justify-self: center;}
+        }
+        .Card:is(:hover, .On) .Win i {
+            border: 2px solid transparent; background: rgba(var(--PrimaryRGB), .2);
+            &:nth-child(2) {background: linear-gradient(135deg, var(--Primary), var(--DarkPrimary));}
+            &:nth-child(5) {background: var(--Ink);}
+            &:nth-child(2) {transition-delay: .1s;}
+            &:nth-child(3), &:nth-child(4) {transition-delay: .2s;}
+            &:nth-child(5) {transition-delay: .3s;}
+        }
+
+        /* 2. Le bruit visuel se range */
+        .Mess {
+            position: relative; width: 240px; height: 160px;
+            i {position: absolute; height: 24px; background: var(--DarkPrimary); left: var(--x); top: var(--y); width: var(--w); rotate: var(--r);}
+            i:nth-child(1) {--x: 12px; --y: 6px; --w: 120px; --r: -14deg;}
+            i:nth-child(2) {--x: 110px; --y: 44px; --w: 130px; --r: 11deg; background: var(--Primary);}
+            i:nth-child(3) {--x: 0px; --y: 90px; --w: 150px; --r: -6deg; background: var(--Ink);}
+            i:nth-child(4) {--x: 96px; --y: 128px; --w: 90px; --r: 18deg; background: var(--Danger);}
+            i:nth-child(5) {--x: 160px; --y: 4px; --w: 54px; --r: 32deg; background: #f2a93b;}
+            i:nth-child(6) {--x: 30px; --y: 46px; --w: 60px; --r: 24deg; background: var(--Success);}
+            i:nth-child(7) {--x: 172px; --y: 98px; --w: 66px; --r: -27deg; background: var(--MinMuted);}
+        }
+        .Card:is(:hover, .On) .Mess i {
+            rotate: 0deg; left: 0; width: 240px;
+            &:nth-child(1) {top: 20px; width: 160px;}
+            &:nth-child(2) {top: 68px;}
+            &:nth-child(3) {top: 116px; width: 110px;}
+            &:nth-child(n+4) {opacity: 0; scale: .4;}
+        }
+
+        /* 3. Un nouveau composant s'emboîte sans rien casser */
+        .Kit {
+            display: grid; grid-template-columns: repeat(3, 68px); grid-auto-rows: 68px; gap: 10px;
+            i {background: var(--Surface); box-shadow: 0 4px 12px rgba(var(--PrimaryRGB), .16); position: relative;}
+            i::after {content: ""; position: absolute; inset: 24px 14px; border-radius: 20px; background: var(--Primary);}
+            i:nth-child(2)::after, i:nth-child(4)::after {inset: 18px; border-radius: 50%; background: var(--DarkPrimary);}
+            i:nth-child(3)::after {inset: 14px; border-radius: 6px; background: rgba(var(--PrimaryRGB), .3);}
+            i:nth-child(6) {background: transparent; box-shadow: none; outline: 2px dashed rgba(var(--PrimaryRGB), .45); outline-offset: -2px;}
+            i:nth-child(6)::after {inset: 0; border-radius: 6px; background: linear-gradient(135deg, var(--Primary), var(--DarkPrimary)); translate: 0 -40px; opacity: 0; transition: translate .5s cubic-bezier(.3,1.5,.5,1), opacity .25s;}
+        }
+        .Card:is(:hover, .On) .Kit i:nth-child(6)::after {translate: 0 0; opacity: 1;}
+    }
+
+    @media (max-width: 1100px) {
+        section.Why {
+            padding-inline: 20px;
+            .Layout {grid-template-columns: minmax(0, 560px); justify-content: center;}
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        section.Why .Scene i, section.Why .Scene i::after {transition: none !important;}
     }
 
     .ProjectSection {

@@ -74,22 +74,37 @@ hero: reals
                 <h2 class="Title">Mon périmètre d'action</h2>
             </div>
             <div class="Layout">
-                <div class="Card">
-                    <span class="CardIndex">1</span>
-                    <h4>Le sur-mesure de A à Z</h4>
-                    <p>Vous avez l'idée, je construis le reste. Pas de thèmes prémâchés, mais une création de A à Z centrée sur le product design, suivie d'un développement technique propre. L'objectif ? Un produit digital qui répond à un vrai besoin, et pas juste une belle vitrine qui sonne creux au premier clic.</p>
-                </div>
-                <div class="Card">
-                    <span class="CardIndex">2</span>
-                    <h4>Le grand nettoyage</h4>
-                    <p>Votre interface actuelle frustre vos utilisateurs et plombe vos conversions ? Je réalise un audit & refonte UI / UX complet de vos parcours. Je traque les points de friction et repense l'ergonomie dans sa globalité. On jette le bruit visuel pour ne garder que ce qui fonctionne vraiment.</p>
-                </div>
-                <div class="Card">
-                    <span class="CardIndex">3</span>
-                    <h4>Bâtir pour durer</h4>
-                    <p>Parce qu'un produit digital n'est jamais figé, je conçois votre design system et votre bibliothèque de composants (UI Kits) robustes et scalables. Résultat : on peut intégrer de nouvelles fonctionnalités demain sans détruire la cohérence visuelle ni casser le code d'aujourd'hui.</p>
-                </div>
+                <article class="Card" data-scene="build">
+                    <div class="Scene" aria-hidden="true"><div class="Win"><i></i><i></i><i></i><i></i><i></i></div></div>
+                    <div class="Body">
+                        <p class="Situation">Vous partez de zéro</p>
+                        <h3>Le sur-mesure de A à Z</h3>
+                        <p>Vous avez l'idée, je construis le reste. Pas de thèmes prémâchés, mais une création de A à Z centrée sur le product design, suivie d'un développement technique propre. L'objectif ? Un produit digital qui répond à un vrai besoin, et pas juste une belle vitrine qui sonne creux au premier clic.</p>
+                    </div>
+                </article>
+                <article class="Card" data-scene="clean">
+                    <div class="Scene" aria-hidden="true"><div class="Mess"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                    <div class="Body">
+                        <p class="Situation">Votre interface coince</p>
+                        <h3>Le grand nettoyage</h3>
+                        <p>Votre interface actuelle frustre vos utilisateurs et plombe vos conversions ? Je réalise un audit & refonte UI / UX complet de vos parcours. Je traque les points de friction et repense l'ergonomie dans sa globalité. On jette le bruit visuel pour ne garder que ce qui fonctionne vraiment.</p>
+                    </div>
+                </article>
+                <article class="Card" data-scene="grow">
+                    <div class="Scene" aria-hidden="true"><div class="Kit"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                    <div class="Body">
+                        <p class="Situation">Votre produit grandit</p>
+                        <h3>Bâtir pour durer</h3>
+                        <p>Parce qu'un produit digital n'est jamais figé, je conçois votre design system et votre bibliothèque de composants (UI Kits) robustes et scalables. Résultat : on peut intégrer de nouvelles fonctionnalités demain sans détruire la cohérence visuelle ni casser le code d'aujourd'hui.</p>
+                    </div>
+                </article>
             </div>
+            <script>
+                if (matchMedia("(hover: none)").matches) {
+                    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("On", e.isIntersecting)), {threshold: .6});
+                    document.querySelectorAll("main.Reals .Why .Card").forEach(c => io.observe(c));
+                }
+            </script>
         </section>
         <section class="ProjectSection">
             <div class="SectionTitle">
