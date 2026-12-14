@@ -1745,101 +1745,6 @@ main.Services {
             }
         }
 
-        .TimelineList {
-            position: relative;
-            max-width: 1080px;
-            margin: 0 auto;
-            list-style: none;
-        }
-
-        .TimelineItem {
-            display: grid;
-            grid-template-columns: 1fr 90px 1fr;
-            column-gap: 48px;
-            position: relative;
-
-            &:not(:last-child) {padding-bottom: 64px;}
-
-            .Rail {
-                grid-column: 2;
-                grid-row: 1;
-                position: relative;
-                display: flex;
-                justify-content: center;
-            }
-
-            .Line {
-                position: absolute;
-                top: -64px;
-                bottom: -64px;
-                left: 50%;
-                width: 2px;
-                background: var(--Primary);
-                transform: translateX(-50%);
-                z-index: 0;
-            }
-
-            &:first-child .Line {top: 0;}
-            &:last-child .Line {bottom: 50%;}
-
-            .Circle {
-                position: relative;
-                z-index: 1;
-                width: 56px;
-                height: 56px;
-                flex-shrink: 0;
-                border-radius: 50%;
-                background: var(--Primary);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                box-shadow: 0 0 0 10px rgba(var(--PrimaryRGB), 0.1), 0 0 38px 4px rgba(var(--PrimaryRGB), 0.45);
-
-                svg {width: 22px; height: 22px; stroke: var(--PureWhite);}
-            }
-
-            .Content {grid-row: 1; align-self: center;}
-
-            .Badge {
-                display: inline-block;
-                padding: 5px 16px;
-                border-radius: 50px;
-                background: rgba(var(--PrimaryRGB), 0.12);
-                border: 1px solid rgba(var(--PrimaryRGB), 0.3);
-                color: var(--Primary);
-                font-size: 0.8rem;
-                font-weight: 700;
-                margin-bottom: 14px;
-            }
-
-            h3 {
-                font-size: 1.5rem;
-                font-weight: 800;
-                color: var(--Ink);
-                margin-bottom: 10px;
-            }
-
-            p {
-                font-size: 0.98rem;
-                line-height: 1.6;
-                color: var(--Muted);
-            }
-
-            &:nth-child(odd) .Content {
-                grid-column: 1;
-                text-align: right;
-                margin-left: auto;
-                max-width: 420px;
-            }
-
-            &:nth-child(even) .Content {
-                grid-column: 3;
-                text-align: left;
-                margin-right: auto;
-                max-width: 420px;
-            }
-        }
-
         .Footnote {
             display: flex;
             align-items: center;
@@ -1849,7 +1754,7 @@ main.Services {
             color: var(--MinMuted);
             font-size: 0.95rem;
             max-width: 640px;
-            margin: 64px auto 0;
+            margin: 40px auto 0;
         }
     }
 }
@@ -7211,8 +7116,6 @@ main.Reals.SubPage {
     :root {--SideW: 0px; --TopH: 64px;}
     * {cursor: auto !important;}
     #CursorDot, #CursorBall {display: none;}
-    main.Index {
-    }
 
     main.Services {
         section.Why {
@@ -7243,25 +7146,6 @@ main.Reals.SubPage {
                 gap: 20px;
 
                 .Lead {max-width: 100%;}
-            }
-
-            .TimelineList {max-width: 440px;}
-
-            .TimelineItem {
-                grid-template-columns: 56px 1fr;
-                column-gap: 24px;
-
-                .Rail {grid-column: 1;}
-                .Line {left: 50%;}
-
-                .Circle {width: 48px; height: 48px;}
-
-                &:nth-child(odd) .Content, &:nth-child(even) .Content {
-                    grid-column: 2;
-                    text-align: left;
-                    margin: 0;
-                    max-width: none;
-                }
             }
         }
 
@@ -7625,18 +7509,6 @@ main.Reals.SubPage {
     main.Services section.Method {
         padding-right: 16px;
         padding-left: 16px;
-
-        .TimelineItem {
-            grid-template-columns: 40px 1fr;
-            column-gap: 16px;
-
-            .Circle {
-                width: 40px;
-                height: 40px;
-
-                svg {width: 18px; height: 18px;}
-            }
-        }
     }
 }
 
@@ -8303,20 +8175,6 @@ section.Gallery {
     max-width: 1400px;
     margin: clamp(80px, 12vh, 140px) auto;
     padding: 0 clamp(24px, 5vw, 72px);
-
-    &::before {
-        content: "";
-        position: absolute;
-        inset: -60px -2vw;
-        z-index: -1;
-        background-image:
-            linear-gradient(rgba(var(--LineRGB), 0.07) 1px, transparent 1px),
-            linear-gradient(100deg, rgba(var(--LineRGB), 0.07) 1px, transparent 1px);
-        background-size: 72px 72px;
-        -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 30%, transparent 100%);
-        mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 30%, transparent 100%);
-        pointer-events: none;
-    }
 
     figure {margin: 0;}
     .Dot {flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--Ink);}
@@ -9500,7 +9358,6 @@ section.PepiteSection {
     max-width: none;
     margin: clamp(80px, 12vh, 140px) 0 0;
     padding: clamp(64px, 10vh, 110px) clamp(20px, 5vw, 72px);
-    background: var(--SurfaceAlt);
     color: var(--Ink);
 
     .PepiteInner {max-width: 1200px; margin-inline: auto;}
@@ -11335,7 +11192,10 @@ main.About section.Timeline {
     max-width: 1400px;
     margin: clamp(80px, 12vh, 140px) auto 0;
     padding: 0 clamp(24px, 5vw, 72px);
+}
 
+/* Composant TimelineRow partagé : About (Parcours) + Services (Méthode) */
+main.About section.Timeline, main.Services section.Method {
     .TimelineList {margin: clamp(40px, 6vw, 72px) 0 0; padding: 0; list-style: none; border-top: 1.5px solid var(--Ink);}
 
     .TimelineRow {
@@ -11361,14 +11221,14 @@ main.About section.Timeline {
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
         }
         &:hover::before, &:focus-within::before {transform: scaleY(1); opacity: 1;}
-        &:hover h3 {transform: translateX(6px);}
+        &:hover .RowMain h3 {transform: translateX(6px);}
         &:hover .RowIcon {background: var(--Primary); border-color: var(--Primary); color: #fff;}
     }
 
     .RowNum {font-size: 0.9rem; font-weight: 800; letter-spacing: 0.02em; color: var(--MinMuted);}
     .RowCat {justify-self: start; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--PrimaryDeep);}
-    h3 {margin: 0 0 8px; font-size: clamp(1.1rem, 1.7vw, 1.45rem); font-weight: 800; line-height: 1.25; color: var(--Ink); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);}
-    p {max-width: 70ch; margin: 0; font-size: 0.9rem; line-height: 1.55; color: var(--Muted);}
+    .RowMain h3 {margin: 0 0 8px; font-size: clamp(1.1rem, 1.7vw, 1.45rem); font-weight: 800; line-height: 1.25; color: var(--Ink); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);}
+    .RowMain p {max-width: 70ch; margin: 0; font-size: 0.9rem; line-height: 1.55; color: var(--Muted);}
     .RowMeta {justify-self: end; text-align: right; font-size: 0.8rem; font-weight: 700; color: var(--Muted);}
 
     .RowIcon {
@@ -11385,7 +11245,7 @@ main.About section.Timeline {
 }
 
 @media (max-width: 950px) {
-    main.About section.Timeline {
+    main.About section.Timeline, main.Services section.Method {
         .TimelineRow {grid-template-columns: 60px minmax(0, 1fr) 46px; row-gap: 8px;}
         .RowNum {grid-column: 1; grid-row: 1 / span 3; align-self: start;}
         .RowCat, .RowMain, .RowMeta {grid-column: 2;}
@@ -11395,9 +11255,9 @@ main.About section.Timeline {
 }
 
 @media (max-width: 560px) {
-    main.About section.Timeline {
-        padding: 0 16px;
+    main.About section.Timeline {padding: 0 16px;}
 
+    main.About section.Timeline, main.Services section.Method {
         .TimelineRow {grid-template-columns: minmax(0, 1fr) 40px; padding-inline: 4px;}
         .RowNum {display: none;}
         .RowCat, .RowMain, .RowMeta {grid-column: 1;}
@@ -11406,7 +11266,7 @@ main.About section.Timeline {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    main.About section.Timeline .TimelineRow::before, main.About section.Timeline h3 {transition: none;}
+    main.About section.Timeline .TimelineRow::before, main.About section.Timeline .RowMain h3, main.Services section.Method .TimelineRow::before, main.Services section.Method .RowMain h3 {transition: none;}
 }
 
 /* ===== About : Compétences + Philosophie réutilisent le design Timeline ===== */
@@ -11417,3 +11277,25 @@ main.About section.Timeline {
 }
 main.About section.Timeline .SectionTitle p.Subtitle {max-width: 60ch; margin: 12px auto 0; font-size: 1.05rem; line-height: 1.6; color: var(--Muted);}
 main.About section.Timeline.Philosophy .RowMain p {max-width: 62ch;}
+
+/* ===== Services : Méthode — variante sans colonne RowMeta ===== */
+main.Services section.Method {
+    .TimelineList {margin-top: 0;}
+    .TimelineRow {grid-template-columns: 72px 120px minmax(0, 1fr) 48px;}
+}
+
+@media (max-width: 950px) {
+    main.Services section.Method {
+        .TimelineRow {grid-template-columns: 60px minmax(0, 1fr) 46px;}
+        .RowNum, .RowIcon {grid-row: 1 / span 2;}
+    }
+}
+
+@media (max-width: 560px) {
+    main.Services section.Method {
+        .TimelineRow {grid-template-columns: 36px minmax(0, 1fr) 40px; column-gap: 12px;}
+        .RowNum {display: block; grid-column: 1;}
+        .RowCat, .RowMain {grid-column: 2;}
+        .RowIcon {grid-column: 3;}
+    }
+}
