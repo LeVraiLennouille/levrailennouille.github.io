@@ -8786,6 +8786,7 @@ section.Definition {
 
 section.Evolution {
     --EvoLine: rgba(var(--LineRGB), 0.14);
+    --EvoPadX: clamp(24px, 4vw, 48px);
     max-width: 1400px;
     margin: clamp(80px, 12vh, 140px) auto 0;
     padding: 0 clamp(24px, 5vw, 72px);
@@ -8816,18 +8817,62 @@ section.Evolution {
 
     .EvoCols {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--EvoLine);}
 
-    .EvoCol {position: relative; padding: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 48px) clamp(32px, 4vw, 48px);}
+    /* Chaque colonne partage ses 4 lignes (étape, titre, description, liste) : tout reste aligné */
+    .EvoCol {
+        position: relative;
+        display: grid;
+        grid-row: span 4;
+        grid-template-rows: subgrid;
+        align-content: start;
+        padding: clamp(28px, 4vw, 44px) var(--EvoPadX) clamp(32px, 4vw, 48px);
+    }
     .EvoCol + .EvoCol {border-left: 1px solid var(--EvoLine);}
 
-    .EvoCol h3 {font-size: 1.3rem; font-weight: 800; line-height: 1.2;}
-    .EvoDesc {margin-top: 12px; min-height: 3em; font-size: 0.95rem; line-height: 1.55; color: var(--Muted);}
+    /* Rail de progression : rouge → ambre → bleu */
+    .EvoStep {display: grid; gap: 14px; margin-bottom: 28px;}
+    .EvoNum {font-size: 0.9rem; font-weight: 800; letter-spacing: 0.02em; color: var(--MinMuted);}
+    .EvoRail {position: relative; display: block; height: 14px; --EvoTone: var(--Danger); --EvoToneRGB: var(--DangerRGB);}
+    .EvoRail::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: calc(-1 * var(--EvoPadX));
+        height: 2px;
+        transform: translateY(-50%);
+        background: rgba(var(--EvoToneRGB), 0.35);
+    }
+    .EvoRail::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 14px;
+        height: 14px;
+        box-sizing: border-box;
+        border-radius: 50%;
+        border: 2px solid var(--EvoTone);
+        background: var(--Surface);
+    }
+    .EvoCol:nth-child(2) .EvoRail {--EvoTone: #d97706; --EvoToneRGB: 217, 119, 6;}
+    .EvoCol:nth-child(2) .EvoRail::before {left: calc(-1 * var(--EvoPadX)); background: linear-gradient(90deg, rgba(var(--DangerRGB), 0.35), rgba(217, 119, 6, 0.35) 40%, rgba(var(--PrimaryRGB), 0.55));}
+    .EvoCol:nth-child(3) .EvoRail {--EvoTone: var(--Primary); --EvoToneRGB: var(--PrimaryRGB);}
+    .EvoCol:nth-child(3) .EvoRail::before {left: calc(-1 * var(--EvoPadX)); right: auto; width: calc(var(--EvoPadX) + 7px); background: rgba(var(--PrimaryRGB), 0.55);}
+    .EvoCol:nth-child(3) .EvoRail::after {background: var(--Primary); box-shadow: 0 0 0 5px rgba(var(--PrimaryRGB), 0.16);}
 
-    .EvoList {list-style: none; display: grid; gap: 14px; margin-top: 28px;}
+    .EvoCol h3 {font-size: 1.3rem; font-weight: 800; line-height: 1.2;}
+    .EvoDesc {margin-top: 12px; font-size: 0.95rem; line-height: 1.55; color: var(--Muted);}
+
+    .EvoList {list-style: none; display: grid; gap: 14px; margin-top: 28px; align-content: start;}
 
     .EvoList li {display: flex; align-items: flex-start; gap: 12px; font-size: 0.95rem; font-weight: 600; line-height: 1.4;}
-    .EvoList svg {flex: none; width: 16px; height: 16px; margin-top: 0.18em; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;}
-    .EvoList .No svg {stroke: var(--Danger);}
-    .EvoList .Yes svg {stroke: #16a34a;}
+    .EvoList svg {flex: none; box-sizing: content-box; width: 11px; height: 11px; padding: 5px; margin-top: -1px; border-radius: 50%; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;}
+    .EvoList .No svg {stroke: var(--Danger); background: rgba(var(--DangerRGB), 0.1);}
+    .EvoList .Yes svg {stroke: #16a34a; background: rgba(22, 163, 74, 0.13);}
+
+    /* Colonne finale mise en avant */
+    .EvoWin {background: linear-gradient(180deg, rgba(var(--PrimaryRGB), 0.08), rgba(var(--PrimaryRGB), 0.02) 70%);}
+    .EvoWin h3 {color: var(--PrimaryDeep);}
 }
 
 section.Compare {
@@ -8878,9 +8923,11 @@ section.Compare {
     section.Evolution {
         padding-inline: 20px;
         .EvoCols {grid-template-columns: 1fr;}
+        .EvoCol {display: block; grid-row: auto;}
         .EvoCol + .EvoCol {border-left: 0; border-top: 1px solid var(--EvoLine);}
         .EvoCol + .EvoCol::before {display: none;}
-        .EvoDesc {min-height: 0;}
+        .EvoStep {margin-bottom: 14px;}
+        .EvoRail {display: none;}
     }
     section.Compare {padding-inline: 20px;}
 }
