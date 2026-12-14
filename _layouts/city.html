@@ -110,10 +110,10 @@ layout: default
         {%- endif %}
         {
           "@type": "Question",
-          "name": {{ it.q | replace: '{city}', N | jsonify }},
+          "name": {{ it.q | replace: '[city]', N | jsonify }},
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": {{ it.a | replace: '{city}', N | jsonify }}
+            "text": {{ it.a | replace: '[city]', N | jsonify }}
           }
         }{% unless forloop.last %},{% endunless %}
         {%- endfor %}
@@ -161,7 +161,7 @@ layout: default
                 <aside class="Card Facts" aria-label="Informations pratiques">
                     <h3>En bref</h3>
                     <dl>
-                        <div><dt>Zone d'intervention</dt><dd>{{ d.zone | replace: '{city}', N | escape }}</dd></div>
+                        <div><dt>Zone d'intervention</dt><dd>{{ d.zone | replace: '[city]', N | escape }}</dd></div>
                         {%- if d.mode %}
                         <div><dt>Mode de travail</dt><dd>{{ d.mode | escape }}</dd></div>
                         {%- endif %}
@@ -176,7 +176,7 @@ layout: default
         <section class="Offers">
             <div class="SectionTitle">
                 <span class="Eyebrow">{{ common.offers_head.eyebrow }}</span>
-                <h2 class="Title">{{ common.offers_head.title | replace: '{city}', N | escape }}</h2>
+                <h2 class="Title">{{ common.offers_head.title | replace: '[city]', N | escape }}</h2>
                 <p class="Subtitle">{{ common.offers_head.subtitle | escape }}</p>
             </div>
             <div class="OfferGrid">
@@ -184,7 +184,7 @@ layout: default
                 <article class="Card">
                     <div class="IconBox" aria-hidden="true">{{ o.icon }}</div>
                     <span class="Badge">{{ o.price | escape }}</span>
-                    <h3>{{ o.title | replace: '{city}', N | escape }}</h3>
+                    <h3>{{ o.title | replace: '[city]', N | escape }}</h3>
                     <p>{{ o.text | escape }}</p>
                     <a href="/services" class="Link">Voir la prestation <span class="Arrow" aria-hidden="true">→</span></a>
                 </article>
@@ -195,7 +195,7 @@ layout: default
             <div class="Layout">
                 <div class="SectionTitle Left">
                     <span class="Eyebrow">{{ common.audience_head.eyebrow }}</span>
-                    <h2 class="Title">{{ common.audience_head.title | replace: '{city}', N | escape }}</h2>
+                    <h2 class="Title">{{ common.audience_head.title | replace: '[city]', N | escape }}</h2>
                 </div>
                 <ul class="AudienceList">
                 {%- for a in d.audience %}
@@ -228,7 +228,7 @@ layout: default
         <section class="CityFAQ">
             <div class="SectionTitle">
                 <span class="Eyebrow">{{ common.faq_head.eyebrow }}</span>
-                <h2 class="Title">{{ common.faq_head.title | replace: '{city}', N | escape }}</h2>
+                <h2 class="Title">{{ common.faq_head.title | replace: '[city]', N | escape }}</h2>
             </div>
             <div class="FAQList">
                 {%- for item in faq_list %}
@@ -238,8 +238,8 @@ layout: default
                   {%- assign it = item -%}
                 {%- endif %}
                 <details>
-                    <summary>{{ it.q | replace: '{city}', N | escape }}</summary>
-                    <p>{{ it.a | replace: '{city}', N | escape }}</p>
+                    <summary>{{ it.q | replace: '[city]', N | escape }}</summary>
+                    <p>{{ it.a | replace: '[city]', N | escape }}</p>
                 </details>
                 {%- endfor %}
             </div>

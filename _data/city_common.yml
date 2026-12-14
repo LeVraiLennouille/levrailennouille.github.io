@@ -1,4 +1,4 @@
-# Contenu commun aux pages villes (layout city). {city} = nom de la ville.
+# Contenu commun aux pages villes (layout city). [city] = nom de la ville.
 # Une modification ici s'applique à toutes les villes.
 
 services:
@@ -12,11 +12,11 @@ facts:
   contact: lenny@lennouille.fr
 offers_head:
   eyebrow: Prestations
-  title: Mes prestations de webdesign à {city}
+  title: Mes prestations de webdesign à [city]
   subtitle: Les mêmes offres que sur la page Services, avec les tarifs de départ. Chaque projet reçoit un devis adapté.
 offers:
 - name: Site vitrine & landing page
-  title: Site vitrine & landing page à {city}
+  title: Site vitrine & landing page à [city]
   price: À partir de 1 000 €
   text: Un site sur-mesure qui présente ton activité clairement et donne envie de te contacter. Le balisage SEO local (JSON-LD) est intégré pour aider ton site à ressortir sur les recherches de proximité.
   icon: <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <circle cx="12" cy="12" r="10"/> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/> <path d="M2 12h20"/> </svg>
@@ -37,7 +37,7 @@ offers:
   icon: <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <circle cx="8" cy="21" r="1"/> <circle cx="19" cy="21" r="1"/> <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/> </svg>
 audience_head:
   eyebrow: Mes clients
-  title: Pour qui je travaille à {city}
+  title: Pour qui je travaille à [city]
 steps_head:
   eyebrow: Méthode
   title: Comment on avance ensemble
@@ -55,5 +55,5 @@ steps:
   text: Je code, je mets en ligne, puis je reste disponible pour les premiers retours.
 faq_head:
   eyebrow: Questions fréquentes
-  title: 'UX Design et webdesign à {city} : tes questions'
+  title: 'UX Design et webdesign à [city] : tes questions'
 band_text: Même méthode, mêmes prestations, suivi en visio partout en France.
