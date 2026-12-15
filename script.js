@@ -1012,3 +1012,30 @@ document.addEventListener("DOMContentLoaded", function () {
         render(cur);
     });
 })();
+
+(function () {
+    const TARGETS = ".Hero, .NavMenu, .GalleryCta, .OcE, .CtaCard, .ProblemPanel, .MfEstimate, .Benefits, .MethodBenefits, .CycleStage, .SecondaryHero, .ProjectResults, .BlogCTA, .BlogFeature, .Approach, .Tools";
+    let frame = 0;
+    let last = null;
+
+    document.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse") return;
+        let el = e.target.closest(TARGETS);
+        if (!el) return;
+        const els = [];
+        while (el) {
+            els.push(el);
+            el = el.parentElement ? el.parentElement.closest(TARGETS) : null;
+        }
+        last = {els: els, x: e.clientX, y: e.clientY};
+        if (frame) return;
+        frame = requestAnimationFrame(function () {
+            frame = 0;
+            last.els.forEach(function (target) {
+                const rect = target.getBoundingClientRect();
+                target.style.setProperty("--mx", (last.x - rect.left) + "px");
+                target.style.setProperty("--my", (last.y - rect.top) + "px");
+            });
+        });
+    }, {passive: true});
+})();

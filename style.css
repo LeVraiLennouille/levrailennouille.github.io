@@ -13849,3 +13849,60 @@ main.City {
         }
     }
 }
+
+/* Halo qui suit le curseur */
+section.Hero, .NavBar .NavMenu, .SecondaryHero, main.Reals .ProjectResults, main.Blog .BlogCTA, main.Blog.Index .BlogListing .BlogFeature, section.Approach, section.Tools, section.Gallery .GalleryCta, section.Outcome .OcE, section.CallToAction .CtaCard, section.Problem .ProblemPanel, main.MegaForm .MfEstimate, section.Benefits, .MethodBenefits, section.Cycle .CycleStage {
+    --SpotSize: 520px;
+    --SpotColor: color-mix(in srgb, var(--Primary) 22%, transparent);
+    isolation: isolate;
+}
+
+section.Gallery .GalleryCta, section.Outcome .OcE, section.CallToAction .CtaCard, section.Problem .ProblemPanel, main.MegaForm .MfEstimate, section.Benefits, .MethodBenefits, section.Cycle .CycleStage {
+    --SpotSize: 380px;
+    --SpotColor: rgba(170, 215, 255, 0.34);
+}
+
+section.CallToAction .CtaCard {--SpotSize: 460px;}
+section.Benefits, .MethodBenefits {--SpotSize: 560px;}
+.SecondaryHero, section.Approach, section.Tools {--SpotSize: 640px;}
+
+section.Benefits, .MethodBenefits, section.Cycle .CycleStage, main.Blog.Index .BlogListing .BlogFeature {position: relative;}
+main.Blog.Index .BlogListing .BlogFeature {transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);}
+
+section.Hero::before, .NavBar .NavMenu::before, section.Gallery .GalleryCta::before, section.Outcome .OcE::before, section.CallToAction .CtaCard::before, section.Problem .ProblemPanel::before, main.MegaForm .MfEstimate::before, section.Benefits::before, .MethodBenefits::before, section.Cycle .CycleStage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(var(--SpotSize) circle at var(--mx, 50%) var(--my, 50%), var(--SpotColor), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.SecondaryHero::after, main.Reals .ProjectResults::after, main.Blog .BlogCTA::after, main.Blog.Index .BlogListing .BlogFeature::after, section.Approach::after, section.Tools::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(var(--SpotSize) circle at var(--mx, 50%) var(--my, 50%), var(--SpotColor), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.NavBar .NavMenu::before {position: fixed;}
+
+@media (hover: hover) and (pointer: fine) {
+    section.Hero:hover::before, .NavBar .NavMenu.open:hover::before, section.Gallery .GalleryCta:hover::before, section.Outcome .OcE:hover::before, section.CallToAction .CtaCard:hover::before, section.Problem .ProblemPanel:hover::before, main.MegaForm .MfEstimate:hover::before, section.Benefits:hover::before, .MethodBenefits:hover::before, section.Cycle .CycleStage:hover::before,
+    .SecondaryHero:hover::after, main.Reals .ProjectResults:hover::after, main.Blog .BlogCTA:hover::after, main.Blog.Index .BlogListing .BlogFeature:hover::after, section.Approach:hover::after, section.Tools:hover::after {opacity: 1;}
+
+    main.Blog.Index .BlogListing .BlogFeature:is(:hover, :focus-visible) {
+        transform: translateY(-6px);
+        box-shadow: 0 28px 56px -20px rgba(0, 0, 0, 0.45), 0 0 0 1px color-mix(in srgb, var(--Primary) 55%, transparent);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    section.Hero::before, .NavBar .NavMenu::before, section.Gallery .GalleryCta::before, section.Outcome .OcE::before, section.CallToAction .CtaCard::before, section.Problem .ProblemPanel::before, main.MegaForm .MfEstimate::before, section.Benefits::before, .MethodBenefits::before, section.Cycle .CycleStage::before, .SecondaryHero::after, main.Reals .ProjectResults::after, main.Blog .BlogCTA::after, main.Blog.Index .BlogListing .BlogFeature::after, section.Approach::after, section.Tools::after, main.Blog.Index .BlogListing .BlogFeature {transition: none;}
+}
