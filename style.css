@@ -200,13 +200,13 @@ html, body {
         a {
             display: grid;
             place-items: center;
-            width: 44px;
-            height: 44px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             color: var(--Ink);
             transition: color 0.25s ease, background-color 0.25s ease;
 
-            svg {width: 24px; height: 24px; fill: currentColor;}
+            svg {width: 20px; height: 20px; fill: currentColor;}
             &:hover {color: var(--Primary); background: rgba(var(--PrimaryRGB), 0.12);}
             &:focus-visible {outline: 2px solid var(--Primary); outline-offset: 2px;}
         }
@@ -8948,7 +8948,6 @@ section.Outcome {
     .OutcomeTop {display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 28px 40px; margin-bottom: clamp(32px, 6vh, 56px);}
 
     .OutcomeTitle {font-size: clamp(2.6rem, 6.4vw, 5.6rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.04em;}
-    .OutcomeTitle .Light {color: var(--MinMuted);}
 
     .OutcomeBtn {
         display: inline-flex;
@@ -8965,8 +8964,6 @@ section.Outcome {
         text-decoration: none;
         transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 
-        svg {transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);}
-        &:hover svg {transform: translateX(4px);}
         &:focus-visible {outline: 3px solid var(--Ink); outline-offset: 4px;}
     }
 

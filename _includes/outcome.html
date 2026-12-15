@@ -5,14 +5,13 @@
         <div class="OutcomeHead">
             <h2 class="OutcomeTitle" id="OutcomeTitle"><span class="Light">{{ site.data.results.title_light }}</span><br>{{ site.data.results.title_strong }}</h2>
         </div>
-        <a class="OutcomeBtn CursorHover" href="{{ site.data.results.button_url | relative_url }}">{{ site.data.results.button_label }}
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+        <a class="OutcomeBtn CursorHover" href="{{ site.data.results.button_url | relative_url }}">{{ site.data.results.button_label }}</a>
     </div>
 
     <div class="OutcomeBento">
         <div class="OcCard OcA">
             <span class="OcThumbs" aria-hidden="true">
-                {%- for p in _all limit: 3 %}<img src="{{ p.image | relative_url }}" alt="" loading="lazy" width="40" height="40">{% endfor %}
+                {%- for p in _all limit: 3 %}<img src="{{ p.thumb | default: p.image | relative_url }}" alt="" loading="lazy" width="40" height="40">{% endfor %}
             </span>
             <span class="OcTag">{{ _all.size }} réalisations</span>
         </div>
