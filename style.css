@@ -87,8 +87,7 @@ html, body {
         img {
             width: 56px;
             height: 56px;
-            border-radius: 50%;
-            object-fit: cover;
+            object-fit: contain;
             transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
@@ -117,7 +116,7 @@ html, body {
         .HamburgerLines {
             display: flex;
             flex-direction: column;
-            align-items: flex-end;
+            align-items: flex-start;
             gap: 7px;
             width: 44px;
         }
@@ -161,9 +160,19 @@ html, body {
         font-weight: 800;
         text-transform: uppercase;
         text-decoration: none;
-        transition: filter 0.3s ease;
+        overflow: hidden;
 
-        &:hover {filter: brightness(1.12);}
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: rgba(var(--PureWhiteRGB), 0.2);
+            transform: translateY(101%);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        &:hover::before, &:focus-visible::before {transform: translateY(0);}
         &:focus-visible {outline: 3px solid var(--PureWhite); outline-offset: -6px;}
     }
 
@@ -191,13 +200,13 @@ html, body {
         a {
             display: grid;
             place-items: center;
-            width: 40px;
-            height: 40px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             color: var(--Ink);
             transition: color 0.25s ease, background-color 0.25s ease;
 
-            svg {width: 20px; height: 20px; fill: currentColor;}
+            svg {width: 24px; height: 24px; fill: currentColor;}
             &:hover {color: var(--Primary); background: rgba(var(--PrimaryRGB), 0.12);}
             &:focus-visible {outline: 2px solid var(--Primary); outline-offset: 2px;}
         }
@@ -7451,6 +7460,7 @@ html.HeroAnim main.Index section.Hero .Wipe:not(.On) {background-size: 0% 100%; 
 
 @media (prefers-reduced-motion: reduce) {
     .NavBar .NavMenu {transition: none;}
+    .NavBar .NavContactBtn::before {transition: none;}
 }
 
 html {background: var(--Charcoal);}
