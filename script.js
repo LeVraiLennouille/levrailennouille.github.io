@@ -217,7 +217,18 @@ handleScroll();
 
 (function () {
     const grid = document.getElementById("LatestPostsGrid");
-    if (!grid || !window.LennouilleBlog) return;
+    if (!grid) return;
+
+    grid.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse") return;
+        const card = e.target.closest(".BlogCard");
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - rect.left) + "px");
+        card.style.setProperty("--my", (e.clientY - rect.top) + "px");
+    });
+
+    if (!window.LennouilleBlog) return;
 
     const latest = window.LennouilleBlog.posts.slice(0, 3);
     grid.innerHTML = latest
