@@ -432,14 +432,34 @@ html.MenuOpen {overflow: hidden;}
 
     .FooterList {list-style: none;}
 
-    .FooterInline a {position: relative; display: inline-block; transition: color 0.25s ease;}
-    .FooterInline a::before {content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background-color: var(--PrimaryDeep); transform: scaleX(0); transform-origin: top right; transition: transform 0.3s ease;}
-    .FooterInline a:hover::before, .FooterInline a:focus-visible::before {transform: scaleX(1);}
-    .FooterList a {transition: color 0.25s ease, padding-left 0.25s ease;}
-    .FooterList a:hover, .FooterInline a:hover {color: var(--PrimaryDeep);}
-    .FooterList a:hover, .FooterList a:focus-visible {padding-left: 5px;}
-    .FooterLinkArrow {display: inline-block; margin-right: 7px; color: var(--PrimaryDeep); font-style: normal; opacity: 0; transform: translateX(-6px); transition: opacity 0.25s ease, transform 0.25s ease;}
-    .FooterList a:hover .FooterLinkArrow, .FooterList a:focus-visible .FooterLinkArrow {opacity: 1; transform: translateX(0);}
+    .FooterInline a {position: relative; display: inline-block; padding-block: 6px; margin-block: -6px; transition: color 0.25s ease;}
+    .FooterInline a::before {content: ""; position: absolute; left: 0; bottom: 6px; width: 100%; height: 2px; background-color: var(--PrimaryDeep); transform: scaleX(0); transform-origin: right; transition: transform 0.3s ease;}
+
+    .FooterList a {position: relative; display: inline-block; transition: color 0.25s ease, transform 0.25s ease;}
+    .FooterList a::after {content: ""; position: absolute; inset-block: 0; left: -8px; width: 8px;}
+    .FooterLinkArrow {display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; color: var(--PrimaryDeep); opacity: 0; transform: translateX(-8px) scale(0.8); transition: opacity 0.2s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);}
+    .FooterLinkArrow svg {display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;}
+    .FooterLinkArrow .Shaft {stroke-dasharray: 1 2; stroke-dashoffset: 1; transition: stroke-dashoffset 0.3s ease 0.05s;}
+    .FooterLinkArrow .Head {opacity: 0; transform: translateX(-4px); transition: opacity 0.15s ease 0.1s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s;}
+
+    .FooterList a:focus-visible, .FooterInline a:focus-visible {color: var(--PrimaryDeep);}
+    .FooterList a:focus-visible {transform: translateX(5px);}
+    .FooterInline a:focus-visible::before {transform: scaleX(1); transform-origin: left;}
+    .FooterList a:focus-visible .FooterLinkArrow {opacity: 1; transform: none;}
+    .FooterList a:focus-visible .FooterLinkArrow .Shaft {stroke-dashoffset: 0;}
+    .FooterList a:focus-visible .FooterLinkArrow .Head {opacity: 1; transform: none;}
+    .FooterList a:focus-visible .FooterLinkArrow svg {animation: FooterArrowNudge 1.1s ease-in-out 0.5s infinite;}
+
+    @media (hover: hover) and (pointer: fine) {
+        .FooterList a:hover, .FooterInline a:hover {color: var(--PrimaryDeep);}
+        .FooterList a:hover {transform: translateX(5px);}
+        .FooterInline a:hover::before {transform: scaleX(1); transform-origin: left;}
+        .FooterList a:hover .FooterLinkArrow {opacity: 1; transform: none;}
+        .FooterList a:hover .FooterLinkArrow .Shaft {stroke-dashoffset: 0;}
+        .FooterList a:hover .FooterLinkArrow .Head {opacity: 1; transform: none;}
+        .FooterList a:hover .FooterLinkArrow svg {animation: FooterArrowNudge 1.1s ease-in-out 0.5s infinite;}
+    }
+
     .FooterList a:focus-visible, .FooterInline a:focus-visible, .FooterMail:focus-visible, .FooterLegal a:focus-visible {outline: 2px solid var(--PureWhite); outline-offset: 3px; border-radius: 2px;}
 
     .FooterLegal {
@@ -453,15 +473,26 @@ html.MenuOpen {overflow: hidden;}
         font-weight: 500;
 
         li + li::before {content: "-"; margin-inline: 0.7em;}
-        a {position: relative; display: inline-block; transition: color 0.25s ease;}
-        a::before {content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background-color: var(--PrimaryDeep); transform: scaleX(0); transform-origin: top right; transition: transform 0.3s ease;}
-        a:hover {color: var(--PrimaryDeep);}
-        a:hover::before, a:focus-visible::before {transform: scaleX(1);}
+        a {position: relative; display: inline-block; padding-block: 6px; margin-block: -6px; transition: color 0.25s ease;}
+        a::before {content: ""; position: absolute; left: 0; bottom: 6px; width: 100%; height: 2px; background-color: var(--PrimaryDeep); transform: scaleX(0); transform-origin: right; transition: transform 0.3s ease;}
+        a:focus-visible {color: var(--PrimaryDeep);}
+        a:focus-visible::before {transform: scaleX(1); transform-origin: left;}
+
+        @media (hover: hover) and (pointer: fine) {
+            a:hover {color: var(--PrimaryDeep);}
+            a:hover::before {transform: scaleX(1); transform-origin: left;}
+        }
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .Footer .FooterList a, .Footer .FooterLinkArrow, .Footer .FooterLegal a::before, .Footer .FooterInline a::before {transition: none;}
+    .Footer .FooterList a, .Footer .FooterLinkArrow, .Footer .FooterLegal a::before, .Footer .FooterInline a::before, .Footer .FooterLinkArrow .Shaft, .Footer .FooterLinkArrow .Head {transition: none;}
+    .Footer .FooterLinkArrow svg {animation: none !important;}
+}
+
+@keyframes FooterArrowNudge {
+    0%, 100% {transform: translateX(0);}
+    50%      {transform: translateX(2.5px);}
 }
 
 @keyframes Pulse {
