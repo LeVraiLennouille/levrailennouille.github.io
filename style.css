@@ -432,8 +432,14 @@ html.MenuOpen {overflow: hidden;}
 
     .FooterList {list-style: none;}
 
-    .FooterList a, .FooterInline a {transition: color 0.25s ease;}
+    .FooterInline a {position: relative; display: inline-block; transition: color 0.25s ease;}
+    .FooterInline a::before {content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background-color: var(--PrimaryDeep); transform: scaleX(0); transform-origin: top right; transition: transform 0.3s ease;}
+    .FooterInline a:hover::before, .FooterInline a:focus-visible::before {transform: scaleX(1);}
+    .FooterList a {transition: color 0.25s ease, padding-left 0.25s ease;}
     .FooterList a:hover, .FooterInline a:hover {color: var(--PrimaryDeep);}
+    .FooterList a:hover, .FooterList a:focus-visible {padding-left: 5px;}
+    .FooterLinkArrow {display: inline-block; margin-right: 7px; color: var(--PrimaryDeep); font-style: normal; opacity: 0; transform: translateX(-6px); transition: opacity 0.25s ease, transform 0.25s ease;}
+    .FooterList a:hover .FooterLinkArrow, .FooterList a:focus-visible .FooterLinkArrow {opacity: 1; transform: translateX(0);}
     .FooterList a:focus-visible, .FooterInline a:focus-visible, .FooterMail:focus-visible, .FooterLegal a:focus-visible {outline: 2px solid var(--PureWhite); outline-offset: 3px; border-radius: 2px;}
 
     .FooterLegal {
@@ -447,9 +453,15 @@ html.MenuOpen {overflow: hidden;}
         font-weight: 500;
 
         li + li::before {content: "-"; margin-inline: 0.7em;}
-        a {transition: color 0.25s ease;}
+        a {position: relative; display: inline-block; transition: color 0.25s ease;}
+        a::before {content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background-color: var(--PrimaryDeep); transform: scaleX(0); transform-origin: top right; transition: transform 0.3s ease;}
         a:hover {color: var(--PrimaryDeep);}
+        a:hover::before, a:focus-visible::before {transform: scaleX(1);}
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .Footer .FooterList a, .Footer .FooterLinkArrow, .Footer .FooterLegal a::before, .Footer .FooterInline a::before {transition: none;}
 }
 
 @keyframes Pulse {
