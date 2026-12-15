@@ -10,7 +10,7 @@
                 <i class="MgBar"><b></b></i>
             </div>
             {%- if d.cta and include.cta != false %}
-            <a class="BtnSolid CursorHover MergeCtaPanel" href="{{ d.cta.href | relative_url }}">{{ d.cta.label }} <span aria-hidden="true">→</span></a>
+            <a class="BtnSolid CursorHover MergeCtaPanel" href="{{ d.cta.href | relative_url }}">{{ d.cta.label }}</a>
             {%- endif %}
         </div>
         <ol class="List">
@@ -20,7 +20,7 @@
         </ol>
     </div>
     {%- if d.cta and include.cta != false %}
-    <div class="MergeCtaEnd"><a class="BtnSolid CursorHover" href="{{ d.cta.href | relative_url }}">{{ d.cta.label }} <span aria-hidden="true">→</span></a></div>
+    <div class="MergeCtaEnd"><a class="BtnSolid CursorHover" href="{{ d.cta.href | relative_url }}">{{ d.cta.label }}</a></div>
     {%- endif %}
     <script src="/merge.js" defer></script>
 </section>
