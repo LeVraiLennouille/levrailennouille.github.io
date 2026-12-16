@@ -6,7 +6,7 @@
             <h2 class="GalleryTitle" id="GalleryTitle-{{ include.key }}">{{ g.title }}</h2>
         </div>
         {%- if g.link %}
-        <a class="GalleryLink CursorHover" href="{{ g.link.href }}"><span>{{ g.link.label }}</span><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h25M20 1l6 6-6 6"/></svg></a>
+        <a class="GalleryLink CursorHover" href="{{ g.link.href }}"><span>{{ g.link.label }}</span></a>
         {%- endif %}
     </header>
 
@@ -22,7 +22,7 @@
             <h3>{{ g.cta.title }}</h3>
             <div class="CtaActions">
                 {%- for l in g.cta.links %}
-                <a class="CtaBtn CursorHover" href="{{ l.href }}" target="_blank" rel="noopener noreferrer"><span>{{ l.label }}</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></a>
+                <a class="CtaBtn CursorHover" href="{{ l.href }}" target="_blank" rel="noopener noreferrer"><span>{{ l.label }}</span><span class="FxIcon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></span></a>
                 {%- endfor %}
             </div>
             <p>{{ g.cta.text }}</p>

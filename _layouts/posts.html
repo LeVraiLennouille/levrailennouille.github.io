@@ -112,7 +112,7 @@ layout: default
                 </ol>
                 <div class="SideCTA">
                     <p>{{ page.side_cta.text }}</p>
-                    <a href="/contact">{{ page.side_cta.button }}</a>
+                    <a href="/contact"><span class="FxRoll" data-label="{{ page.side_cta.button }}">{{ page.side_cta.button }}</span></a>
                 </div>
             </nav>
             <article class="BlogArticle">
@@ -120,7 +120,7 @@ layout: default
                 <footer class="ArticleEnd">
                     <img src="/assets/logo.svg" alt="" width="56" height="56" loading="lazy">
                     <p><strong>Lenny Gadroy</strong>Designer UI/UX et développeur freelance, basé à Poitiers. Je conçois des interfaces web qui convertissent.</p>
-                    <a href="/about" class="ArrowBtn Inline">À propos <span class="Arrow" aria-hidden="true">→</span></a>
+                    <a href="/about" class="ArrowBtn Inline"><span class="FxRoll" data-label="À propos">À propos</span></a>
                 </footer>
             </article>
         </div>
@@ -147,7 +147,7 @@ layout: default
             <p>{{ page.cta.text }}</p>
             <div class="CTAButtons">
                 <a href="/contact" class="ButtonSolid CursorHover">{{ page.cta.primary }}</a>
-                <a href="{{ page.cta.secondary_href }}" class="ButtonGhost CursorHover">{{ page.cta.secondary_label }}</a>
+                <a href="{{ page.cta.secondary_href }}" class="ButtonGhost CursorHover"><span class="FxRoll" data-label="{{ page.cta.secondary_label }}">{{ page.cta.secondary_label }}</span></a>
             </div>
         </div>
         <ul class="Recap">

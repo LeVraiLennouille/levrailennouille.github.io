@@ -162,17 +162,7 @@ html, body {
         text-decoration: none;
         overflow: hidden;
 
-        &::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            background: rgba(var(--PureWhiteRGB), 0.2);
-            transform: translateY(101%);
-            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-        }
 
-        &:hover::before, &:focus-visible::before {transform: translateY(0);}
         &:focus-visible {outline: 3px solid var(--PureWhite); outline-offset: -6px;}
     }
 
@@ -228,7 +218,6 @@ html, body {
         .IconSun {display: none;}
         &[aria-checked="true"] .IconSun {display: block;}
         &[aria-checked="true"] .IconMoon {display: none;}
-        &:hover {transform: rotate(18deg) scale(1.06);}
         &:focus-visible {outline: 3px solid var(--Primary); outline-offset: 3px;}
     }
 
@@ -289,7 +278,7 @@ html, body {
 
             .LinkName {font-size: clamp(2.2rem, 7.5vh, 4.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; text-transform: lowercase;}
 
-            &:hover, &:focus-visible {color: var(--Primary); transform: translateX(14px);}
+            &:hover, &:focus-visible {color: var(--Primary);}
             &:focus-visible {outline: 2px solid var(--Primary); outline-offset: 6px; border-radius: 4px;}
             &[aria-current="page"] {color: var(--Primary);}
         }
@@ -318,7 +307,6 @@ html, body {
         transition: background-color 0.3s ease;
 
         .Dot {width: 12px; height: 12px; border-radius: 50%; background: var(--Primary); transition: background-color 0.3s ease;}
-        &:hover {background: var(--Primary);}
         &:hover .Dot {background: var(--PureWhite);}
         &:focus-visible {outline: 3px solid var(--PureWhite); outline-offset: 3px;}
     }
@@ -333,7 +321,6 @@ html, body {
         border-color: rgba(var(--PureWhiteRGB), 0.35);
 
         .NavSearchLabel {display: inline; font-weight: 700; color: var(--PureWhite);}
-        &:hover {border-color: var(--Primary); background: rgba(var(--PrimaryRGB), 0.2);}
     }
 }
 
@@ -409,7 +396,6 @@ html.MenuOpen {overflow: hidden;}
         transition: background-color 0.3s ease;
 
         .Dot {width: 12px; height: 12px; border-radius: 50%; background: var(--Primary); transition: background-color 0.3s ease;}
-        &:hover {background: var(--Primary);}
         &:hover .Dot {background: var(--PureWhite);}
         &:focus-visible {outline: 3px solid var(--PureWhite); outline-offset: 3px;}
     }
@@ -437,27 +423,12 @@ html.MenuOpen {overflow: hidden;}
 
     .FooterList a {position: relative; display: inline-block; transition: color 0.25s ease, transform 0.25s ease;}
     .FooterList a::after {content: ""; position: absolute; inset-block: 0; left: -8px; width: 8px;}
-    .FooterLinkArrow {display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; color: var(--PrimaryDeep); opacity: 0; transform: translateX(-8px) scale(0.8); transition: opacity 0.2s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);}
-    .FooterLinkArrow svg {display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;}
-    .FooterLinkArrow .Shaft {stroke-dasharray: 1 2; stroke-dashoffset: 1; transition: stroke-dashoffset 0.3s ease 0.05s;}
-    .FooterLinkArrow .Head {opacity: 0; transform: translateX(-4px); transition: opacity 0.15s ease 0.1s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s;}
 
     .FooterList a:focus-visible, .FooterInline a:focus-visible {color: var(--PrimaryDeep);}
-    .FooterList a:focus-visible {transform: translateX(5px);}
     .FooterInline a:focus-visible::before {transform: scaleX(1); transform-origin: left;}
-    .FooterList a:focus-visible .FooterLinkArrow {opacity: 1; transform: none;}
-    .FooterList a:focus-visible .FooterLinkArrow .Shaft {stroke-dashoffset: 0;}
-    .FooterList a:focus-visible .FooterLinkArrow .Head {opacity: 1; transform: none;}
-    .FooterList a:focus-visible .FooterLinkArrow svg {animation: FooterArrowNudge 1.1s ease-in-out 0.5s infinite;}
 
     @media (hover: hover) and (pointer: fine) {
-        .FooterList a:hover, .FooterInline a:hover {color: var(--PrimaryDeep);}
-        .FooterList a:hover {transform: translateX(5px);}
         .FooterInline a:hover::before {transform: scaleX(1); transform-origin: left;}
-        .FooterList a:hover .FooterLinkArrow {opacity: 1; transform: none;}
-        .FooterList a:hover .FooterLinkArrow .Shaft {stroke-dashoffset: 0;}
-        .FooterList a:hover .FooterLinkArrow .Head {opacity: 1; transform: none;}
-        .FooterList a:hover .FooterLinkArrow svg {animation: FooterArrowNudge 1.1s ease-in-out 0.5s infinite;}
     }
 
     .FooterList a:focus-visible, .FooterInline a:focus-visible, .FooterMail:focus-visible, .FooterLegal a:focus-visible {outline: 2px solid var(--PureWhite); outline-offset: 3px; border-radius: 2px;}
@@ -486,8 +457,6 @@ html.MenuOpen {overflow: hidden;}
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .Footer .FooterList a, .Footer .FooterLinkArrow, .Footer .FooterLegal a::before, .Footer .FooterInline a::before, .Footer .FooterLinkArrow .Shaft, .Footer .FooterLinkArrow .Head {transition: none;}
-    .Footer .FooterLinkArrow svg {animation: none !important;}
 }
 
 @keyframes FooterArrowNudge {
@@ -909,35 +878,9 @@ section {
     box-shadow: 0 4px 14px rgba(var(--PureBlackRGB), 0.12);
     transition: transform .4s cubic-bezier(.22,1,.36,1), box-shadow .4s ease, color .45s ease-in-out .08s, border-color .45s ease-in-out .08s;
 
-    &:before {
-        content: '';
-        position: absolute;
-        inset: -2px;
-        background: linear-gradient(135deg, var(--Primary) 0%, var(--DarkPrimary) 100%);
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform .45s cubic-bezier(.65,0,.35,1);
-        z-index: -1;
-    }
 
-    .Arrow {
-        display: inline-block;
-        transition: transform .4s cubic-bezier(.22,1,.36,1);
-    }
 
-    &:hover {
-        color: var(--PureWhite);
-        border: none;
-        box-shadow: 0 12px 28px rgba(var(--PrimaryRGB), 0.35);
 
-        &:before {transform: scaleX(1);}
-        .Arrow {transform: translateX(5px);}
-    }
-
-    &:active {
-        transform: translateY(-1px);
-        box-shadow: 0 6px 16px rgba(var(--PrimaryRGB), 0.3);
-    }
 }
 
 .BtnMain {
@@ -947,10 +890,6 @@ section {
     font-weight: 700;
     transition: transform 0.15s, box-shadow 0.15s;
 
-    &:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 24px rgba(var(--PrimaryRGB), 0.30);
-    }
 
     &:active {transform: translateY(0);}
     &:disabled {opacity: 0.5; cursor: not-allowed; transform: none;}
@@ -964,11 +903,6 @@ section {
     border: 1.5px solid var(--Primary);
     transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
 
-    &:hover {
-        background-color: var(--PureWhite);
-        color: var(--Primary);
-        box-shadow: 0 8px 20px rgba(var(--PrimaryRGB), 0.3);
-    }
 }
 
 .BtnGhost {
@@ -978,11 +912,6 @@ section {
     border: 1px solid var(--Borders);
     transition: all 0.15s;
 
-    &:hover {
-        border-color: var(--Primary);
-        color: var(--Primary);
-        background: rgba(var(--PrimaryRGB) 0.2);
-    }
 }
 
 .SimBtn {
@@ -1035,14 +964,7 @@ section {
 
     .Arrow {display: inline-block; transition: transform 0.3s cubic-bezier(.22,1,.36,1);}
 
-    &:hover {
-        color: var(--Primary);
-        box-shadow: 0 12px 28px rgba(var(--PureWhiteRGB), 0.25);
 
-        .Arrow {transform: translate(3px, -3px);}
-    }
-
-    &.Inline:hover .Arrow {transform: translate(3px, 0);}
 }
 
 .ToastContainer {
@@ -1161,7 +1083,6 @@ section {
         cursor: pointer;
         transition: background-color 0.2s ease, color 0.2s ease;
 
-        &:hover, &:focus-visible {background: rgba(255, 255, 255, 0.2); color: #fff; outline: none;}
     }
 
     .ToastProgress {
@@ -1286,7 +1207,6 @@ section.Me {
         .SlideBtn {
             align-self: flex-start;
             color: #134C85;
-            &:hover {color: var(--PureWhite);}
         }
     }
 
@@ -1438,7 +1358,6 @@ main.Index {
                 transition: background-color 0.3s ease, color 0.3s ease;
 
                 .Dot {width: 12px; height: 12px; border-radius: 50%; background: var(--Primary); transition: background-color 0.3s ease;}
-                &:hover {background: var(--Primary); color: var(--PureWhite);}
                 &:hover .Dot {background: var(--PureWhite);}
                 &:focus-visible {outline: 3px solid var(--PureWhite); outline-offset: 3px;}
             }
@@ -2072,10 +1991,6 @@ main.UX {
                     box-shadow: 0 2px 12px rgba(var(--PureBlackRGB),0.06);
                     transition: all .2s ease;
 
-                    &:hover {
-                        border-color: var(--Primary);
-                        color: var(--Primary);
-                    }
 
                     &.active {
                         background: var(--Primary);
@@ -2761,14 +2676,12 @@ main.UX {
                 box-shadow:0 2px 12px rgba(var(--PureBlackRGB),0.06);
                 transition:all .2s ease; max-width:40%;
 
-                &:hover{color:var(--Primary);}
                 &.Home{
                     background:transparent;
                     box-shadow:none;
                     color:var(--MinMuted);
                     max-width:none;
 
-                    &:hover{color:var(--Primary);}
                 }
             }
         }
@@ -2927,10 +2840,6 @@ main.UX {
                             box-shadow: none;
                             transition: background-color 0.25s ease, color 0.25s ease;
 
-                            &:hover, &:focus-visible {
-                                background: var(--Primary);
-                                color: var(--PureWhite);
-                            }
                         }
                     }
                 }
@@ -3074,7 +2983,6 @@ main.UX {
                     .ArrowBtn {
                         font-weight: 800;
 
-                        &:hover .Arrow {transform: translate(3px, 0)}
                     }
 
                 }
@@ -5120,7 +5028,6 @@ main.Blog {
                 box-shadow: 0 2px 12px rgba(var(--PureBlackRGB), 0.06);
                 transition: all 0.2s ease;
 
-                &:hover:not(:disabled) {background: rgba(var(--PrimaryRGB), 0.1); color: var(--Primary);}
 
                 &.active {background: var(--Primary); color: var(--PureWhite);}
 
@@ -5175,7 +5082,6 @@ main.Blog {
                         border-left: 2px solid transparent;
                         transition: background 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
 
-                        &:hover {background: rgba(var(--PrimaryRGB), 0.06); color: var(--Primary);}
 
                         &.active {
                             background: rgba(var(--PrimaryRGB), 0.1);
@@ -5209,7 +5115,6 @@ main.Blog {
                         text-decoration: none;
                         transition: background 0.2s ease;
 
-                        &:hover {background: var(--DarkPrimary);}
                     }
                 }
             }
@@ -5734,14 +5639,12 @@ main.Blog {
                 background: var(--Primary);
                 color: var(--PureWhite);
 
-                &:hover {background: var(--PureWhite); color: var(--DarkPrimary); transform: translateY(-2px);}
             }
 
             .ButtonGhost {
                 border: 1.5px solid rgba(var(--PureWhiteRGB), 0.3);
                 color: var(--PureWhite);
 
-                &:hover {border-color: var(--PureWhite); transform: translateY(-2px);}
             }
         }
     }
@@ -6257,15 +6160,7 @@ main.City {
             text-decoration: none;
             transition: all 0.25s ease;
 
-            &::after {content: "\2197"; font-size: 0.95em;}
 
-            &:hover {
-                background: var(--Primary);
-                border-color: var(--Primary);
-                color: var(--PureWhite);
-                transform: translateY(-3px);
-                box-shadow: 0 8px 18px rgba(var(--PrimaryRGB), 0.3);
-            }
         }
     }
 
@@ -6375,11 +6270,6 @@ main.Promenade {
                         margin-top: 2px;
                     }
 
-                    &:hover {
-                        background: rgba(var(--PrimaryRGB), 0.06);
-                        color: var(--Primary);
-                        padding-left: 14px;
-                    }
                 }
             }
 
@@ -6614,13 +6504,6 @@ main.Promenade {
 
             svg {width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round;}
 
-            &:hover {
-                background: var(--Primary);
-                border-color: var(--Primary);
-                color: var(--PureWhite);
-                transform: translateY(-3px);
-                box-shadow: 0 8px 18px rgba(var(--PrimaryRGB), 0.3);
-            }
         }
     }
 }
@@ -7126,8 +7009,6 @@ main.NotFound {
         .Go {grid-column: 2; grid-row: 1 / span 2; display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid currentColor; border-radius: 50%; transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;}
         .Go svg {width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;}
 
-        &:hover, &:focus-visible {color: var(--NfBlue);}
-        &:hover .Go, &:focus-visible .Go {background: var(--Primary); border-color: var(--Primary); color: #fff;}
         &:focus-visible {outline: 3px solid var(--NfBlue); outline-offset: 3px;}
     }
 }
@@ -7210,7 +7091,6 @@ html.ThemeSwitching, html.ThemeSwitching *:not(#CursorDot):not(#CursorBall):not(
 
     .NavSearchLabel {display: none;}
 
-    &:hover {border-color: var(--Primary); background: rgba(var(--PrimaryRGB), 0.1); transform: translateY(-1px);}
     &:focus-visible {outline: 2px solid var(--Primary); outline-offset: 3px;}
 }
 
@@ -7311,7 +7191,6 @@ html.SearchOpen {overflow: hidden;}
     }
 
     .SearchClose {cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease;}
-    .SearchClose:hover, .SearchClose:focus-visible {color: var(--Primary); border-color: var(--Primary); outline: none;}
 
     .SearchBody {
         flex: 1;
@@ -7503,7 +7382,6 @@ html.HeroAnim main.Index section.Hero .Wipe:not(.On) {background-size: 0% 100%; 
 
 @media (prefers-reduced-motion: reduce) {
     .NavBar .NavMenu {transition: none;}
-    .NavBar .NavContactBtn::before {transition: none;}
 }
 
 html {background: var(--Charcoal);}
@@ -7664,8 +7542,6 @@ section.Gallery {
             transition: background-color 0.25s ease;
 
             svg {transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);}
-            &:hover {background: #12307f;}
-            &:hover svg {transform: translate(2px, -2px);}
             &:focus-visible {outline: 2px solid #fff; outline-offset: 4px;}
         }
         p {margin: 0; font-size: 0.85rem; font-weight: 500; color: #d6e8fb;}
@@ -7736,7 +7612,6 @@ section.UxLaws {
             text-transform: uppercase;
             transition: color 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 
-            &:hover {color: #7ab8f5; transform: translateX(8px);}
             &:focus-visible {outline: 2px solid #fff; outline-offset: -2px; border-radius: 2px;}
         }
     }
@@ -7757,7 +7632,6 @@ section.UxLaws {
         transition: background-color 0.3s ease;
 
         .Dot {width: 12px; height: 12px; border-radius: 50%; background: var(--Primary); transition: background-color 0.3s ease;}
-        &:hover {background: var(--Primary);}
         &:hover .Dot {background: #fff;}
         &:focus-visible {outline: 3px solid #fff; outline-offset: 3px;}
     }
@@ -7872,7 +7746,6 @@ section.Recommendations {
         transition: background-color 0.25s ease, color 0.25s ease, opacity 0.25s ease;
 
         svg {width: 26px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transform: skewX(12deg);}
-        &:hover:not(:disabled) {background: #fff; color: #1c1c1e;}
         &:disabled {opacity: 0.35; cursor: default;}
         &:focus-visible {outline: 2px solid #fff; outline-offset: 3px;}
     }
@@ -7930,7 +7803,6 @@ section.Showcase {
         text-decoration: none;
         transition: background-color 0.25s ease, color 0.25s ease;
 
-        &:hover {background: var(--Ink); color: var(--Background);}
         &:focus-visible {outline: 3px solid var(--PrimaryDeep); outline-offset: 3px;}
     }
 
@@ -8043,7 +7915,6 @@ section.Showcase {
         .IconPlay {display: none;}
         &[aria-pressed="true"] .IconPause {display: none;}
         &[aria-pressed="true"] .IconPlay {display: block;}
-        &:hover {background: var(--Ink); color: var(--Background);}
         &:focus-visible {outline: 2px solid var(--PrimaryDeep); outline-offset: 3px;}
     }
 }
@@ -8410,7 +8281,6 @@ section.Tools {
         cursor: pointer;
 
         &:focus-visible {outline: 2px solid #fff; outline-offset: -2px;}
-        &:hover .ToolsName {color: var(--PrimaryDeep);}
     }
 
     .ToolsName {font-size: clamp(1.05rem, 1.5vw, 1.3rem); font-weight: 700; transition: color 0.25s ease;}
@@ -8684,8 +8554,6 @@ section.CallToAction .CtaCard {
         transition: background-color 0.25s ease;
 
         svg {transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);}
-        &:hover {background: #12307f;}
-        &:hover svg {transform: translateX(4px);}
         &:focus-visible {outline: 2px solid #fff; outline-offset: 4px;}
     }
 
@@ -8699,8 +8567,6 @@ section.CallToAction .CtaCard {
         text-decoration: none;
 
         svg {transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);}
-        &:hover {text-decoration: underline; text-underline-offset: 4px;}
-        &:hover svg {transform: translate(2px, -2px);}
         &:focus-visible {outline: 2px solid #fff; outline-offset: 4px; border-radius: 4px;}
     }
 }
@@ -8998,7 +8864,6 @@ section.Approach {
         text-decoration: none;
         transition: background-color 0.25s ease, color 0.25s ease;
 
-        &:hover {background: #fff; color: #1c1c1e;}
         &:focus-visible {outline: 3px solid #fff; outline-offset: 4px;}
     }
 
@@ -9293,7 +9158,6 @@ section.Offers {
 
     .OfferAction {display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px;}
     .OfferAction .BtnSolid svg {transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);}
-    .OfferAction .BtnSolid:hover svg {transform: translateX(4px);}
     .OfferPrice {font-size: 0.85rem; font-weight: 600; color: var(--Muted);}
 
     .OfferDetails h4 {margin: 0 0 14px; font-size: 0.95rem; font-weight: 800; color: var(--Primary);}
@@ -9620,7 +9484,6 @@ main.MegaForm {
         transition: background-color 0.3s ease;
 
         &::after {content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--Primary); transition: background-color 0.3s ease;}
-        &:hover:not(:disabled) {background: var(--Primary);}
         &:hover:not(:disabled)::after {background: var(--PureWhite);}
         &:disabled {opacity: 0.6; cursor: progress;}
         &:focus-visible {outline: 3px solid var(--Ink); outline-offset: 3px;}
@@ -9638,7 +9501,6 @@ main.MegaForm {
         cursor: pointer;
         transition: color 0.25s ease;
 
-        &:hover {color: var(--PrimaryDeep);}
         &:focus-visible {outline: 2px solid var(--Ink); outline-offset: 3px; border-radius: 4px;}
     }
 
@@ -10313,7 +10175,6 @@ main.Blog.Index .BlogListing {
 
             &[hidden] {display: none;}
             svg {width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round;}
-            &:hover {background: var(--Ink); color: var(--Background);}
             &:focus-visible {outline: 2px solid var(--PrimaryDeep); outline-offset: 2px;}
         }
         &:has(.SearchClear:not([hidden])) kbd {display: none;}
@@ -10338,7 +10199,6 @@ main.Blog.Index .BlogListing {
             cursor: pointer;
             transition: border-color 0.25s ease, box-shadow 0.25s ease;
 
-            &:hover {border-color: rgba(var(--LineRGB), 0.32);}
             &:focus-visible {outline: none; border-color: var(--Primary); box-shadow: 0 0 0 4px rgba(var(--PrimaryRGB), 0.16);}
         }
         .SortLabel {
@@ -10440,7 +10300,6 @@ main.Blog.Index .BlogListing {
             font-weight: 800;
         }
 
-        &:hover {border-color: var(--Ink);}
         &.Active {background: var(--Ink); border-color: var(--Ink); color: var(--Background);}
         &.Active .Qty {background: rgba(var(--BackgroundRGB), 0.18);}
         &:focus-visible {outline: 2px solid var(--PrimaryDeep); outline-offset: 3px;}
@@ -10673,7 +10532,6 @@ main.Blog.Index .BlogListing {
         color: var(--Ink);
 
         svg {width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;}
-        &:hover:not(:disabled) {background: transparent; border-color: var(--Ink); color: var(--Ink);}
         &.active {background: var(--Ink); border-color: var(--Ink); color: var(--Background);}
     }
 }
@@ -12418,11 +12276,9 @@ main.UX.SubPage.Law .PageNav .PageNavLink {
 }
 main.UX.SubPage.Law .PageNav .PageNavLink.Prev {justify-self: start;}
 main.UX.SubPage.Law .PageNav .PageNavLink.Next {justify-self: end; text-align: right;}
-main.UX.SubPage.Law .PageNav .PageNavLink:hover {border-color: var(--Primary); color: var(--PrimaryDeep);}
 main.UX.SubPage.Law .PageNav .PageNavLink.Home {
     justify-self: center; max-width: none; border-color: transparent; background: var(--Ink); color: var(--Background);
 }
-main.UX.SubPage.Law .PageNav .PageNavLink.Home:hover {background: var(--Primary); color: #fff; border-color: transparent;}
 
 main.UX.SubPage.Law :is(a, button, summary, input, select, textarea):focus-visible {outline: 3px solid var(--Primary); outline-offset: 3px; border-radius: 6px;}
 
@@ -12557,8 +12413,6 @@ main.Blog.Post .BlogContent .Container .Nav ol li a .N {
     transition: background .2s ease, color .2s ease, box-shadow .2s ease;
 }
 main.Blog.Post .BlogContent .Container .Nav ol li a .T {padding-top: 2px;}
-main.Blog.Post .BlogContent .Container .Nav ol li a:hover {color: var(--Ink); background: none;}
-main.Blog.Post .BlogContent .Container .Nav ol li a:hover .N {box-shadow: inset 0 0 0 1.5px var(--Ink);}
 main.Blog.Post .BlogContent .Container .Nav ol li a.active {color: var(--Ink); background: none; padding-left: 0; font-weight: 800;}
 main.Blog.Post .BlogContent .Container .Nav ol li a.active .N {background: var(--DarkPrimary); color: #fff; box-shadow: none;}
 main.Blog.Post .BlogContent .Container .Nav ol li a:focus-visible {outline: 3px solid var(--Primary); outline-offset: 3px; border-radius: 6px;}
@@ -12570,9 +12424,6 @@ main.Blog.Post .BlogContent .Container .Nav .SideCTA a {
     background: var(--Ink); color: var(--Background); font-size: 0.82rem; font-weight: 800; text-decoration: none;
     transition: background .25s ease, color .25s ease;
 }
-main.Blog.Post .BlogContent .Container .Nav .SideCTA a::after {content: "→"; transition: transform .25s ease;}
-main.Blog.Post .BlogContent .Container .Nav .SideCTA a:hover {background: var(--Primary); color: #fff;}
-main.Blog.Post .BlogContent .Container .Nav .SideCTA a:hover::after {transform: translateX(3px);}
 
 main.Blog.Post .BlogArticle {counter-reset: sec; min-width: 0;}
 main.Blog.Post .BlogArticle p {
@@ -12644,10 +12495,7 @@ main.Blog.Post .BlogArticle .CTAButtons a {
     color: var(--Ink); background: none; border: 1.5px solid var(--Ink); box-shadow: none;
     transition: background .25s ease, color .25s ease, border-color .25s ease;
 }
-main.Blog.Post .BlogArticle a.ArrowBtn:hover,
-main.Blog.Post .BlogArticle .CTAButtons a:hover {background: var(--Ink); color: var(--Background); border-color: var(--Ink); transform: none;}
 main.Blog.Post .BlogArticle a.ArrowBtn .Arrow {transition: transform .25s ease;}
-main.Blog.Post .BlogArticle a.ArrowBtn:hover .Arrow {transform: translateX(4px);}
 main.Blog.Post .BlogArticle .CTAButtons {display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; justify-content: flex-start;}
 
 main.Blog.Post .BlogArticle .Highlight {
@@ -12806,7 +12654,6 @@ main.Blog.Post .ArticleMore li a {
     display: grid; grid-template-columns: 9rem minmax(0, 1fr) auto; gap: 24px; align-items: center;
     padding: 26px 8px; color: var(--Ink); text-decoration: none; transition: background .25s ease, padding .25s ease;
 }
-main.Blog.Post .ArticleMore li a:hover {background: var(--Soft); padding-inline: 18px;}
 main.Blog.Post .ArticleMore li a:focus-visible {outline: 3px solid var(--Primary); outline-offset: -3px;}
 main.Blog.Post .ArticleMore .Cat {font-size: .9rem; font-weight: 700; color: var(--PrimaryDeep);}
 main.Blog.Post .ArticleMore .Main {display: flex; flex-direction: column; gap: 6px;}
@@ -12831,9 +12678,7 @@ main.Blog.Post .BlogCTA p {max-width: 52ch; margin: 0 0 28px; font-size: 1rem; l
 main.Blog.Post .BlogCTA .CTAButtons {display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px; margin: 0; padding: 0;}
 main.Blog.Post .BlogCTA .CTAButtons a {margin: 0; padding: 14px 26px; border-radius: 999px; font-size: .92rem; font-weight: 700; text-transform: none; text-decoration: none; transition: background .25s ease, color .25s ease, border-color .25s ease;}
 main.Blog.Post .BlogCTA .ButtonSolid {background: #fff; color: #1c1c1e;}
-main.Blog.Post .BlogCTA .ButtonSolid:hover {background: var(--Primary); color: #fff; transform: none;}
 main.Blog.Post .BlogCTA .ButtonGhost {border: 1.5px solid rgba(255,255,255,.35); color: #fff;}
-main.Blog.Post .BlogCTA .ButtonGhost:hover {border-color: #fff; transform: none;}
 main.Blog.Post .BlogCTA .Recap {list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0;}
 main.Blog.Post .BlogCTA .Recap li {
     position: relative; padding: 16px 0 16px 28px; border-radius: 0; border: 0; background: none;
@@ -13121,7 +12966,6 @@ main.Reals.SubPage .RelatedProjects .RelatedFooter .BtnSolid {
     display: inline-block; padding: 13px 24px; border-radius: 999px; text-decoration: none;
     background: var(--Ink); color: var(--Background); border: 0; font-size: .9rem; font-weight: 700; transition: background .25s ease, color .25s ease;
 }
-main.Reals.SubPage .RelatedProjects .RelatedFooter .BtnSolid:hover {background: var(--Primary); color: #fff;}
 
 main.Reals.SubPage :is(a, button, summary):focus-visible {outline: 3px solid var(--Primary); outline-offset: 3px; border-radius: 4px;}
 
@@ -13337,7 +13181,6 @@ main.UX.SubPage.Guide .Block .LawSimilar a {
     color: var(--Ink); font-size: .82rem; font-weight: 700; text-decoration: none; box-shadow: none; white-space: nowrap;
     transition: background .25s ease, color .25s ease, border-color .25s ease;
 }
-main.UX.SubPage.Guide .Block .LawSimilar a:hover {background: var(--Ink); color: var(--Background); border-color: var(--Ink);}
 
 main.UX.SubPage.Guide .Block .Highlight {
     display: flex; gap: 16px; align-items: flex-start; margin: 0; max-width: none;
@@ -13401,7 +13244,6 @@ main.UX.SubPage.Guide .Block .LawsCTA .ArrowBtn {
     padding: 14px 26px; border-radius: 999px; border: 0; box-shadow: none; background: var(--Ink); color: var(--Background);
     font-size: .95rem; font-weight: 700; transition: background .25s ease, color .25s ease;
 }
-main.UX.SubPage.Guide .Block .LawsCTA .ArrowBtn:hover {background: var(--Primary); color: #fff;}
 
 main.UX.SubPage.Guide .Toc {
     box-sizing: border-box; width: var(--Col); margin: var(--Space) auto 0;
@@ -13549,7 +13391,6 @@ main.UX.SubPage.Guide .SubPageBody .Block .Highlight.Quote .HighlightLabel {colo
 
 main.UX.SubPage.Guide .SubPageBody .Block .CompareGrid .LawSimilar .Label {font-size: .82rem; font-weight: 800; text-transform: none; letter-spacing: 0; color: var(--Ink);}
 main.UX.SubPage.Guide .SubPageBody .Block .CompareGrid .LawSimilar a {background: transparent; border: 1px solid var(--Rule); color: var(--Ink); font-size: .82rem; font-weight: 700;}
-main.UX.SubPage.Guide .SubPageBody .Block .CompareGrid .LawSimilar a:hover {background: var(--Ink); color: var(--Background); border-color: var(--Ink);}
 main.UX.SubPage.Guide .SubPageBody .Block .CompareGrid .LawNum {color: var(--PrimaryDeep); font-size: .95rem;}
 
 main.UX.SubPage.Guide .Highlight.AuthorBox {
@@ -13702,7 +13543,6 @@ main.Promenade .PromenadeContent .Container {
         ul {gap: 0;}
         li {border-top: 1px solid rgba(var(--LineRGB), 0.14);}
         li a {padding: 14px 4px; border: 0; border-radius: 10px;}
-        li a:hover {background: var(--Surface); padding-left: 12px;}
     }
     .PromenadeArticle {max-width: 860px; min-width: 0;
         > .Lead {font-size: 1.3rem; line-height: 1.6;}
@@ -13744,7 +13584,6 @@ main.Terms {
             padding: 14px clamp(12px, 2.5vw, 28px); border-radius: 14px 14px 0 0;
             background: rgba(var(--PureWhiteRGB), 0.08); color: var(--PureWhite);
             font-size: 0.9rem; font-weight: 700; text-decoration: none;
-            &:hover {background: rgba(var(--PureWhiteRGB), 0.16);}
             &[aria-current="page"] {background: var(--Surface); color: var(--Ink);}
             &:focus-visible {outline: 2px solid var(--Primary); outline-offset: -4px;}
         }
@@ -13905,4 +13744,118 @@ section.Hero::before, .NavBar .NavMenu::before, section.Gallery .GalleryCta::bef
 
 @media (prefers-reduced-motion: reduce) {
     section.Hero::before, .NavBar .NavMenu::before, section.Gallery .GalleryCta::before, section.Outcome .OcE::before, section.CallToAction .CtaCard::before, section.Problem .ProblemPanel::before, main.MegaForm .MfEstimate::before, section.Benefits::before, .MethodBenefits::before, section.Cycle .CycleStage::before, .SecondaryHero::after, main.Reals .ProjectResults::after, main.Blog .BlogCTA::after, main.Blog.Index .BlogListing .BlogFeature::after, section.Approach::after, section.Tools::after, main.Blog.Index .BlogListing .BlogFeature {transition: none;}
+}
+
+/* Liens d'action sans flèche : soulignement animé (se trace de gauche à droite, sort par la droite) */
+section.Gallery .GalleryLink, main.Index section.Scroll .ScrollLink, section.Reals360 .R360Link {position: relative; border-bottom: 0;}
+section.Gallery .GalleryLink {padding-bottom: 6px;}
+main.Index section.Scroll .ScrollLink, section.Reals360 .R360Link {padding-bottom: 5px;}
+
+section.Gallery .GalleryLink::before, main.Index section.Scroll .ScrollLink::before, section.Reals360 .R360Link::before {content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background-color: var(--Primary); transform: scaleX(0); transform-origin: right; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);}
+section.Gallery .GalleryLink:focus-visible::before, main.Index section.Scroll .ScrollLink:focus-visible::before, section.Reals360 .R360Link:focus-visible::before {transform: scaleX(1); transform-origin: left;}
+
+.Card .Link, .ClientLink {padding-bottom: 2px; margin-bottom: -2px; background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0 2px; transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);}
+.ClientLink {display: inline-block;}
+.Card .Link:focus-visible, .ClientLink:focus-visible {background-position: 0 100%; background-size: 100% 2px;}
+
+section.Outcome .OutcomeBtn {transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, box-shadow 0.3s ease;}
+
+@media (hover: hover) and (pointer: fine) {
+    section.Gallery .GalleryLink:hover::before, main.Index section.Scroll .ScrollLink:hover::before, section.Reals360 .R360Link:hover::before {transform: scaleX(1); transform-origin: left;}
+    .Card .Link:hover, main.Services section.Why .Card:hover .Link, main.City .OfferGrid .Card:hover .Link, .ClientLink:hover, .ClientCard:hover .ClientLink {background-position: 0 100%; background-size: 100% 2px;}
+}
+
+@media (prefers-reduced-motion: reduce) {
+    section.Gallery .GalleryLink::before, main.Index section.Scroll .ScrollLink::before, section.Reals360 .R360Link::before, .Card .Link, .ClientLink, section.Outcome .OutcomeBtn {transition: none;}
+}
+
+/* =====================================================================
+   ANIMATIONS DES BOUTONS ET DES LIENS
+   - Liens (texte)            : soulignement animé (se trace de gauche à droite, sort par la droite)
+   - Boutons externes         : flèche à 45° (.FxIcon) qui sort et revient en diagonale
+   - Boutons principaux pleins: dégradé avec reflet  (BtnSolid, OutcomeBtn, BtnMain, ButtonSolid, NavContactBtn, Button des mentions légales)
+   - Pilules à point          : point qui envahit    (FooterCTA, NavPill, UxLawsMore, HeroTags, MfBtn)
+   - Surfaces sombres, filtres, onglets, icônes, contrôles : halo qui suit le curseur
+   - Boutons secondaires      : texte qui défile (.FxRoll)
+   ===================================================================== */
+@property --FxSpot {syntax: "<number>"; inherits: false; initial-value: 0;}
+@property --FxDot {syntax: "<length>"; inherits: false; initial-value: 6px;}
+
+/* Dégradé avec reflet */
+.BtnSolid, .OutcomeBtn, .BtnMain, .ButtonSolid, .NavBar .NavContactBtn, main.Terms .TermsArticle .Button {
+    background-image: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, 0.42) 50%, transparent 65%), var(--FxBase, none) !important;
+    background-repeat: no-repeat !important;
+    background-size: 300% 100%, 100% 100% !important;
+    background-position: 100% 0, 0 0 !important;
+    transition: background-position 0.8s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.BtnMain, .NavBar .NavContactBtn {--FxBase: linear-gradient(135deg, var(--Primary) 0%, var(--DarkPrimary) 100%);}
+
+/* Pilule à point qui envahit */
+.FooterCTA, .NavMenu .NavPill, .UxLawsMore, main.Index section.Hero .HeroTags a, .MfBtn {
+    background-image: radial-gradient(circle at calc(100% - 42px) 50%, var(--Primary) var(--FxDot), transparent calc(var(--FxDot) + 0.5px)) !important;
+    background-repeat: no-repeat !important;
+    transition: --FxDot 0.7s cubic-bezier(0.7, 0, 0.2, 1), color 0.3s ease !important;
+}
+
+/* Halo qui suit le curseur (variables --mx / --my posées par script.js) */
+.SecondaryHero .ArrowBtn:not([target="_blank"]), .CtaBtn:not([target="_blank"]), .NavSearchBtn, .NavThemeBtn, .HamburgerBtn, .ApproachBtn, .ToolsToggle, .SortBtn, .BlogFilter, .Tabs .Tab, .Pagination button, .SearchClose, .SearchClear, .ToastClose, .ShowcasePause, .RecoControls button, .NfLink, main.Terms .LegalTabs a, .LawSimilar a {
+    --FxRGB: 32, 126, 222;
+    --FxSize: 140px;
+    background-image: radial-gradient(var(--FxSize) circle at var(--mx, 50%) var(--my, 50%), rgba(var(--FxRGB), calc(0.55 * var(--FxSpot))), transparent 70%) !important;
+    background-repeat: no-repeat !important;
+    transition: --FxSpot 0.4s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+.NavThemeBtn, .HamburgerBtn, .SearchClear, .ToastClose, .ShowcasePause, .Pagination button, .RecoControls button {--FxSize: 70px;}
+
+/* Texte qui défile : <span class="FxRoll" data-label="Libellé">Libellé</span> */
+a:has(> .FxRoll), button:has(> .FxRoll) {overflow: hidden;}
+.FxRoll {position: relative; display: block; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);}
+.FxRoll::after {content: attr(data-label); position: absolute; left: 0; top: calc(100% + 32px); white-space: nowrap;}
+
+/* Lien externe : flèche à 45° */
+.FxIcon {display: inline-grid; place-items: center; flex: none; width: 1.1em; height: 1.1em; overflow: hidden;}
+.FxIcon svg {width: 0.9em; height: 0.9em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;}
+.NavBar .NavSocial a {overflow: hidden;}
+@keyframes FxArrowDiag {
+    0%   {transform: translate(0, 0);}
+    45%  {transform: translate(160%, -160%);}
+    46%  {transform: translate(-160%, 160%);}
+    100% {transform: translate(0, 0);}
+}
+
+/* Liens de texte : soulignement animé */
+:root {--FxBarH: 2px;}
+main.UX .Block .Intro a, main.UX.SubPage .Block p.Intro a, main.UX.SubPage .Block .Highlight a, main.UX.SubPage.Guide .Block :is(p.Intro, .Prose, .Highlight, .CompareNote, li) a, main.UX.SubPage.Guide .Block .Card p a, main.UX.SubPage.Guide .AuthorBox a, main.UX.SubPage.Law .Block p.Intro a, main.TextAnims .Intro a, main.TextAnims.Guide .Intro a, main.Blog .BlogArticle a:not([class]), main.Promenade .PromenadeContent .Container .PromenadeArticle a, main.City section.Local .Layout .Facts dd a, main.City section.Steps .SectionTitle .Subtitle a, main.City aside.Facts a, section.Compare .CompareNote a, main.MegaForm .MfNotice a, main.MegaForm .MfErrSummary a, section.AboutIntro .AiText a, section.Faq .FaqLead a, main.CV .RowMain a:not([class]), .InlineLink, main.Terms .TermsArticle a:not(.Button), .SearchOverlay .SearchStatus a, main.Contact .ContactBlock a, .ContactLink, .ContactBookingFallback, main :is(p, dd, td, figcaption, blockquote) a:not([class]) {
+    text-decoration: none !important;
+    box-shadow: none !important;
+    background-image: linear-gradient(currentColor, currentColor), linear-gradient(color-mix(in srgb, currentColor 35%, transparent), color-mix(in srgb, currentColor 35%, transparent)) !important;
+    background-repeat: no-repeat !important;
+    background-size: 0 var(--FxBarH), 100% 1px !important;
+    background-position: 100% 100%, 0 100% !important;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease !important;
+}
+.Footer .FooterList a, .NavBar .NavLinks li>a, .SecondaryHero .HeroInner .Breadcrumb a, main.Contact .Crumb a, main.MegaForm .Crumb a, section.UxLaws .UxLawsList a, main.Blog .BlogContent .Container .Nav ul li a, main.Blog.Post .BlogContent .Container .Nav ol li a, main.Promenade .PromenadeContent .Container .Nav li a, main.UX.SubPage.Guide .Toc li a, main.Terms .LegalToc a, main.Blog.Post .ArticleMore li a, .PageNavLink, .CtaLink, .MfLinkBtn {
+    background-image: linear-gradient(currentColor, currentColor) !important;
+    background-repeat: no-repeat !important;
+    background-size: 0 var(--FxBarH) !important;
+    background-position: 100% 100% !important;
+    transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease !important;
+}
+.NavBar .NavLinks li>a {--FxBarH: 4px;}
+
+@media (hover: hover) and (pointer: fine) {
+    .BtnSolid:is(:hover, :focus-visible):not(:disabled), .OutcomeBtn:is(:hover, :focus-visible):not(:disabled), .BtnMain:is(:hover, :focus-visible):not(:disabled), .ButtonSolid:is(:hover, :focus-visible):not(:disabled), .NavBar .NavContactBtn:is(:hover, :focus-visible):not(:disabled), main.Terms .TermsArticle .Button:is(:hover, :focus-visible):not(:disabled) {background-position: 0 0, 0 0 !important; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(var(--PrimaryRGB), 0.3);}
+    .NavBar .NavContactBtn:is(:hover, :focus-visible) {transform: none; box-shadow: none;}
+    .FooterCTA:is(:hover, :focus-visible):not(:disabled), .NavMenu .NavPill:is(:hover, :focus-visible):not(:disabled), .UxLawsMore:is(:hover, :focus-visible):not(:disabled), main.Index section.Hero .HeroTags a:is(:hover, :focus-visible):not(:disabled), .MfBtn:is(:hover, :focus-visible):not(:disabled) {--FxDot: 460px;}
+    .SecondaryHero .ArrowBtn:not([target="_blank"]):is(:hover, :focus-visible):not(:disabled), .CtaBtn:not([target="_blank"]):is(:hover, :focus-visible):not(:disabled), .NavSearchBtn:is(:hover, :focus-visible):not(:disabled), .NavThemeBtn:is(:hover, :focus-visible):not(:disabled), .HamburgerBtn:is(:hover, :focus-visible):not(:disabled), .ApproachBtn:is(:hover, :focus-visible):not(:disabled), .ToolsToggle:is(:hover, :focus-visible):not(:disabled), .SortBtn:is(:hover, :focus-visible):not(:disabled), .BlogFilter:is(:hover, :focus-visible):not(:disabled), .Tabs .Tab:is(:hover, :focus-visible):not(:disabled), .Pagination button:is(:hover, :focus-visible):not(:disabled), .SearchClose:is(:hover, :focus-visible):not(:disabled), .SearchClear:is(:hover, :focus-visible):not(:disabled), .ToastClose:is(:hover, :focus-visible):not(:disabled), .ShowcasePause:is(:hover, :focus-visible):not(:disabled), .RecoControls button:is(:hover, :focus-visible):not(:disabled), .NfLink:is(:hover, :focus-visible):not(:disabled), main.Terms .LegalTabs a:is(:hover, :focus-visible):not(:disabled), .LawSimilar a:is(:hover, :focus-visible):not(:disabled) {--FxSpot: 1;}
+    a:is(:hover, :focus-visible) > .FxRoll, button:is(:hover, :focus-visible) > .FxRoll {transform: translateY(calc(-100% - 32px));}
+    a:is(:hover, :focus-visible) .FxIcon svg, .NavBar .NavSocial a:is(:hover, :focus-visible) svg {animation: FxArrowDiag 0.55s cubic-bezier(0.65, 0, 0.35, 1);}
+    main.UX .Block .Intro a:is(:hover, :focus-visible), main.UX.SubPage .Block p.Intro a:is(:hover, :focus-visible), main.UX.SubPage .Block .Highlight a:is(:hover, :focus-visible), main.UX.SubPage.Guide .Block :is(p.Intro, .Prose, .Highlight, .CompareNote, li) a:is(:hover, :focus-visible), main.UX.SubPage.Guide .Block .Card p a:is(:hover, :focus-visible), main.UX.SubPage.Guide .AuthorBox a:is(:hover, :focus-visible), main.UX.SubPage.Law .Block p.Intro a:is(:hover, :focus-visible), main.TextAnims .Intro a:is(:hover, :focus-visible), main.TextAnims.Guide .Intro a:is(:hover, :focus-visible), main.Blog .BlogArticle a:not([class]):is(:hover, :focus-visible), main.Promenade .PromenadeContent .Container .PromenadeArticle a:is(:hover, :focus-visible), main.City section.Local .Layout .Facts dd a:is(:hover, :focus-visible), main.City section.Steps .SectionTitle .Subtitle a:is(:hover, :focus-visible), main.City aside.Facts a:is(:hover, :focus-visible), section.Compare .CompareNote a:is(:hover, :focus-visible), main.MegaForm .MfNotice a:is(:hover, :focus-visible), main.MegaForm .MfErrSummary a:is(:hover, :focus-visible), section.AboutIntro .AiText a:is(:hover, :focus-visible), section.Faq .FaqLead a:is(:hover, :focus-visible), main.CV .RowMain a:not([class]):is(:hover, :focus-visible), .InlineLink:is(:hover, :focus-visible), main.Terms .TermsArticle a:not(.Button):is(:hover, :focus-visible), .SearchOverlay .SearchStatus a:is(:hover, :focus-visible), main.Contact .ContactBlock a:is(:hover, :focus-visible), .ContactLink:is(:hover, :focus-visible), .ContactBookingFallback:is(:hover, :focus-visible), main :is(p, dd, td, figcaption, blockquote) a:not([class]):is(:hover, :focus-visible) {background-size: 100% var(--FxBarH), 100% 1px !important; background-position: 0 100%, 0 100% !important;}
+    .Footer .FooterList a:is(:hover, :focus-visible), .NavBar .NavLinks li>a:is(:hover, :focus-visible), .SecondaryHero .HeroInner .Breadcrumb a:is(:hover, :focus-visible), main.Contact .Crumb a:is(:hover, :focus-visible), main.MegaForm .Crumb a:is(:hover, :focus-visible), section.UxLaws .UxLawsList a:is(:hover, :focus-visible), main.Blog .BlogContent .Container .Nav ul li a:is(:hover, :focus-visible), main.Blog.Post .BlogContent .Container .Nav ol li a:is(:hover, :focus-visible), main.Promenade .PromenadeContent .Container .Nav li a:is(:hover, :focus-visible), main.UX.SubPage.Guide .Toc li a:is(:hover, :focus-visible), main.Terms .LegalToc a:is(:hover, :focus-visible), main.Blog.Post .ArticleMore li a:is(:hover, :focus-visible), .PageNavLink:is(:hover, :focus-visible), .CtaLink:is(:hover, :focus-visible), .MfLinkBtn:is(:hover, :focus-visible) {background-size: 100% var(--FxBarH) !important; background-position: 0 100% !important;}
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .FxRoll, .FxIcon svg, .BtnSolid, .OutcomeBtn, .BtnMain, .ButtonSolid, .NavBar .NavContactBtn, main.Terms .TermsArticle .Button, .FooterCTA, .NavMenu .NavPill, .UxLawsMore, main.Index section.Hero .HeroTags a, .MfBtn, .SecondaryHero .ArrowBtn:not([target="_blank"]), .CtaBtn:not([target="_blank"]), .NavSearchBtn, .NavThemeBtn, .HamburgerBtn, .ApproachBtn, .ToolsToggle, .SortBtn, .BlogFilter, .Tabs .Tab, .Pagination button, .SearchClose, .SearchClear, .ToastClose, .ShowcasePause, .RecoControls button, .NfLink, main.Terms .LegalTabs a, .LawSimilar a, main.UX .Block .Intro a, main.UX.SubPage .Block p.Intro a, main.UX.SubPage .Block .Highlight a, main.UX.SubPage.Guide .Block :is(p.Intro, .Prose, .Highlight, .CompareNote, li) a, main.UX.SubPage.Guide .Block .Card p a, main.UX.SubPage.Guide .AuthorBox a, main.UX.SubPage.Law .Block p.Intro a, main.TextAnims .Intro a, main.TextAnims.Guide .Intro a, main.Blog .BlogArticle a:not([class]), main.Promenade .PromenadeContent .Container .PromenadeArticle a, main.City section.Local .Layout .Facts dd a, main.City section.Steps .SectionTitle .Subtitle a, main.City aside.Facts a, section.Compare .CompareNote a, main.MegaForm .MfNotice a, main.MegaForm .MfErrSummary a, section.AboutIntro .AiText a, section.Faq .FaqLead a, main.CV .RowMain a:not([class]), .InlineLink, main.Terms .TermsArticle a:not(.Button), .SearchOverlay .SearchStatus a, main.Contact .ContactBlock a, .ContactLink, .ContactBookingFallback, main :is(p, dd, td, figcaption, blockquote) a:not([class]), .Footer .FooterList a, .NavBar .NavLinks li>a, .SecondaryHero .HeroInner .Breadcrumb a, main.Contact .Crumb a, main.MegaForm .Crumb a, section.UxLaws .UxLawsList a, main.Blog .BlogContent .Container .Nav ul li a, main.Blog.Post .BlogContent .Container .Nav ol li a, main.Promenade .PromenadeContent .Container .Nav li a, main.UX.SubPage.Guide .Toc li a, main.Terms .LegalToc a, main.Blog.Post .ArticleMore li a, .PageNavLink, .CtaLink, .MfLinkBtn {transition: none !important; animation: none !important;}
 }
