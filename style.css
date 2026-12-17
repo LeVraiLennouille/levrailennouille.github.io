@@ -1154,9 +1154,9 @@ section.Me {
     margin: clamp(80px, 12vh, 140px) auto;
     padding: 28px clamp(24px, 5vw, 72px) clamp(16px, 3vh, 32px);
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    column-gap: clamp(32px, 6vw, 96px);
-    row-gap: clamp(20px, 3vh, 32px);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    column-gap: clamp(40px, 7vw, 112px);
+    row-gap: clamp(24px, 4vh, 40px);
 
     &::after {content: ""; position: absolute; top: 0; left: clamp(24px, 5vw, 72px); right: clamp(24px, 5vw, 72px); height: 2px; background: var(--Ink);}
 
@@ -1179,27 +1179,40 @@ section.Me {
         max-width: 62ch;
         display: flex;
         flex-direction: column;
-        gap: 28px;
+        gap: 32px;
         font-weight: 400;
         font-size: 1rem;
 
         .Desc {
             display: flex;
             flex-direction: column;
-            gap: 14px;
-            line-height: 1.55;
+            gap: 16px;
+            line-height: 1.6;
 
-            p:first-child {font-size: 1.1rem; line-height: 1.45;}
+            p:first-child {
+                font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+                line-height: 1.4;
+
+                &::before {content: ""; display: block; width: 56px; height: 3px; margin-bottom: 18px; border-radius: 2px; background: var(--Primary);}
+            }
 
             ul {
-                margin-top: 6px;
-                list-style: disc;
-                padding-left: 20px;
+                margin: 10px 0 0;
+                padding: 0;
+                list-style: none;
+                counter-reset: me;
 
                 li {
-                    margin-bottom: 6px;
+                    position: relative;
+                    counter-increment: me;
+                    margin: 0;
+                    padding: 16px 0 16px 56px;
+                    border-top: 1px solid rgba(var(--LineRGB), 0.18);
 
-                    &::marker, strong {color: var(--PrimaryDeep);}
+                    &:last-child {border-bottom: 1px solid rgba(var(--LineRGB), 0.18);}
+                    &::before {content: counter(me, decimal-leading-zero); position: absolute; left: 0; top: 18px; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; color: var(--Primary); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);}
+                    &::after {content: ""; position: absolute; top: -1px; left: 0; width: 100%; height: 2px; background: var(--Primary); transform: scaleX(0); transform-origin: right; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);}
+                    strong {color: var(--PrimaryDeep);}
                 }
             }
         }
@@ -1213,12 +1226,18 @@ section.Me {
     .MePhoto {
         grid-column: 2;
         grid-row: 1 / span 2;
-        align-self: end;
+        align-self: start;
         justify-self: end;
         position: relative;
+        isolation: isolate;
         width: 100%;
-        max-width: 440px;
-        margin: 0;
+        max-width: 480px;
+        margin: clamp(24px, 6vh, 64px) 0 0;
+        border-radius: 32px;
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+
+        &::before {content: ""; position: absolute; inset: 0; z-index: -2; border-radius: 32px; background: linear-gradient(135deg, var(--Primary), var(--DarkPrimary)); transform: translate(-6%, 5%) rotate(-4deg); transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);}
+        &::after {content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 32px; pointer-events: none; mix-blend-mode: screen; background: radial-gradient(280px circle at var(--mx, 70%) var(--my, 30%), rgba(32, 126, 222, 0.45), transparent 65%); opacity: 0; transition: opacity 0.5s ease;}
 
         img {
             display: block;
@@ -1227,13 +1246,13 @@ section.Me {
             aspect-ratio: 4 / 5;
             object-fit: cover;
             object-position: 50% 20%;
-            border-radius: 28px;
-            transition: transform .6s cubic-bezier(0.22, 1, 0.36, 1);
+            border-radius: 32px;
+            box-shadow: 0 34px 60px -30px rgba(0, 0, 0, 0.55);
         }
 
         .MeMark {
             position: absolute;
-            z-index: 1;
+            z-index: -1;
             top: -19%;
             right: -10%;
             width: 96%;
@@ -1245,22 +1264,41 @@ section.Me {
             stroke-width: 2.4;
             stroke-linejoin: round;
             stroke-linecap: round;
-            transition: transform .7s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        &:hover {
-            img {transform: scale(1.02);}
-            .MeMark {transform: translate(8px, -8px);}
+        .MeBadge {
+            position: absolute;
+            z-index: 2;
+            left: -22px;
+            bottom: 40px;
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            background: #fff url("/assets/favicon.svg") center / 64% no-repeat;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
         }
     }
 
     &.MeAnim .MeMark path {
         stroke-dasharray: 1;
         stroke-dashoffset: 1;
-        transition: stroke-dashoffset 1.8s cubic-bezier(0.22, 1, 0.36, 1) .15s;
+        transition: stroke-dashoffset 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
     }
-    &.MeAnim .MeMark .MeMarkSmall {transition-delay: .55s; transition-duration: 1.2s;}
+    &.MeAnim .MeMark .MeMarkSmall {transition-delay: 0.55s; transition-duration: 1.2s;}
     &.MeAnim.InView .MeMark path {stroke-dashoffset: 0;}
+
+    @media (hover: hover) and (pointer: fine) {
+        .MePhoto:hover {transform: translateY(-4px);}
+        .MePhoto:hover::before {transform: translate(-8%, 6%) rotate(-6deg);}
+        .MePhoto:hover::after {opacity: 1;}
+        .Desc ul li:hover::before {transform: translateX(6px);}
+        .Desc ul li:hover::after {transform: scaleX(1); transform-origin: left;}
+    }
+}
+
+@media (min-width: 951px) {
+    section.Me .MePhoto {position: sticky; top: 14vh;}
 }
 
 main.Index {
@@ -7428,13 +7466,14 @@ html {background: var(--Charcoal);}
 
         .MeLead, .MePhoto, .Text {grid-column: 1;}
         .MeLead {grid-row: 1; max-width: none;}
-        .MePhoto {grid-row: 2; justify-self: center; max-width: min(78vw, 380px); margin-top: 64px;}
+        .MePhoto {grid-row: 2; justify-self: center; max-width: min(78vw, 380px); margin: 64px 0 32px;}
+        .MeBadge {left: -14px; bottom: 28px; width: 60px; height: 60px;}
         .Text {grid-row: 3; max-width: none;}
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    section.Me .MePhoto :is(img, .MeMark) {transition: none;}
+    section.Me .MePhoto, section.Me .MePhoto::before, section.Me .MePhoto::after, section.Me .MePhoto .MeMark, section.Me .Desc ul li::before, section.Me .Desc ul li::after {transition: none;}
 }
 
 section.Gallery {
