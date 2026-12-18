@@ -1250,23 +1250,6 @@ section.Me {
             box-shadow: 0 34px 60px -30px rgba(0, 0, 0, 0.55);
         }
 
-        .MeMark {
-            position: absolute;
-            z-index: -1;
-            top: -19%;
-            right: -10%;
-            width: 96%;
-            height: auto;
-            overflow: visible;
-            pointer-events: none;
-            fill: none;
-            stroke: var(--Primary);
-            stroke-width: 2.4;
-            stroke-linejoin: round;
-            stroke-linecap: round;
-            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
         .MeBadge {
             position: absolute;
             z-index: 2;
@@ -1279,14 +1262,6 @@ section.Me {
             box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
         }
     }
-
-    &.MeAnim .MeMark path {
-        stroke-dasharray: 1;
-        stroke-dashoffset: 1;
-        transition: stroke-dashoffset 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
-    }
-    &.MeAnim .MeMark .MeMarkSmall {transition-delay: 0.55s; transition-duration: 1.2s;}
-    &.MeAnim.InView .MeMark path {stroke-dashoffset: 0;}
 
     @media (hover: hover) and (pointer: fine) {
         .MePhoto:hover {transform: translateY(-4px);}
@@ -7466,14 +7441,14 @@ html {background: var(--Charcoal);}
 
         .MeLead, .MePhoto, .Text {grid-column: 1;}
         .MeLead {grid-row: 1; max-width: none;}
-        .MePhoto {grid-row: 2; justify-self: center; max-width: min(78vw, 380px); margin: 64px 0 32px;}
+        .MePhoto {grid-row: 2; justify-self: center; max-width: min(78vw, 380px); margin: 32px 0;}
         .MeBadge {left: -14px; bottom: 28px; width: 60px; height: 60px;}
         .Text {grid-row: 3; max-width: none;}
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    section.Me .MePhoto, section.Me .MePhoto::before, section.Me .MePhoto::after, section.Me .MePhoto .MeMark, section.Me .Desc ul li::before, section.Me .Desc ul li::after {transition: none;}
+    section.Me .MePhoto, section.Me .MePhoto::before, section.Me .MePhoto::after, section.Me .Desc ul li::before, section.Me .Desc ul li::after {transition: none;}
 }
 
 section.Gallery {
