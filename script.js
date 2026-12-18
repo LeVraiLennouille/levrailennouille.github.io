@@ -1014,7 +1014,7 @@ document.addEventListener("DOMContentLoaded", function () {
 })();
 
 (function () {
-    const TARGETS = ".Hero, .NavMenu, .GalleryCta, .OcE, .CtaCard, .ProblemPanel, .MfEstimate, .Benefits, .MethodBenefits, .CycleStage, .SecondaryHero, .ProjectResults, .BlogCTA, .BlogFeature, .Approach, .Tools, .MePhoto, .SecondaryHero .ArrowBtn:not([target=\"_blank\"]), .CtaBtn:not([target=\"_blank\"]), .NavSearchBtn, .NavThemeBtn, .HamburgerBtn, .ApproachBtn, .ToolsToggle, .SortBtn, .BlogFilter, .Tabs .Tab, .Pagination button, .SearchClose, .SearchClear, .ToastClose, .ShowcasePause, .ClientsPause, .RecoControls button, .NfLink, .Terms .LegalTabs a, .LawSimilar a";
+    const TARGETS = ".Hero, .NavMenu, .GalleryCta, .OcE, .CtaCard, .ProblemPanel, .MfEstimate, .Benefits, .MethodBenefits, .CycleStage, .SecondaryHero, .ProjectResults, .BlogCTA, .BlogFeature, .Approach, .Tools, .MePhoto, .SecondaryHero .ArrowBtn:not([target=\"_blank\"]), .CtaBtn:not([target=\"_blank\"]), .NavSearchBtn, .NavThemeBtn, .ApproachBtn, .ToolsToggle, .SortBtn, .BlogFilter, .Tabs .Tab, .Pagination button, .SearchClose, .SearchClear, .ToastClose, .ShowcasePause, .ClientsPause, .RecoControls button, .NfLink, .Terms .LegalTabs a, .LawSimilar a";
     let frame = 0;
     let last = null;
 
