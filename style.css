@@ -9965,12 +9965,55 @@ section.Cycle {
 }
 
 section.Clients {
+    --ClientsGap: 18px;
+    --CardW: clamp(220px, 21vw, 300px);
     max-width: 1400px;
     margin: clamp(80px, 12vh, 140px) auto 0;
     padding: 0 clamp(24px, 5vw, 72px);
 
-    .ClientsTitle {margin-bottom: clamp(24px, 3.5vw, 40px); font-size: clamp(1.7rem, 3.2vw, 2.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; color: var(--Ink);}
-    .ClientsGrid {list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px;}
+    .ClientsHeader {display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: clamp(24px, 3.5vw, 40px);}
+    .ClientsTitle {font-size: clamp(1.7rem, 3.2vw, 2.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; color: var(--Ink);}
+
+    .ClientsPause {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background-color: var(--Surface);
+        color: var(--Ink);
+        box-shadow: inset 0 0 0 1px rgba(var(--LineRGB), 0.22);
+        cursor: pointer;
+
+        svg {width: 20px; height: 20px; fill: currentColor;}
+        .IconPlay {display: none;}
+        &[aria-pressed="true"] .IconPause {display: none;}
+        &[aria-pressed="true"] .IconPlay {display: block;}
+        &:focus-visible {outline: 3px solid var(--Ink); outline-offset: 4px;}
+    }
+
+    .ClientsSlider {
+        overflow: hidden;
+        padding: 6px 0;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    }
+
+    .ClientsTrack {
+        --ClientsDur: calc(var(--N, 8) * 5s);
+        display: flex;
+        width: max-content;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        animation: ClientsScroll var(--ClientsDur) linear infinite;
+
+        li {flex: none; width: var(--CardW); margin-right: var(--ClientsGap);}
+    }
+    .ClientsSlider.Paused .ClientsTrack, .ClientsSlider:focus-within .ClientsTrack {animation-play-state: paused;}
 
     .ClientCard {
         --Brand: var(--Ink);
@@ -9987,7 +10030,7 @@ section.Clients {
         transition: background-color 0.35s ease, color 0.35s ease;
 
         &:hover, &:focus-visible {background-color: var(--Brand); color: var(--On);}
-        &:focus-visible {outline: 3px solid var(--Ink); outline-offset: 4px;}
+        &:focus-visible {outline: 3px solid var(--Ink); outline-offset: -3px;}
     }
 
     .ClientLogo {
@@ -10004,14 +10047,23 @@ section.Clients {
 
     .ClientCard:hover .ClientLogo, .ClientCard:focus-visible .ClientLogo {filter: var(--LogoHover, none);}
 
+    .ClientWordmark {padding: 0 20px; text-align: center; font-size: clamp(1.1rem, 1.7vw, 1.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em;}
     .ClientName {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;}
 }
 
+@keyframes ClientsScroll {
+    to {transform: translateX(-50%);}
+}
+
 @media (max-width: 900px) {
-    section.Clients .ClientsGrid {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;}
+    section.Clients {--CardW: clamp(190px, 58vw, 250px); --ClientsGap: 12px;}
 }
 
 @media (prefers-reduced-motion: reduce) {
+    section.Clients .ClientsSlider {overflow-x: auto; -webkit-mask-image: none; mask-image: none; scroll-snap-type: x proximity;}
+    section.Clients .ClientsTrack {animation: none;}
+    section.Clients .ClientsTrack li {scroll-snap-align: start;}
+    section.Clients .ClientsTrack li[aria-hidden="true"], section.Clients .ClientsPause {display: none;}
     section.Clients .ClientCard, section.Clients .ClientLogo {transition: none;}
 }
 
@@ -13813,14 +13865,14 @@ section.Outcome .OutcomeBtn {transition: transform 0.3s cubic-bezier(0.22, 1, 0.
 }
 
 /* Halo qui suit le curseur (variables --mx / --my posées par script.js) */
-.SecondaryHero .ArrowBtn:not([target="_blank"]), .CtaBtn:not([target="_blank"]), .NavSearchBtn, .NavThemeBtn, .HamburgerBtn, .ApproachBtn, .ToolsToggle, .SortBtn, .BlogFilter, .Tabs .Tab, .Pagination button, .SearchClose, .SearchClear, .ToastClose, .ShowcasePause, .RecoControls button, .NfLink, main.Terms .LegalTabs a, .LawSimilar a {
+.SecondaryHero .ArrowBtn:not([target="_blank"]), .CtaBtn:not([target="_blank"]), .NavSearchBtn, .NavThemeBtn, .HamburgerBtn, .ApproachBtn, .ToolsToggle, .SortBtn, .BlogFilter, .Tabs .Tab, .Pagination button, .SearchClose, .SearchClear, .ToastClose, .ShowcasePause, .ClientsPause, .RecoControls button, .NfLink, main.Terms .LegalTabs a, .LawSimilar a {
     --FxRGB: 32, 126, 222;
     --FxSize: 140px;
     background-image: radial-gradient(var(--FxSize) circle at var(--mx, 50%) var(--my, 50%), rgba(var(--FxRGB), calc(0.55 * var(--FxSpot))), transparent 70%) !important;
     background-repeat: no-repeat !important;
     transition: --FxSpot 0.4s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
 }
-.NavThemeBtn, .HamburgerBtn, .SearchClear, .ToastClose, .ShowcasePause, .Pagination button, .RecoControls button {--FxSize: 70px;}
+.NavThemeBtn, .HamburgerBtn, .SearchClear, .ToastClose, .ShowcasePause, .ClientsPause, .Pagination button, .RecoControls button {--FxSize: 70px;}
 
 /* Texte qui défile : <span class="FxRoll" data-label="Libellé">Libellé</span> */
 a:has(> .FxRoll), button:has(> .FxRoll) {overflow: hidden;}
@@ -13863,7 +13915,7 @@ main.UX .Block .Intro a, main.UX.SubPage .Block p.Intro a, main.UX.SubPage .Bloc
     .BtnSolid:is(:hover, :focus-visible):not(:disabled), .OutcomeBtn:is(:hover, :focus-visible):not(:disabled), .BtnMain:is(:hover, :focus-visible):not(:disabled), .ButtonSolid:is(:hover, :focus-visible):not(:disabled), .NavBar .NavContactBtn:is(:hover, :focus-visible):not(:disabled), main.Terms .TermsArticle .Button:is(:hover, :focus-visible):not(:disabled) {background-position: 0 0, 0 0 !important; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(var(--PrimaryRGB), 0.3);}
     .NavBar .NavContactBtn:is(:hover, :focus-visible) {transform: none; box-shadow: none;}
     .FooterCTA:is(:hover, :focus-visible):not(:disabled), .NavMenu .NavPill:is(:hover, :focus-visible):not(:disabled), .UxLawsMore:is(:hover, :focus-visible):not(:disabled), main.Index section.Hero .HeroTags a:is(:hover, :focus-visible):not(:disabled), .MfBtn:is(:hover, :focus-visible):not(:disabled) {--FxDot: 460px;}
-    .SecondaryHero .ArrowBtn:not([target="_blank"]):is(:hover, :focus-visible):not(:disabled), .CtaBtn:not([target="_blank"]):is(:hover, :focus-visible):not(:disabled), .NavSearchBtn:is(:hover, :focus-visible):not(:disabled), .NavThemeBtn:is(:hover, :focus-visible):not(:disabled), .HamburgerBtn:is(:hover, :focus-visible):not(:disabled), .ApproachBtn:is(:hover, :focus-visible):not(:disabled), .ToolsToggle:is(:hover, :focus-visible):not(:disabled), .SortBtn:is(:hover, :focus-visible):not(:disabled), .BlogFilter:is(:hover, :focus-visible):not(:disabled), .Tabs .Tab:is(:hover, :focus-visible):not(:disabled), .Pagination button:is(:hover, :focus-visible):not(:disabled), .SearchClose:is(:hover, :focus-visible):not(:disabled), .SearchClear:is(:hover, :focus-visible):not(:disabled), .ToastClose:is(:hover, :focus-visible):not(:disabled), .ShowcasePause:is(:hover, :focus-visible):not(:disabled), .RecoControls button:is(:hover, :focus-visible):not(:disabled), .NfLink:is(:hover, :focus-visible):not(:disabled), main.Terms .LegalTabs a:is(:hover, :focus-visible):not(:disabled), .LawSimilar a:is(:hover, :focus-visible):not(:disabled) {--FxSpot: 1;}
+    .SecondaryHero .ArrowBtn:not([target="_blank"]):is(:hover, :focus-visible):not(:disabled), .CtaBtn:not([target="_blank"]):is(:hover, :focus-visible):not(:disabled), .NavSearchBtn:is(:hover, :focus-visible):not(:disabled), .NavThemeBtn:is(:hover, :focus-visible):not(:disabled), .HamburgerBtn:is(:hover, :focus-visible):not(:disabled), .ApproachBtn:is(:hover, :focus-visible):not(:disabled), .ToolsToggle:is(:hover, :focus-visible):not(:disabled), .SortBtn:is(:hover, :focus-visible):not(:disabled), .BlogFilter:is(:hover, :focus-visible):not(:disabled), .Tabs .Tab:is(:hover, :focus-visible):not(:disabled), .Pagination button:is(:hover, :focus-visible):not(:disabled), .SearchClose:is(:hover, :focus-visible):not(:disabled), .SearchClear:is(:hover, :focus-visible):not(:disabled), .ToastClose:is(:hover, :focus-visible):not(:disabled), .ShowcasePause, .ClientsPause:is(:hover, :focus-visible):not(:disabled), .RecoControls button:is(:hover, :focus-visible):not(:disabled), .NfLink:is(:hover, :focus-visible):not(:disabled), main.Terms .LegalTabs a:is(:hover, :focus-visible):not(:disabled), .LawSimilar a:is(:hover, :focus-visible):not(:disabled) {--FxSpot: 1;}
     a:is(:hover, :focus-visible) > .FxRoll, button:is(:hover, :focus-visible) > .FxRoll {transform: translateY(calc(-100% - 32px));}
     a:is(:hover, :focus-visible) .FxIcon svg, .NavBar .NavSocial a:is(:hover, :focus-visible) svg {animation: FxArrowDiag 0.55s cubic-bezier(0.65, 0, 0.35, 1);}
     main.UX .Block .Intro a:is(:hover, :focus-visible), main.UX.SubPage .Block p.Intro a:is(:hover, :focus-visible), main.UX.SubPage .Block .Highlight a:is(:hover, :focus-visible), main.UX.SubPage.Guide .Block :is(p.Intro, .Prose, .Highlight, .CompareNote, li) a:is(:hover, :focus-visible), main.UX.SubPage.Guide .Block .Card p a:is(:hover, :focus-visible), main.UX.SubPage.Guide .AuthorBox a:is(:hover, :focus-visible), main.UX.SubPage.Law .Block p.Intro a:is(:hover, :focus-visible), main.TextAnims .Intro a:is(:hover, :focus-visible), main.TextAnims.Guide .Intro a:is(:hover, :focus-visible), main.Blog .BlogArticle a:not([class]):is(:hover, :focus-visible), main.Promenade .PromenadeContent .Container .PromenadeArticle a:is(:hover, :focus-visible), main.City section.Local .Layout .Facts dd a:is(:hover, :focus-visible), main.City section.Steps .SectionTitle .Subtitle a:is(:hover, :focus-visible), main.City aside.Facts a:is(:hover, :focus-visible), section.Compare .CompareNote a:is(:hover, :focus-visible), main.MegaForm .MfNotice a:is(:hover, :focus-visible), main.MegaForm .MfErrSummary a:is(:hover, :focus-visible), section.AboutIntro .AiText a:is(:hover, :focus-visible), section.Faq .FaqLead a:is(:hover, :focus-visible), main.CV .RowMain a:not([class]):is(:hover, :focus-visible), .InlineLink:is(:hover, :focus-visible), main.Terms .TermsArticle a:not(.Button):is(:hover, :focus-visible), .SearchOverlay .SearchStatus a:is(:hover, :focus-visible), main.Contact .ContactBlock a:is(:hover, :focus-visible), .ContactLink:is(:hover, :focus-visible), .ContactBookingFallback:is(:hover, :focus-visible), main :is(p, dd, td, figcaption, blockquote) a:not([class]):is(:hover, :focus-visible) {background-size: 100% var(--FxBarH), 100% 1px !important; background-position: 0 100%, 0 100% !important;}
@@ -13871,5 +13923,9 @@ main.UX .Block .Intro a, main.UX.SubPage .Block p.Intro a, main.UX.SubPage .Bloc
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .FxRoll, .FxIcon svg, .BtnSolid, .OutcomeBtn, .BtnMain, .ButtonSolid, .NavBar .NavContactBtn, main.Terms .TermsArticle .Button, .FooterCTA, .NavMenu .NavPill, .UxLawsMore, main.Index section.Hero .HeroTags a, .MfBtn, .SecondaryHero .ArrowBtn:not([target="_blank"]), .CtaBtn:not([target="_blank"]), .NavSearchBtn, .NavThemeBtn, .HamburgerBtn, .ApproachBtn, .ToolsToggle, .SortBtn, .BlogFilter, .Tabs .Tab, .Pagination button, .SearchClose, .SearchClear, .ToastClose, .ShowcasePause, .RecoControls button, .NfLink, main.Terms .LegalTabs a, .LawSimilar a, main.UX .Block .Intro a, main.UX.SubPage .Block p.Intro a, main.UX.SubPage .Block .Highlight a, main.UX.SubPage.Guide .Block :is(p.Intro, .Prose, .Highlight, .CompareNote, li) a, main.UX.SubPage.Guide .Block .Card p a, main.UX.SubPage.Guide .AuthorBox a, main.UX.SubPage.Law .Block p.Intro a, main.TextAnims .Intro a, main.TextAnims.Guide .Intro a, main.Blog .BlogArticle a:not([class]), main.Promenade .PromenadeContent .Container .PromenadeArticle a, main.City section.Local .Layout .Facts dd a, main.City section.Steps .SectionTitle .Subtitle a, main.City aside.Facts a, section.Compare .CompareNote a, main.MegaForm .MfNotice a, main.MegaForm .MfErrSummary a, section.AboutIntro .AiText a, section.Faq .FaqLead a, main.CV .RowMain a:not([class]), .InlineLink, main.Terms .TermsArticle a:not(.Button), .SearchOverlay .SearchStatus a, main.Contact .ContactBlock a, .ContactLink, .ContactBookingFallback, main :is(p, dd, td, figcaption, blockquote) a:not([class]), .Footer .FooterList a, .NavBar .NavLinks li>a, .SecondaryHero .HeroInner .Breadcrumb a, main.Contact .Crumb a, main.MegaForm .Crumb a, section.UxLaws .UxLawsList a, main.Blog .BlogContent .Container .Nav ul li a, main.Blog.Post .BlogContent .Container .Nav ol li a, main.Promenade .PromenadeContent .Container .Nav li a, main.UX.SubPage.Guide .Toc li a, main.Terms .LegalToc a, main.Blog.Post .ArticleMore li a, .PageNavLink, .CtaLink, .MfLinkBtn {transition: none !important; animation: none !important;}
+    .FxRoll, .FxIcon svg, .BtnSolid, .OutcomeBtn, .BtnMain, .ButtonSolid, .NavBar .NavContactBtn, main.Terms .TermsArticle .Button, .FooterCTA, .NavMenu .NavPill, .UxLawsMore, main.Index section.Hero .HeroTags a, .MfBtn, .SecondaryHero .ArrowBtn:not([target="_blank"]), .CtaBtn:not([target="_blank"]), .NavSearchBtn, .NavThemeBtn, .HamburgerBtn, .ApproachBtn, .ToolsToggle, .SortBtn, .BlogFilter, .Tabs .Tab, .Pagination button, .SearchClose, .SearchClear, .ToastClose, .ShowcasePause, .ClientsPause, .RecoControls button, .NfLink, main.Terms .LegalTabs a, .LawSimilar a, main.UX .Block .Intro a, main.UX.SubPage .Block p.Intro a, main.UX.SubPage .Block .Highlight a, main.UX.SubPage.Guide .Block :is(p.Intro, .Prose, .Highlight, .CompareNote, li) a, main.UX.SubPage.Guide .Block .Card p a, main.UX.SubPage.Guide .AuthorBox a, main.UX.SubPage.Law .Block p.Intro a, main.TextAnims .Intro a, main.TextAnims.Guide .Intro a, main.Blog .BlogArticle a:not([class]), main.Promenade .PromenadeContent .Container .PromenadeArticle a, main.City section.Local .Layout .Facts dd a, main.City section.Steps .SectionTitle .Subtitle a, main.City aside.Facts a, section.Compare .CompareNote a, main.MegaForm .MfNotice a, main.MegaForm .MfErrSummary a, section.AboutIntro .AiText a, section.Faq .FaqLead a, main.CV .RowMain a:not([class]), .InlineLink, main.Terms .TermsArticle a:not(.Button), .SearchOverlay .SearchStatus a, main.Contact .ContactBlock a, .ContactLink, .ContactBookingFallback, main :is(p, dd, td, figcaption, blockquote) a:not([class]), .Footer .FooterList a, .NavBar .NavLinks li>a, .SecondaryHero .HeroInner .Breadcrumb a, main.Contact .Crumb a, main.MegaForm .Crumb a, section.UxLaws .UxLawsList a, main.Blog .BlogContent .Container .Nav ul li a, main.Blog.Post .BlogContent .Container .Nav ol li a, main.Promenade .PromenadeContent .Container .Nav li a, main.UX.SubPage.Guide .Toc li a, main.Terms .LegalToc a, main.Blog.Post .ArticleMore li a, .PageNavLink, .CtaLink, .MfLinkBtn {transition: none !important; animation: none !important;}
+}
+
+@media (hover: hover) and (pointer: fine) {
+    section.Clients .ClientsSlider:hover .ClientsTrack {animation-play-state: paused;}
 }

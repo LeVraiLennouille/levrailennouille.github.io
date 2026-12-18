@@ -1014,7 +1014,7 @@ document.addEventListener("DOMContentLoaded", function () {
 })();
 
 (function () {
-    const TARGETS = ".Hero, .NavMenu, .GalleryCta, .OcE, .CtaCard, .ProblemPanel, .MfEstimate, .Benefits, .MethodBenefits, .CycleStage, .SecondaryHero, .ProjectResults, .BlogCTA, .BlogFeature, .Approach, .Tools, .MePhoto, .SecondaryHero .ArrowBtn:not([target=\"_blank\"]), .CtaBtn:not([target=\"_blank\"]), .NavSearchBtn, .NavThemeBtn, .HamburgerBtn, .ApproachBtn, .ToolsToggle, .SortBtn, .BlogFilter, .Tabs .Tab, .Pagination button, .SearchClose, .SearchClear, .ToastClose, .ShowcasePause, .RecoControls button, .NfLink, .Terms .LegalTabs a, .LawSimilar a";
+    const TARGETS = ".Hero, .NavMenu, .GalleryCta, .OcE, .CtaCard, .ProblemPanel, .MfEstimate, .Benefits, .MethodBenefits, .CycleStage, .SecondaryHero, .ProjectResults, .BlogCTA, .BlogFeature, .Approach, .Tools, .MePhoto, .SecondaryHero .ArrowBtn:not([target=\"_blank\"]), .CtaBtn:not([target=\"_blank\"]), .NavSearchBtn, .NavThemeBtn, .HamburgerBtn, .ApproachBtn, .ToolsToggle, .SortBtn, .BlogFilter, .Tabs .Tab, .Pagination button, .SearchClose, .SearchClear, .ToastClose, .ShowcasePause, .ClientsPause, .RecoControls button, .NfLink, .Terms .LegalTabs a, .LawSimilar a";
     let frame = 0;
     let last = null;
 
@@ -1038,4 +1038,17 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         });
     }, {passive: true});
+})();
+
+(function () {
+    document.querySelectorAll(".Clients").forEach(function (section) {
+        const slider = section.querySelector(".ClientsSlider");
+        const btn = section.querySelector(".ClientsPause");
+        if (!slider || !btn) return;
+        btn.addEventListener("click", function () {
+            const paused = slider.classList.toggle("Paused");
+            btn.setAttribute("aria-pressed", paused ? "true" : "false");
+            btn.setAttribute("aria-label", paused ? "Reprendre le défilement automatique" : "Mettre le défilement automatique en pause");
+        });
+    });
 })();

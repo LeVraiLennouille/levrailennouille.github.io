@@ -135,13 +135,13 @@ og_image: /assets/icon.svg
                         <li><strong>90+</strong><span>Score Lighthouse visé sur chaque site.</span></li>
                         <li><strong>1 interlocuteur</strong><span>Du brief à la mise en ligne.</span></li>
                     </ul>
-                    <a class="ScrollLink CursorHover" href="/about"><span>Mieux me connaître</span><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h25M20 1l6 6-6 6"/></svg></a>
+                    <a class="ScrollLink CursorHover" href="/about"><span>Mieux me connaître</span></a>
                 </div>
             </div>
         </section>
+        {% include clients.html %}
         {% include outcome.html %}
         {% include showcase.html %}
-        {% include clients.html %}
         <section class="Definition" aria-labelledby="DefinitionTitle">
             <div class="DefinitionInner">
                 <header class="DefinitionHead">
@@ -225,7 +225,7 @@ og_image: /assets/icon.svg
                 <div class="SectionTitle Left">
                     <h2 class="Title">Mes derniers articles</h2>
                 </div>
-                <a href="/blog" class="BtnSolid">Voir tous les articles <span aria-hidden="true">→</span></a>
+                <a href="/blog" class="BtnSolid">Voir tous les articles</a>
             </div>
             <div class="BlogGrid" id="LatestPostsGrid">{% include posts-latest.html %}</div>
         </section>
