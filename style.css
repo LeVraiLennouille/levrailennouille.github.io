@@ -1,7 +1,13 @@
 @font-face {
     font-family: "Syne";
-    src: url("assets/Syne.ttf") format("truetype");
+    src: url("/assets/Syne.woff2") format("woff2");
+    font-weight: 400 800;
+    font-style: normal;
+    font-display: swap;
 }
+
+/* Les attributs width/height réservent la place de l'image ; la hauteur reste proportionnelle sauf si le CSS en impose une */
+:where(img[width][height]) {height: auto;}
 
 :root {
     --Primary: #207EDE; --PrimaryRGB: 32, 126, 222;
@@ -326,11 +332,6 @@ html, body {
 
 html.MenuOpen {overflow: hidden;}
 
-@keyframes mobileNavIn {
-    from {opacity: 0; transform: translateY(-6px);}
-    to   {opacity: 1; transform: translateY(0);}
-}
-
 .Footer {
     --PrimaryDeep: #7ab8f5;
     margin-top: auto;
@@ -457,23 +458,6 @@ html.MenuOpen {overflow: hidden;}
 }
 
 @media (prefers-reduced-motion: reduce) {
-}
-
-@keyframes FooterArrowNudge {
-    0%, 100% {transform: translateX(0);}
-    50%      {transform: translateX(2.5px);}
-}
-
-@keyframes Pulse {
-    0%   {box-shadow: 0 0 0 0 rgba(var(--OnlineRGB), 0.6);}
-    70%  {box-shadow: 0 0 0 8px rgba(var(--OnlineRGB), 0);}
-    100% {box-shadow: 0 0 0 0 rgba(var(--OnlineRGB), 0);}
-}
-
-@keyframes PulsePrimary {
-    0%   {box-shadow: 0 0 0 0 rgba(var(--PrimaryRGB), 0.5);}
-    70%  {box-shadow: 0 0 0 8px rgba(var(--PrimaryRGB), 0);}
-    100% {box-shadow: 0 0 0 0 rgba(var(--PrimaryRGB), 0);}
 }
 
 .SecondaryHero {
@@ -1123,30 +1107,6 @@ section {
     to   {opacity: 0; transform: translateY(8px);}
 }
 
-@keyframes fadeInLetter {to {opacity: 1; transform: translateY(0);}}
-@keyframes drawCircle {to {stroke-dashoffset: 0;}}
-
-@keyframes Strip {
-    0% {transform: translateX(0);}
-    100% {transform: translateX(-100%);}
-}
-
-@keyframes StripReverse {
-    0% {transform: translateX(-100%);}
-    100% {transform: translateX(0);}
-}
-
-@keyframes MarqueeScroll {
-    0% {transform: translateX(0);}
-    100% {transform: translateX(-50%);}
-}
-
-@keyframes Bright {
-    0% {opacity: 0.15;}
-    50% {opacity: 1;}
-    100% {opacity: 0.15;}
-}
-
 section.Me {
     position: relative;
     isolation: isolate;
@@ -1629,28 +1589,7 @@ main.Services {
                 box-shadow: 0 4px 14px rgba(var(--PureBlackRGB), 0.12);
             }
 
-            > ul.FeatureList {flex: 1;}
 
-            .SFooter {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                gap: 12px;
-                margin-top: 24px;
-                padding-top: 18px;
-                border-top: 1px solid rgba(var(--LineRGB), 0.08);
-
-                .Meta {
-                    font-size: 0.82rem;
-                    color: var(--Primary);
-                    display: flex;
-                    align-items: baseline;
-                    gap: 8px;
-                    flex-wrap: wrap;
-
-                    strong {color: var(--Ink); font-weight: 700;}
-                }
-            }
 
             .Body {
                 display: grid;
@@ -1684,90 +1623,9 @@ main.Services {
             }
         }
 
-        .BrowserMock {
-            border-radius: 14px;
-            overflow: hidden;
-            border: 1px solid rgba(var(--LineRGB), 0.08);
 
-            .Chrome {
-                display: flex;
-                align-items: center;
-                gap: 6px;
-                padding: 10px 14px;
-                background: rgba(var(--LineRGB), 0.04);
 
-                .Dot {width: 8px; height: 8px; border-radius: 50%;}
-                .Dot.Red {background: #e5534b;}
-                .Dot.Yellow {background: #e5a63b;}
-                .Dot.Green {background: #3bb273;}
 
-                .UrlBar {
-                    margin-left: 8px;
-                    font-size: 0.7rem;
-                    color: var(--LightMuted);
-                    background: rgba(var(--PureWhiteRGB), 0.5);
-                    padding: 4px 10px;
-                    border-radius: 50px;
-                }
-            }
-
-            .MockBody {
-                padding: 16px;
-                background: rgba(var(--PureWhiteRGB), 0.25);
-                display: flex;
-                flex-direction: column;
-                gap: 10px;
-            }
-
-            .MockRow {display: flex; gap: 8px; align-items: center;}
-            .MockRow.MockTop {justify-content: space-between;}
-            .MockNavGroup {display: flex; gap: 6px;}
-
-            .MockBar {
-                display: block;
-                height: 8px;
-                border-radius: 4px;
-                background: rgba(var(--LineRGB), 0.14);
-            }
-            .MockBar.Accent {width: 44px; height: 10px; background: var(--Primary);}
-            .MockBar.Wide {width: 100%; height: 10px;}
-            .MockBar.Medium {width: 65%; height: 10px;}
-            .MockBar.Nav {width: 18px; height: 8px; background: rgba(var(--LineRGB), 0.12);}
-
-            .MockBtn {
-                width: 56px;
-                height: 22px;
-                border-radius: 6px;
-                background: rgba(var(--LineRGB), 0.1);
-            }
-            .MockBtn.Accent {background: var(--Primary); width: 64px;}
-
-            .MockImages {margin-top: 4px;}
-            .MockImg {
-                flex: 1;
-                aspect-ratio: 1 / 0.7;
-                border-radius: 8px;
-                background: rgba(var(--LineRGB), 0.06);
-            }
-        }
-
-        .StatsRow {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-top: 16px;
-        }
-
-        .Stat {
-            background: rgba(var(--LineRGB), 0.04);
-            border-radius: 10px;
-            padding: 10px 8px;
-            text-align: center;
-        }
-
-        .StatValue {display: block; font-size: 1.1rem; font-weight: 800; color: var(--Ink);}
-        .StatValue.Accent {color: var(--Primary);}
-        .StatLabel {display: block; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--LightMuted); margin-top: 2px;}
     }
 
     section.Method {
@@ -3860,24 +3718,6 @@ main.Reals {
     &.SubPage {
         color: var(--Ink);
 
-        .TopBanner {
-            position: relative;
-            max-width: 1400px;
-            height: 520px;
-            margin: 0 auto 80px;
-            overflow: hidden;
-            border-radius: 28px;
-            box-shadow: 0 24px 70px rgba(var(--PureBlackRGB), 0.16);
-
-            img {
-                position: absolute;
-                inset: 0;
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                display: block;
-            }
-        }
 
         .Title {
             max-width: 1400px;
@@ -3912,108 +3752,6 @@ main.Reals {
             }
         }
 
-        .LinkField {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            width: fit-content;
-            max-width: calc(100% - 48px);
-            margin: 0 auto 56px;
-            padding: 6px 6px 6px 26px;
-            background: var(--Surface);
-            border: 1px solid var(--Borders);
-            border-radius: 999px;
-            box-shadow: 0 4px 24px rgba(var(--PureBlackRGB), 0.06);
-            color: var(--Ink);
-            text-decoration: none;
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-
-            &:hover {
-                transform: translateY(-3px);
-                border-color: var(--Primary);
-                box-shadow: 0 12px 32px rgba(var(--PrimaryRGB), 0.18);
-            }
-
-            &:focus-visible {outline: 2px solid var(--Primary); outline-offset: 4px;}
-
-            .LinkPrefix {
-                flex-shrink: 0;
-                font-size: 0.85rem;
-                font-weight: 800;
-                color: var(--Primary);
-            }
-
-            .LinkUrl {
-                min-width: 0;
-                padding: 12px 18px 12px 2px;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                white-space: nowrap;
-                font-size: 1rem;
-                font-weight: 700;
-                color: var(--Ink);
-            }
-
-            .LinkArrow {
-                position: relative;
-                flex-shrink: 0;
-                display: grid;
-                place-items: center;
-                width: 44px;
-                height: 44px;
-                border-radius: 50%;
-                background: rgba(var(--PrimaryRGB), 0.1);
-                color: var(--Primary);
-                transition: background-color 0.3s ease, color 0.3s ease;
-
-                svg {
-                    width: 18px;
-                    height: 18px;
-                    transition: transform 0.3s ease;
-                }
-            }
-
-            .LinkTooltip {
-                position: absolute;
-                bottom: calc(100% + 12px);
-                left: 50%;
-                padding: 6px 10px;
-                border-radius: 8px;
-                background: var(--Charcoal);
-                color: var(--PureWhite);
-                font-size: 0.75rem;
-                font-weight: 900;
-                white-space: nowrap;
-                pointer-events: none;
-                opacity: 0;
-                transform: translate(-50%, 6px);
-                transition: opacity 0.2s ease, transform 0.2s ease;
-
-                &::after {
-                    content: "";
-                    position: absolute;
-                    top: 100%;
-                    left: 50%;
-                    margin-left: -5px;
-                    border: 5px solid transparent;
-                    border-top-color: var(--Charcoal);
-                }
-            }
-
-            &:hover, &:focus-visible {
-                .LinkArrow {
-                    background: var(--Primary);
-                    color: var(--PureWhite);
-
-                    svg {transform: translate(2px, -2px);}
-                }
-
-                .LinkTooltip {
-                    opacity: 1;
-                    transform: translate(-50%, 0);
-                }
-            }
-        }
 
         .Intro {
             max-width: 1400px;
@@ -4861,7 +4599,6 @@ main.Blog {
     color: var(--Ink);
 
     &.Index {
-        .BlogHero .HeroInner .Meta {justify-content: center;}
 
         .BlogListing {
             background-color: var(--Background);
@@ -5963,81 +5700,11 @@ main.City {
         }
     }
 
-    section.Audience .Layout {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-        gap: 64px;
-        align-items: start;
-
-        .SectionTitle {position: sticky; top: 110px;}
-
-        .AudienceList {
-            list-style: none;
-
-            li {
-                padding: 26px 0;
-                border-top: 1px solid var(--DarkBorders);
-
-                &:last-child {border-bottom: 1px solid var(--DarkBorders);}
-            }
-
-            h3 {
-                font-size: 1.3rem;
-                font-weight: 800;
-                color: var(--Ink);
-                margin-bottom: 8px;
-            }
-
-            p {
-                font-size: 1rem;
-                line-height: 1.65;
-                color: var(--Muted);
-                max-width: 56ch;
-            }
-        }
-    }
 
     section.Steps {
         .SectionTitle .Subtitle a {color: var(--Primary); font-weight: 700; text-decoration: none;}
         .SectionTitle .Subtitle a:hover {text-decoration: underline;}
 
-        .StepList {
-            list-style: none;
-            counter-reset: step;
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 24px;
-
-            li {
-                counter-increment: step;
-                border-top: 2px solid var(--Primary);
-                padding-top: 18px;
-
-                &::before {
-                    content: counter(step);
-                    display: block;
-                    font-size: 2.6rem;
-                    font-weight: 800;
-                    line-height: 1;
-                    color: transparent;
-                    -webkit-text-stroke: 1.5px var(--Primary);
-                    margin-bottom: 14px;
-                }
-            }
-
-            h3 {
-                font-size: 1.15rem;
-                font-weight: 800;
-                color: var(--Ink);
-                margin-bottom: 8px;
-            }
-
-            p {
-                font-size: 0.92rem;
-                line-height: 1.6;
-                color: var(--Muted);
-            }
-        }
     }
     section.OtherCity .Band {
         display: flex;
@@ -6178,13 +5845,6 @@ main.City {
     }
 
     @media (max-width: 1023px) {
-        section.Steps .StepList {
-            grid-template-columns: repeat(6, minmax(0, 1fr));
-
-            li {grid-column: span 2;}
-            li:nth-child(4) {grid-column: 2 / span 2;}
-            li:nth-child(5) {grid-column: 4 / span 2;}
-        }
     }
 
     @media (max-width: 768px) {
@@ -6195,12 +5855,6 @@ main.City {
 
         section.Offers .OfferGrid {grid-template-columns: 1fr;}
 
-        section.Steps .StepList {
-            grid-template-columns: 1fr;
-            gap: 28px;
-
-            li, li:nth-child(4), li:nth-child(5) {grid-column: auto;}
-        }
 
         section.OtherCity .Band {flex-direction: column; align-items: flex-start; padding: 32px 24px;}
 
@@ -6470,55 +6124,6 @@ main.Promenade {
         }
     }
 
-    .SourcesBlock {
-        max-width: 740px;
-        margin: 64px auto 0;
-        padding: 36px 36px 40px;
-        background: var(--Surface);
-        border-radius: 20px;
-        box-shadow: 0 4px 24px rgba(var(--PureBlackRGB), 0.06);
-
-        > h2 {
-            font-size: 0.78rem;
-            font-weight: 800;
-            color: var(--Primary);
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: 22px;
-        }
-
-        .SourceGroup {margin-bottom: 20px;}
-        .SourceGroup:last-child {margin-bottom: 0;}
-
-        .SourceGroup h3 {
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: var(--MinMuted);
-            margin-bottom: 10px;
-        }
-
-        .SourceLinks {display: flex; flex-wrap: wrap; gap: 8px;}
-
-        .SourceLink {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 16px;
-            border-radius: 50px;
-            border: 1.5px solid rgba(var(--PrimaryRGB), 0.2);
-            background: rgba(var(--PrimaryRGB), 0.05);
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--PrimaryDeep);
-            text-decoration: none;
-            transition: all 0.25s ease;
-
-            svg {width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round;}
-
-        }
-    }
 }
 
 @media (max-width: 1100px) {
@@ -6556,7 +6161,6 @@ main.Promenade {
             }
         }
 
-        .SourcesBlock {margin-top: 48px; padding: 28px 24px 32px;}
     }
 }
 
@@ -6564,7 +6168,6 @@ main.Promenade {
     main.Promenade {
         .PromenadeContent {padding: 40px 16px 64px;}
         .PromenadeContent .Container .PromenadeArticle > h2 {gap: 12px;}
-        .SourcesBlock {padding: 24px 20px 28px;}
     }
 }
 
@@ -6579,7 +6182,6 @@ main.Reals.SubPage {
 }
 
 @media (max-width: 1248px) {
-    main.Reals.SubPage .TopBanner, main.Reals.SubPage .BottomBanner {margin-left: 24px; margin-right: 24px;}
 }
 
 @media (hover: none) {
@@ -6704,21 +6306,12 @@ main.Reals.SubPage {
             }
 
             .Body {grid-template-columns: 1fr !important;}
-            .Body .FeaturedPreview {margin-top: 24px;}
         }
 
         section.CTA {
             padding: 0 24px 70px;
 
-            .CTACard {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 32px;
-                padding: 48px 32px;
-                border-radius: 24px;
-            }
 
-            .CTAAction {max-width: 100%;}
         }
     }
 
@@ -6730,7 +6323,6 @@ main.Reals.SubPage {
     main.Reals.SubPage {
         .ProjectGallery {grid-template-columns: repeat(2, 1fr);}
 
-        .TopBanner {height: clamp(260px, 52vw, 420px);}
 
         .ProjectBloc p {text-align: left;}
 
@@ -6746,11 +6338,6 @@ main.Reals.SubPage {
     main.Blog.Index .BlogListing {padding: 64px 28px 84px;}
 
     main.Blog {
-        .BlogHero {
-            padding: 130px 24px 60px;
-
-            .Decor {display: none;}
-        }
 
         .BlogContent {
             padding: 48px 24px 80px;
@@ -6787,7 +6374,6 @@ main.Reals.SubPage {
             .Card .CardHead {align-items: flex-start;}
         }
 
-        section.Values .Card p {margin-left: 0; margin-top: 4px;}
 
     }
 
@@ -6815,14 +6401,7 @@ main.Reals.SubPage {
         }
 
         &.SubPage {
-            .TopBanner, .BottomBanner {
-                border-radius: 18px;
-                height: 260px;
-                margin-left: 16px;
-                margin-right: 16px;
-            }
 
-            .BottomBanner {margin-top: 60px;}
             .Title {
                 margin-bottom: 40px;
 
@@ -6833,7 +6412,6 @@ main.Reals.SubPage {
                 margin-bottom: 56px;
                 gap: 14px;
             }
-            .LinkField {max-width: calc(100% - 32px);}
             hr {margin-bottom: 56px;}
             .ProjectBloc, .FullWidthBanner, .ProjectGallery, .FolderSection {margin-bottom: 56px;}
             .ComparisonsGrid {
@@ -6856,10 +6434,6 @@ main.Reals.SubPage {
             .BlogCard.Featured {grid-column: span 1; padding: 30px 26px;}
         }
 
-        .BlogHero .HeroInner {
-            .Breadcrumb {display: none;}
-            h1 {margin-bottom: 20px;}
-        }
 
         .PriceTable {thead th, td {padding: 10px 14px; font-size: 0.82rem;}}
 
@@ -8348,75 +7922,8 @@ section.Tools {
     section.Tools [data-accordion].Ready .ToolsPanel, section.Tools .ToolsIcon {transition: none;}
 }
 
-main.Reals.SubPage .ProjectHero {
-    --Display: "Anton", "Bebas Neue", "Oswald", "League Gothic", Impact, "Haettenschweiler", "Arial Narrow Bold", "Liberation Sans Narrow", sans-serif;
-    --Script: "Permanent Marker", "Rock Salt", "Segoe Print", "Bradley Hand", "Marker Felt", "Comic Sans MS", cursive;
-    --HeroW: min(1200px, calc(100vw - var(--SideW) - 2 * clamp(24px, 5vw, 72px)));
-    max-width: 1400px;
-    margin: 0 auto clamp(40px, 7vh, 72px);
-    padding: clamp(40px, 8vh, 88px) clamp(24px, 5vw, 72px) 0;
-
-    .HeroEyebrow {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: clamp(20px, 4vh, 40px);
-        font-size: 0.8rem;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        color: var(--PrimaryDeep);
-
-        .Dot {width: 9px; height: 9px; border-radius: 50%; background: currentColor;}
-    }
-
-    .HeroStage {
-        --NameSize: clamp(2.6rem, min(14vw, calc(var(--HeroW) / (var(--n, 10) * 0.46))), 13rem);
-        position: relative;
-        font-family: var(--Display);
-        text-transform: uppercase;
-        line-height: 0.98;
-        letter-spacing: 0.01em;
-        overflow-wrap: anywhere;
-    }
-
-    .HeroName, .HeroRoles {
-        background: var(--HeroImg) center / cover no-repeat, linear-gradient(135deg, var(--Primary), var(--DarkPrimary));
-        background-blend-mode: multiply;
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        -webkit-text-fill-color: transparent;
-    }
-    html[data-theme="dark"] & :is(.HeroName, .HeroRoles) {background-blend-mode: screen;}
-
-    .HeroHeading {position: relative; margin: 0; font: inherit; line-height: inherit;}
-
-    .HeroName {display: block; padding-top: calc(var(--NameSize) * 0.34); font-size: var(--NameSize); font-weight: 400;}
-
-    .HeroScript {
-        position: absolute;
-        top: 0;
-        left: 0;
-        z-index: 2;
-        font-family: var(--Script);
-        font-size: calc(var(--NameSize) * 0.5);
-        font-weight: 400;
-        line-height: 1;
-        text-transform: none;
-        letter-spacing: 0;
-        white-space: nowrap;
-        transform: rotate(-6deg);
-        transform-origin: left bottom;
-        color: var(--Ink);
-        -webkit-text-fill-color: var(--Ink);
-    }
-
-    .HeroRoles {margin: clamp(8px, 1.5vh, 16px) 0 0; font-size: clamp(1.8rem, 5.2vw, 5.2rem); font-weight: 400;}
-}
 
 @media (max-width: 950px) {
-    main.Reals.SubPage .ProjectHero {padding-top: calc(var(--TopH) + 28px); padding-inline: 20px;}
 }
 
 section.ServicesScroll {
@@ -9837,8 +9344,6 @@ section.Benefits {
     color: #fff;
 
     section.Cycle {margin-top: 0; background: transparent;}
-    section.Cycle .CycleBody {background: transparent;}
-    section.Cycle .CyclePanel {background: var(--CycleDark);}
     section.Cycle .CycleStage {background: transparent;}
     section.Benefits {background: transparent;}
 }
@@ -9862,22 +9367,9 @@ section.Cycle {
     margin: clamp(80px, 12vh, 140px) 0 0;
     padding: 0;
 
-    .CycleHead {margin-bottom: clamp(28px, 4vw, 48px);}
-    .CycleTitle {font-size: clamp(1.9rem, 3.2vw, 2.9rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.01em; color: var(--PureWhite);}
-    .CycleLead {max-width: 52ch; margin-top: 16px; font-size: 1rem; font-weight: 500; line-height: 1.65; color: var(--CycleSoft);}
 
-    .CycleBody {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        align-items: stretch;
-        min-height: clamp(680px, 92svh, 960px);
-        overflow: hidden;
-        background: var(--CycleDark);
-    }
 
     .CycleStage {display: grid; place-items: center; padding: clamp(28px, 4.5vw, 64px); background: var(--CtaBg);}
-    .CycleDiagram {position: relative; isolation: isolate; width: 100%; max-width: 480px; aspect-ratio: 1; margin-inline: auto;}
-    .CycleDiagram svg {display: block; width: 100%; height: 100%; overflow: visible;}
 
     .Seg {cursor: pointer; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);}
     .Seg .Shape {fill: var(--CycleDark); transition: fill 0.35s ease;}
@@ -9887,80 +9379,25 @@ section.Cycle {
     .Seg.Active .Shape {fill: var(--CycleSand);}
     .Seg.Active .Arrow {stroke: var(--CycleDark);}
 
-    .CycleCore {position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; pointer-events: none;}
-    .CycleCore::before {content: ""; position: absolute; inset: 24.5%; border-radius: 50%; background: var(--CycleDark); z-index: -1;}
-    .CycleCore .Num {font-size: clamp(2.4rem, 6vw, 3.8rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; color: var(--PureWhite);}
     .CycleCore .Cap {font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--CycleSoft);}
 
-    .CyclePanel {display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(40px, 6vw, 112px) clamp(28px, 6vw, 112px); color: var(--PureWhite);}
-    .CyclePanel > :not(.CycleLink) {width: 100%; max-width: 640px;}
-    .CycleTabs {width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: clamp(28px, 4vw, 48px);}
 
-    .CycleTab {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 2px;
-        padding: 12px 0 16px;
-        border: 0;
-        background: none;
-        color: var(--CycleSoft);
-        font: inherit;
-        text-align: left;
-        cursor: pointer;
-        transition: color 0.25s ease;
-
-        &::before {content: ""; position: absolute; inset: auto 0 0 0; height: 3px; border-radius: 3px; background: var(--CycleLine);}
-        .Idx {font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; color: var(--CycleAccent);}
-        .Name {font-size: 0.95rem; font-weight: 700; line-height: 1.3;}
-        .Bar {position: absolute; inset: auto auto 0 0; height: 3px; width: 0; border-radius: 3px; background: var(--Primary);}
-        &:hover, &.Active {color: var(--PureWhite);}
-        &:focus-visible {outline: 3px solid var(--PureWhite); outline-offset: 4px; border-radius: 6px;}
-    }
     &.Run .CycleTab.Active .Bar {animation: CycleBar var(--Interval) linear forwards;}
-    &.IsPaused .CycleTab.Active .Bar {animation-play-state: paused;}
 
-    .CycleItems {display: grid; width: 100%;}
-    .CycleItem {grid-area: 1 / 1; animation: CycleIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);}
-    .CycleItem[hidden] {display: block; visibility: hidden; opacity: 0; animation: none;}
-    .CycleItem h3 {font-size: clamp(2.4rem, 4.4vw, 4rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--PureWhite); overflow-wrap: anywhere;}
-    .CycleItem p {max-width: 46ch; margin-top: 22px; font-size: 1.05rem; font-weight: 500; line-height: 1.75; color: var(--CycleSoft);}
 
-    .CycleLink {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        margin-top: 32px;
-        padding-bottom: 3px;
-        border-bottom: 2px solid var(--Primary);
-        font-size: 0.9rem;
-        font-weight: 700;
-        color: var(--PureWhite);
-        text-decoration: none;
-
-        svg {width: 20px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);}
-        &:hover svg {transform: translateX(4px);}
-        &:focus-visible {outline: 2px solid var(--PureWhite); outline-offset: 4px; border-radius: 4px;}
-    }
 }
 
 @keyframes CycleBar {from {width: 0;} to {width: 100%;}}
 @keyframes CycleIn {from {opacity: 0; transform: translateY(8px);} to {opacity: 1; transform: none;}}
 
 @media (max-width: 900px) {
-    section.Cycle .CycleBody {grid-template-columns: 1fr; min-height: 0;}
-    section.Cycle .CycleDiagram {max-width: 380px;}
-    section.Cycle .CycleItem h3 {font-size: clamp(2.2rem, 9vw, 3.4rem);}
 }
 
 @media (max-width: 560px) {
-    section.Cycle .CycleTabs {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px;}
 }
 
 @media (prefers-reduced-motion: reduce) {
     section.Cycle .Seg, section.Cycle .Seg .Shape, section.Cycle .Seg .Arrow {transition: none;}
-    section.Cycle .CycleItem {animation: none;}
     section.Cycle.Run .CycleTab.Active .Bar {animation: none; width: 100%;}
 }
 
@@ -13728,15 +13165,6 @@ main.City {
             p {grid-column: 2; grid-row: 2; margin: 0; max-width: 65ch;}
             .Link {grid-column: 2; grid-row: 3; justify-self: start;}
             .Badge {grid-column: 3; grid-row: 1; position: static; margin: 0;}
-        }
-    }
-    .AudienceList {list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px;
-        li {padding: 24px 0; border: 0; border-top: 2px solid var(--Rule); border-radius: 0; background: none; box-shadow: none;}
-    }
-    .StepList {list-style: none; counter-reset: step; max-width: 1400px; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px 0;
-        li {counter-increment: step; position: relative; padding: 68px 28px 0 0; border: 0; background: none; box-shadow: none; text-align: left;
-            &::before {content: counter(step); position: absolute; inset: 0 auto auto 0; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--Primary); color: var(--PureWhite); font-weight: 800;}
-            &::after {content: ""; position: absolute; top: 22px; left: 56px; right: 12px; height: 2px; background: var(--Rule);}
         }
     }
     .FAQList {max-width: 900px; margin: 0 auto;
