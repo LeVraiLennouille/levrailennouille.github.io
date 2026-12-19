@@ -6,9 +6,9 @@ home:
     title: "Plus de coulisses à découvrir"
     text: "Mes réseaux perso, sans filtre (ou presque)."
     links:
-      - {label: "LinkedIn", href: "https://www.linkedin.com/in/lennygadroy"}
-      - {label: "Instagram", href: "https://www.instagram.com/lennygdr19"}
-      - {label: "GitHub", href: "https://www.github.com/LennyGadroy"}
+      - {label: "LinkedIn", href: "https://linkedin.com/in/lennouille/"}
+      - {label: "Instagram", href: "https://www.instagram.com/lennouille.fr/"}
+      - {label: "GitHub", href: "https://github.com/LeVraiLennouille"}
   images:
     - {src: "/img/me.jpg", alt: "Photo de Lenny Gadroy, fondateur de Lennouille"}
     - {src: "/img/pro/rentree-pepite.webp", alt: "Photo de la rentrée Pépite 2026"}
@@ -23,9 +23,9 @@ about:
     title: "Plus de coulisses à découvrir"
     text: "Mes réseaux perso, sans filtre (ou presque)."
     links:
-      - {label: "LinkedIn", href: "https://www.linkedin.com/in/lennygadroy"}
-      - {label: "Instagram", href: "https://www.instagram.com/lennygdr19"}
-      - {label: "GitHub", href: "https://www.github.com/LennyGadroy"}
+      - {label: "LinkedIn", href: "https://linkedin.com/in/lennouille/"}
+      - {label: "Instagram", href: "https://www.instagram.com/lennouille.fr/"}
+      - {label: "GitHub", href: "https://github.com/LeVraiLennouille"}
   images:
     - {src: "/img/perso/running-plage.webp", alt: "Course à pied sur la plage de la Mine, Jard-sur-Mer"}
     - {src: "/img/perso/chateau-dissay.webp", alt: "Château de Dissay, Poitiers"}
