@@ -1,5 +1,5 @@
 home:
-  eyebrow: "La gallerie"
+  eyebrow: "La galerie"
   title: "Toujours dans la joie et la bonne humeur !"
   link: {label: "Tout le portfolio", href: "/about"}
   cta:
@@ -17,7 +17,7 @@ home:
     - {src: "/img/pro/student-business-club.webp", alt: "Lenny Gadroy et Maxence Hallé au Student Business Club de Reims"}
     - {src: "/img/pro/paris.webp", alt: "Paris la Défense"}
 about:
-  eyebrow: "La gallerie (un peu plus perso)"
+  eyebrow: "La galerie (un peu plus perso)"
   title: "Pas toujours au travail.."
   cta:
     title: "Plus de coulisses à découvrir"

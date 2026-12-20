@@ -4,7 +4,7 @@
   const CONFIG = {
     endpoint: 'https://formspree.io/f/moeqlegb',
     email: 'contact@lennouille.fr',
-    replyDelay: '48\u00A0h ouvrées',
+    replyDelay: '24\u00A0h ouvrées',
     maxSends: 3,
     windowMs: 15 * 60 * 1000,
     minFillMs: 4000,
