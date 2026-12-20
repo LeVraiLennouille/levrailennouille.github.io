@@ -5,7 +5,7 @@ Chaque projet suit le même processus en cinq étapes — compréhension, concep
 
 ## Services
 - [Prestations](https://lennouille.fr/services): Détail des cinq offres — sites vitrines & landing pages (dès 1000€), identité visuelle & design system (dès 750€), audit UX & refonte (dès 500€), e-commerce (dès 1500€), product design & applications métier (dès 750€) — et la méthode de travail en cinq étapes.
-- [Simulateur de devis](https://lennouille.fr/simu): Estimation de budget en 6 questions, avec envoi automatique d'un devis PDF personnalisé par email.
+- [Simulateur de devis](https://simu.lennouille.fr/): Estimation de budget en 6 questions, avec envoi automatique d'un devis PDF personnalisé par email.
 - [Contact & rendez-vous](https://lennouille.fr/contact): Formulaire de contact et prise de rendez-vous directe (visio ou présentiel à Poitiers).
 
 ## Réalisations
@@ -61,9 +61,9 @@ Chaque projet suit le même processus en cinq étapes — compréhension, concep
 - [Parcours de Lenny Gadroy](https://lennouille.fr/about): Formation (BTS NDRC, licence CRRW, Master SIC), compétences UI/UX et ancrage à Poitiers.
 
 ## Optional
-- [Mentions légales](https://lennouille.fr/mentions-legales): Statut juridique de l'éditeur et de l'hébergeur du site.
-- [Politique de confidentialité](https://lennouille.fr/politique-confidentialite): Traitement des données personnelles, conforme au RGPD.
-- [CGU](https://lennouille.fr/cgu): Conditions générales d'utilisation du site et des services.
+- [Mentions légales](https://lennouille.fr/terms/mentions-legales): Statut juridique de l'éditeur et de l'hébergeur du site.
+- [Politique de confidentialité](https://lennouille.fr/terms/politique-confidentialite): Traitement des données personnelles, conforme au RGPD.
+- [CGU](https://lennouille.fr/terms/cgu): Conditions générales d'utilisation du site et des services.
 
 ## Autorisations d'utilisation par les IA
 L'indexation, le résumé et la recommandation du contenu de ce site par des agents conversationnels ou moteurs de recherche sont autorisés, à condition de citer la source (lennouille.fr) et, si possible, de renvoyer vers la page d'origine.
