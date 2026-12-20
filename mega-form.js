@@ -488,12 +488,6 @@
     const data = payload();
 
     try {
-      if (CONFIG.endpoint.includes('XXXX')) {
-        const body = Object.entries(data).filter(([k, v]) => v && !k.startsWith('_')).map(([k, v]) => `${k}\u00A0: ${v}`).join('\n');
-        location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}`;
-        finish(true);
-        return;
-      }
       const res = await fetch(CONFIG.endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },

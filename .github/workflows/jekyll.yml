@@ -36,6 +36,9 @@ jobs:
           PAGES_REPO_NWO: ${{ github.repository }}
           JEKYLL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Minifier le CSS
+        run: npx --yes esbuild@0.25.0 _site/style.css --minify --allow-overwrite --outfile=_site/style.css
+
       - name: Vérifier les lastmod du sitemap
         run: |
           total=$(grep -c "<loc>" _site/sitemap.xml)

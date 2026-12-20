@@ -105,13 +105,13 @@ Les pages villes sont générées par le layout `_layouts/city.html` à partir d
 | Fichier | Rôle |
 |---|---|
 | `_data/cities.yml` | Liste des villes (nom, zone, coordonnées pour la carte, `base: true` pour la ville de départ) |
-| `_data/city_pages.yml` | Contenu propre à chaque ville (accroche, paragraphes, clients visés, bandeau « autres villes », plans de fond) |
-| `_data/city_common.yml` | Contenu commun : prestations et tarifs, méthode, titres de sections |
-| `_data/city_faq.yml` | FAQ (visible **et** JSON-LD) : questions communes + questions locales |
+| `_data/city.yml` (clé `pages`) | Contenu propre à chaque ville (accroche, paragraphes, clients visés, bandeau « autres villes », plans de fond) |
+| `_data/city.yml` (clé `common`), `offers.yml`, `method.yml` | Contenu commun : titres de sections, prestations et tarifs, méthode |
+| `_data/faq.yml` | FAQ (visible **et** JSON-LD) : `questions` communes + `pages.<slug>` par page |
 | `_data/city_clients.yml` / `city_cases.yml` | Références et cas concret par ville |
 | `_data/avis.yml` | Avis ; l'attribut `pages: [reims, paris]` choisit les villes où ils s'affichent |
 
-**Ajouter une ville** : une entrée dans `cities.yml`, `city_pages.yml` et `city_faq.yml`, les plans `img/maps/<slug>-2200.webp` et `-1400.webp`, l'image de partage `img/og/<slug>.jpg`, puis le fichier `villes/<slug>.html` :
+**Ajouter une ville** : une entrée dans `cities.yml`, `city.yml` (clé `pages`) et `faq.yml` (clé `pages`), les plans `img/maps/<slug>-2200.webp` et `-1400.webp`, l'image de partage `img/og/<slug>.jpg`, puis le fichier `villes/<slug>.html` :
 
 ```yaml
 ---

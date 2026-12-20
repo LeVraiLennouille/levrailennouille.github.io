@@ -1,13 +1,12 @@
 const Guard = (() => {
     const BANNED_WORDS = [
-        "abruti", "batard", "bitch", "bite", "bordel", "bouffon", "chienne", "con", "connasse", "couille", "crevard", "cul", "encule", "fdp", "foutre", "garce", "gland", "gueule", "nique", "petasse", "pute", "salaud", "tocard", "trouduc",
-        "porn", "sexe", "escort", "webcam", "rencontre", "dating", "sexy", "nude", "cam",
-        "cocaine", "heroine","cannabis", "weed", "marijuana", "lsd", "mdma", "ecstasy", "meth", "fentanyl", "drogue", "darknet",
-        "forex", "trading", "investissement", "crypto", "bitcoin", "ethereum", "nft", "binance", "revenu", "rentable", "facile", "paypal", "pret", "credit", "virement", "western", "gains", "dividendes", "bourse", "bénéfice",
-        "viagra", "cialis", "levitra", "kamagra", "xanax", "valium", "tramadol", "pharmacie", "pharmacy", "ordonnance", "prescription", "pilule", "pill", "medicament", "steroids", "ozempic", "minceur",
-        "azerty", "azertyuiop", "asdfghjklm", "qwerty", "qwertyuiop", "qsdfghjklm", "qsdf","qsdfgh", "asdf", "asdfgh", "wxcvbn","1234", "12345", "123456", "aze", "qwe", "aaaa", "bbbb", "blabla", "titi", "tata",
+        "abruti", "batard", "bitch", "bordel", "bouffon", "chienne", "connasse", "couille", "crevard", "encule", "fdp", "foutre", "garce", "gueule", "nique", "petasse", "pute", "salaud", "tocard", "trouduc",
+        "porn", "escort", "sexy", "nude",
+        "cocaine", "heroine", "mdma", "fentanyl", "darknet",
+        "forex", "binance",
+        "viagra", "cialis", "levitra", "kamagra", "xanax", "valium", "tramadol", "steroids",
+        "azerty", "azertyuiop", "asdfghjklm", "qwerty", "qwertyuiop", "qsdfghjklm", "qsdf", "qsdfgh", "asdf", "asdfgh", "wxcvbn", "aze", "qwe", "aaaa", "bbbb", "blabla",
         "javascript:", "<script", "onerror=", "onload=", "eval(", "union select", "drop table", "<iframe", "document.cookie", "[url=", "[link=", "vbscript:", "data:text/html",
-        "hack", "password", "piratage", "bloque", "compte", "recuperation", "support", "admin", "unlock",
     ];
 
     function normalizeText(str) {

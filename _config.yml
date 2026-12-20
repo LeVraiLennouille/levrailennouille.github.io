@@ -2,3 +2,12 @@ url: "https://lennouille.fr"
 plugins:
   - jekyll-last-modified-at
   - jekyll-redirect-from
+exclude:
+  - README.md
+  - THEME.md
+  - tools
+  - scripts
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
