@@ -23,7 +23,7 @@ toc:
     label: "05. Utilisation du site"
   - id: "contact"
     label: "06. Contact"
-last_modified_at: 2026-12-19T09:04:55+01:00
+last_modified_at: 2026-12-20T09:32:08+01:00
 ---
 <article class="TermsArticle" id="about">
     <div class="Num">01</div>
@@ -122,6 +122,6 @@ last_modified_at: 2026-12-19T09:04:55+01:00
         <h2>Contact</h2>
         <p>Pour toute question relative aux présentes Mentions Légales, vous pouvez me contacter en cliquant sur le bouton suivant :</p>
         <a href="/contact" class="Button">Me contacter</a>
-        <p class="Update">Dernière mise à jour : <strong>07 Septembre 2026</strong></p>
+        <p class="Update">Dernière mise à jour : <strong>{%- assign _upd = page.last_modified_at | date: "%Y-%m-%d" -%}{%- include date-fr.html date=_upd -%}</strong></p>
     </div>
 </article>

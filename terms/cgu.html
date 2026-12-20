@@ -39,7 +39,7 @@ toc:
     label: "12. Mise à jour"
   - id: "contact"
     label: "13. Contact"
-last_modified_at: 2026-12-19T09:04:55+01:00
+last_modified_at: 2026-12-20T09:32:08+01:00
 ---
 <article class="TermsArticle" id="about">
     <div class="Num">01</div>
@@ -152,7 +152,7 @@ last_modified_at: 2026-12-19T09:04:55+01:00
         <h3>Sécurité et confidentialité</h3>
         <p>Le site web met en œuvre des mesures organisationnelles, techniques, logicielles, et physiques en matière de sécurité du numérique pour protéger les données personnelles contre les altérations, destructions et accès non autorisés. Toutefois, bien que le site web mette en œuvre tous les moyens raisonnables pour protéger vos données personnelles, il est à rappeler qu'internet n'est pas un environnement complètement sécurisé. Le site web ne peut donc garantir une sécurité absolue des transmissions ou du stockage, mais s'engage à réagir promptement en cas de faille de sécurité.</p>
         <h3>Mise en œuvre des droits des utilisateurs</h3>
-        <p>En application de la réglementation applicable aux données à caractère personnel, les utilisateurs disposent des droits suivants, qu'ils peuvent exercer en faisant leur demande à l'adresse suivante : <a href="mailto:levrailennouille@gmail.com?subject=Contact via CGU">levrailennouille@gmail.com</a></p>
+        <p>En application de la réglementation applicable aux données à caractère personnel, les utilisateurs disposent des droits suivants, qu'ils peuvent exercer en faisant leur demande à l'adresse suivante : <a href="mailto:contact@lennouille.fr?subject=Contact via CGU">contact@lennouille.fr</a></p>
         <ul class="List">
             <li>le droit d'accès : ils peuvent exercer leur droit d'accès, pour connaître les données personnelles les concernant. Dans ce cas, avant la mise en œuvre de ce droit, le site web peut demander une preuve de l'identité de l'utilisateur afin d'en vérifier l'exactitude ;</li>
             <li>le droit de rectification : l'Utilisateur a le droit de demander la correction, la mise à jour ou de compléter ses données à caractère personnel si celles-ci s'avèrent inexactes, incomplètes, équivoques ou périmées ;</li>
@@ -207,6 +207,6 @@ last_modified_at: 2026-12-19T09:04:55+01:00
         <h2>Contact</h2>
         <p>Pour toute question relative aux présentes Conditions Générales d'Utilisation, vous pouvez me contacter en cliquant sur le bouton suivant :</p>
         <a href="/contact" class="Button">Me contacter</a>
-        <p class="Update">Dernière mise à jour : <strong>07 Septembre 2026</strong></p>
+        <p class="Update">Dernière mise à jour : <strong>{%- assign _upd = page.last_modified_at | date: "%Y-%m-%d" -%}{%- include date-fr.html date=_upd -%}</strong></p>
     </div>
 </article>
