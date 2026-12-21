@@ -6,7 +6,6 @@
     font-display: swap;
 }
 
-/* Les attributs width/height réservent la place de l'image ; la hauteur reste proportionnelle sauf si le CSS en impose une */
 :where(img[width][height]) {height: auto;}
 
 :root {
@@ -12991,7 +12990,6 @@ main.UX.SubPage.Guide .SubPageBody .Block.Alt:has(> :is(.CardGrid, .FeatureGrid,
     main.UX.SubPage.Guide .SubPageBody .Block {grid-template-columns: minmax(0, 1fr); row-gap: 16px;}
 }
 
-/* CV : compléments à la liste Timeline */
 main.CV {
     .SecondaryHero .SubTitle {max-width: 760px;}
     section.Timeline {scroll-margin-top: 90px;}
@@ -13039,7 +13037,6 @@ main.CV {
     }
 }
 
-/* Promenade : même langage visuel que les listes Timeline */
 main.Promenade .PromenadeContent .Container {
     .Nav {padding: 0; background: none; box-shadow: none; border-radius: 0; border-top: 1.5px solid var(--Ink);
         .Title {margin: 0; padding: 14px 0; font-size: 0.9rem; text-transform: none;}
@@ -13072,7 +13069,6 @@ main.Promenade .PromenadeContent .Container {
     main.Promenade .PromenadeContent .Container .PromenadeArticle .TimelineRow {grid-template-columns: minmax(0, 1fr); gap: 6px; padding-inline: 4px;}
 }
 
-/* Pages légales : un dossier à trois onglets */
 main.Terms {
     .LegalWrap {max-width: 1120px; margin: 0 auto;}
     .LegalHead {
@@ -13148,7 +13144,6 @@ main.Terms {
     }
 }
 
-/* Villes : refonte des sections (listes aérées, filets fins, sans cartes répétées) */
 main.City {
     --Rule: rgba(var(--PrimaryRGB), 0.22);
     section.Local .Layout {display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start;}
@@ -13183,7 +13178,6 @@ main.City {
     }
 }
 
-/* Halo qui suit le curseur */
 section.Hero, .NavBar .NavMenu, .SecondaryHero, main.Reals .ProjectResults, main.Blog .BlogCTA, main.Blog.Index .BlogListing .BlogFeature, section.Approach, section.Tools, section.Gallery .GalleryCta, section.Outcome .OcE, section.CallToAction .CtaCard, section.Problem .ProblemPanel, main.MegaForm .MfEstimate, section.Benefits, .MethodBenefits, section.Cycle .CycleStage {
     --SpotSize: 520px;
     --SpotColor: color-mix(in srgb, var(--Primary) 22%, transparent);
@@ -13240,7 +13234,6 @@ section.Hero::before, .NavBar .NavMenu::before, section.Gallery .GalleryCta::bef
     section.Hero::before, .NavBar .NavMenu::before, section.Gallery .GalleryCta::before, section.Outcome .OcE::before, section.CallToAction .CtaCard::before, section.Problem .ProblemPanel::before, main.MegaForm .MfEstimate::before, section.Benefits::before, .MethodBenefits::before, section.Cycle .CycleStage::before, .SecondaryHero::after, main.Reals .ProjectResults::after, main.Blog .BlogCTA::after, main.Blog.Index .BlogListing .BlogFeature::after, section.Approach::after, section.Tools::after, main.Blog.Index .BlogListing .BlogFeature {transition: none;}
 }
 
-/* Liens d'action sans flèche : soulignement animé (se trace de gauche à droite, sort par la droite) */
 section.Gallery .GalleryLink, main.Index section.Scroll .ScrollLink, section.Reals360 .R360Link {position: relative; border-bottom: 0;}
 section.Gallery .GalleryLink {padding-bottom: 6px;}
 main.Index section.Scroll .ScrollLink, section.Reals360 .R360Link {padding-bottom: 5px;}
@@ -13263,19 +13256,9 @@ section.Outcome .OutcomeBtn {transition: transform 0.3s cubic-bezier(0.22, 1, 0.
     section.Gallery .GalleryLink::before, main.Index section.Scroll .ScrollLink::before, section.Reals360 .R360Link::before, .Card .Link, .ClientLink, section.Outcome .OutcomeBtn {transition: none;}
 }
 
-/* =====================================================================
-   ANIMATIONS DES BOUTONS ET DES LIENS
-   - Liens (texte)            : soulignement animé (se trace de gauche à droite, sort par la droite)
-   - Boutons externes         : flèche à 45° (.FxIcon) qui sort et revient en diagonale
-   - Boutons principaux pleins: dégradé avec reflet  (BtnSolid, OutcomeBtn, BtnMain, ButtonSolid, NavContactBtn, Button des mentions légales)
-   - Pilules à point          : point qui envahit    (FooterCTA, NavPill, UxLawsMore, HeroTags, MfBtn)
-   - Surfaces sombres, filtres, onglets, icônes, contrôles : halo qui suit le curseur
-   - Boutons secondaires      : texte qui défile (.FxRoll)
-   ===================================================================== */
 @property --FxSpot {syntax: "<number>"; inherits: false; initial-value: 0;}
 @property --FxDot {syntax: "<length>"; inherits: false; initial-value: 6px;}
 
-/* Dégradé avec reflet */
 .BtnSolid, .OutcomeBtn, .BtnMain, .ButtonSolid, .NavBar .NavContactBtn, main.Terms .TermsArticle .Button {
     background-image: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, 0.42) 50%, transparent 65%), var(--FxBase, none) !important;
     background-repeat: no-repeat !important;
@@ -13285,14 +13268,12 @@ section.Outcome .OutcomeBtn {transition: transform 0.3s cubic-bezier(0.22, 1, 0.
 }
 .BtnMain, .NavBar .NavContactBtn {--FxBase: linear-gradient(135deg, var(--Primary) 0%, var(--DarkPrimary) 100%);}
 
-/* Pilule à point qui envahit */
 .FooterCTA, .NavMenu .NavPill, .UxLawsMore, main.Index section.Hero .HeroTags a, .MfBtn {
     background-image: radial-gradient(circle at calc(100% - 42px) 50%, var(--Primary) var(--FxDot), transparent calc(var(--FxDot) + 0.5px)) !important;
     background-repeat: no-repeat !important;
     transition: --FxDot 0.7s cubic-bezier(0.7, 0, 0.2, 1), color 0.3s ease !important;
 }
 
-/* Halo qui suit le curseur (variables --mx / --my posées par script.js) */
 .SecondaryHero .ArrowBtn:not([target="_blank"]), .CtaBtn:not([target="_blank"]), .NavSearchBtn, .NavThemeBtn, .ApproachBtn, .ToolsToggle, .SortBtn, .BlogFilter, .Tabs .Tab, .Pagination button, .SearchClose, .SearchClear, .ToastClose, .ShowcasePause, .ClientsPause, .RecoControls button, .NfLink, main.Terms .LegalTabs a, .LawSimilar a {
     --FxRGB: 32, 126, 222;
     --FxSize: 140px;
@@ -13302,12 +13283,10 @@ section.Outcome .OutcomeBtn {transition: transform 0.3s cubic-bezier(0.22, 1, 0.
 }
 .NavThemeBtn, .SearchClear, .ToastClose, .ShowcasePause, .ClientsPause, .Pagination button, .RecoControls button {--FxSize: 70px;}
 
-/* Texte qui défile : <span class="FxRoll" data-label="Libellé">Libellé</span> */
 a:has(> .FxRoll), button:has(> .FxRoll) {overflow: hidden;}
 .FxRoll {position: relative; display: block; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);}
 .FxRoll::after {content: attr(data-label); position: absolute; left: 0; top: calc(100% + 32px); white-space: nowrap;}
 
-/* Lien externe : flèche à 45° */
 .FxIcon {display: inline-grid; place-items: center; flex: none; width: 1.1em; height: 1.1em; overflow: hidden;}
 .FxIcon svg {width: 0.9em; height: 0.9em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;}
 .NavBar .NavSocial a {overflow: hidden;}
@@ -13318,7 +13297,6 @@ a:has(> .FxRoll), button:has(> .FxRoll) {overflow: hidden;}
     100% {transform: translate(0, 0);}
 }
 
-/* Liens de texte : soulignement animé */
 :root {--FxBarH: 2px;}
 main.UX .Block .Intro a, main.UX.SubPage .Block p.Intro a, main.UX.SubPage .Block .Highlight a, main.UX.SubPage.Guide .Block :is(p.Intro, .Prose, .Highlight, .CompareNote, li) a, main.UX.SubPage.Guide .Block .Card p a, main.UX.SubPage.Guide .AuthorBox a, main.UX.SubPage.Law .Block p.Intro a, main.TextAnims .Intro a, main.TextAnims.Guide .Intro a, main.Blog .BlogArticle a:not([class]), main.Promenade .PromenadeContent .Container .PromenadeArticle a, main.City section.Local .Layout .Facts dd a, main.City section.Steps .SectionTitle .Subtitle a, main.City aside.Facts a, section.Compare .CompareNote a, main.MegaForm .MfNotice a, main.MegaForm .MfErrSummary a, section.AboutIntro .AiText a, section.Faq .FaqLead a, main.CV .RowMain a:not([class]), .InlineLink, main.Terms .TermsArticle a:not(.Button), .SearchOverlay .SearchStatus a, main.Contact .ContactBlock a, .ContactLink, .ContactBookingFallback, main :is(p, dd, td, figcaption, blockquote) a:not([class]) {
     text-decoration: none !important;

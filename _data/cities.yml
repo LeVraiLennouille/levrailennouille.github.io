@@ -1,6 +1,3 @@
-# Villes affichées sur la page /villes (ordre = ordre d'affichage)
-# lat/lon = coordonnées (carte de France) ; side = côté du libellé sur la carte (left | right)
-# slug = nom du fichier dans /villes/ et de l'image /img/maps/<slug>-1400.webp
 - slug: poitiers
   name: "Poitiers"
   area: "Poitiers et la Vienne"

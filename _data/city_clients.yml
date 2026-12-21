@@ -1,18 +1,3 @@
-# ==========================================================================
-# Références affichées sur les pages villes  (include : city-clients.html)
-#
-# Clé       = slug de la page ville : poitiers, reims, paris
-# name      = nom affiché
-# logo      = chemin du logo (laisser "" : le nom s'affiche en texte)
-# services  = ce que j'ai fait (une pastille par élément)
-# url       = lien vers l'étude de cas (laisser "" : pas de lien)
-# kind      = précision affichée sur la carte (Client, Projet personnel…) — d'après le champ « Contexte » de la page projet
-# relation  = client | projet | partenaire (sert au lien « Réalisé pour… » sur les pages projet)
-# metric    = chiffre clé affiché sur la carte : {value: "+24 %", label: "taux de conversion"}
-#
-# Une ville sans entrée (ou liste vide) n'affiche aucune section.
-# L'ordre de la liste = l'ordre d'affichage.
-# ==========================================================================
 
 poitiers:
   - name: "Zeno"
@@ -46,19 +31,19 @@ poitiers:
     relation: "partenaire"
 
   - name: "Seed"
-    logo: ""            # ex. /img/seed.svg
-    services: []        # À COMPLÉTER : ce que j'ai fait pour Seed
+    logo: ""
+    services: []
     url: ""
 
 reims:
   - name: "Studio Papou"
-    logo: ""            # ex. /img/reals/papou/logo.svg
+    logo: ""
     services: ["Audit UI/UX", "Refonte", "Identité visuelle"]
-    url: ""             # étude de cas pas encore publiée
+    url: ""
     relation: "client"
 
   - name: "Mü-Être"
-    logo: ""            # ex. /img/reals/mu/logo.svg
+    logo: ""
     services: ["Audit UI/UX", "Refonte", "Design system"]
     url: "/reals/mu"
     kind: "Client · Entreprise de QVCT"
@@ -66,7 +51,7 @@ reims:
     metric: {value: "2.28 → 11.84", label: "ratio de contraste du texte"}
 
   - name: "Primaire Média"
-    logo: ""            # ex. /img/reals/primaire/logo.svg
+    logo: ""
     services: ["Recherche UX", "Site e-commerce", "Identité visuelle"]
     url: "/reals/primaire"
     kind: "Client · Association"
@@ -82,13 +67,13 @@ reims:
     metric: {value: "+50 %", label: "bénévoles inscrits depuis la refonte"}
 
   - name: "Reims Citroën"
-    logo: ""            # ex. /img/reims-citroen.svg
-    services: []        # À COMPLÉTER
+    logo: ""
+    services: []
     url: ""
 
   - name: "Giratoire or Fake"
-    logo: ""            # ex. /img/giratoire-or-fake.svg
-    services: []        # À COMPLÉTER
+    logo: ""
+    services: []
     url: ""
 
 paris:
@@ -117,8 +102,8 @@ paris:
     metric: {value: "88 h", label: "de travail"}
 
   - name: "BPI France"
-    logo: ""            # ex. /img/bpifrance.svg
-    services: []        # À COMPLÉTER
+    logo: ""
+    services: []
     url: ""
 
   - name: "Mytho Mytho"
@@ -129,8 +114,3 @@ paris:
     relation: "projet"
     metric: {value: "160+", label: "paires de mots, réparties en 7 thèmes"}
 
-# --------------------------------------------------------------------------
-# Non affiché pour l'instant (aucune page ville) :
-#   CarAds Studio — logo /img/reals/carads/logo.svg
-#   services : UI/UX Design, WebApp, Identité visuelle
-# --------------------------------------------------------------------------

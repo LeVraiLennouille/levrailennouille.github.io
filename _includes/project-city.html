@@ -1,6 +1,3 @@
-{%- comment -%}
-  Sur une page projet : lien vers la page ville où ce projet est cité (_data/city_clients.yml).
-{%- endcomment -%}
 {%- assign _me = page.url | replace: '.html', '' -%}
 {%- for entry in site.data.city_clients -%}
   {%- for c in entry[1] -%}

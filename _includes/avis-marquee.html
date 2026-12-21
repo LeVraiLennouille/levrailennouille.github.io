@@ -1,11 +1,3 @@
-{%- comment -%}
-  Avis clients.
-  Paramètres (tous facultatifs) :
-    page      = slug d'une page (ex. "reims") : n'affiche que les avis dont `pages` contient ce slug
-    limit     = nombre maximum d'avis
-    duplicate = true : ajoute une 2e copie masquée (nécessaire pour la boucle du défilement)
-  Sans paramètre : tous les avis (accueil, à propos).
-{%- endcomment -%}
 {%- assign _avis = site.data.avis -%}
 {%- if include.page -%}
   {%- assign _p = include.page -%}

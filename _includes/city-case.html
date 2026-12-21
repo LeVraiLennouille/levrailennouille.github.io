@@ -1,7 +1,3 @@
-{%- comment -%}
-  Cas concret d'une ville. Usage : include city-case.html city="reims" label="Reims"
-  Données : _data/city_cases.yml (pas d'entrée = pas de section). Les chiffres s'animent au scroll (script.js : [data-counter]).
-{%- endcomment -%}
 {%- assign _case = site.data.city_cases[include.city] -%}
 {%- if _case -%}
 <section class="CityCase">

@@ -1,10 +1,5 @@
-# Contenu des pages villes (layout city).
-# common = partagé ; pages = propre à chaque ville. La FAQ est dans faq.yml.
-# Ajouter une ville : entrées ici, dans faq.yml et cities.yml, plus villes/<slug>.html.
 
 
-# ─── common : contenu partagé par toutes les villes ───
-# Une modification ici s'applique à toutes les villes.
 common:
   services:
   - UX Design
@@ -13,8 +8,6 @@ common:
   - Audit UX
   band_text: Même méthode, mêmes prestations, suivi en visio partout en France.
 
-# ─── pages : contenu propre à chaque ville ───
-# intro.paragraphs accepte du HTML (liens). map = plans de fond (grand écran / mobile).
 pages:
   poitiers:
     region: Vienne

@@ -1,8 +1,3 @@
-{%- comment -%}
-  Retours clients d'une ville (filtrés par l'attribut `pages` de _data/avis.yml).
-  Usage : include city-avis.html city="reims"
-  Aucun avis pour la ville = aucune section. Jusqu'à 3 avis : grille fixe ; au-delà : défilement.
-{%- endcomment -%}
 {%- assign _c = include.city -%}
 {%- assign _n = site.data.avis | where_exp: "a", "a.pages contains _c" | size -%}
 {%- if _n > 0 -%}

@@ -1,10 +1,6 @@
 ---
 layout: default
 ---
-{%- comment -%}
-  Layout des pages villes, assemblé à partir des composants du site.
-  Données : city.yml (intro, publics), faq.yml (FAQ), city_clients.yml (projets), avis.yml, cities.yml.
-{%- endcomment -%}
 {%- assign biz = site.data.business -%}
 {%- assign city = site.data.cities | where: "slug", page.city | first -%}
 {%- assign N = city.name -%}
@@ -180,9 +176,7 @@ layout: default
 
         {% include footer.html %}
     </main>
-<!-- Anims -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<!-- Scripts -->
     <script src="/script.js"></script>
     <script src="/anims.js" defer></script>
