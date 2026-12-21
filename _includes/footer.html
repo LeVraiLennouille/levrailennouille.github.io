@@ -13,13 +13,13 @@
             </div>
 
             <div class="FooterCol FooterInfo">
-                <h4 class="FooterTitle">Email</h4>
+                <h2 class="FooterTitle">Email</h2>
                 <p><a class="FooterMail" href="mailto:{{ site.data.business.email }}">{{ site.data.business.email }}</a></p>
 
-                <h4 class="FooterTitle">Basé à</h4>
+                <h2 class="FooterTitle">Basé à</h2>
                 <p>{{ site.data.business.address.locality }}, France</p>
 
-                <h4 class="FooterTitle">Suivez-moi</h4>
+                <h2 class="FooterTitle">Suivez-moi</h2>
                 <ul class="FooterInline">
                     <li><a href="https://linkedin.com/in/lennouille/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
                     <li><a href="https://instagram.com/lennouille.fr/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
@@ -28,9 +28,9 @@
             </div>
 
             <div class="FooterCol FooterNav">
-                <h4 class="FooterTitle">Navigation</h4>
+                <h2 class="FooterTitle">Navigation</h2>
                 <ul class="FooterList">
-                    <li><a href="/index">Accueil</a></li>
+                    <li><a href="/">Accueil</a></li>
                     <li><a href="/services">Mes services</a></li>
                     <li><a href="/reals">Portfolio</a></li>
                     <li><a href="/blog">Articles</a></li>
@@ -38,10 +38,10 @@
                     <li><a href="/contact">Me contacter</a></li>
                 </ul>
 
-                <h4 class="FooterTitle">Zones d'intervention</h4>
+                <h2 class="FooterTitle">Zones d'intervention</h2>
                 <ul class="FooterList">
-                    {% unless page.url contains '/poitiers' %}<li><a href="/poitiers">Webdesigner à Poitiers</a></li>{% endunless %}
-                    {% unless page.url contains '/reims' %}<li><a href="/reims">Webdesigner à Reims</a></li>{% endunless %}
+                    {% unless page.url contains '/poitiers' %}<li><a href="/villes/poitiers">Webdesigner à Poitiers</a></li>{% endunless %}
+                    {% unless page.url contains '/reims' %}<li><a href="/villes/reims">Webdesigner à Reims</a></li>{% endunless %}
                     <li><a href="/contact#rdv">Rendez-vous en visio</a></li>
                 </ul>
             </div>

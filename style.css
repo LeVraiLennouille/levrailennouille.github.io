@@ -12364,18 +12364,18 @@ main.Reals.SubPage .ProjectBloc {
     margin-block: 0 var(--Space);
     padding-top: 26px; border-top: 1.5px solid var(--Ink);
 }
-main.Reals.SubPage .ProjectBloc > h4 {
+main.Reals.SubPage .ProjectBloc > h2 {
     grid-column: 1; grid-row: 1 / span 6; position: sticky; top: 96px;
     margin: 0; padding: 0;
     font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.12; font-weight: 800; letter-spacing: -0.015em;
     color: var(--Ink); text-wrap: balance;
 }
-main.Reals.SubPage .ProjectBloc > h4::before {
+main.Reals.SubPage .ProjectBloc > h2::before {
     content: counter(sec, decimal-leading-zero);
     position: static; display: block; width: auto; height: auto; background: none; border-radius: 0;
     margin-bottom: 12px; font-size: 0.95rem; font-weight: 800; letter-spacing: 0; color: var(--PrimaryDeep);
 }
-main.Reals.SubPage .ProjectBloc > :not(h4) {grid-column: 2;}
+main.Reals.SubPage .ProjectBloc > :not(h2) {grid-column: 2;}
 main.Reals.SubPage .ProjectBloc p {
     margin: 0 0 1.1em; max-width: 44rem;
     font-size: 1.0625rem; line-height: 1.8; font-weight: 500; color: var(--Muted); text-align: left; text-wrap: pretty;
@@ -12393,7 +12393,7 @@ main.Reals.SubPage .ProjectSplit {
 main.Reals.SubPage .ProjectSplit > .SplitItem {width: 100%; min-width: 0;}
 main.Reals.SubPage .ProjectSplit .ProjectBloc {width: auto; display: block; margin: 0 0 44px;}
 main.Reals.SubPage .ProjectSplit .ProjectBloc:last-child {margin-bottom: 0;}
-main.Reals.SubPage .ProjectSplit .ProjectBloc > h4 {position: static; margin-bottom: 18px;}
+main.Reals.SubPage .ProjectSplit .ProjectBloc > h2 {position: static; margin-bottom: 18px;}
 main.Reals.SubPage .ProjectSplit .ProjectBloc p {max-width: none;}
 main.Reals.SubPage .ProjectSplit .SplitItem > :is(.ProjectGallery, .Label) {width: 100%; margin-inline: 0;}
 
@@ -12432,8 +12432,8 @@ main.Reals.SubPage .ProjectBloc.ProjectResults::before {
     content: ""; position: absolute; inset: 0; z-index: -1;
     background: radial-gradient(ellipse 60% 90% at 100% 0%, rgba(var(--PrimaryRGB), .38) 0%, transparent 70%), radial-gradient(ellipse 50% 70% at 0% 100%, rgba(var(--DarkPrimaryRGB), .5) 0%, transparent 65%);
 }
-main.Reals.SubPage .ProjectBloc.ProjectResults > h4 {position: static; margin: 0 0 clamp(24px, 3vw, 36px); font-size: clamp(1.5rem, 2.6vw, 2rem); color: #fff;}
-main.Reals.SubPage .ProjectBloc.ProjectResults > h4::before {display: none;}
+main.Reals.SubPage .ProjectBloc.ProjectResults > h2 {position: static; margin: 0 0 clamp(24px, 3vw, 36px); font-size: clamp(1.5rem, 2.6vw, 2rem); color: #fff;}
+main.Reals.SubPage .ProjectBloc.ProjectResults > h2::before {display: none;}
 main.Reals.SubPage .ProjectResults .ResultsGrid {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: clamp(20px, 3vw, 40px);
     border-top: 1px solid rgba(255, 255, 255, .16);
@@ -12474,8 +12474,8 @@ main.Reals.SubPage :is(a, button, summary):focus-visible {outline: 3px solid var
 
 @media (max-width: 1100px) {
     main.Reals.SubPage .ProjectBloc {grid-template-columns: minmax(0, 1fr); row-gap: 16px;}
-    main.Reals.SubPage .ProjectBloc > h4 {grid-row: auto; position: static;}
-    main.Reals.SubPage .ProjectBloc > :not(h4) {grid-column: 1;}
+    main.Reals.SubPage .ProjectBloc > h2 {grid-row: auto; position: static;}
+    main.Reals.SubPage .ProjectBloc > :not(h2) {grid-column: 1;}
 }
 @media (max-width: 900px) {
     main.Reals.SubPage .ProjectHeroBand .HeroInner {grid-template-columns: minmax(0, 1fr);}
@@ -12499,7 +12499,7 @@ main.Reals.SubPage :is(a, button, summary):focus-visible {outline: 3px solid var
 }
 @media print {
     main.Reals.SubPage .RelatedProjects, main.Reals.SubPage .CallToAction {display: none;}
-    main.Reals.SubPage .ProjectBloc > h4 {position: static;}
+    main.Reals.SubPage .ProjectBloc > h2 {position: static;}
 }
 
 main.UX.SubPage.Guide {
