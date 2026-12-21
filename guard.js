@@ -40,6 +40,9 @@ const Guard = (() => {
     });
     const DEFAULT_KIND = "subject";
 
+    // Nombre maximal de caractères analysés par champ (évite de figer l'onglet)
+    const MAX_SCAN_LENGTH = 5000;
+
     // Motifs de code : regex dédiées, sans contrainte de frontière de mot
     const BANNED_PATTERNS = Object.freeze([
         /javascript\s*:/, /vbscript\s*:/, /data\s*:\s*text\/html/, /<\s*script/, /<\s*iframe/,
@@ -50,18 +53,37 @@ const Guard = (() => {
     // ------------------------------------------------------------------
     // Normalisation
     // ------------------------------------------------------------------
+
+    // Lettres non décomposées par NFKD + homoglyphes cyrilliques et grecs courants
+    const CHAR_MAP = {
+        "ß": "ss", "ø": "o", "ł": "l", "đ": "d", "ı": "i", "œ": "oe", "æ": "ae",
+        // cyrillique
+        "а": "a", "в": "b", "е": "e", "к": "k", "м": "m", "н": "h", "о": "o", "п": "n",
+        "р": "p", "с": "c", "т": "t", "у": "y", "х": "x", "і": "i", "ј": "j", "ѕ": "s",
+        "ԁ": "d", "ӏ": "l",
+        // grec
+        "α": "a", "β": "b", "ε": "e", "η": "n", "ι": "i", "κ": "k", "ν": "v", "ο": "o",
+        "ρ": "p", "ς": "s", "τ": "t", "υ": "u", "χ": "x", "ω": "w",
+    };
+    const CHAR_MAP_REGEX = new RegExp(`[${Object.keys(CHAR_MAP).join("")}]`, "g");
+
     function normalizeText(str) {
         return String(str ?? "")
+            .toLowerCase()
             .normalize("NFKD")
-            .replace(/[\u0300-\u036f\u200B-\u200D\u2060\u00AD\uFEFF]/g, "")
-            .replace(/œ/g, "oe")
-            .replace(/æ/g, "ae")
-            .toLowerCase();
+            .replace(/[\p{Mn}\p{Cf}]/gu, "") // marques combinantes + caractères de format invisibles
+            .replace(CHAR_MAP_REGEX, (c) => CHAR_MAP[c]);
     }
 
-    // "p0rn" -> "porn", "puuute" -> "pute" (appliqué aussi au lexique)
+    // Chiffres : "p0rn" -> "porn" ; lettres répétées : "puuute" -> "pute"
+    // (appliqué aussi au lexique pour rester cohérent)
     const LEET = {0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t"};
     const toSkeleton = (t) => t.replace(/[013457]/g, (c) => LEET[c]).replace(/(.)\1+/g, "$1");
+
+    // Symboles de substitution : "b@tard", "$alope", "n!que"
+    const SYMBOL_MAP = {"@": "a", "$": "s", "!": "i", "|": "l", "€": "e"};
+    const SYMBOL_REGEX = /[@$!|€]/g;
+    const TOKEN_SPLIT = /[^\p{L}\p{N}]+/u;
 
     const WORD_CATEGORY = new Map();
     for (const [category, words] of Object.entries(LEXICON)) {
@@ -99,7 +121,8 @@ const Guard = (() => {
     function scan(fields) {
         const findings = [];
         for (const entry of fields ?? []) {
-            const text = normalizeText(entry?.value).trim();
+            const raw = String(entry?.value ?? "").slice(0, MAX_SCAN_LENGTH);
+            const text = normalizeText(raw).trim();
             if (!text) continue;
 
             const policy = POLICIES[entry.kind] ?? POLICIES[DEFAULT_KIND];
@@ -111,11 +134,27 @@ const Guard = (() => {
             const pattern = BANNED_PATTERNS.find((p) => p.test(text));
             if (pattern) add("pattern", pattern.source);
 
-            for (const token of text.split(/[^\p{L}\p{N}]+/u)) {
-                if (!token) continue;
+            const seen = new Set();
+
+            // 1. Texte tel quel : lexique + charabia ("pute!" reste détecté)
+            for (const token of text.split(TOKEN_SPLIT)) {
+                if (!token || seen.has(token)) continue;
+                seen.add(token);
                 const category = lookup(token);
                 if (category) add(category, token);
                 else if (isGibberish(token)) add("gibberish", token);
+            }
+
+            // 2. Symboles remplacés par des lettres : lexique uniquement
+            //    (le charabia serait faussé : "@@@@" deviendrait "aaaa")
+            const substituted = text.replace(SYMBOL_REGEX, (c) => SYMBOL_MAP[c]);
+            if (substituted !== text) {
+                for (const token of substituted.split(TOKEN_SPLIT)) {
+                    if (!token || seen.has(token)) continue;
+                    seen.add(token);
+                    const category = lookup(token);
+                    if (category) add(category, token);
+                }
             }
         }
         return findings;
@@ -241,39 +280,86 @@ const Guard = (() => {
     // Rate limiter
     // ------------------------------------------------------------------
     function createRateLimiter(key, max, windowMs) {
-        let memory = []; // repli si localStorage est indisponible
-
-        function read() {
-            let list = null;
-            try {
-                list = JSON.parse(localStorage.getItem(key));
-            } catch {}
-            if (!Array.isArray(list)) list = memory;
-            const now = Date.now();
-            // Ignore les valeurs invalides et les timestamps dans le futur
-            return list.filter((t) => Number.isFinite(t) && t <= now && now - t < windowMs);
+        if (typeof key !== "string" || !key) {
+            throw new TypeError("createRateLimiter: `key` doit être une chaîne non vide");
         }
+        if (!Number.isInteger(max) || max < 1) {
+            throw new RangeError("createRateLimiter: `max` doit être un entier >= 1");
+        }
+        if (!Number.isFinite(windowMs) || windowMs <= 0) {
+            throw new RangeError("createRateLimiter: `windowMs` doit être un nombre > 0 (en ms)");
+        }
+
+        let memory = []; // repli si localStorage est indisponible ou vidé
 
         function write(list) {
-            memory = list;
+            memory = list.slice(-max); // jamais plus de `max` entrées conservées
             try {
-                localStorage.setItem(key, JSON.stringify(list));
+                localStorage.setItem(key, JSON.stringify(memory));
             } catch {}
         }
 
-        function check() {
-            const recent = read();
+        function read() {
+            const now = Date.now();
+            let stored = null;
+            try {
+                stored = JSON.parse(localStorage.getItem(key));
+            } catch {}
+            const source = Array.isArray(stored) ? stored : memory;
+
+            // Valeurs invalides écartées ; timestamps futurs ramenés à "maintenant"
+            // (écartés, ils permettraient de contourner la limite en changeant l'horloge)
+            let dirty = false;
+            const list = [];
+            for (const t of source) {
+                if (!Number.isFinite(t)) {
+                    dirty = true;
+                } else if (t > now) {
+                    dirty = true;
+                    list.push(now);
+                } else {
+                    list.push(t);
+                }
+            }
+            list.sort((a, b) => a - b);
+
+            const recent = list.filter((t) => now - t < windowMs);
+            if (dirty) write(recent); // on ne réécrit le stockage que s'il a fallu corriger quelque chose
+            return recent;
+        }
+
+        function statusFrom(recent) {
             if (recent.length < max) return {limited: false, retryAfterMs: 0};
-            const oldest = Math.min(...recent);
+            const oldest = recent[0];
             return {limited: true, retryAfterMs: Math.max(0, windowMs - (Date.now() - oldest))};
         }
 
+        // Vérifie et enregistre en une seule opération synchrone (protège du double clic)
+        function tryConsume() {
+            const recent = read();
+            const status = statusFrom(recent);
+            if (!status.limited) write([...recent, Date.now()]);
+            return status;
+        }
+
         return {
-            check,
+            check() {
+                return statusFrom(read());
+            },
+
+            tryConsume,
+
+            // Idem, mais sérialisé entre onglets via Web Locks quand le navigateur le permet
+            async tryConsumeAcrossTabs() {
+                if (typeof navigator !== "undefined" && navigator.locks?.request) {
+                    return navigator.locks.request(`rate-limiter:${key}`, () => tryConsume());
+                }
+                return tryConsume();
+            },
 
             // Ancienne API : null si autorisé, sinon minutes d'attente restantes
             isLimited() {
-                const {limited, retryAfterMs} = check();
+                const {limited, retryAfterMs} = statusFrom(read());
                 return limited ? Math.max(1, Math.ceil(retryAfterMs / 60000)) : null;
             },
 
