@@ -6,7 +6,7 @@ description: "Personne ne lit le mode d’emploi : les utilisateurs se lancent 
 short_title: "Paradoxe de l’utilisateur actif"
 section: "Décision & comportement"
 schema_type: Article
-last_modified_at: 2026-12-19T09:04:55+01:00
+last_modified_at: 2026-12-22T16:31:26+01:00
 ---
         <section class="Block" id="principe">
             <div class="SectionTitle">
@@ -37,12 +37,12 @@ last_modified_at: 2026-12-19T09:04:55+01:00
         <section class="Block" id="demo">
             <div class="SectionTitle">
                 <span class="Eyebrow">Démonstration</span>
-                <h2 class="Title">Avez-vous lu le mode d’emploi&nbsp;?</h2>
+                <h2 class="Title">As-tu lu le mode d’emploi&nbsp;?</h2>
             </div>
-            <p class="Intro">Le résultat ci-dessous dépend entièrement de ce que vous faites, pas de ce que vous répondez.</p>
+            <p class="Intro">Le résultat ci-dessous dépend entièrement de ce que tu fais, pas de ce que tu réponds.</p>
             <div class="DemoBox">
                 <div class="PaInstructions">
-                    <p>Mode d’emploi&nbsp;: pour valider, cliquez d’abord sur le bouton <strong>bleu</strong>, puis sur le bouton <strong>vert</strong>. Cliquer sur le vert en premier fonctionne aussi, mais ne suit pas l’ordre indiqué.</p>
+                    <p>Mode d’emploi&nbsp;: pour valider, clique d’abord sur le bouton <strong>bleu</strong>, puis sur le bouton <strong>vert</strong>. Cliquer sur le vert en premier fonctionne aussi, mais ne suit pas l’ordre indiqué.</p>
                 </div>
                 <div class="DemoActions">
                     <button class="PaBtn PaBtn--green" id="paGreen" type="button">Vert</button>
@@ -93,9 +93,9 @@ last_modified_at: 2026-12-19T09:04:55+01:00
                 result.className = 'DemoResult show';
 
                 if(blueClickedFirst){
-                    result.innerHTML = 'Vous avez suivi l’ordre indiqué (bleu puis vert) — plutôt rare&nbsp;! La plupart des visiteurs cliquent directement, sans lire le mode d’emploi au-dessus. C’est précisément le paradoxe de l’utilisateur actif&nbsp;: foncer dans l’interface, quitte à devoir corriger après coup si besoin.';
+                    result.innerHTML = 'Tu as suivi l’ordre indiqué (bleu puis vert) — plutôt rare&nbsp;! La plupart des visiteurs cliquent directement, sans lire le mode d’emploi au-dessus. C’est précisément le paradoxe de l’utilisateur actif&nbsp;: foncer dans l’interface, quitte à devoir corriger après coup si besoin.';
                 } else {
-                    result.innerHTML = 'Vous avez cliqué sur le bouton vert sans passer par le bleu — exactement ce que prédit ce paradoxe&nbsp;: la plupart des gens se lancent directement dans l’interface plutôt que de lire les instructions au-dessus, même quand la réponse y était clairement écrite.';
+                    result.innerHTML = 'Tu as cliqué sur le bouton vert sans passer par le bleu — exactement ce que prédit ce paradoxe&nbsp;: la plupart des gens se lancent directement dans l’interface plutôt que de lire les instructions au-dessus, même quand la réponse y était clairement écrite.';
                 }
             });
         })();   

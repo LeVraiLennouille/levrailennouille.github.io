@@ -6,7 +6,7 @@ description: "Une tâche s’étire pour occuper tout le temps qu’on lui accor
 short_title: "Loi de Parkinson"
 section: "Principes de conception"
 schema_type: Article
-last_modified_at: 2026-12-20T09:34:19+01:00
+last_modified_at: 2026-12-22T16:31:26+01:00
 ---
         <section class="Block" id="principe">
             <div class="SectionTitle">
@@ -39,7 +39,7 @@ last_modified_at: 2026-12-20T09:34:19+01:00
                 <span class="Eyebrow">Démonstration</span>
                 <h2 class="Title">La même phrase prend-elle plus de temps selon le budget annoncé&nbsp;?</h2>
             </div>
-            <p class="Intro">Décrivez votre plat préféré en une phrase, deux fois de suite, avec un temps suggéré différent à chaque fois. On chronomètre le temps que vous prenez réellement.</p>
+            <p class="Intro">Décris ton plat préféré en une phrase, deux fois de suite, avec un temps suggéré différent à chaque fois. On chronomètre le temps que tu prends réellement.</p>
             <div class="DemoBox">
                 <div class="DemoActions">
                     <button class="DemoBtn" id="pkStartLong" type="button">Essayer avec « environ 5 minutes »</button>
@@ -47,7 +47,7 @@ last_modified_at: 2026-12-20T09:34:19+01:00
                 </div>
                 <div class="PkStage" id="pkStage" hidden>
                     <p class="PkPrompt" id="pkPrompt"></p>
-                    <textarea class="DemoTextarea" id="pkInput" rows="2" aria-label="Votre phrase" placeholder="Votre phrase…"></textarea>
+                    <textarea class="DemoTextarea" id="pkInput" rows="2" aria-label="Ta phrase" placeholder="Ta phrase…"></textarea>
                     <button class="DemoBtn" id="pkSubmit" type="button">J’ai terminé</button>
                 </div>
                 <div class="DemoScores">
@@ -102,8 +102,8 @@ last_modified_at: 2026-12-20T09:34:19+01:00
                 startTime = performance.now();
             }
 
-            btnLong.addEventListener('click', function(){start('long', 'Vous avez environ 5 minutes — décrivez votre plat préféré en une phrase.');});
-            btnShort.addEventListener('click', function(){start('short', 'Vous avez environ 20 secondes — décrivez votre plat préféré en une phrase.');});
+            btnLong.addEventListener('click', function(){start('long', 'Tu as environ 5 minutes — décris ton plat préféré en une phrase.');});
+            btnShort.addEventListener('click', function(){start('short', 'Tu as environ 20 secondes — décris ton plat préféré en une phrase.');});
 
             submitBtn.addEventListener('click', function(){
                 if(!mode) return;
@@ -119,9 +119,9 @@ last_modified_at: 2026-12-20T09:34:19+01:00
                 result.className = 'DemoResult show';
                 if(l !== '—' && s !== '—'){
                     var lf = parseFloat(l), sf = parseFloat(s);
-                    result.innerHTML = 'Avec « 5&nbsp;minutes » suggérées&nbsp;: <strong>'+l+'</strong> — avec « 20&nbsp;secondes » suggérées&nbsp;: <strong>'+s+'</strong>. '+(lf > sf ? 'La même phrase à écrire vous a pris plus de temps quand le budget annoncé était plus large&nbsp;: c’est la loi de Parkinson en action.' : 'Sur cet essai l’écart ne va pas dans le sens attendu&nbsp;; la tendance générale reste qu’un délai plus généreux pousse à en faire usage, même sans besoin réel.');
+                    result.innerHTML = 'Avec « 5&nbsp;minutes » suggérées&nbsp;: <strong>'+l+'</strong> — avec « 20&nbsp;secondes » suggérées&nbsp;: <strong>'+s+'</strong>. '+(lf > sf ? 'La même phrase à écrire t’a pris plus de temps quand le budget annoncé était plus large&nbsp;: c’est la loi de Parkinson en action.' : 'Sur cet essai l’écart ne va pas dans le sens attendu&nbsp;; la tendance générale reste qu’un délai plus généreux pousse à en faire usage, même sans besoin réel.');
                 } else {
-                    result.innerHTML = 'Rédigé en <strong>'+label+'</strong>. Essayez maintenant l’autre budget de temps annoncé pour comparer.';
+                    result.innerHTML = 'Rédigé en <strong>'+label+'</strong>. Essaie maintenant l’autre budget de temps annoncé pour comparer.';
                 }
             });
         })();

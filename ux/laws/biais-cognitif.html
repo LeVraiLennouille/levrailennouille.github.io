@@ -6,7 +6,7 @@ description: "Nos jugements suivent des raccourcis mentaux systématiques, pas t
 short_title: "Biais cognitif"
 section: "Décision & comportement"
 schema_type: Article
-last_modified_at: 2026-12-19T09:04:55+01:00
+last_modified_at: 2026-12-22T16:31:26+01:00
 ---
         <section class="Block" id="principe">
             <div class="SectionTitle">
@@ -37,9 +37,9 @@ last_modified_at: 2026-12-19T09:04:55+01:00
         <section class="Block" id="demo">
             <div class="SectionTitle">
                 <span class="Eyebrow">Démonstration</span>
-                <h2 class="Title">Que feriez-vous, là, maintenant&nbsp;?</h2>
+                <h2 class="Title">Que ferais-tu, là, maintenant&nbsp;?</h2>
             </div>
-            <p class="Intro">Voici un écran de préférences comme on en croise à chaque inscription. Les cases sont déjà cochées par défaut. Faites ce que vous feriez normalement, puis validez.</p>
+            <p class="Intro">Voici un écran de préférences comme on en croise à chaque inscription. Les cases sont déjà cochées par défaut. Faites ce que tu ferais normalement, puis valide.</p>
             <div class="DemoBox">
                 <div class="BcList">
                     <label class="BcRow">
@@ -59,7 +59,7 @@ last_modified_at: 2026-12-19T09:04:55+01:00
                     <label class="BcRow">
                         <span>
                             <strong>Activer les suggestions personnalisées</strong>
-                            <small>Basées sur votre historique d’activité.</small>
+                            <small>Basées sur ton historique d’activité.</small>
                         </span>
                         <input type="checkbox" class="BcToggle" checked data-pref="suggest">
                     </label>
@@ -104,9 +104,9 @@ last_modified_at: 2026-12-19T09:04:55+01:00
                 var changed = total - stillChecked;
                 result.className = 'DemoResult show';
                 if(changed === 0){
-                    result.innerHTML = 'Vous avez laissé les <strong>'+total+' cases</strong> exactement comme elles étaient. C’est le comportement le plus courant&nbsp;: par défaut, on garde ce qui est déjà coché, même sans l’avoir choisi soi-même. C’est le biais du statu quo.';
+                    result.innerHTML = 'Tu as laissé les <strong>'+total+' cases</strong> exactement comme elles étaient. C’est le comportement le plus courant&nbsp;: par défaut, on garde ce qui est déjà coché, même sans l’avoir choisi soi-même. C’est le biais du statu quo.';
                 } else {
-                    result.innerHTML = 'Vous avez décoché <strong>'+changed+' case'+(changed > 1 ? 's' : '')+'</strong> sur '+total+'. C’est plus rare&nbsp;: la majorité des utilisateurs laissent les réglages pré-cochés tels quels, par simple inertie. Le fait que ces cases soient cochées par défaut n’est jamais neutre.';
+                    result.innerHTML = 'Tu as décoché <strong>'+changed+' case'+(changed > 1 ? 's' : '')+'</strong> sur '+total+'. C’est plus rare&nbsp;: la majorité des utilisateurs laissent les réglages pré-cochés tels quels, par simple inertie. Le fait que ces cases soient cochées par défaut n’est jamais neutre.';
                 }
                 validateBtn.disabled = true;
             });

@@ -6,7 +6,7 @@ description: "Face à une forme ambiguë, l’œil retient toujours l’interpr�
 short_title: "Loi de Prägnanz"
 section: "Perception & Gestalt"
 schema_type: Article
-last_modified_at: 2026-12-19T09:04:55+01:00
+last_modified_at: 2026-12-22T16:31:26+01:00
 ---
         <section class="Block" id="principe">
             <div class="SectionTitle">
@@ -39,7 +39,7 @@ last_modified_at: 2026-12-19T09:04:55+01:00
                 <span class="Eyebrow">Démonstration</span>
                 <h2 class="Title">Qu’est-ce qui est vraiment dessiné ici&nbsp;?</h2>
             </div>
-            <p class="Intro">Regardez l’image ci-dessous quelques secondes avant de répondre.</p>
+            <p class="Intro">Regarde l’image ci-dessous quelques secondes avant de répondre.</p>
             <div class="DemoBox">
                 <div class="PgStage">
                     <svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trois formes évoquant un triangle">
@@ -57,7 +57,7 @@ last_modified_at: 2026-12-19T09:04:55+01:00
                         </g>
                     </svg>
                 </div>
-                <p class="PgAskLabel">Qu’avez-vous vu en premier&nbsp;?</p>
+                <p class="PgAskLabel">Qu’as-tu vu en premier&nbsp;?</p>
                 <div class="DemoActions">
                     <button class="DemoBtnGhost" data-pick="triangle" type="button">Un triangle</button>
                     <button class="DemoBtnGhost" data-pick="shapes" type="button">Trois formes en « Pac-Man »</button>
@@ -99,9 +99,9 @@ last_modified_at: 2026-12-19T09:04:55+01:00
                     var pick = btn.getAttribute('data-pick');
                     result.className = 'DemoResult show';
                     if(pick === 'triangle'){
-                        result.innerHTML = 'Vous avez vu un triangle — comme la grande majorité des gens. Pourtant, aucun triangle n’est dessiné&nbsp;: seules 3 formes ajourées existent réellement dans le code. Votre œil a complété la forme la plus simple possible plutôt que de percevoir trois éléments disjoints. C’est très exactement la loi de Prägnanz.';
+                        result.innerHTML = 'Tu as vu un triangle — comme la grande majorité des gens. Pourtant, aucun triangle n’est dessiné&nbsp;: seules 3 formes ajourées existent réellement dans le code. Ton œil a complété la forme la plus simple possible plutôt que de percevoir trois éléments disjoints. C’est très exactement la loi de Prägnanz.';
                     } else {
-                        result.innerHTML = 'Vous avez identifié les trois formes distinctes — plus analytique que la moyenne. Mais regardez à nouveau&nbsp;: la plupart des gens voient d’abord un triangle net là où seules 3 formes ajourées sont réellement dessinées. L’œil préfère toujours l’interprétation la plus simple, quitte à inventer des contours qui n’existent pas.';
+                        result.innerHTML = 'Tu as identifié les trois formes distinctes — plus analytique que la moyenne. Mais regarde à nouveau&nbsp;: la plupart des gens voient d’abord un triangle net là où seules 3 formes ajourées sont réellement dessinées. L’œil préfère toujours l’interprétation la plus simple, quitte à inventer des contours qui n’existent pas.';
                     }
                 });
             });

@@ -57,7 +57,7 @@ const tabHiddenMessages = [
     "Ne pars pas !",
     "Reviens vite 👀",
     "Tu me manques déjà",
-    "Vous nous manquez déjà :(",
+    "Tu nous manques déjà :(",
     "Oups, tu as cliqué à côté",
     "Garde le fil de ta visite",
     "La visite continue ici",
@@ -624,10 +624,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 wrap.appendChild(document.createTextNode('Aucun résultat pour '));
                 wrap.appendChild(strong);
                 wrap.appendChild(document.createElement('br'));
-                wrap.appendChild(document.createTextNode('Essayez un autre mot-clé, ou '));
+                wrap.appendChild(document.createTextNode('Essaie un autre mot-clé, ou '));
                 var a = document.createElement('a');
                 a.href = '/contact';
-                a.textContent = 'posez-moi la question';
+                a.textContent = 'pose-moi la question';
                 wrap.appendChild(a);
                 wrap.appendChild(document.createTextNode('.'));
                 setStatus(wrap, true);
@@ -664,7 +664,7 @@ document.addEventListener("DOMContentLoaded", function () {
         loadIndex().then(render).catch(function () {
             clear();
             setLabel('');
-            setStatus('La recherche est momentanément indisponible. Réessayez dans un instant.', true);
+            setStatus('La recherche est momentanément indisponible. Réessaie dans un instant.', true);
         });
     }
 

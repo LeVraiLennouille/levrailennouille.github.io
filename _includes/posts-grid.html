@@ -1,7 +1,7 @@
 {%- assign _per = include.per_page | default: 8 -%}
 {%- assign _posts = site.data.posts | where_exp: "p", "p.draft != true" | sort: "date" | reverse -%}
 {%- if _posts.size == 0 -%}
-  {%- include posts-coming-soon.html wide=true title="Le blog arrive bientôt" text="Les premiers articles sur le design, le développement et la stratégie web sont en cours d'écriture. Revenez très vite !" -%}
+  {%- include posts-coming-soon.html wide=true title="Le blog arrive bientôt" text="Les premiers articles sur le design, le développement et la stratégie web sont en cours d'écriture. Reviens très vite !" -%}
 {%- else -%}
   {%- assign _total = _posts.size -%}
   {%- assign _cats = _posts | map: "category" | uniq -%}

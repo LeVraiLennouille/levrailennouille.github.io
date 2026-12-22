@@ -113,7 +113,7 @@ pages:
     current_aria: true
     category: "Catalogue d'animation texte · CSS & JS"
     title: "Animation texte : <br><em>chaque mot peut bouger.</em>"
-    subtitle: "Trente animations de texte en CSS et JavaScript, composées comme un livre d'animations typographiques. Faites défiler la page pour déclencher chaque planche ; lorsqu’une animation indique <em>survolez</em> ou <em>déplacez le curseur</em>, il réagit directement à vos gestes."
+    subtitle: "Trente animations de texte en CSS et JavaScript, composées comme un livre d'animations typographiques. Faites défiler la page pour déclencher chaque planche ; lorsqu’une animation indique <em>survole</em> ou <em>déplace le curseur</em>, il réagit directement à tes gestes."
     meta:
       - "5 catégories"
       - "30 animations"
@@ -242,7 +242,7 @@ laws:
     current: "Loi de Jakob"
     category: "Principes de conception · UX n°14"
     title: "Loi de Jakob"
-    subtitle: "Les utilisateurs passent le plus clair de leur temps sur d’autres sites : ils attendent que le vôtre fonctionne pareil."
+    subtitle: "Les utilisateurs passent le plus clair de leur temps sur d’autres sites : ils attendent que le tien fonctionne pareil."
   loi-de-miller:
     crumbs: ux
     current: "Loi de Miller"
@@ -260,7 +260,7 @@ laws:
     current: "Loi de Postel"
     category: "Principes de conception · UX n°17"
     title: "Loi de Postel"
-    subtitle: "Soyez tolérant sur ce que vous acceptez en entrée, rigoureux sur ce que vous produisez en sortie."
+    subtitle: "Sois tolérant sur ce que tu acceptes en entrée, rigoureux sur ce que tu produis en sortie."
   loi-de-pragnanz:
     crumbs: ux
     current: "Loi de Prägnanz"

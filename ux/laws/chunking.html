@@ -6,7 +6,7 @@ description: "Découper une masse d’information en petits groupes cohérents l
 short_title: "Chunking"
 section: "Mémoire & charge cognitive"
 schema_type: Article
-last_modified_at: 2026-12-20T09:34:19+01:00
+last_modified_at: 2026-12-22T16:31:26+01:00
 ---
         <section class="Block" id="principe">
             <div class="SectionTitle">
@@ -37,9 +37,9 @@ last_modified_at: 2026-12-20T09:34:19+01:00
         <section class="Block" id="demo">
             <div class="SectionTitle">
                 <span class="Eyebrow">Démonstration</span>
-                <h2 class="Title">Testez votre mémoire, avec et sans découpage</h2>
+                <h2 class="Title">Teste ta mémoire, avec et sans découpage</h2>
             </div>
-            <p class="Intro">Un numéro s’affiche 4 secondes, puis disparaît. Retapez-le de mémoire. Essayez d’abord en bloc, puis en chunks, et comparez vos deux scores.</p>
+            <p class="Intro">Un numéro s’affiche 4 secondes, puis disparaît. Retape-le de mémoire. Essaie d’abord en bloc, puis en chunks, et compare tes deux scores.</p>
             <div class="DemoBox">
                 <div class="DemoActions">
                     <button class="DemoBtn" id="chkStartBlock" type="button">Essayer en bloc</button>
@@ -48,7 +48,7 @@ last_modified_at: 2026-12-20T09:34:19+01:00
                 <div class="ChkStage" id="chkStage" hidden>
                     <p class="ChkNumber" id="chkNumber"></p>
                     <div class="ChkInputRow" id="chkInputRow" hidden>
-                        <input type="text" inputmode="numeric" id="chkInput" aria-label="Retapez le numéro" placeholder="Retapez le numéro…">
+                        <input type="text" inputmode="numeric" id="chkInput" aria-label="Retape le numéro" placeholder="Retape le numéro…">
                         <button class="DemoBtn" id="chkSubmit" type="button">Valider</button>
                     </div>
                 </div>
@@ -144,14 +144,14 @@ last_modified_at: 2026-12-20T09:34:19+01:00
                 if(b !== '—' && c !== '—'){
                     var bf = parseInt(b, 10), cf = parseInt(c, 10);
                     if(cf > bf){
-                        result.innerHTML = 'En chunks, vous avez retenu <strong>'+cf+' chiffres corrects</strong> contre '+bf+' en bloc. Découper l’information en petits groupes cohérents allège vraiment la mémoire de travail.';
+                        result.innerHTML = 'En chunks, tu as retenu <strong>'+cf+' chiffres corrects</strong> contre '+bf+' en bloc. Découper l’information en petits groupes cohérents allège vraiment la mémoire de travail.';
                     } else if(bf > cf){
                         result.innerHTML = 'Cette fois, le bloc s’en sort mieux ('+bf+' contre '+cf+') — chaque numéro est différent et un seul essai ne prouve rien statistiquement, mais l’effet du chunking est très largement documenté sur de plus grands échantillons.';
                     } else {
-                        result.innerHTML = 'Même score dans les deux cas ('+bf+'/10). Réessayez avec un nouveau numéro pour voir si la tendance se confirme.';
+                        result.innerHTML = 'Même score dans les deux cas ('+bf+'/10). Réessaye avec un nouveau numéro pour voir si la tendance se confirme.';
                     }
                 } else {
-                    result.innerHTML = 'Score&nbsp;: <strong>'+correct+'/10</strong> chiffres corrects, dans le bon ordre. Essayez maintenant l’autre présentation pour comparer.';
+                    result.innerHTML = 'Score&nbsp;: <strong>'+correct+'/10</strong> chiffres corrects, dans le bon ordre. Essaie maintenant l’autre présentation pour comparer.';
                 }
             }
 

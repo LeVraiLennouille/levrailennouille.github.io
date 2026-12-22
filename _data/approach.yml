@@ -4,7 +4,7 @@ button_url: "/contact"
 columns:
   - accent: "coral"
     label: "Audit & stratégie UX"
-    title: "Comprendre vos visiteurs pour structurer votre site"
+    title: "Comprendre tes visiteurs pour structurer ton site"
     items:
       - "Audit ergonomique du site existant"
       - "Analyse des parcours clients"
@@ -14,7 +14,7 @@ columns:
       - "Mesure des performances (Lighthouse)"
   - accent: "green"
     label: "UI Design & identité"
-    title: "Transformer votre image en une interface qui convertit"
+    title: "Transformer ton image en une interface qui convertit"
     items:
       - "Identité visuelle & design system"
       - "UI kits et bibliothèque de composants"

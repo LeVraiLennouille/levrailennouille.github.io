@@ -3,7 +3,7 @@ sitemap: false
 title: "Générateur de documents — Lennouille"
 description: "Générateur de documents de Lennouille : prépare tes documents en un clic après signature."
 schema_type: WebPage
-last_modified_at: 2026-12-19T09:04:55+01:00
+last_modified_at: 2026-12-22T16:31:26+01:00
 ---
 <!DOCTYPE html>
 <html lang="fr">
@@ -624,7 +624,7 @@ last_modified_at: 2026-12-19T09:04:55+01:00
 
             function pdfReady(){
                 if(!window.jspdf){
-                    toast("La librairie PDF n'a pas pu se charger (vérifiez votre connexion internet).", "warn");
+                    toast("La librairie PDF n'a pas pu se charger (vérifie ta connexion internet).", "warn");
                     return false;
                 }
                 return true;
@@ -1076,30 +1076,30 @@ last_modified_at: 2026-12-19T09:04:55+01:00
                 var prenom = orText(d.clientPrenom || d.clientName, "à compléter");
                 var doc = new PDFDoc("Bienvenue à bord !");
 
-                doc.p("Lancement de votre projet web", {bold:true, gapAfter:6});
+                doc.p("Lancement de ton projet web", {bold:true, gapAfter:6});
                 doc.p("Bonjour " + prenom + ",");
-                doc.p("Je suis ravi de vous compter parmi mes clients et j'ai hâte de donner vie à votre projet" + (d.nomProjet ? " « " + d.nomProjet + " »" : "") + ". Ce document a pour but de vous guider dans nos premiers pas ensemble afin que tout se déroule de manière fluide et transparente.");
+                doc.p("Je suis ravi de te compter parmi mes clients et j'ai hâte de donner vie à ton projet" + (d.nomProjet ? " « " + d.nomProjet + " »" : "") + ". Ce document a pour but de te guider dans nos premiers pas ensemble afin que tout se déroule de manière fluide et transparente.");
 
                 if(d.lienPortail && d.lienPortail.trim()){
-                    doc.h2("Votre espace client");
+                    doc.h2("Ton espace client");
                     doc.p("J'ai créé un espace dédié pour centraliser tous nos échanges, documents et validations :");
                     doc.p(d.lienPortail.trim(), {bold:true});
-                    doc.p("Dans cet espace, vous trouverez dès à présent :");
+                    doc.p("Dans cet espace, tu trouveras dès à présent :");
                     doc.p("–  Une copie de notre contrat de prestation signé.");
-                    doc.p("–  Votre facture (avec les échéances de l'acompte et du solde, ainsi que les reçus futurs).");
+                    doc.p("–  Ta facture (avec les échéances de l'acompte et du solde, ainsi que les reçus futurs).");
                     doc.p("–  Le suivi d'avancement du projet.");
                 }
 
                 doc.h2("Les prochaines étapes");
                 doc.p("–  " + ((d.acomptePct > 0 && d.acomptePct < 100) ? "Règlement de l'acompte" : "Règlement de la prestation") + " : permet de bloquer ma disponibilité et de lancer officiellement la production.");
-                doc.p("–  Le document de travail stratégique : vous le trouverez ci-joint (ou sur le portail). Il va m'aider à rassembler vos contenus et comprendre vos attentes précises.");
+                doc.p("–  Le document de travail stratégique : tu le trouveras ci-joint (ou sur le portail). Il va m'aider à rassembler tes contenus et comprendre tes attentes précises.");
                 doc.p("–  Réunion de lancement (kick-off) : dès réception du document stratégique rempli, nous fixerons un appel de 45 minutes pour valider ensemble la direction du projet.");
 
                 doc.h2("Me contacter");
-                doc.p("Pendant toute la durée du projet, je reste à votre disposition. La meilleure façon de me joindre pour des questions rapides est par email à " + PRESTATAIRE.email + " ou au " + PRESTATAIRE.telephone + ".");
+                doc.p("Pendant toute la durée du projet, je reste à ta disposition. La meilleure façon de me joindre pour des questions rapides est par email à " + PRESTATAIRE.email + " ou au " + PRESTATAIRE.telephone + ".");
 
                 doc.gap(6);
-                doc.p("Merci pour votre confiance, et à très vite pour le démarrage créatif !");
+                doc.p("Merci pour ta confiance, et à très vite pour le démarrage créatif !");
                 doc.p(PRESTATAIRE.nom, {bold:true});
 
                 doc.save("Bienvenue_" + slug(d.clientName || prenom) + ".pdf");
@@ -1115,21 +1115,21 @@ last_modified_at: 2026-12-19T09:04:55+01:00
                 doc.p("Merci de prendre le temps de remplir ce document le plus précisément possible. Il servira de fondation à tout le travail de conception UI/UX.", {gapAfter:8});
 
                 doc.h2("PARTIE 1 : L'entreprise & les objectifs");
-                doc.p("Pitch : pouvez-vous décrire votre activité en 2 ou 3 phrases simples ?");
+                doc.p("Pitch : peux-tu décrire ton activité en 2 ou 3 phrases simples ?");
                 doc.blankLines(2);
-                doc.p("Cible : qui sont vos clients idéaux (âge, profession, problématiques) ?");
+                doc.p("Cible : qui sont tes clients idéaux (âge, profession, problématiques) ?");
                 doc.blankLines(2);
                 doc.p("Objectif n°1 du site : (vendre des produits ? générer des appels/devis ? informer ? récolter des emails ?)");
                 doc.blankLines(2);
-                doc.p("Concurrents : listez 2 ou 3 concurrents directs et indiquez ce que vous aimez ou n'aimez pas chez eux.");
+                doc.p("Concurrents : liste 2 ou 3 concurrents directs et indique ce que tu aimes ou n'aimes pas chez eux.");
                 doc.blankLines(2);
 
                 doc.h2("PARTIE 2 : Identité visuelle & inspirations (UI)");
-                doc.p("Charte graphique : possédez-vous déjà un logo, des couleurs définies et des typographies ? (si oui, merci de joindre les fichiers)");
+                doc.p("Charte graphique : possèdes-tu déjà un logo, des couleurs définies et des typographies ? (si oui, merci de joindre les fichiers)");
                 doc.blankLines(2);
-                doc.p("Mots-clés créatifs : citez 3 mots qui doivent définir l'ambiance de votre site (ex. Moderne, Épuré, Ludique, Premium, Chaleureux…).");
+                doc.p("Mots-clés créatifs : cite 3 mots qui doivent définir l'ambiance de ton site (ex. Moderne, Épuré, Ludique, Premium, Chaleureux…).");
                 doc.blankLines(2);
-                doc.p("Inspirations : avez-vous des liens vers des sites internet dont vous aimez le design ? Qu'aimez-vous spécifiquement chez eux ?");
+                doc.p("Inspirations : as-tu des liens vers des sites internet dont tu aimes le design ? Qu'aimes-tu spécifiquement chez eux ?");
                 doc.blankLines(2);
 
                 doc.h2("PARTIE 3 : L'arborescence & les contenus (UX)");
@@ -1137,11 +1137,11 @@ last_modified_at: 2026-12-19T09:04:55+01:00
                 doc.blankLines(2);
                 doc.p("Textes : les textes de ces pages sont-ils rédigés ?");
                 doc.blankLines(2);
-                doc.p("Images / médias : disposez-vous de photos professionnelles, vidéos ou illustrations, ou dois-je prévoir l'utilisation de banques d'images ?");
+                doc.p("Images / médias : disposes-tu de photos professionnelles, vidéos ou illustrations, ou dois-je prévoir l'utilisation de banques d'images ?");
                 doc.blankLines(2);
 
                 doc.h2("PARTIE 4 : Fonctionnalités spécifiques (CMS)");
-                doc.p("Avez-vous besoin de fonctionnalités particulières ? (cochez ou précisez)");
+                doc.p("As-tu besoin de fonctionnalités particulières ? (coche ou précise)");
                 doc.gap(2);
                 doc.checkbox("Formulaire de contact complexe / demande de devis");
                 doc.checkbox("Prise de rendez-vous en ligne (Calendly, etc.)");

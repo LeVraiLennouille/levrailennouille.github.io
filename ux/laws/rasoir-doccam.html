@@ -6,7 +6,7 @@ description: "Entre deux solutions qui répondent aussi bien au besoin, la plus 
 short_title: "Rasoir d’Occam"
 section: "Principes de conception"
 schema_type: Article
-last_modified_at: 2026-12-19T09:04:55+01:00
+last_modified_at: 2026-12-22T16:31:26+01:00
 ---
         <section class="Block" id="principe">
             <div class="SectionTitle">
@@ -39,7 +39,7 @@ last_modified_at: 2026-12-19T09:04:55+01:00
                 <span class="Eyebrow">Démonstration</span>
                 <h2 class="Title">Jusqu’où peut-on simplifier ce bouton&nbsp;?</h2>
             </div>
-            <p class="Intro">Décochez tout ce qui vous semble superflu, sans rendre le bouton inutilisable.</p>
+            <p class="Intro">Décoche tout ce qui te semble superflu, sans rendre le bouton inutilisable.</p>
             <div class="DemoBox">
                 <div class="OcPreview">
                     <button class="OcButton" id="ocButton" type="button">
@@ -47,7 +47,7 @@ last_modified_at: 2026-12-19T09:04:55+01:00
                         <span>S’inscrire</span>
                         <span class="OcBadge" data-el="badge">NOUVEAU</span>
                     </button>
-                    <p class="OcSubtitle" data-el="subtitle">Cliquez ici pour vous inscrire dès maintenant</p>
+                    <p class="OcSubtitle" data-el="subtitle">Clique ici pour t’inscrire dès maintenant</p>
                 </div>
                 <div class="OcToggles">
                     <label class="OcToggleRow"><input type="checkbox" checked data-target="icon"> Icône décorative</label>
@@ -110,11 +110,11 @@ last_modified_at: 2026-12-19T09:04:55+01:00
                 var removed = Array.prototype.filter.call(toggles, function(t){return !t.checked;}).length;
                 result.className = 'DemoResult show';
                 if(removed === TOTAL){
-                    result.innerHTML = 'Vous avez tout retiré&nbsp;: il ne reste que le bouton et son texte — strictement ce qui est nécessaire pour comprendre et agir. C’est exactement le rasoir d’Occam&nbsp;: une conception n’est terminée que lorsque plus rien ne peut en être retiré.';
+                    result.innerHTML = 'Tu as tout retiré&nbsp;: il ne reste que le bouton et son texte — strictement ce qui est nécessaire pour comprendre et agir. C’est exactement le rasoir d’Occam&nbsp;: une conception n’est terminée que lorsque plus rien ne peut en être retiré.';
                 } else if(removed >= TOTAL / 2){
-                    result.innerHTML = 'Vous avez retiré <strong>' + removed + '/' + TOTAL + '</strong> éléments superflus. Le bouton fonctionne toujours aussi bien&nbsp;— la différence, c’est tout ce qui ne servait à rien.';
+                    result.innerHTML = 'Tu as retiré <strong>' + removed + '/' + TOTAL + '</strong> éléments superflus. Le bouton fonctionne toujours aussi bien&nbsp;— la différence, c’est tout ce qui ne servait à rien.';
                 } else {
-                    result.innerHTML = 'Vous avez retiré <strong>' + removed + '/' + TOTAL + '</strong> éléments. Continuez&nbsp;: aucun d’entre eux n’était nécessaire pour comprendre ou utiliser ce bouton.';
+                    result.innerHTML = 'Tu as retiré <strong>' + removed + '/' + TOTAL + '</strong> éléments. Continue&nbsp;: aucun d’entre eux n’était nécessaire pour comprendre ou utiliser ce bouton.';
                 }
             });
         })();

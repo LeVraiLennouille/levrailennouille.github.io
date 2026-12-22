@@ -6,7 +6,7 @@ description: "Trop d’options présentées à la fois ralentit la décision et 
 short_title: "Surcharge de choix"
 section: "Décision & comportement"
 schema_type: Article
-last_modified_at: 2026-12-19T09:04:55+01:00
+last_modified_at: 2026-12-22T16:31:26+01:00
 ---
         <section class="Block" id="principe">
             <div class="SectionTitle">
@@ -37,9 +37,9 @@ last_modified_at: 2026-12-19T09:04:55+01:00
         <section class="Block" id="demo">
             <div class="SectionTitle">
                 <span class="Eyebrow">Démonstration</span>
-                <h2 class="Title">Choisirez-vous, ou abandonnerez-vous&nbsp;?</h2>
+                <h2 class="Title">Choisiras-tu, ou abandonneras-tu&nbsp;?</h2>
             </div>
-            <p class="Intro">Deux cartes de restaurant. Choisissez un plat dans chacune, ou abandonnez si ça devient trop long.</p>
+            <p class="Intro">Deux cartes de restaurant. Choisis un plat dans chacune, ou abandonne si ça devient trop long.</p>
             <div class="DemoBox">
                 <div class="DemoActions">
                     <button class="DemoBtn" id="scStart80" type="button">Carte à 30 plats</button>
@@ -48,7 +48,7 @@ last_modified_at: 2026-12-19T09:04:55+01:00
                 <div class="ScStage" id="scStage" hidden>
                     <p class="ScTimer">⏱ <span id="scTime">0.0</span>s</p>
                     <div class="ScGrid" id="scGrid"></div>
-                    <button class="DemoBtnGhost" id="scGiveUp" type="button">Je craque, choisissez pour moi</button>
+                    <button class="DemoBtnGhost" id="scGiveUp" type="button">Je craque, choisis pour moi</button>
                 </div>
                 <div class="DemoScores">
                     <span>Carte à 30&nbsp;: <strong id="scScore80">—</strong></span>
@@ -122,9 +122,9 @@ last_modified_at: 2026-12-19T09:04:55+01:00
                 var s80 = score80.textContent, s12 = score12.textContent;
                 result.className = 'DemoResult show';
                 if(s80 !== '—' && s12 !== '—'){
-                    result.innerHTML = 'Carte à 30 plats&nbsp;: <strong>' + s80 + '</strong> — carte à 6 suggestions&nbsp;: <strong>' + s12 + '</strong>. ' + (s80.indexOf('abandon') !== -1 ? 'Vous avez renoncé face à la carte la plus fournie&nbsp;: exactement le risque que décrit la surcharge de choix.' : 'Même sans abandon, remarquez l’écart de temps&nbsp;: plus d’options ne veut pas dire plus de plaisir à choisir.');
+                    result.innerHTML = 'Carte à 30 plats&nbsp;: <strong>' + s80 + '</strong> — carte à 6 suggestions&nbsp;: <strong>' + s12 + '</strong>. ' + (s80.indexOf('abandon') !== -1 ? 'Tu as renoncé face à la carte la plus fournie&nbsp;: exactement le risque que décrit la surcharge de choix.' : 'Même sans abandon, remarque l’écart de temps&nbsp;: plus d’options ne veut pas dire plus de plaisir à choisir.');
                 } else {
-                    result.innerHTML = (gaveUp ? 'Vous avez craqué après ' + elapsed + 's. ' : 'Choisi en ' + elapsed + 's. ') + 'Essayez maintenant l’autre carte pour comparer.';
+                    result.innerHTML = (gaveUp ? 'Tu as craqué après ' + elapsed + 's. ' : 'Choisi en ' + elapsed + 's. ') + 'Essaie maintenant l’autre carte pour comparer.';
                 }
             }
 

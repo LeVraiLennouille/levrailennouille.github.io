@@ -6,7 +6,7 @@ description: "Une tâche interrompue ou inachevée reste plus longtemps en mémo
 short_title: "Effet Zeigarnik"
 section: "Mémoire & charge cognitive"
 schema_type: Article
-last_modified_at: 2026-12-19T09:04:55+01:00
+last_modified_at: 2026-12-22T16:31:26+01:00
 ---
         <section class="Block" id="principe">
             <div class="SectionTitle">
@@ -37,9 +37,9 @@ last_modified_at: 2026-12-19T09:04:55+01:00
         <section class="Block" id="demo">
             <div class="SectionTitle">
                 <span class="Eyebrow">Démonstration</span>
-                <h2 class="Title">Laquelle des deux listes vous trotte encore dans la tête&nbsp;?</h2>
+                <h2 class="Title">Laquelle des deux listes te trotte encore dans la tête&nbsp;?</h2>
             </div>
-            <p class="Intro">Cochez les cases des deux listes ci-dessous. La Liste B a une étape verrouillée exprès&nbsp;: impossible de la finir complètement.</p>
+            <p class="Intro">Coche les cases des deux listes ci-dessous. La Liste B a une étape verrouillée exprès&nbsp;: impossible de la finir complètement.</p>
             <div class="DemoBox">
                 <div class="ZgGrid">
                     <div class="ZgList">
@@ -58,7 +58,7 @@ last_modified_at: 2026-12-19T09:04:55+01:00
                     </div>
                 </div>
                 <div class="ZgAsk" id="zgAsk" hidden>
-                    <p class="ZgAskLabel">Les deux listes sont allées aussi loin qu’elles pouvaient. Laquelle continue de vous trotter dans la tête&nbsp;?</p>
+                    <p class="ZgAskLabel">Les deux listes sont allées aussi loin qu’elles pouvaient. Laquelle continue de te trotter dans la tête&nbsp;?</p>
                     <div class="DemoActions">
                         <button class="DemoBtnGhost" data-pick="A" type="button">Liste A</button>
                         <button class="DemoBtnGhost" data-pick="B" type="button">Liste B</button>
@@ -108,9 +108,9 @@ last_modified_at: 2026-12-19T09:04:55+01:00
                     var pick = btn.getAttribute('data-pick');
                     result.className = 'DemoResult show';
                     if(pick === 'B'){
-                        result.innerHTML = 'Vous avez désigné la <strong>liste incomplète</strong>. C’est exactement ce que prédit l’effet Zeigarnik&nbsp;: une tâche laissée inachevée continue de mobiliser l’attention, bien plus qu’une tâche menée à son terme — même pour un exercice aussi anodin que cocher des cases.';
+                        result.innerHTML = 'Tu as désigné la <strong>liste incomplète</strong>. C’est exactement ce que prédit l’effet Zeigarnik&nbsp;: une tâche laissée inachevée continue de mobiliser l’attention, bien plus qu’une tâche menée à son terme — même pour un exercice aussi anodin que cocher des cases.';
                     } else {
-                        result.innerHTML = 'Vous avez désigné la liste terminée — la majorité des gens répondent l’inverse. L’effet Zeigarnik est une tendance statistique, pas une règle universelle&nbsp;: certains referment mentalement une tâche interrompue dès qu’elle sort de leur vue.';
+                        result.innerHTML = 'Tu as désigné la liste terminée — la majorité des gens répondent l’inverse. L’effet Zeigarnik est une tendance statistique, pas une règle universelle&nbsp;: certains referment mentalement une tâche interrompue dès qu’elle sort de leur vue.';
                     }
                     ask.querySelectorAll('button').forEach(function(b){ b.disabled = true; });
                 });

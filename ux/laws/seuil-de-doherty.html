@@ -6,7 +6,7 @@ description: "Un système qui répond en moins de 400 ms maintient l’attentio
 short_title: "Seuil de Doherty"
 section: "Principes de conception"
 schema_type: Article
-last_modified_at: 2026-12-19T09:04:55+01:00
+last_modified_at: 2026-12-22T16:31:26+01:00
 ---
         <section class="Block" id="principe">
             <div class="SectionTitle">
@@ -49,7 +49,7 @@ last_modified_at: 2026-12-19T09:04:55+01:00
                     <div class="DtSpinner" id="dtSpinner"></div>
                 </div>
                 <div class="DtAsk" id="dtAsk" hidden>
-                    <p class="DtAskLabel">Laquelle des deux attentes vous a semblé la plus longue&nbsp;?</p>
+                    <p class="DtAskLabel">Laquelle des deux attentes t’a semblé la plus longue&nbsp;?</p>
                     <div class="DemoActions">
                         <button class="DemoBtnGhost" data-pick="no" type="button">Sans indicateur</button>
                         <button class="DemoBtnGhost" data-pick="yes" type="button">Avec indicateur</button>
@@ -113,9 +113,9 @@ last_modified_at: 2026-12-19T09:04:55+01:00
                     var pick = btn.getAttribute('data-pick');
                     result.className = 'DemoResult show';
                     if(pick === 'no'){
-                        result.innerHTML = 'Vous avez trouvé l’attente sans indicateur plus longue — alors qu’elle durait exactement la même chose. C’est la performance perçue&nbsp;: un simple indicateur de chargement rend un délai identique plus supportable, sans changer le temps réel d’une milliseconde.';
+                        result.innerHTML = 'Tu as trouvé l’attente sans indicateur plus longue — alors qu’elle durait exactement la même chose. C’est la performance perçue&nbsp;: un simple indicateur de chargement rend un délai identique plus supportable, sans changer le temps réel d’une milliseconde.';
                     } else {
-                        result.innerHTML = 'Vous avez trouvé l’attente avec indicateur plus longue — plus rare, mais possible sur un délai aussi court. Sur des attentes plus longues, l’effet inverse est très largement documenté&nbsp;: un indicateur de progression rend l’attente nettement plus supportable.';
+                        result.innerHTML = 'Tu as trouvé l’attente avec indicateur plus longue — plus rare, mais possible sur un délai aussi court. Sur des attentes plus longues, l’effet inverse est très largement documenté&nbsp;: un indicateur de progression rend l’attente nettement plus supportable.';
                     }
                     ask.querySelectorAll('button').forEach(function(b){b.disabled = true;});
                 });

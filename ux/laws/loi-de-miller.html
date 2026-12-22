@@ -6,7 +6,7 @@ description: "La mémoire de travail ne retient en moyenne que 7 éléments à l
 short_title: "Loi de Miller"
 section: "Mémoire & charge cognitive"
 schema_type: Article
-last_modified_at: 2026-12-20T09:34:19+01:00
+last_modified_at: 2026-12-22T16:31:26+01:00
 ---
         <section class="Block" id="principe">
             <div class="SectionTitle">
@@ -37,9 +37,9 @@ last_modified_at: 2026-12-20T09:34:19+01:00
         <section class="Block" id="demo">
             <div class="SectionTitle">
                 <span class="Eyebrow">Démonstration</span>
-                <h2 class="Title">Quel est votre empan de mémoire immédiate&nbsp;?</h2>
+                <h2 class="Title">Quel est ton empan de mémoire immédiate&nbsp;?</h2>
             </div>
-            <p class="Intro">Une suite de chiffres s’affiche, de plus en plus longue. Retapez-la à chaque fois&nbsp;: on s’arrête à la première erreur.</p>
+            <p class="Intro">Une suite de chiffres s’affiche, de plus en plus longue. Retape-la à chaque fois&nbsp;: on s’arrête à la première erreur.</p>
             <div class="DemoBox">
                 <div class="DemoActions">
                     <button class="DemoBtn" id="mlStart" type="button">Commencer le test</button>
@@ -48,7 +48,7 @@ last_modified_at: 2026-12-20T09:34:19+01:00
                     <p class="MlLevel" id="mlLevel"></p>
                     <p class="MlNumber" id="mlNumber"></p>
                     <div class="MlInputRow" id="mlInputRow" hidden>
-                        <input type="text" inputmode="numeric" id="mlInput" aria-label="Retapez la suite" placeholder="Retapez la suite…">
+                        <input type="text" inputmode="numeric" id="mlInput" aria-label="Retape la suite" placeholder="Retape la suite…">
                         <button class="DemoBtn" id="mlSubmit" type="button">Valider</button>
                     </div>
                 </div>
@@ -137,7 +137,7 @@ last_modified_at: 2026-12-20T09:34:19+01:00
                 startBtn.disabled = false;
                 startBtn.textContent = 'Refaire le test';
                 result.className = 'DemoResult show';
-                result.innerHTML = 'Votre empan de mémoire immédiate&nbsp;: <strong>'+span+' chiffre'+(span > 1 ? 's' : '')+'</strong>. George Miller situait la moyenne à 7, à deux chiffres près — entre 5 et 9. '+(span >= 5 && span <= 9 ? 'Vous êtes pile dans cette fourchette.' : (span > 9 ? 'Vous êtes au-dessus de la moyenne&nbsp;!' : 'C’est en dessous de la moyenne habituelle — un essai supplémentaire donne souvent un meilleur résultat.'));
+                result.innerHTML = 'Ton empan de mémoire immédiate&nbsp;: <strong>'+span+' chiffre'+(span > 1 ? 's' : '')+'</strong>. George Miller situait la moyenne à 7, à deux chiffres près — entre 5 et 9. '+(span >= 5 && span <= 9 ? 'Tu es pile dans cette fourchette.' : (span > 9 ? 'Tu es au-dessus de la moyenne&nbsp;!' : 'C’est en dessous de la moyenne habituelle — un essai supplémentaire donne souvent un meilleur résultat.'));
             }
 
             submitBtn.addEventListener('click', submit);

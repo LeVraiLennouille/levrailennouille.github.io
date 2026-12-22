@@ -6,7 +6,7 @@ description: "Le temps pour atteindre une cible dépend de sa distance et de sa 
 short_title: "Loi de Fitts"
 section: "Principes de conception"
 schema_type: Article
-last_modified_at: 2026-12-19T09:04:55+01:00
+last_modified_at: 2026-12-22T16:31:26+01:00
 ---
         <section class="Block" id="principe">
             <div class="SectionTitle">
@@ -37,9 +37,9 @@ last_modified_at: 2026-12-19T09:04:55+01:00
         <section class="Block" id="demo">
             <div class="SectionTitle">
                 <span class="Eyebrow">Démonstration</span>
-                <h2 class="Title">Chronométrez la loi de Fitts sur vous-même</h2>
+                <h2 class="Title">Chronomètre la loi de Fitts sur toi-même</h2>
             </div>
-            <p class="Intro">Cliquez sur « Départ », puis sur la cible dès qu’elle apparaît. Trois essais par condition, on calcule votre temps moyen.</p>
+            <p class="Intro">Clique sur « Départ », puis sur la cible dès qu’elle apparaît. Trois essais par condition, on calcule ton temps moyen.</p>
             <div class="DemoBox">
                 <div class="DemoActions">
                     <button class="DemoBtn" id="ftStartNear" type="button">Cible grande & proche</button>
@@ -94,7 +94,7 @@ last_modified_at: 2026-12-19T09:04:55+01:00
             var startedAt = 0;
 
             function showStart(){
-                status.textContent = 'Essai '+(rep+1)+'/'+REPS+' — cliquez sur Départ';
+                status.textContent = 'Essai '+(rep+1)+'/'+REPS+' — clique sur Départ';
                 area.innerHTML = '<button class="FtBtn" id="ftGo" type="button" style="width:56px;height:56px;left:16px;bottom:16px;">Départ</button>';
                 document.getElementById('ftGo').addEventListener('click', showTarget);
             }
@@ -135,7 +135,7 @@ last_modified_at: 2026-12-19T09:04:55+01:00
                     var nf = parseInt(n, 10), ff = parseInt(f, 10);
                     result.innerHTML = 'Cible grande & proche&nbsp;: <strong>'+n+'</strong> en moyenne — cible petite & loin&nbsp;: <strong>'+f+'</strong>. '+(ff > nf ? 'Comme le prédit la loi de Fitts, la cible plus petite et plus éloignée a pris plus de temps à atteindre.' : 'Sur un petit nombre d’essais, l’écart peut varier, mais la tendance générale — plus petit et plus loin, plus lent — est l’une des plus solides de l’ergonomie.');
                 } else {
-                    result.innerHTML = 'Temps moyen&nbsp;: <strong>'+Math.round(avg)+' ms</strong>. Essayez maintenant l’autre condition pour comparer.';
+                    result.innerHTML = 'Temps moyen&nbsp;: <strong>'+Math.round(avg)+' ms</strong>. Essaie maintenant l’autre condition pour comparer.';
                 }
             }
 
