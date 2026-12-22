@@ -26,7 +26,7 @@
     --SurfaceAlt: #faf9f7; --SurfaceAlt2: #f1efe9; --SurfaceAlt3: #eceae6;
     --Ink: #1c1c1e; --InkRGB: 28, 28, 30;
     --PrimaryDeep: #134C85;
-    --LineRGB: 0, 0, 0; --LineSolid: #ccc7bd;
+    --LineRGB: 0, 0, 0; --LineSolid: #ccc7bd; --Borders: rgba(var(--LineRGB), 0.14); --DarkBorders: rgba(var(--LineRGB), 0.22);
     color-scheme: light;
 
     --Online: #4ade80; --OnlineRGB: 74, 222, 128;
@@ -5408,7 +5408,7 @@ main.Contact .ContactLayout, main.Contact section.ContactBooking, main.MegaForm 
     --Muted: #cbc7be;
     --PrimaryDeep: #7ab8f5;
     --MinMuted: #a19d95;
-    --LineRGB: 255, 255, 255; --LineSolid: #3c3c44;
+    --LineRGB: 255, 255, 255; --LineSolid: #3c3c44; --Borders: rgba(var(--LineRGB), 0.14); --DarkBorders: rgba(var(--LineRGB), 0.22);
     --Danger: #ff7b7b; --DangerRGB: 255, 123, 123;
 }
 
@@ -6640,7 +6640,7 @@ html.ThemeSwitching, html.ThemeSwitching *:not(#CursorDot):not(#CursorBall):not(
         --Muted: #cbc7be;
         --PrimaryDeep: #7ab8f5;
         --MinMuted: #a19d95;
-        --LineRGB: 255, 255, 255; --LineSolid: #3c3c44;
+        --LineRGB: 255, 255, 255; --LineSolid: #3c3c44; --Borders: rgba(var(--LineRGB), 0.14); --DarkBorders: rgba(var(--LineRGB), 0.22);
 
     }
 }
