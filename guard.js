@@ -16,6 +16,8 @@ const Guard = (() => {
 
     const BANNED_WORDS = Object.freeze(Object.values(LEXICON).flat());
 
+    const EXCEPTIONS = Object.freeze(new Set(["garces"]));
+
     const POLICIES = Object.freeze({
         name: {
             insult: "block", mild: "block", sexual: "block", suggestive: "block", drugs: "block",
@@ -30,6 +32,12 @@ const Guard = (() => {
             medical: "allow", spam: "block", junk: "allow", gibberish: "allow", pattern: "block",
         },
     });
+
+    const KIND_OPTIONS = Object.freeze({
+        name: {plural: false},
+        subject: {plural: true},
+        message: {plural: true},
+    });
     const DEFAULT_KIND = "subject";
 
     const MAX_SCAN_LENGTH = 5000;
@@ -39,7 +47,6 @@ const Guard = (() => {
         /\bon(?:error|load)\s*=/, /\beval\s*\(/, /union\s+select/, /drop\s+table/,
         /document\s*\.\s*cookie/, /\[(?:url|link)\s*=/,
     ]);
-
 
     const CHAR_MAP = {
         "ß": "ss", "ø": "o", "ł": "l", "đ": "d", "ı": "i", "œ": "oe", "æ": "ae",
@@ -59,23 +66,48 @@ const Guard = (() => {
             .replace(CHAR_MAP_REGEX, (c) => CHAR_MAP[c]);
     }
 
-    const LEET = {0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t"};
-    const toSkeleton = (t) => t.replace(/[013457]/g, (c) => LEET[c]).replace(/(.)\1+/g, "$1");
+    const LEET = {0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t", 8: "b", 9: "g"};
+    const toSkeleton = (t) =>
+        t.replace(/[01345789]/g, (c) => LEET[c])
+            .replace(/l/g, "i")
+            .replace(/(.)\1+/g, "$1");
 
     const SYMBOL_MAP = {"@": "a", "$": "s", "!": "i", "|": "l", "€": "e"};
     const SYMBOL_REGEX = /[@$!|€]/g;
     const TOKEN_SPLIT = /[^\p{L}\p{N}]+/u;
 
+    const SPACED_RUN = /(?<![\p{L}\p{N}])[\p{L}\p{N}](?:[^\p{L}\p{N}]{1,3}[\p{L}\p{N}]){2,}(?![\p{L}\p{N}])/gu;
+
     const WORD_CATEGORY = new Map();
+    const COLLISIONS = [];
     for (const [category, words] of Object.entries(LEXICON)) {
-        for (const w of words) WORD_CATEGORY.set(toSkeleton(normalizeText(w)), category);
+        for (const word of words) {
+            const skeleton = toSkeleton(normalizeText(word));
+            const existing = WORD_CATEGORY.get(skeleton);
+            if (existing) {
+                if (existing.word !== word) {
+                    COLLISIONS.push({
+                        skeleton,
+                        words: [existing.word, word],
+                        categories: [existing.category, category],
+                    });
+                }
+                continue;
+            }
+            WORD_CATEGORY.set(skeleton, {category, word});
+        }
+    }
+    if (COLLISIONS.length && typeof console !== "undefined") {
+        console.warn("[Guard] Collisions de squelettes dans le lexique :", COLLISIONS);
     }
 
-    function lookup(token) {
+    function lookup(token, plural = true) {
+        if (EXCEPTIONS.has(token)) return null;
         const sk = toSkeleton(token);
-        for (const candidate of [sk, sk.replace(/s$/, ""), sk.replace(/es$/, "")]) {
-            const category = WORD_CATEGORY.get(candidate);
-            if (category) return category;
+        const candidates = plural ? [sk, sk.replace(/s$/, ""), sk.replace(/es$/, "")] : [sk];
+        for (const candidate of candidates) {
+            const hit = WORD_CATEGORY.get(candidate);
+            if (hit) return hit.category;
         }
         return null;
     }
@@ -98,7 +130,10 @@ const Guard = (() => {
             const text = normalizeText(raw).trim();
             if (!text) continue;
 
-            const policy = POLICIES[entry.kind] ?? POLICIES[DEFAULT_KIND];
+            const kind = Object.hasOwn(POLICIES, entry.kind) ? entry.kind : DEFAULT_KIND;
+            const policy = POLICIES[kind];
+            const {plural} = KIND_OPTIONS[kind];
+
             const add = (category, word) => {
                 const action = policy[category];
                 if (action && action !== "allow") findings.push({...entry, category, word, action});
@@ -112,7 +147,7 @@ const Guard = (() => {
             for (const token of text.split(TOKEN_SPLIT)) {
                 if (!token || seen.has(token)) continue;
                 seen.add(token);
-                const category = lookup(token);
+                const category = lookup(token, plural);
                 if (category) add(category, token);
                 else if (isGibberish(token)) add("gibberish", token);
             }
@@ -122,8 +157,16 @@ const Guard = (() => {
                 for (const token of substituted.split(TOKEN_SPLIT)) {
                     if (!token || seen.has(token)) continue;
                     seen.add(token);
-                    const category = lookup(token);
+                    const category = lookup(token, plural);
                     if (category) add(category, token);
+                }
+            }
+
+            for (const run of text.matchAll(SPACED_RUN)) {
+                const joined = run[0].replace(/[^\p{L}\p{N}]/gu, "");
+                const category = lookup(joined, plural);
+                if (category && policy[category] && policy[category] !== "allow") {
+                    findings.push({...entry, category, word: run[0], action: "flag", spaced: true});
                 }
             }
         }
@@ -143,6 +186,9 @@ const Guard = (() => {
     const TOAST_TITLES = {error: "Erreur", success: "Succès", warning: "Attention", info: "Information"};
     const TOAST_MAX = 3;
 
+    const TOAST_CONTROLS = new WeakMap();
+    let escapeBound = false;
+
     function getToastContainer() {
         let container = document.getElementById("ToastContainer");
         if (!container && document.body) {
@@ -151,6 +197,22 @@ const Guard = (() => {
             document.body.appendChild(container);
         }
         return container;
+    }
+
+    function bindEscapeKey() {
+        if (escapeBound) return;
+        escapeBound = true;
+        document.addEventListener("keydown", (e) => {
+            if (e.key !== "Escape" || e.defaultPrevented) return;
+            const container = document.getElementById("ToastContainer");
+            if (!container) return;
+            for (let el = container.lastElementChild; el; el = el.previousElementSibling) {
+                if (!el.classList.contains("ToastOut")) {
+                    TOAST_CONTROLS.get(el)?.close();
+                    break;
+                }
+            }
+        });
     }
 
     function showToast(message, titleOrOptions, maybeOptions) {
@@ -174,8 +236,15 @@ const Guard = (() => {
         const duplicate = [...container.children].find(
             (t) => t.dataset.key === key && !t.classList.contains("ToastOut")
         );
-        if (duplicate) return duplicate;
-        while (container.children.length >= TOAST_MAX) container.firstElementChild.remove();
+        if (duplicate) {
+            TOAST_CONTROLS.get(duplicate)?.restart();
+            return duplicate;
+        }
+        while (container.children.length >= TOAST_MAX) {
+            const oldest = container.firstElementChild;
+            TOAST_CONTROLS.get(oldest)?.cancel();
+            oldest.remove();
+        }
 
         const toast = document.createElement("div");
         toast.className = `Toast Toast${type[0].toUpperCase()}${type.slice(1)}`;
@@ -215,25 +284,80 @@ const Guard = (() => {
 
         container.appendChild(toast);
 
+        const bar = toast.querySelector(".ToastProgress");
+        let remaining = duration;
+        let startedAt = 0;
+        let timerId = null;
         let removed = false;
+        let hovering = false;
+        let focused = false;
+
         const remove = () => {
             if (removed) return;
             removed = true;
+            clearTimeout(timerId);
+            timerId = null;
             toast.classList.add("ToastOut");
             toast.addEventListener("animationend", (e) => {
                 if (e.target === toast) toast.remove();
             });
             setTimeout(() => toast.remove(), 600);
         };
+        const start = () => {
+            if (removed || timerId !== null) return;
+            startedAt = Date.now();
+            timerId = setTimeout(remove, Math.max(0, remaining));
+            bar.style.animationPlayState = "running";
+        };
+        const pause = () => {
+            if (removed || timerId === null) return;
+            clearTimeout(timerId);
+            timerId = null;
+            remaining -= Date.now() - startedAt;
+            bar.style.animationPlayState = "paused";
+        };
+        const refresh = () => (hovering || focused ? pause() : start());
+        const restart = () => {
+            if (removed) return;
+            clearTimeout(timerId);
+            timerId = null;
+            remaining = duration;
+            bar.style.animation = "none";
+            void bar.offsetWidth;
+            bar.style.animation = "";
+            bar.style.animationPlayState = hovering || focused ? "paused" : "running";
+            refresh();
+        };
+        const cancel = () => {
+            removed = true;
+            clearTimeout(timerId);
+            timerId = null;
+        };
 
+        const isMouse = (e) => !e.pointerType || e.pointerType === "mouse";
+        toast.addEventListener("pointerenter", (e) => {
+            if (!isMouse(e)) return;
+            hovering = true;
+            refresh();
+        });
+        toast.addEventListener("pointerleave", (e) => {
+            if (!isMouse(e)) return;
+            hovering = false;
+            refresh();
+        });
+        toast.addEventListener("focusin", () => {
+            focused = true;
+            refresh();
+        });
+        toast.addEventListener("focusout", (e) => {
+            focused = toast.contains(e.relatedTarget);
+            refresh();
+        });
         toast.querySelector(".ToastClose").addEventListener("click", remove);
 
-        const bar = toast.querySelector(".ToastProgress");
-        if (getComputedStyle(bar).animationName === "none") {
-            setTimeout(remove, duration);
-        } else {
-            bar.addEventListener("animationend", remove, {once: true});
-        }
+        TOAST_CONTROLS.set(toast, {restart, cancel, close: remove});
+        bindEscapeKey();
+        start();
         return toast;
     }
 
@@ -326,6 +450,7 @@ const Guard = (() => {
         BANNED_WORDS,
         LEXICON,
         POLICIES,
+        COLLISIONS: Object.freeze(COLLISIONS),
         normalizeText,
         scan,
         findBannedWord,
