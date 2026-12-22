@@ -3,7 +3,7 @@ sitemap: false
 title: "Générateur de documents — Lennouille"
 description: "Générateur de documents de Lennouille : prépare tes documents en un clic après signature."
 schema_type: WebPage
-last_modified_at: 2026-12-22T16:31:26+01:00
+last_modified_at: 2026-12-22T16:31:47+01:00
 ---
 <!DOCTYPE html>
 <html lang="fr">
@@ -421,7 +421,7 @@ last_modified_at: 2026-12-22T16:31:26+01:00
                                     <input type="date" id="dateJour" autocomplete="off" class="Input">
                                 </div>
                                 <div class="InputGroup">
-                                    <input type="text" id="lieuSignature" autocomplete="address-level2" class="Input" value="Cormontreuil">
+                                    <input type="text" id="lieuSignature" autocomplete="address-level2" class="Input" value="Poitiers">
                                     <label class="Label" for="lieuSignature">Lieu de signature</label>
                                 </div>
                             </div>
@@ -506,9 +506,9 @@ last_modified_at: 2026-12-22T16:31:26+01:00
             var PRESTATAIRE = {
                 nom: "Lenny Gadroy",
                 nomEntreprise: "Lennouille",
-                adresseLigne1: "Bld des Phéniciens",
-                adresseLigne2: "51350 Cormontreuil",
-                adresse: "Bld des Phéniciens, 51350 Cormontreuil",
+                adresseLigne1: "86000 Poitiers",
+                adresseLigne2: "France",
+                adresse: "86000 Poitiers, France",
                 siret: "94515279100022",
                 siren: "945152791",
                 email: "lennygadroy@gmail.com",
@@ -669,7 +669,7 @@ last_modified_at: 2026-12-22T16:31:26+01:00
                     bic: val("bic"),
                     lienStripe: val("lienStripe"),
                     dateJour: val("dateJour") || todayISO(),
-                    lieuSignature: val("lieuSignature") || "Cormontreuil"
+                    lieuSignature: val("lieuSignature") || "Poitiers"
                 };
             }
 
@@ -945,7 +945,7 @@ last_modified_at: 2026-12-22T16:31:26+01:00
                 doc.p("En cas de rupture du contrat à l'initiative du Client avant son terme, l'acompte versé restera acquis au Prestataire à titre de dédommagement, et le travail déjà effectué au-delà du montant de l'acompte sera facturé.");
 
                 doc.hr();
-                doc.p("Fait à " + orText(d.lieuSignature, "Cormontreuil") + ", le " + orDate(d.dateJour) + ", en deux exemplaires originaux.", {gapAfter:12});
+                doc.p("Fait à " + orText(d.lieuSignature, "Poitiers") + ", le " + orDate(d.dateJour) + ", en deux exemplaires originaux.", {gapAfter:12});
                 doc.p("Le Prestataire (Signature précédée de la mention « Lu et approuvé ») :", {bold:true, gapAfter:18});
                 doc.p("Le Client (Signature précédée de la mention « Lu et approuvé ») :", {bold:true});
 
