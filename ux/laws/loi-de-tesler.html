@@ -6,38 +6,14 @@ description: "Toute tâche a un niveau de complexité incompressible : elle ne 
 short_title: "Loi de Tesler"
 section: "Principes de conception"
 schema_type: Article
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
-        <section class="SecondaryHero">
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <a href="/ux">UX</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Loi de Tesler</span>
-                </nav>
-                <span class="Category">Principes de conception · UX n°21</span>
-                <h1 class="Title">Loi de Tesler</h1>
-                <p class="SubTitle">Toute tâche a un niveau de complexité incompressible : elle ne disparaît pas, elle se déplace entre le système et l’utilisateur.</p>
-            </div>
-        </section>
         <section class="Block" id="principe">
             <div class="SectionTitle">
                 <span class="Eyebrow">Le principe</span>
                 <h2 class="Title">Ce que dit cette loi</h2>
             </div>
             <p class="Intro">Toute tâche a un niveau de complexité incompressible : elle ne disparaît pas, elle se déplace entre le système et l’utilisateur.</p>
-        </section>
-        <section class="Block Alt" id="cles">
-            <div class="SectionTitle">
-                <span class="Eyebrow">Points clés</span>
-                <h2 class="Title">Ce qu’il faut retenir</h2>
-            </div>
-            <ul class="Takeaways">
-                <li>Toute application possède un noyau de complexité qui ne peut être supprimé — seulement déplacé, du système vers l’utilisateur ou inversement.</li>
-                <li>Le rôle du concepteur est d’absorber un maximum de cette complexité en amont, plutôt que de la reporter sur chaque utilisateur.</li>
-                <li>Il ne faut pas concevoir pour un utilisateur idéalisé et parfaitement rationnel : dans la réalité, les comportements sont souvent plus complexes que prévu.</li>
-            </ul>
         </section>
         <section class="Block" id="origines">
             <div class="SectionTitle">
@@ -46,7 +22,7 @@ schema_type: Article
             </div>
             <p class="Intro">Alors qu’il travaillait chez Xerox PARC au milieu des années 1980, Larry Tesler observe que la façon dont les utilisateurs interagissent avec une application compte autant que l’application elle-même, formulant ainsi la loi de conservation de la complexité.</p>
         </section>
-        <section class="Block Alt" id="pratique">
+        <section class="Block" id="pratique">
             <div class="SectionTitle">
                 <span class="Eyebrow">En pratique</span>
                 <h2 class="Title">Un exemple concret</h2>
@@ -63,7 +39,7 @@ schema_type: Article
                 <span class="Eyebrow">Démonstration</span>
                 <h2 class="Title">La complexité n’a pas disparu, elle a changé de camp</h2>
             </div>
-            <p class="Intro">Entrez une date de votre choix, de deux façons différentes. On regarde où se loge la difficulté.</p>
+            <p class="Intro">Entre une date de ton choix, de deux façons différentes. On regarde où se loge la difficulté.</p>
             <div class="DemoBox">
                 <div class="DemoActions">
                     <button class="DemoBtn" id="tlShowRaw" type="button">Essayer le mode brut</button>
@@ -90,6 +66,17 @@ schema_type: Article
                 </div>
                 <div class="DemoResult" id="tlResult" aria-live="polite"></div>
             </div>
+        </section>
+        <section class="Block" id="cles">
+            <div class="SectionTitle">
+                <span class="Eyebrow">Points clés</span>
+                <h2 class="Title">Ce qu’il faut retenir</h2>
+            </div>
+            <ul class="Takeaways">
+                <li>Toute application possède un noyau de complexité qui ne peut être supprimé — seulement déplacé, du système vers l’utilisateur ou inversement.</li>
+                <li>Le rôle du concepteur est d’absorber un maximum de cette complexité en amont, plutôt que de la reporter sur chaque utilisateur.</li>
+                <li>Il ne faut pas concevoir pour un utilisateur idéalisé et parfaitement rationnel : dans la réalité, les comportements sont souvent plus complexes que prévu.</li>
+            </ul>
         </section>
         <section class="Block" id="liees">
             <div class="SectionTitle">
@@ -158,7 +145,7 @@ schema_type: Article
                     checkComparison();
                 } else {
                     rawInput.style.borderColor = '#e53e3e';
-                    rawInput.placeholder = 'Format incorrect, réessayez : JJ.MM.AAAA';
+                    rawInput.placeholder = 'Format incorrect, réessaye : JJ.MM.AAAA';
                     rawInput.value = '';
                 }
             });

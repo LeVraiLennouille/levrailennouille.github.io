@@ -6,38 +6,14 @@ description: "Découper une masse d’information en petits groupes cohérents l
 short_title: "Chunking"
 section: "Mémoire & charge cognitive"
 schema_type: Article
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
-        <section class="SecondaryHero">
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <a href="/ux">UX</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Chunking</span>
-                </nav>
-                <span class="Category">Mémoire & charge cognitive · UX n°04</span>
-                <h1 class="Title">Chunking</h1>
-                <p class="SubTitle">Découper une masse d’information en petits groupes cohérents la rend plus facile à retenir et à traiter.</p>
-            </div>
-        </section>
         <section class="Block" id="principe">
             <div class="SectionTitle">
                 <span class="Eyebrow">Le principe</span>
                 <h2 class="Title">Ce que dit cette loi</h2>
             </div>
             <p class="Intro">Découper une masse d’information en petits groupes cohérents la rend plus facile à retenir et à traiter.</p>
-        </section>
-        <section class="Block Alt" id="cles">
-            <div class="SectionTitle">
-                <span class="Eyebrow">Points clés</span>
-                <h2 class="Title">Ce qu’il faut retenir</h2>
-            </div>
-            <ul class="Takeaways">
-                <li>Regrouper l’information en unités cohérentes permet de scanner un contenu plus vite et d’y repérer ce qui compte.</li>
-                <li>Une hiérarchie visuelle claire aide à aligner la structure d’un contenu avec la façon dont les utilisateurs le traitent mentalement.</li>
-                <li>Le chunking aide aussi à révéler les relations entre les éléments, en les séparant et en les regroupant selon des règles cohérentes.</li>
-            </ul>
         </section>
         <section class="Block" id="origines">
             <div class="SectionTitle">
@@ -46,7 +22,7 @@ schema_type: Article
             </div>
             <p class="Intro">Le terme vient d’un article fondateur de George A. Miller publié en 1956, « The Magical Number Seven, Plus or Minus Two », qui a posé les bases de l’étude de la mémoire à court terme en psychologie cognitive.</p>
         </section>
-        <section class="Block Alt" id="pratique">
+        <section class="Block" id="pratique">
             <div class="SectionTitle">
                 <span class="Eyebrow">En pratique</span>
                 <h2 class="Title">Un exemple concret</h2>
@@ -61,9 +37,9 @@ schema_type: Article
         <section class="Block" id="demo">
             <div class="SectionTitle">
                 <span class="Eyebrow">Démonstration</span>
-                <h2 class="Title">Testez votre mémoire, avec et sans découpage</h2>
+                <h2 class="Title">Teste ta mémoire, avec et sans découpage</h2>
             </div>
-            <p class="Intro">Un numéro s’affiche 4 secondes, puis disparaît. Retapez-le de mémoire. Essayez d’abord en bloc, puis en chunks, et comparez vos deux scores.</p>
+            <p class="Intro">Un numéro s’affiche 4 secondes, puis disparaît. Retape-le de mémoire. Essaie d’abord en bloc, puis en chunks, et compare tes deux scores.</p>
             <div class="DemoBox">
                 <div class="DemoActions">
                     <button class="DemoBtn" id="chkStartBlock" type="button">Essayer en bloc</button>
@@ -72,7 +48,7 @@ schema_type: Article
                 <div class="ChkStage" id="chkStage" hidden>
                     <p class="ChkNumber" id="chkNumber"></p>
                     <div class="ChkInputRow" id="chkInputRow" hidden>
-                        <input type="text" inputmode="numeric" id="chkInput" placeholder="Retapez le numéro…">
+                        <input type="text" inputmode="numeric" id="chkInput" aria-label="Retape le numéro" placeholder="Retape le numéro…">
                         <button class="DemoBtn" id="chkSubmit" type="button">Valider</button>
                     </div>
                 </div>
@@ -82,6 +58,17 @@ schema_type: Article
                 </div>
                 <div class="DemoResult" id="chkResult" aria-live="polite"></div>
             </div>
+        </section>
+        <section class="Block" id="cles">
+            <div class="SectionTitle">
+                <span class="Eyebrow">Points clés</span>
+                <h2 class="Title">Ce qu’il faut retenir</h2>
+            </div>
+            <ul class="Takeaways">
+                <li>Regrouper l’information en unités cohérentes permet de scanner un contenu plus vite et d’y repérer ce qui compte.</li>
+                <li>Une hiérarchie visuelle claire aide à aligner la structure d’un contenu avec la façon dont les utilisateurs le traitent mentalement.</li>
+                <li>Le chunking aide aussi à révéler les relations entre les éléments, en les séparant et en les regroupant selon des règles cohérentes.</li>
+            </ul>
         </section>
         <section class="Block" id="liees">
             <div class="SectionTitle">
@@ -157,14 +144,14 @@ schema_type: Article
                 if(b !== '—' && c !== '—'){
                     var bf = parseInt(b, 10), cf = parseInt(c, 10);
                     if(cf > bf){
-                        result.innerHTML = 'En chunks, vous avez retenu <strong>'+cf+' chiffres corrects</strong> contre '+bf+' en bloc. Découper l’information en petits groupes cohérents allège vraiment la mémoire de travail.';
+                        result.innerHTML = 'En chunks, tu as retenu <strong>'+cf+' chiffres corrects</strong> contre '+bf+' en bloc. Découper l’information en petits groupes cohérents allège vraiment la mémoire de travail.';
                     } else if(bf > cf){
                         result.innerHTML = 'Cette fois, le bloc s’en sort mieux ('+bf+' contre '+cf+') — chaque numéro est différent et un seul essai ne prouve rien statistiquement, mais l’effet du chunking est très largement documenté sur de plus grands échantillons.';
                     } else {
-                        result.innerHTML = 'Même score dans les deux cas ('+bf+'/10). Réessayez avec un nouveau numéro pour voir si la tendance se confirme.';
+                        result.innerHTML = 'Même score dans les deux cas ('+bf+'/10). Réessaye avec un nouveau numéro pour voir si la tendance se confirme.';
                     }
                 } else {
-                    result.innerHTML = 'Score&nbsp;: <strong>'+correct+'/10</strong> chiffres corrects, dans le bon ordre. Essayez maintenant l’autre présentation pour comparer.';
+                    result.innerHTML = 'Score&nbsp;: <strong>'+correct+'/10</strong> chiffres corrects, dans le bon ordre. Essaie maintenant l’autre présentation pour comparer.';
                 }
             }
 

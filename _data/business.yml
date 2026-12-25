@@ -1,14 +1,15 @@
 name: "Lennouille"
 legal_name: "Lennouille — Design UI/UX freelance"
 url: "https://lennouille.fr"
-logo: "/assets/img/logo.png"
+logo: "/assets/logo.svg"
 description: "Designer UI/UX freelance — portfolio, services et boutique de compétences."
 email: "contact@lennouille.fr"
 founder_name: "Lenny Gadroy"
 
 social:
-  - "https://www.linkedin.com/in/lennygadroy"
-  - "https://www.instagram.com/lennygdr19"
+  - "https://linkedin.com/in/lennouille/"
+  - "https://www.instagram.com/lennouille.fr/"
+  - "https://github.com/LeVraiLennouille"
 
 address:
   locality: "Poitiers"

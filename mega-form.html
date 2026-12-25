@@ -1,0 +1,287 @@
+---
+layout: default
+title: "Parlons de ton projet | Lennouille"
+description: "Décris ton projet (site, identité visuelle, audit UX, e-commerce, product design), ton budget et tes délais : Lennouille te répond sous 24 h ouvrées."
+robots: "index, follow"
+last_modified_at: 2026-12-25T11:29:33+01:00
+---
+    <main class="MegaForm">
+        {% include header.html %}
+        <div class="MfLayout">
+            <a class="MfBrand CursorHover" href="/" aria-label="Lennouille, retour à l'accueil">
+                <span class="Name">Lennouille</span>
+                <span class="Tag">Designer <strong>UI/UX</strong> freelance</span>
+            </a>
+
+            <div class="MfGrid">
+                <aside class="MfInfo" aria-label="Présentation et progression du formulaire">
+                    <nav class="Crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a></nav>
+                    <h1 class="MfTitle">Parlons de ton projet</h1>
+                    <p class="MfLead">Quelques questions suffisent pour comprendre ton besoin. Je te réponds sous <span data-reply>24&nbsp;h ouvrées</span>.</p>
+                    <p class="MfPrefill" id="prefillNote" hidden></p>
+
+                    <ol class="MfSteps" id="steps">
+                        <li data-step="1"><button type="button" class="CursorHover"><span class="Dot">1</span>Toi</button></li>
+                        <li data-step="2"><button type="button" class="CursorHover"><span class="Dot">2</span>Besoin</button></li>
+                        <li data-step="3"><button type="button" class="CursorHover"><span class="Dot">3</span>Détails</button></li>
+                        <li data-step="4"><button type="button" class="CursorHover"><span class="Dot">4</span>Envoi</button></li>
+                    </ol>
+
+                    <div class="MfEstimate">
+                        <h2>Estimation de départ</h2>
+                        <p class="Amount" id="estimate" aria-live="polite">À définir</p>
+                        <p class="Note" id="estimateNote" aria-live="polite">Choisis une prestation pour voir une fourchette de départ.</p>
+                        <details class="Breakdown" id="breakdownBox" hidden>
+                            <summary class="CursorHover">Voir le détail</summary>
+                            <ul id="breakdown"></ul>
+                        </details>
+                    </div>
+                </aside>
+
+                <div class="MfContent" id="mfContent">
+                    <p class="MfNotice">Ce formulaire est dédié aux demandes de projet. Pour toute autre question, écris à <a href="mailto:contact@lennouille.fr">contact@lennouille.fr</a> ou passe par la <a href="/contact">page Contact</a>.</p>
+
+                    <p class="MfTime" id="timeNote">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                        <span>Environ 2 minutes</span>
+                    </p>
+
+                    <div class="MfDraft" id="draftBar" role="status" hidden>
+                        <span id="draftText">Brouillon restauré.</span>
+                        <button type="button" class="MfLinkBtn CursorHover" id="draftAction">Effacer le brouillon</button>
+                    </div>
+
+                    <form id="form" class="MfForm" novalidate autocomplete="on">
+                        <p class="MfHelp">Seuls les champs marqués «&nbsp;facultatif&nbsp;» peuvent rester vides.</p>
+
+                        <div class="MfErrSummary" id="errSummary" role="alert" tabindex="-1" hidden>
+                            <h2>Il y a un problème</h2>
+                            <ul id="errList"></ul>
+                        </div>
+
+                        <div class="MfStep" role="group" data-step="1" aria-labelledby="h-1">
+                            <h2 id="h-1" tabindex="-1">Faisons connaissance</h2>
+                            <div class="MfGrid2">
+                                <div class="MfField" data-field="firstName">
+                                    <input class="Input" type="text" id="firstName" name="firstName" autocomplete="given-name" placeholder=" " required aria-describedby="firstName-err">
+                                    <label class="Label" for="firstName">Ton prénom *</label>
+                                    <p class="MfErr" id="firstName-err" aria-live="polite"></p>
+                                </div>
+                                <div class="MfField" data-field="lastName">
+                                    <input class="Input" type="text" id="lastName" name="lastName" autocomplete="family-name" placeholder=" " required aria-describedby="lastName-err">
+                                    <label class="Label" for="lastName">Ton nom *</label>
+                                    <p class="MfErr" id="lastName-err" aria-live="polite"></p>
+                                </div>
+                                <div class="MfField Span2" data-field="company">
+                                    <input class="Input" type="text" id="company" name="company" autocomplete="organization" placeholder=" " aria-describedby="company-help company-err">
+                                    <label class="Label" for="company">Ta société <span class="Opt">(facultatif)</span></label>
+                                    <p class="MfHelp" id="company-help">Par exemple&nbsp;: Dupont &amp; Fils.</p>
+                                    <p class="MfErr" id="company-err" aria-live="polite"></p>
+                                </div>
+                                <div class="MfField" data-field="email">
+                                    <input class="Input" type="email" id="email" name="email" autocomplete="email" placeholder=" " required aria-describedby="email-help email-err">
+                                    <label class="Label" for="email">Ton adresse e-mail *</label>
+                                    <p class="MfHelp" id="email-help">J’y envoie ma réponse.</p>
+                                    <p class="MfErr" id="email-err" aria-live="polite"></p>
+                                </div>
+                                <div class="MfField" data-field="phone">
+                                    <input class="Input" type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder=" " aria-describedby="phone-help phone-err">
+                                    <label class="Label" for="phone">Ton téléphone <span class="Opt">(facultatif)</span></label>
+                                    <p class="MfHelp" id="phone-help">Pour te rappeler si tu préfères.</p>
+                                    <p class="MfErr" id="phone-err" aria-live="polite"></p>
+                                </div>
+                                <fieldset class="Span2">
+                                    <legend class="MfLegend">Comment préfères-tu recevoir ma réponse&nbsp;?</legend>
+                                    <div class="MfPills">
+                                        <label class="MfPill CursorHover"><input type="radio" name="contactPref" value="Par e-mail" checked><span>Par e-mail</span></label>
+                                        <label class="MfPill CursorHover"><input type="radio" name="contactPref" value="Par téléphone"><span>Par téléphone</span></label>
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="MfActions">
+                                <button type="button" class="MfBtn CursorHover" data-next>Choisir mes prestations</button>
+                            </div>
+                        </div>
+
+                        <div class="MfStep" role="group" data-step="2" aria-labelledby="h-2" hidden>
+                            <h2 id="h-2" tabindex="-1">De quoi as-tu besoin&nbsp;?</h2>
+
+                            <div class="MfField" data-field="services">
+                                <fieldset aria-describedby="services-help services-err">
+                                    <legend class="MfLegend">Prestations souhaitées</legend>
+                                    <p class="MfHelp" id="services-help">Plusieurs choix possibles.</p>
+                                    <div class="MfServices" id="services"></div>
+                                </fieldset>
+                                <p class="MfErr" id="services-err" aria-live="polite"></p>
+                            </div>
+
+                            <div class="MfCond" data-for="vitrine,audit,ecommerce" hidden>
+                                <div class="MfField" data-field="siteUrl">
+                                    <input class="Input" type="text" id="siteUrl" name="siteUrl" inputmode="url" autocomplete="url" placeholder=" " aria-describedby="siteUrl-help siteUrl-err">
+                                    <label class="Label" for="siteUrl">Ton site actuel <span class="Opt">(facultatif)</span></label>
+                                    <p class="MfHelp" id="siteUrl-help">Adresse de ton site, si tu en as un&nbsp;: www.exemple.fr</p>
+                                    <p class="MfErr" id="siteUrl-err" aria-live="polite"></p>
+                                </div>
+                            </div>
+
+                            <div class="MfCond" data-for="identite" hidden>
+                                <fieldset>
+                                    <legend class="MfLegend">As-tu déjà un logo&nbsp;?</legend>
+                                    <div class="MfPills">
+                                        <label class="MfPill CursorHover"><input type="radio" name="logo" value="Oui, à conserver"><span>Oui, à conserver</span></label>
+                                        <label class="MfPill CursorHover"><input type="radio" name="logo" value="Oui, à refaire"><span>Oui, à refaire</span></label>
+                                        <label class="MfPill CursorHover"><input type="radio" name="logo" value="Non"><span>Non</span></label>
+                                    </div>
+                                </fieldset>
+                            </div>
+
+                            <div class="MfCond" data-for="ecommerce" hidden>
+                                <div class="MfField MfSelect">
+                                    <select class="Input" id="shop" name="shop">
+                                        <option value="">Je ne sais pas encore</option>
+                                        <option>Shopify</option>
+                                        <option>WooCommerce</option>
+                                        <option>PrestaShop</option>
+                                        <option>Autre</option>
+                                    </select>
+                                    <label class="Label" for="shop">Solution e-commerce <span class="Opt">(facultatif)</span></label>
+                                </div>
+                            </div>
+
+                            <div class="MfCond" data-for="produit" hidden>
+                                <fieldset>
+                                    <legend class="MfLegend">À qui est destiné l’outil&nbsp;?</legend>
+                                    <div class="MfPills">
+                                        <label class="MfPill CursorHover"><input type="radio" name="tool" value="Tes équipes"><span>Tes équipes</span></label>
+                                        <label class="MfPill CursorHover"><input type="radio" name="tool" value="Tes clients"><span>Tes clients</span></label>
+                                        <label class="MfPill CursorHover"><input type="radio" name="tool" value="Le grand public"><span>Le grand public</span></label>
+                                    </div>
+                                </fieldset>
+                            </div>
+
+                            <div class="MfActions">
+                                <button type="button" class="MfLinkBtn CursorHover" data-prev>Retour</button>
+                                <button type="button" class="MfBtn CursorHover" data-next>Préciser mon projet</button>
+                            </div>
+                        </div>
+
+                        <div class="MfStep" role="group" data-step="3" aria-labelledby="h-3" hidden>
+                            <h2 id="h-3" tabindex="-1">Ton projet en détail</h2>
+
+                            <div class="MfGroup">
+                                <h3>Budget et délais</h3>
+                                <p class="MfHelp">Une fourchette suffit&nbsp;: elle m’aide à te proposer une solution réaliste.</p>
+                                <div class="MfGrid2">
+                                    <div class="MfField MfSelect" data-field="budget">
+                                        <select class="Input" id="budget" name="budget" required aria-describedby="budget-err">
+                                            <option value="">Choisir une fourchette</option>
+                                            <option value="Moins de 500 €">Moins de 500 €</option>
+                                            <option value="500 à 1 000 €">500 à 1 000 €</option>
+                                            <option value="1 000 à 2 500 €">1 000 à 2 500 €</option>
+                                            <option value="2 500 à 5 000 €">2 500 à 5 000 €</option>
+                                            <option value="Plus de 5 000 €">Plus de 5 000 €</option>
+                                            <option value="Je ne sais pas encore">Je ne sais pas encore</option>
+                                        </select>
+                                        <label class="Label" for="budget">Ton budget *</label>
+                                        <p class="MfErr" id="budget-err" aria-live="polite"></p>
+                                    </div>
+                                    <div class="MfField MfSelect" data-field="timing">
+                                        <select class="Input" id="timing" name="timing" required aria-describedby="timing-err">
+                                            <option value="">Choisir tes délais</option>
+                                            <option>Dès que possible (moins d’un mois)</option>
+                                            <option>Dans 1 à 3 mois</option>
+                                            <option>Dans 3 à 6 mois</option>
+                                            <option>Pas de contrainte</option>
+                                        </select>
+                                        <label class="Label" for="timing">Tes délais *</label>
+                                        <p class="MfErr" id="timing-err" aria-live="polite"></p>
+                                    </div>
+                                </div>
+                                <p class="MfNoteBox" id="budgetHint" role="status" hidden></p>
+                            </div>
+
+                            <div class="MfGroup">
+                                <h3>Description</h3>
+                                <div class="MfField" data-field="message">
+                                    <textarea class="Input" id="message" name="message" maxlength="2000" rows="6" required placeholder=" " aria-describedby="message-help message-count message-err"></textarea>
+                                    <label class="Label" for="message">Décris ton projet *</label>
+                                    <p class="MfHelp" id="message-help">Ton activité, ton objectif et tes contraintes. Par exemple&nbsp;: «&nbsp;je tiens une boutique de vélos à Poitiers et je veux vendre en ligne&nbsp;».</p>
+                                    <p class="MfCounter" id="message-count">0 caractère</p>
+                                    <p class="MfErr" id="message-err" aria-live="polite"></p>
+                                </div>
+
+                                <details class="MfMore" id="moreDetails">
+                                    <summary class="CursorHover">Ajouter des précisions (facultatif)</summary>
+                                    <div class="MfGrid2">
+                                        <div class="MfField" data-field="refs">
+                                            <input class="Input" type="text" id="refs" name="refs" placeholder=" " aria-describedby="refs-help refs-err">
+                                            <label class="Label" for="refs">Un site qui t’inspire</label>
+                                            <p class="MfHelp" id="refs-help">Lien ou nom d’un site que tu aimes.</p>
+                                            <p class="MfErr" id="refs-err" aria-live="polite"></p>
+                                        </div>
+                                        <div class="MfField MfSelect">
+                                            <select class="Input" id="source" name="source">
+                                                <option value="">Choisir une réponse</option>
+                                                <option>Recherche Google</option>
+                                                <option>Réseaux sociaux</option>
+                                                <option>Bouche-à-oreille</option>
+                                                <option>Blog ou ressources UX</option>
+                                                <option>Autre</option>
+                                            </select>
+                                            <label class="Label" for="source">Comment m’as-tu trouvé&nbsp;?</label>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <div class="MfActions">
+                                <button type="button" class="MfLinkBtn CursorHover" data-prev>Retour</button>
+                                <button type="button" class="MfBtn CursorHover" data-next>Vérifier ma demande</button>
+                            </div>
+                        </div>
+
+                        <div class="MfStep" role="group" data-step="4" aria-labelledby="h-4" hidden>
+                            <h2 id="h-4" tabindex="-1">Relis ta demande</h2>
+                            <div class="MfRecap" id="recap"></div>
+
+                            <div class="MfField" data-field="consent">
+                                <label class="MfCheck CursorHover" for="consent">
+                                    <input type="checkbox" id="consent" name="consent" value="oui" aria-describedby="consent-err">
+                                    <span>J’accepte que mes données servent à répondre à ma demande, conformément à la <a href="/terms/politique-confidentialite" target="_blank" rel="noopener">politique de confidentialité</a>.</span>
+                                </label>
+                                <p class="MfErr" id="consent-err" aria-live="polite"></p>
+                            </div>
+
+                            <div class="MfHp" aria-hidden="true">
+                                <label>Ne pas remplir <input type="text" name="website_hp" tabindex="-1" autocomplete="off"></label>
+                            </div>
+
+                            <p class="MfFormErr" id="formErr" role="alert"></p>
+
+                            <div class="MfActions">
+                                <button type="button" class="MfLinkBtn CursorHover" data-prev>Retour</button>
+                                <button type="submit" class="MfBtn CursorHover" id="send">Envoyer ma demande</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="MfDone" id="done" hidden role="group" aria-labelledby="doneTitle">
+                        <div class="Tick" aria-hidden="true">
+                            <svg width="32" height="32" viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <h2 id="doneTitle" tabindex="-1">Demande envoyée</h2>
+                        <p id="doneText"></p>
+                        <div class="MfRdv">
+                            <p>Envie d’en discuter de vive voix&nbsp;? Prends rendez-vous pour échanger sur ton projet.</p>
+                            <a class="MfBtn CursorHover" id="rdvLink" href="/contact#rdv">Prendre rendez-vous</a>
+                        </div>
+                        <p class="MfLinks"><a href="/">Retour à l’accueil</a> · <a href="/reals">Voir les réalisations</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% include footer.html %}
+        <div class="ToastContainer" id="ToastContainer" role="region" aria-live="assertive" aria-atomic="true"></div>
+    </main>
+    <script src="/script.js"></script>
+    <script src="/mega-form.js" defer></script>

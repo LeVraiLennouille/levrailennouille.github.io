@@ -1,8 +1,10 @@
 ---
 layout: default
 title: "Mes réalisations : Création, Refonte & Identité | Lennouille"
-description: "Plongez dans les réalisations de Lennouille. Parcourez une dizaine de projets d'UI/UX design alliant esthétisme, ergonomie et expériences web efficaces"
+description: "Plonge dans les réalisations de Lennouille. Parcours une dizaine de projets d'UI/UX design alliant esthétisme, ergonomie et expériences web efficaces"
 og_image: /assets/icon.svg
+hero: reals
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
 {%- assign projects = site.pages | where: "schema_type", "CreativeWork" -%}
 {%- assign biz = site.data.business -%}
@@ -65,49 +67,51 @@ og_image: /assets/icon.svg
 
     {% include header.html %}
     <main class="Reals">
-        <section class="SecondaryHero">
-            <div class="Decor" aria-hidden="true">
-                <span>Design</span>
-                <span>Identité</span>
-            </div>
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Reals</span>
-                </nav>
-                <h1 class="Title">Mes projets d'interfaces web</h1>
-                <p class="SubTitle">Examine mes refontes et mes conceptions sur-mesure. Analyse des sites codés pour guider ton utilisateur final.</p>
-            </div>
-        </section>
+        {% include secondary-hero.html %}
+        {% include reals-360.html %}
         <section class="Why">
             <div class="SectionTitle Left">
                 <span class="Eyebrow">Parcours</span>
                 <h2 class="Title">Mon périmètre d'action</h2>
             </div>
             <div class="Layout">
-                <div class="Card">
-                    <span class="CardIndex">1</span>
-                    <h4>Le sur-mesure de A à Z</h4>
-                    <p>Vous avez l'idée, je construis le reste. Pas de thèmes prémâchés, mais une création de A à Z centrée sur le product design, suivie d'un développement technique propre. L'objectif ? Un produit digital qui répond à un vrai besoin, et pas juste une belle vitrine qui sonne creux au premier clic.</p>
-                </div>
-                <div class="Card">
-                    <span class="CardIndex">2</span>
-                    <h4>Le grand nettoyage</h4>
-                    <p>Votre interface actuelle frustre vos utilisateurs et plombe vos conversions ? Je réalise un audit & refonte UI / UX complet de vos parcours. Je traque les points de friction et repense l'ergonomie dans sa globalité. On jette le bruit visuel pour ne garder que ce qui fonctionne vraiment.</p>
-                </div>
-                <div class="Card">
-                    <span class="CardIndex">3</span>
-                    <h4>Bâtir pour durer</h4>
-                    <p>Parce qu'un produit digital n'est jamais figé, je conçois votre design system et votre bibliothèque de composants (UI Kits) robustes et scalables. Résultat : on peut intégrer de nouvelles fonctionnalités demain sans détruire la cohérence visuelle ni casser le code d'aujourd'hui.</p>
-                </div>
+                <article class="Card" data-scene="build">
+                    <div class="Scene" aria-hidden="true"><div class="Win"><i></i><i></i><i></i><i></i><i></i></div></div>
+                    <div class="Body">
+                        <p class="Situation">Tu pars de zéro</p>
+                        <h3>Le sur-mesure de A à Z</h3>
+                        <p>Tu as l'idée, je construis le reste. Pas de thèmes prémâchés, mais une création de A à Z centrée sur le product design, suivie d'un développement technique propre. L'objectif ? Un produit digital qui répond à un vrai besoin, et pas juste une belle vitrine qui sonne creux au premier clic.</p>
+                    </div>
+                </article>
+                <article class="Card" data-scene="clean">
+                    <div class="Scene" aria-hidden="true"><div class="Mess"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                    <div class="Body">
+                        <p class="Situation">Ton interface coince</p>
+                        <h3>Le grand nettoyage</h3>
+                        <p>Ton interface actuelle frustre tes utilisateurs et plombe tes conversions ? Je réalise un audit & refonte UI / UX complet de tes parcours. Je traque les points de friction et repense l'ergonomie dans sa globalité. On jette le bruit visuel pour ne garder que ce qui fonctionne vraiment.</p>
+                    </div>
+                </article>
+                <article class="Card" data-scene="grow">
+                    <div class="Scene" aria-hidden="true"><div class="Kit"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                    <div class="Body">
+                        <p class="Situation">Ton produit grandit</p>
+                        <h3>Bâtir pour durer</h3>
+                        <p>Parce qu'un produit digital n'est jamais figé, je conçois ton design system et ta bibliothèque de composants (UI Kits) robustes et scalables. Résultat : on peut intégrer de nouvelles fonctionnalités demain sans détruire la cohérence visuelle ni casser le code d'aujourd'hui.</p>
+                    </div>
+                </article>
             </div>
+            <script>
+                if (matchMedia("(hover: none)").matches) {
+                    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("On", e.isIntersecting)), {threshold: .6});
+                    document.querySelectorAll("main.Reals .Why .Card").forEach(c => io.observe(c));
+                }
+            </script>
         </section>
         <section class="ProjectSection">
             <div class="SectionTitle">
                 <span class="Eyebrow">Portfolio</span>
                 <h2 class="Title">Toutes mes réalisations</h2>
-                <p class="Subtitle">Pas de maquettes juste pour faire joli. Explorez des cas concrets où le design UI/UX est pensé pour convertir et résoudre de vrais problèmes.</p>
+                <p class="Subtitle">Pas de maquettes juste pour faire joli. Explore des cas concrets où le design UI/UX est pensé pour convertir et résoudre de vrais problèmes.</p>
             </div>
             <div class="ProjectGrid" data-reals-grid>{% include reals-grid.html %}</div>
         </section>
@@ -120,11 +124,10 @@ og_image: /assets/icon.svg
                 <button type="button" class="BtnMain" id="ComingSoonClose">J'ai compris, je patiente...</button>
             </div>
         </div>
+        {% include faq.html page="reals" %}
         {% include footer.html %}
     </main>
-<!-- Anims -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<!-- Scripts -->
     <script src="/script.js"></script>
     <script src="/anims.js" defer></script>

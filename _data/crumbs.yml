@@ -1,0 +1,18 @@
+blog:
+  - {label: "Accueil", href: "/"}
+  - {label: "Blog", href: "/blog"}
+
+villes:
+  - {label: "Accueil", href: "/"}
+  - {label: "Villes", href: "/villes"}
+
+home:
+  - {label: "Accueil", href: "/"}
+
+ux:
+  - {label: "Accueil", href: "/"}
+  - {label: "UX", href: "/ux"}
+
+reals:
+  - {label: "Accueil", href: "/"}
+  - {label: "Réalisations", href: "/reals"}

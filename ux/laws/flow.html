@@ -6,38 +6,14 @@ description: "C’est l’état d’immersion totale dans une tâche, où l’ef
 short_title: "Flow"
 section: "Décision & comportement"
 schema_type: Article
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
-        <section class="SecondaryHero">
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <a href="/ux">UX</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Flow</span>
-                </nav>
-                <span class="Category">Décision & comportement · UX n°10</span>
-                <h1 class="Title">Flow</h1>
-                <p class="SubTitle">C’est l’état d’immersion totale dans une tâche, où l’effort semble juste et les distractions disparaissent.</p>
-            </div>
-        </section>
         <section class="Block" id="principe">
             <div class="SectionTitle">
                 <span class="Eyebrow">Le principe</span>
                 <h2 class="Title">Ce que dit cette loi</h2>
             </div>
             <p class="Intro">C’est l’état d’immersion totale dans une tâche, où l’effort semble juste et les distractions disparaissent.</p>
-        </section>
-        <section class="Block Alt" id="cles">
-            <div class="SectionTitle">
-                <span class="Eyebrow">Points clés</span>
-                <h2 class="Title">Ce qu’il faut retenir</h2>
-            </div>
-            <ul class="Takeaways">
-                <li>Le flow apparaît quand la difficulté d’une tâche est en équilibre avec le niveau de compétence de la personne qui l’exécute.</li>
-                <li>Une tâche trop difficile génère de la frustration, une tâche trop facile génère de l’ennui : l’enjeu est de calibrer ce niveau.</li>
-                <li>Donner un retour clair sur ce qui vient d’être accompli aide à maintenir cet état d’immersion.</li>
-            </ul>
         </section>
         <section class="Block" id="origines">
             <div class="SectionTitle">
@@ -46,7 +22,7 @@ schema_type: Article
             </div>
             <p class="Intro">Le concept est formulé en 1975 par le psychologue Mihály Csíkszentmihályi, et s’est depuis largement diffusé dans plusieurs disciplines, bien que l’idée qu’il décrit soit reconnue depuis bien plus longtemps sous d’autres formes.</p>
         </section>
-        <section class="Block Alt" id="pratique">
+        <section class="Block" id="pratique">
             <div class="SectionTitle">
                 <span class="Eyebrow">En pratique</span>
                 <h2 class="Title">Un exemple concret</h2>
@@ -61,9 +37,9 @@ schema_type: Article
         <section class="Block" id="demo">
             <div class="SectionTitle">
                 <span class="Eyebrow">Démonstration</span>
-                <h2 class="Title">Une difficulté figée, ou calée sur vous&nbsp;?</h2>
+                <h2 class="Title">Une difficulté figée, ou calée sur toi&nbsp;?</h2>
             </div>
-            <p class="Intro">Cliquez sur la cible dès qu’elle apparaît. Essayez d’abord en difficulté fixe, puis en difficulté qui s’ajuste à vos réussites.</p>
+            <p class="Intro">Clique sur la cible dès qu’elle apparaît. Essaie d’abord en difficulté fixe, puis en difficulté qui s’ajuste à tes réussites.</p>
             <div class="DemoBox">
                 <div class="DemoActions">
                     <button class="DemoBtn" id="flStartFixed" type="button">Essayer en difficulté fixe</button>
@@ -79,6 +55,17 @@ schema_type: Article
                 </div>
                 <div class="DemoResult" id="flResult" aria-live="polite"></div>
             </div>
+        </section>
+        <section class="Block" id="cles">
+            <div class="SectionTitle">
+                <span class="Eyebrow">Points clés</span>
+                <h2 class="Title">Ce qu’il faut retenir</h2>
+            </div>
+            <ul class="Takeaways">
+                <li>Le flow apparaît quand la difficulté d’une tâche est en équilibre avec le niveau de compétence de la personne qui l’exécute.</li>
+                <li>Une tâche trop difficile génère de la frustration, une tâche trop facile génère de l’ennui : l’enjeu est de calibrer ce niveau.</li>
+                <li>Donner un retour clair sur ce qui vient d’être accompli aide à maintenir cet état d’immersion.</li>
+            </ul>
         </section>
         <section class="Block" id="liees">
             <div class="SectionTitle">
@@ -147,7 +134,7 @@ schema_type: Article
                 windowMs = 900;
                 btnFixed.disabled = true;
                 btnAdapt.disabled = true;
-                status.textContent = mode === 'fixed' ? 'Difficulté fixe — cliquez vite !' : 'Difficulté ajustée';
+                status.textContent = mode === 'fixed' ? 'Difficulté fixe — clique vite !' : 'Difficulté ajustée';
                 arena.hidden = false;
                 placeTarget();
             }
@@ -165,9 +152,9 @@ schema_type: Article
                 var f = scoreFixed.textContent, a = scoreAdapt.textContent;
                 result.className = 'DemoResult show';
                 if(f !== '—' && a !== '—'){
-                    result.innerHTML = 'Difficulté fixe&nbsp;: <strong>'+f+'</strong> de cibles touchées — difficulté ajustée&nbsp;: <strong>'+a+'</strong>. Le mode ajusté a resserré ou élargi la fenêtre de temps selon vos réussites, pour vous maintenir juste à la limite de vos capacités&nbsp;: c’est exactement l’équilibre challenge/compétence qui déclenche le flow.';
+                    result.innerHTML = 'Difficulté fixe&nbsp;: <strong>'+f+'</strong> de cibles touchées — difficulté ajustée&nbsp;: <strong>'+a+'</strong>. Le mode ajusté a resserré ou élargi la fenêtre de temps selon tes réussites, pour te maintenir juste à la limite de tes capacités&nbsp;: c’est exactement l’équilibre challenge/compétence qui déclenche le flow.';
                 } else {
-                    result.innerHTML = 'Score&nbsp;: <strong>'+pct+'%</strong> de cibles touchées. Essayez maintenant l’autre mode pour comparer.';
+                    result.innerHTML = 'Score&nbsp;: <strong>'+pct+'%</strong> de cibles touchées. Essaie maintenant l’autre mode pour comparer.';
                 }
             }
 

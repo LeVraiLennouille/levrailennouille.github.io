@@ -6,38 +6,14 @@ description: "Personne ne lit le mode d’emploi : les utilisateurs se lancent 
 short_title: "Paradoxe de l’utilisateur actif"
 section: "Décision & comportement"
 schema_type: Article
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
-        <section class="SecondaryHero">
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <a href="/ux">UX</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Paradoxe de l’utilisateur actif</span>
-                </nav>
-                <span class="Category">Décision & comportement · UX n°25</span>
-                <h1 class="Title">Paradoxe de l’utilisateur actif</h1>
-                <p class="SubTitle">Personne ne lit le mode d’emploi : les utilisateurs se lancent directement dans l’interface, quitte à faire des erreurs.</p>
-            </div>
-        </section>
         <section class="Block" id="principe">
             <div class="SectionTitle">
                 <span class="Eyebrow">Le principe</span>
                 <h2 class="Title">Ce que dit cette loi</h2>
             </div>
             <p class="Intro">Personne ne lit le mode d’emploi : les utilisateurs se lancent directement dans l’interface, quitte à faire des erreurs.</p>
-        </section>
-        <section class="Block Alt" id="cles">
-            <div class="SectionTitle">
-                <span class="Eyebrow">Points clés</span>
-                <h2 class="Title">Ce qu’il faut retenir</h2>
-            </div>
-            <ul class="Takeaways">
-                <li>Les utilisateurs cherchent avant tout à accomplir leur tâche immédiate, ce qui les pousse à éviter de lire la documentation en amont.</li>
-                <li>Ce paradoxe existe parce qu’un temps investi à apprendre le système serait, en théorie, rentabilisé sur le long terme — mais peu d’utilisateurs font ce choix.</li>
-                <li>Rendre l’aide accessible directement dans le contexte d’usage, via des infobulles ou des indices visuels, accompagne ces utilisateurs pressés, quel que soit leur parcours.</li>
-            </ul>
         </section>
         <section class="Block" id="origines">
             <div class="SectionTitle">
@@ -46,7 +22,7 @@ schema_type: Article
             </div>
             <p class="Intro">Le concept est défini en 1987 par Mary Beth Rosson et John Carroll, qui observent que les nouveaux utilisateurs délaissent systématiquement les manuels fournis avec un logiciel pour se lancer directement dans son usage, quitte à commettre des erreurs.</p>
         </section>
-        <section class="Block Alt" id="pratique">
+        <section class="Block" id="pratique">
             <div class="SectionTitle">
                 <span class="Eyebrow">En pratique</span>
                 <h2 class="Title">Un exemple concret</h2>
@@ -61,12 +37,12 @@ schema_type: Article
         <section class="Block" id="demo">
             <div class="SectionTitle">
                 <span class="Eyebrow">Démonstration</span>
-                <h2 class="Title">Avez-vous lu le mode d’emploi&nbsp;?</h2>
+                <h2 class="Title">As-tu lu le mode d’emploi&nbsp;?</h2>
             </div>
-            <p class="Intro">Le résultat ci-dessous dépend entièrement de ce que vous faites, pas de ce que vous répondez.</p>
+            <p class="Intro">Le résultat ci-dessous dépend entièrement de ce que tu fais, pas de ce que tu réponds.</p>
             <div class="DemoBox">
                 <div class="PaInstructions">
-                    <p>Mode d’emploi&nbsp;: pour valider, cliquez d’abord sur le bouton <strong>bleu</strong>, puis sur le bouton <strong>vert</strong>. Cliquer sur le vert en premier fonctionne aussi, mais ne suit pas l’ordre indiqué.</p>
+                    <p>Mode d’emploi&nbsp;: pour valider, clique d’abord sur le bouton <strong>bleu</strong>, puis sur le bouton <strong>vert</strong>. Cliquer sur le vert en premier fonctionne aussi, mais ne suit pas l’ordre indiqué.</p>
                 </div>
                 <div class="DemoActions">
                     <button class="PaBtn PaBtn--green" id="paGreen" type="button">Vert</button>
@@ -74,6 +50,17 @@ schema_type: Article
                 </div>
                 <div class="DemoResult" id="paResult" aria-live="polite"></div>
             </div>
+        </section>
+        <section class="Block" id="cles">
+            <div class="SectionTitle">
+                <span class="Eyebrow">Points clés</span>
+                <h2 class="Title">Ce qu’il faut retenir</h2>
+            </div>
+            <ul class="Takeaways">
+                <li>Les utilisateurs cherchent avant tout à accomplir leur tâche immédiate, ce qui les pousse à éviter de lire la documentation en amont.</li>
+                <li>Ce paradoxe existe parce qu’un temps investi à apprendre le système serait, en théorie, rentabilisé sur le long terme — mais peu d’utilisateurs font ce choix.</li>
+                <li>Rendre l’aide accessible directement dans le contexte d’usage, via des infobulles ou des indices visuels, accompagne ces utilisateurs pressés, quel que soit leur parcours.</li>
+            </ul>
         </section>
         <section class="Block" id="liees">
             <div class="SectionTitle">
@@ -106,9 +93,9 @@ schema_type: Article
                 result.className = 'DemoResult show';
 
                 if(blueClickedFirst){
-                    result.innerHTML = 'Vous avez suivi l’ordre indiqué (bleu puis vert) — plutôt rare&nbsp;! La plupart des visiteurs cliquent directement, sans lire le mode d’emploi au-dessus. C’est précisément le paradoxe de l’utilisateur actif&nbsp;: foncer dans l’interface, quitte à devoir corriger après coup si besoin.';
+                    result.innerHTML = 'Tu as suivi l’ordre indiqué (bleu puis vert) — plutôt rare&nbsp;! La plupart des visiteurs cliquent directement, sans lire le mode d’emploi au-dessus. C’est précisément le paradoxe de l’utilisateur actif&nbsp;: foncer dans l’interface, quitte à devoir corriger après coup si besoin.';
                 } else {
-                    result.innerHTML = 'Vous avez cliqué sur le bouton vert sans passer par le bleu — exactement ce que prédit ce paradoxe&nbsp;: la plupart des gens se lancent directement dans l’interface plutôt que de lire les instructions au-dessus, même quand la réponse y était clairement écrite.';
+                    result.innerHTML = 'Tu as cliqué sur le bouton vert sans passer par le bleu — exactement ce que prédit ce paradoxe&nbsp;: la plupart des gens se lancent directement dans l’interface plutôt que de lire les instructions au-dessus, même quand la réponse y était clairement écrite.';
                 }
             });
         })();   

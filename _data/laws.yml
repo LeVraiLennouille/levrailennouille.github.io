@@ -104,7 +104,7 @@ laws:
     name: "Loi de Jakob"
     cat: "principes"
     slug: "loi-de-jakob"
-    def: "Les utilisateurs passent le plus clair de leur temps sur d’autres sites&nbsp;: ils attendent que le vôtre fonctionne pareil."
+    def: "Les utilisateurs passent le plus clair de leur temps sur d’autres sites&nbsp;: ils attendent que le tien fonctionne pareil."
     ex: "Un logo cliquable en haut à gauche qui ramène à l’accueil, comme partout ailleurs, évite toute confusion."
 
   - code: "15"
@@ -132,7 +132,7 @@ laws:
     name: "Loi de Postel"
     cat: "principes"
     slug: "loi-de-postel"
-    def: "Soyez tolérant sur ce que vous acceptez en entrée, rigoureux sur ce que vous produisez en sortie."
+    def: "Sois tolérant sur ce que tu acceptes en entrée, rigoureux sur ce que tu produis en sortie."
     ex: "Un champ de téléphone qui accepte espaces, points ou tirets évite de bloquer l’utilisateur pour une erreur de format."
 
   - code: "19"

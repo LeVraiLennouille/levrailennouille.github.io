@@ -5,6 +5,8 @@ description: "Animation texte en CSS et JavaScript : 30 effets à tester en dire
 schema_type: CollectionPage
 robots: "index, follow, max-image-preview:large"
 og_image_alt: "Animation texte : aperçu des 30 effets CSS et JavaScript par Lennouille"
+hero: ux-animation-texte
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
 {%- assign biz = site.data.business -%}
 {%- assign page_url = biz.url | append: "/ux/animation-texte" -%}
@@ -96,34 +98,13 @@ og_image_alt: "Animation texte : aperçu des 30 effets CSS et JavaScript par Len
 }
 </script>
 
-<main class="TextAnims" id="top">
+<main class="TextAnims Guide" id="top">
     {% include header.html %}
-    <section class="SecondaryHero">
-        <div class="Decor" aria-hidden="true"><span>Aa</span></div>
-        <div class="HeroInner">
-            <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                <a href="/">Accueil</a>
-                <span class="Sep">/</span>
-                <a href="/ux">UX Design</a>
-                <span class="Sep">/</span>
-                <span class="Current" aria-current="page">Animations texte</span>
-            </nav>
-            <span class="Category">Catalogue d'animation texte · CSS & JS</span>
-            <h1 class="Title">Animation texte : <br><em>chaque mot peut bouger.</em></h1>
-            <p class="SubTitle">Trente animations de texte en CSS et JavaScript, composées comme un livre d'animations typographiques. Faites défiler la page pour déclencher chaque planche ; lorsqu’une animation indique <em>survolez</em> ou <em>déplacez le curseur</em>, il réagit directement à vos gestes.</p>
-            <div class="Meta">
-                <span>5 catégories</span>
-                <span class="Dot"></span>
-                <span>30 animations</span>
-                <span class="Dot"></span>
-                <span>30 idées à ajouter</span>
-            </div>
-        </div>
-    </section>
+    {% include secondary-hero.html %}
     <section class="Intro" aria-labelledby="intro-title">
         <h2 id="intro-title">Qu’est-ce qu’une animation texte ?</h2>
         <p>Une animation texte met en mouvement des lettres, des mots ou des lignes pour attirer le regard, hiérarchiser l’information ou donner du caractère à une interface. Chacune des 30 démos ci-dessous est écrite en CSS et en JavaScript natif, sans bibliothèque externe.</p>
-        <p>Elles se répartissent en cinq familles : <a href="#s01">apparition</a>, <a href="#s10">boucle</a>, <a href="#s16">interaction</a>, <a href="#s21">sortie</a> et <a href="#s25">effets expérimentaux</a>. Bien dosée, une animation de texte renforce la lisibilité et l’<a href="/ux/comprendre">expérience utilisateur</a> ; trop présente, elle les dégrade. Besoin d’une animation texte sur votre site ? <a href="/contact">Parlons de votre projet</a>.</p>
+        <p>Elles se répartissent en cinq familles : <a href="#s01">apparition</a>, <a href="#s10">boucle</a>, <a href="#s16">interaction</a>, <a href="#s21">sortie</a> et <a href="#s25">effets expérimentaux</a>. Bien dosée, une animation de texte renforce la lisibilité et l’<a href="/ux/comprendre-ux">expérience utilisateur</a> ; trop présente, elle les dégrade. Besoin d’une animation texte sur ton site ? <a href="/contact">Parlons de ton projet</a>.</p>
     </section>
     <div class="Layout">
         <aside class="Sidebar">
@@ -425,12 +406,12 @@ og_image_alt: "Animation texte : aperçu des 30 effets CSS et JavaScript par Len
                             <span class="PlateNum">16</span>
                             <div class="PlateMeta">
                                 <h3>Attraction magnétique</h3>
-                                <p>Les lettres se penchent vers votre curseur à son approche.</p>
+                                <p>Les lettres se penchent vers ton curseur à son approche.</p>
                             </div>
                         </div>
                         <div class="Stage" data-index="16" data-anim="magnet">
                             <span class="Demo">Lennouille</span>
-                            <span class="Hint">déplacez le curseur</span>
+                            <span class="Hint">déplace le curseur</span>
                         </div>
                     </article>
                     <article class="Card Plate" id="s17">
@@ -456,7 +437,7 @@ og_image_alt: "Animation texte : aperçu des 30 effets CSS et JavaScript par Len
                         </div>
                         <div class="Stage" data-index="18" data-anim="scatter">
                             <span class="Demo">Lennouille</span>
-                            <span class="Hint">survolez</span>
+                            <span class="Hint">survole</span>
                         </div>
                     </article>
                     <article class="Card Plate" id="s19">
@@ -469,7 +450,7 @@ og_image_alt: "Animation texte : aperçu des 30 effets CSS et JavaScript par Len
                         </div>
                         <div class="Stage" data-index="19" data-anim="pressure">
                             <span class="Demo">Lennouille</span>
-                            <span class="Hint">déplacez le curseur</span>
+                            <span class="Hint">déplace le curseur</span>
                         </div>
                     </article>
                     <article class="Card Plate" id="s20">
@@ -477,12 +458,12 @@ og_image_alt: "Animation texte : aperçu des 30 effets CSS et JavaScript par Len
                             <span class="PlateNum">20</span>
                             <div class="PlateMeta">
                                 <h3>Distorsion au curseur</h3>
-                                <p>Un effet fisheye d’inclinaison et d’échelle suit votre pointeur.</p>
+                                <p>Un effet fisheye d’inclinaison et d’échelle suit ton pointeur.</p>
                             </div>
                         </div>
                         <div class="Stage" data-index="20" data-anim="distort">
                             <span class="Demo">Lennouille</span>
-                            <span class="Hint">déplacez le curseur</span>
+                            <span class="Hint">déplace le curseur</span>
                         </div>
                     </article>
                 </div>
@@ -503,7 +484,7 @@ og_image_alt: "Animation texte : aperçu des 30 effets CSS et JavaScript par Len
                         </div>
                         <div class="Stage" data-index="21" data-anim="shatter">
                             <span class="Demo">Lennouille</span>
-                            <span class="Hint">survolez</span>
+                            <span class="Hint">survole</span>
                         </div>
                     </article>
                     <article class="Card Plate" id="s22">
@@ -516,7 +497,7 @@ og_image_alt: "Animation texte : aperçu des 30 effets CSS et JavaScript par Len
                         </div>
                         <div class="Stage" data-index="22" data-anim="dissolve">
                             <span class="Demo">Lennouille</span>
-                            <span class="Hint">survolez</span>
+                            <span class="Hint">survole</span>
                         </div>
                     </article>
                     <article class="Card Plate" id="s23">
@@ -529,7 +510,7 @@ og_image_alt: "Animation texte : aperçu des 30 effets CSS et JavaScript par Len
                         </div>
                         <div class="Stage" data-index="23" data-anim="fold">
                             <span class="Demo">Lennouille</span>
-                            <span class="Hint">survolez</span>
+                            <span class="Hint">survole</span>
                         </div>
                     </article>
                     <article class="Card Plate" id="s24">
@@ -626,13 +607,13 @@ og_image_alt: "Animation texte : aperçu des 30 effets CSS et JavaScript par Len
                             <span class="PlateNum">30</span>
                             <div class="PlateMeta">
                                 <h3>Projecteur</h3>
-                                <p>Un faisceau de lumière suit votre curseur et révèle le mot caché dans l’obscurité.</p>
+                                <p>Un faisceau de lumière suit ton curseur et révèle le mot caché dans l’obscurité.</p>
                             </div>
                             <span class="PlateTag">balayage auto au repos</span>
                         </div>
                         <div class="Stage" data-index="30" data-anim="spotlight" data-observe>
                             <span class="Demo" data-text="Lennouille">Lennouille</span>
-                            <span class="Hint">déplacez le curseur</span>
+                            <span class="Hint">déplace le curseur</span>
                         </div>
                     </article>
                 </div>
@@ -643,6 +624,5 @@ og_image_alt: "Animation texte : aperçu des 30 effets CSS et JavaScript par Len
     {% include footer.html %}
 </main>
 
-<!-- Scripts -->
 <script src="/script.js"></script>
 <script src="/ux/animation-texte.js" defer></script>

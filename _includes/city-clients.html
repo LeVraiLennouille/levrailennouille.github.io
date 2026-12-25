@@ -1,0 +1,66 @@
+{%- assign _clients = site.data.city_clients[include.city] -%}
+{%- if _clients and _clients.size > 0 -%}
+<section class="CityClients">
+    <div class="SectionTitle">
+        <span class="Eyebrow">Références · {{ include.label | default: include.city }}</span>
+        <h2 class="Title">Clients et projets</h2>
+        <p class="Subtitle">Mes clients et mes projets liés à {{ include.label | default: include.city }}, avec ce que j'ai fait pour chacun.</p>
+    </div>
+    <ul class="ClientsGrid">
+        {%- for c in _clients -%}
+        {%- assign _big = false -%}
+        {%- if c.services and c.services.size > 0 -%}{%- assign _big = true -%}{%- endif -%}
+        {%- if c.metric -%}{%- assign _big = true -%}{%- endif -%}
+        {%- if _big -%}
+        <li class="ClientItem">
+            {%- if c.url != nil and c.url != "" -%}<a class="ClientCard" href="{{ c.url | relative_url }}">{%- else -%}<div class="ClientCard">{%- endif -%}
+                <span class="ClientLogo">
+                    {%- if c.logo != nil and c.logo != "" -%}
+                    <img src="{{ c.logo | relative_url }}" alt="Logo {{ c.name | escape }}" loading="lazy">
+                    {%- else -%}
+                    <span class="ClientMonogram" aria-hidden="true">{{ c.name | slice: 0 }}</span>
+                    {%- endif -%}
+                </span>
+                {%- if c.kind and c.kind != "" -%}<span class="ClientKind">{{ c.kind }}</span>{%- endif -%}
+                <h3 class="ClientName">{{ c.name }}</h3>
+                {%- if c.services and c.services.size > 0 -%}
+                <ul class="ClientServices" aria-label="Ce que j'ai réalisé">
+                    {%- for s in c.services -%}<li>{{ s }}</li>{%- endfor -%}
+                </ul>
+                {%- endif -%}
+                {%- if c.metric -%}<p class="ClientMetric"><strong>{{ c.metric.value }}</strong> <span>{{ c.metric.label }}</span></p>{%- endif -%}
+                {%- if c.url != nil and c.url != "" -%}<span class="ClientLink">Voir le projet <span aria-hidden="true">→</span></span>{%- endif -%}
+            {%- if c.url != nil and c.url != "" -%}</a>{%- else -%}</div>{%- endif -%}
+        </li>
+        {%- endif -%}
+        {%- endfor -%}
+    </ul>
+    {%- assign _more = 0 -%}
+    {%- for c in _clients -%}
+        {%- assign _big = false -%}
+        {%- if c.services and c.services.size > 0 -%}{%- assign _big = true -%}{%- endif -%}
+        {%- if c.metric -%}{%- assign _big = true -%}{%- endif -%}
+        {%- unless _big -%}{%- assign _more = _more | plus: 1 -%}{%- endunless -%}
+    {%- endfor -%}
+    {%- if _more > 0 %}
+    <div class="ClientsMore">
+        <h3 class="ClientsMoreTitle">Autres références</h3>
+        <ul class="ClientsChips">
+            {%- for c in _clients -%}
+            {%- assign _big = false -%}
+            {%- if c.services and c.services.size > 0 -%}{%- assign _big = true -%}{%- endif -%}
+            {%- if c.metric -%}{%- assign _big = true -%}{%- endif -%}
+            {%- unless _big -%}
+            <li>
+                {%- if c.url != nil and c.url != "" -%}<a class="ClientChip" href="{{ c.url | relative_url }}">{%- else -%}<span class="ClientChip">{%- endif -%}
+                    <span class="ChipLogo">{%- if c.logo != nil and c.logo != "" -%}<img src="{{ c.logo | relative_url }}" alt="" loading="lazy">{%- else -%}<span aria-hidden="true">{{ c.name | slice: 0 }}</span>{%- endif -%}</span>
+                    {{ c.name }}
+                {%- if c.url != nil and c.url != "" -%}</a>{%- else -%}</span>{%- endif -%}
+            </li>
+            {%- endunless -%}
+            {%- endfor -%}
+        </ul>
+    </div>
+    {%- endif %}
+</section>
+{%- endif -%}

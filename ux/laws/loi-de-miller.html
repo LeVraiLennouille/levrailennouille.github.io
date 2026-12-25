@@ -6,38 +6,14 @@ description: "La mémoire de travail ne retient en moyenne que 7 éléments à l
 short_title: "Loi de Miller"
 section: "Mémoire & charge cognitive"
 schema_type: Article
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
-        <section class="SecondaryHero">
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <a href="/ux">UX</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Loi de Miller</span>
-                </nav>
-                <span class="Category">Mémoire & charge cognitive · UX n°15</span>
-                <h1 class="Title">Loi de Miller</h1>
-                <p class="SubTitle">La mémoire de travail ne retient en moyenne que 7 éléments à la fois, à deux près.</p>
-            </div>
-        </section>
         <section class="Block" id="principe">
             <div class="SectionTitle">
                 <span class="Eyebrow">Le principe</span>
                 <h2 class="Title">Ce que dit cette loi</h2>
             </div>
             <p class="Intro">La mémoire de travail ne retient en moyenne que 7 éléments à la fois, à deux près.</p>
-        </section>
-        <section class="Block Alt" id="cles">
-            <div class="SectionTitle">
-                <span class="Eyebrow">Points clés</span>
-                <h2 class="Title">Ce qu’il faut retenir</h2>
-            </div>
-            <ul class="Takeaways">
-                <li>Le fameux « nombre magique sept » ne doit pas être utilisé comme prétexte pour s’imposer des limites de conception artificielles.</li>
-                <li>Organiser le contenu en petits groupes aide à le traiter, le comprendre et le mémoriser plus facilement.</li>
-                <li>La capacité réelle de la mémoire à court terme varie d’une personne à l’autre, selon ses connaissances et le contexte.</li>
-            </ul>
         </section>
         <section class="Block" id="origines">
             <div class="SectionTitle">
@@ -46,7 +22,7 @@ schema_type: Article
             </div>
             <p class="Intro">En 1956, George Miller montre que la mémoire immédiate et la capacité de jugement sont toutes deux limitées à environ sept éléments à la fois — une observation devenue l’un des repères les plus cités de la psychologie cognitive.</p>
         </section>
-        <section class="Block Alt" id="pratique">
+        <section class="Block" id="pratique">
             <div class="SectionTitle">
                 <span class="Eyebrow">En pratique</span>
                 <h2 class="Title">Un exemple concret</h2>
@@ -61,9 +37,9 @@ schema_type: Article
         <section class="Block" id="demo">
             <div class="SectionTitle">
                 <span class="Eyebrow">Démonstration</span>
-                <h2 class="Title">Quel est votre empan de mémoire immédiate&nbsp;?</h2>
+                <h2 class="Title">Quel est ton empan de mémoire immédiate&nbsp;?</h2>
             </div>
-            <p class="Intro">Une suite de chiffres s’affiche, de plus en plus longue. Retapez-la à chaque fois&nbsp;: on s’arrête à la première erreur.</p>
+            <p class="Intro">Une suite de chiffres s’affiche, de plus en plus longue. Retape-la à chaque fois&nbsp;: on s’arrête à la première erreur.</p>
             <div class="DemoBox">
                 <div class="DemoActions">
                     <button class="DemoBtn" id="mlStart" type="button">Commencer le test</button>
@@ -72,12 +48,23 @@ schema_type: Article
                     <p class="MlLevel" id="mlLevel"></p>
                     <p class="MlNumber" id="mlNumber"></p>
                     <div class="MlInputRow" id="mlInputRow" hidden>
-                        <input type="text" inputmode="numeric" id="mlInput" placeholder="Retapez la suite…">
+                        <input type="text" inputmode="numeric" id="mlInput" aria-label="Retape la suite" placeholder="Retape la suite…">
                         <button class="DemoBtn" id="mlSubmit" type="button">Valider</button>
                     </div>
                 </div>
                 <div class="DemoResult" id="mlResult" aria-live="polite"></div>
             </div>
+        </section>
+        <section class="Block" id="cles">
+            <div class="SectionTitle">
+                <span class="Eyebrow">Points clés</span>
+                <h2 class="Title">Ce qu’il faut retenir</h2>
+            </div>
+            <ul class="Takeaways">
+                <li>Le fameux « nombre magique sept » ne doit pas être utilisé comme prétexte pour s’imposer des limites de conception artificielles.</li>
+                <li>Organiser le contenu en petits groupes aide à le traiter, le comprendre et le mémoriser plus facilement.</li>
+                <li>La capacité réelle de la mémoire à court terme varie d’une personne à l’autre, selon ses connaissances et le contexte.</li>
+            </ul>
         </section>
         <section class="Block" id="liees">
             <div class="SectionTitle">
@@ -150,7 +137,7 @@ schema_type: Article
                 startBtn.disabled = false;
                 startBtn.textContent = 'Refaire le test';
                 result.className = 'DemoResult show';
-                result.innerHTML = 'Votre empan de mémoire immédiate&nbsp;: <strong>'+span+' chiffre'+(span > 1 ? 's' : '')+'</strong>. George Miller situait la moyenne à 7, à deux chiffres près — entre 5 et 9. '+(span >= 5 && span <= 9 ? 'Vous êtes pile dans cette fourchette.' : (span > 9 ? 'Vous êtes au-dessus de la moyenne&nbsp;!' : 'C’est en dessous de la moyenne habituelle — un essai supplémentaire donne souvent un meilleur résultat.'));
+                result.innerHTML = 'Ton empan de mémoire immédiate&nbsp;: <strong>'+span+' chiffre'+(span > 1 ? 's' : '')+'</strong>. George Miller situait la moyenne à 7, à deux chiffres près — entre 5 et 9. '+(span >= 5 && span <= 9 ? 'Tu es pile dans cette fourchette.' : (span > 9 ? 'Tu es au-dessus de la moyenne&nbsp;!' : 'C’est en dessous de la moyenne habituelle — un essai supplémentaire donne souvent un meilleur résultat.'));
             }
 
             submitBtn.addEventListener('click', submit);

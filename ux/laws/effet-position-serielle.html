@@ -2,41 +2,18 @@
 layout: law
 law_slug: effet-position-serielle
 title: "Effet de position sérielle : mémoire et listes | Le fichier UX"
-description: "Dans une liste, on retient mieux les premiers et les derniers éléments que ceux du milieu — un réflexe à exploiter dans vos menus."
+description: "Dans une liste, on retient mieux les premiers et les derniers éléments que ceux du milieu — un réflexe à exploiter dans tes menus."
 short_title: "Effet de position sérielle"
 section: "Mémoire & charge cognitive"
 schema_type: Article
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
-        <section class="SecondaryHero">
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <a href="/ux">UX</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Effet de position sérielle</span>
-                </nav>
-                <span class="Category">Mémoire & charge cognitive · UX n°07</span>
-                <h1 class="Title">Effet de position sérielle</h1>
-                <p class="SubTitle">Dans une liste, on retient mieux les premiers et les derniers éléments que ceux du milieu.</p>
-            </div>
-        </section>
         <section class="Block" id="principe">
             <div class="SectionTitle">
                 <span class="Eyebrow">Le principe</span>
                 <h2 class="Title">Ce que dit cette loi</h2>
             </div>
             <p class="Intro">Dans une liste, on retient mieux les premiers et les derniers éléments que ceux du milieu.</p>
-        </section>
-        <section class="Block Alt" id="cles">
-            <div class="SectionTitle">
-                <span class="Eyebrow">Points clés</span>
-                <h2 class="Title">Ce qu’il faut retenir</h2>
-            </div>
-            <ul class="Takeaways">
-                <li>Les éléments les moins importants d’une liste gagnent à être placés au milieu, là où ils sont le moins bien mémorisés.</li>
-                <li>Positionner les actions clés aux extrémités d’un ensemble, par exemple dans une navigation, en améliore la mémorisation.</li>
-            </ul>
         </section>
         <section class="Block" id="origines">
             <div class="SectionTitle">
@@ -45,7 +22,7 @@ schema_type: Article
             </div>
             <p class="Intro">Le terme est proposé par Herman Ebbinghaus pour décrire comment la position d’un élément dans une séquence affecte sa mémorisation, à travers deux effets : l’effet de primauté, pour le début, et l’effet de récence, pour la fin — les éléments du milieu étant les moins bien retenus.</p>
         </section>
-        <section class="Block Alt" id="pratique">
+        <section class="Block" id="pratique">
             <div class="SectionTitle">
                 <span class="Eyebrow">En pratique</span>
                 <h2 class="Title">Un exemple concret</h2>
@@ -60,9 +37,9 @@ schema_type: Article
         <section class="Block" id="demo">
             <div class="SectionTitle">
                 <span class="Eyebrow">Démonstration</span>
-                <h2 class="Title">Quels mots retenez-vous le mieux&nbsp;?</h2>
+                <h2 class="Title">Quels mots retiens-tu le mieux&nbsp;?</h2>
             </div>
-            <p class="Intro">Une liste de 9 mots s’affiche 6 secondes. Mémorisez-en le plus possible, dans l’ordre que vous voulez.</p>
+            <p class="Intro">Une liste de 9 mots s’affiche 6 secondes. Mémorises-en le plus possible, dans l’ordre que tu veux.</p>
             <div class="DemoBox">
                 <div class="DemoActions">
                     <button class="DemoBtn" id="spStart" type="button">Afficher la liste</button>
@@ -71,13 +48,23 @@ schema_type: Article
                     <ol class="SpList" id="spList"></ol>
                 </div>
                 <div class="DemoRecall" id="spRecall" hidden>
-                    <label for="spInput" class="DemoRecallLabel">Tapez les mots dont vous vous souvenez, séparés par des virgules&nbsp;:</label>
+                    <label for="spInput" class="DemoRecallLabel">Tape les mots dont tu te souviens, séparés par des virgules&nbsp;:</label>
                     <textarea class="DemoTextarea" id="spInput" rows="2" placeholder="ex : tigre, lampe, nuage…"></textarea>
                     <button class="DemoBtn" id="spCheck" type="button">Voir mon score</button>
                 </div>
                 <div class="DemoReview" id="spReview" hidden></div>
                 <div class="DemoResult" id="spResult" aria-live="polite"></div>
             </div>
+        </section>
+        <section class="Block" id="cles">
+            <div class="SectionTitle">
+                <span class="Eyebrow">Points clés</span>
+                <h2 class="Title">Ce qu’il faut retenir</h2>
+            </div>
+            <ul class="Takeaways">
+                <li>Les éléments les moins importants d’une liste gagnent à être placés au milieu, là où ils sont le moins bien mémorisés.</li>
+                <li>Positionner les actions clés aux extrémités d’un ensemble, par exemple dans une navigation, en améliore la mémorisation.</li>
+            </ul>
         </section>
         <section class="Block" id="liees">
             <div class="SectionTitle">
@@ -148,9 +135,9 @@ schema_type: Article
 
                 result.className = 'DemoResult show';
                 if(start + end > middle * 2){
-                    result.innerHTML = 'Vous avez retrouvé <strong>'+start+'/3</strong> mots du début, <strong>'+middle+'/3</strong> du milieu et <strong>'+end+'/3</strong> de la fin. Le milieu de la liste est bien le point faible&nbsp;: c’est la courbe de position sérielle — effet de primauté au début, effet de récence à la fin.';
+                    result.innerHTML = 'Tu as retrouvé <strong>'+start+'/3</strong> mots du début, <strong>'+middle+'/3</strong> du milieu et <strong>'+end+'/3</strong> de la fin. Le milieu de la liste est bien le point faible&nbsp;: c’est la courbe de position sérielle — effet de primauté au début, effet de récence à la fin.';
                 } else {
-                    result.innerHTML = 'Vous avez retrouvé '+start+'/3 mots du début, '+middle+'/3 du milieu et '+end+'/3 de la fin. Sur un seul essai le résultat peut varier, mais à grande échelle c’est presque toujours le milieu d’une liste qui se retient le moins bien.';
+                    result.innerHTML = 'Tu as retrouvé '+start+'/3 mots du début, '+middle+'/3 du milieu et '+end+'/3 de la fin. Sur un seul essai le résultat peut varier, mais à grande échelle c’est presque toujours le milieu d’une liste qui se retient le moins bien.';
                 }
 
                 checkBtn.disabled = true;

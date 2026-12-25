@@ -3,8 +3,8 @@ layout: default
 title: "Lennouille — UI/UX Designer : L'expérience digitale efficace"
 description: "Un nom décalé, une conception redoutable. Lennouille, UI/UX Designer freelance : création de designs web modernes, efficaces et interactifs."
 schema_type: Organization
-tarteaucitron: true
 og_image: /assets/icon.svg
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
 {%- assign biz = site.data.business -%}
 {%- assign page_url = biz.url | append: "/" -%}
@@ -80,8 +80,9 @@ og_image: /assets/icon.svg
       ],
       "knowsLanguage": "fr",
       "sameAs": [
-        "https://www.linkedin.com/in/LennyGadroy",
-        "https://x.com/LennyGdr19"
+        "https://linkedin.com/in/lennouille/",
+        "https://www.instagram.com/lennouille.fr/",
+        "https://github.com/LeVraiLennouille"
       ]
     }
   ]
@@ -90,191 +91,186 @@ og_image: /assets/icon.svg
 
     <main class="Index">
         {% include header.html %}
-        <section class="Hero">
-            <div id="Ground" class="Box"></div>
-            <img src="/assets/face.svg" alt="Visage du logo Lennouille">
-            <div id="Air" class="Box"></div>
-            <div id="Text" class="Box">
-                <div class="SubBox">
-                    <div class="SubText" id="SubT1">
-                        <h1>Lennouille</h1>
-                        <span class="T1A VT TS26">Wireframe</span>
-                        <span class="T1B TS46">UX</span>
-                        <span class="T1C VT TS30">Audits</span>
-                        <span class="T1D VT TS26">Mapping</span>
-                        <span class="T1E VT TS30">Parcours</span>
-                    </div>
-                    <div class="SubText" id="SubT2">
-                        <h2>Design</h2>
-                        <span class="T2A VT TS26">Optimiser</span>
-                        <span class="T2B TS46">UI</span>
-                        <span class="T2C VT TS30">Layout</span>
-                        <span class="T2D VT TS26">Intégrer</span>
-                        <span class="T2E VT TS30">Affiner</span>
-                    </div>
+        <section class="Hero" aria-labelledby="HeroTitle">
+            <div class="HeroBrand">
+                <p class="BrandName">Lennouille</p>
+                <p class="BrandTag">Designer <strong>UI/UX</strong> freelance</p>
+            </div>
+            <div class="HeroMain">
+                <h1 class="HeroTitle" id="HeroTitle">
+                    <span class="Line">Le studio UI/UX <mark class="Wipe">créatif</mark></span>
+                    <span class="Line">qui <mark class="Wipe">conçoit</mark></span>
+                    <span class="Line"><mark class="Wipe">tes interfaces web</mark></span>
+                </h1>
+                <div class="HeroMark">
+                    <svg viewBox="-90 -90 537 480" aria-hidden="true" focusable="false">
+                        <path pathLength="1" d="M-90 0H447"/>
+                        <path pathLength="1" d="M-90 75H447"/>
+                        <path pathLength="1" d="M-90 150H447"/>
+                        <path pathLength="1" d="M-90 225H447"/>
+                        <path pathLength="1" d="M-90 300H447"/>
+                        <path class="Slant" pathLength="1" d="M125.9 -90L-28.4 390"/>
+                        <path class="Slant" pathLength="1" d="M212.9 -90L58.6 390"/>
+                        <path class="Slant" pathLength="1" d="M298.9 -90L144.6 390"/>
+                        <path class="Slant" pathLength="1" d="M385.9 -90L231.6 390"/>
+                        <path class="Slant" pathLength="1" d="M401.3 -90L247.0 390"/>
+                        <path class="Round" pathLength="1" d="M67.9 96.7A217.3 217.3 0 1 1 502.5 96.7A217.3 217.3 0 1 1 67.9 96.7Z"/>
+                        <path class="Round" pathLength="1" d="M245.1 86.7A63.4 63.4 0 1 1 371.9 86.7A63.4 63.4 0 1 1 245.1 86.7Z"/>
+                        <g class="Anchors"><circle cx="97.5" cy="0" r="2.6"/><circle cx="184.3" cy="0" r="2.6"/><circle cx="269.7" cy="0" r="2.6"/><circle cx="357" cy="0" r="2.6"/><circle cx="308.5" cy="150" r="2.6"/><circle cx="248.2" cy="67.3" r="2.6"/><circle cx="24.1" cy="225" r="2.6"/><circle cx="110.9" cy="225" r="2.6"/><circle cx="300" cy="225" r="2.6"/><circle cx="0" cy="300" r="2.6"/><circle cx="86.8" cy="300" r="2.6"/><circle cx="275.9" cy="300" r="2.6"/><circle cx="72.6" cy="75.3" r="2.6"/><circle cx="220.2" cy="300" r="2.6"/></g>
+                    </svg>
+                    <img src="/assets/monogram.svg" alt="Logo Lennouille" width="357" height="300">
                 </div>
             </div>
+            <ul class="HeroTags" aria-label="Domaines d'expertise">
+                <li><a href="/services#Offres">Audit UX <span class="Dot" aria-hidden="true"></span></a></li>
+                <li><a href="/reals">Design UI <span class="Dot" aria-hidden="true"></span></a></li>
+                <li><a href="/services#method">Intégration web <span class="Dot" aria-hidden="true"></span></a></li>
+            </ul>
         </section>
-        <section class="Scroll" id="Scroll">
+        <section class="Scroll" id="Scroll" aria-label="Qui est Lennouille&nbsp;?">
             <div class="Wrapper">
-                <p class="TextReveal" id="TextReveal">Bienvenue chez Lennouille, un studio créatif indépendant dédié aux expériences numériques sur mesure. Véritable partenaire stratégique, l'agence allie esthétique et performance technique en maîtrisant l'intégralité du cycle de vie de votre produit digital : de l'identité de marque (Branding) à l'expérience utilisateur (UI/UX), jusqu'aux Design Systems et au développement web.</p>
+                <div class="Inner">
+                    <p class="TextReveal" id="TextReveal" data-accent="Lenny,UI/UX,identité,interfaces,site,code,cohérent">Moi, c’est Lenny, designer UI/UX freelance à Poitiers. Je conçois ton identité visuelle, tes interfaces et ton site, puis je les développe moi-même : du branding au code, en passant par le design system, une seule personne garde tout cohérent.</p>
+                    <ul class="ScrollFacts">
+                        <li><strong>Poitiers &amp; Reims</strong><span>Sur place ou en visio, partout en France.</span></li>
+                        <li><strong>5 services</strong><span>Du site vitrine à l’application métier.</span></li>
+                        <li><strong>90+</strong><span>Score Lighthouse visé sur chaque site.</span></li>
+                        <li><strong>1 interlocuteur</strong><span>Du brief à la mise en ligne.</span></li>
+                    </ul>
+                    <a class="ScrollLink CursorHover" href="/about"><span>Mieux me connaître</span></a>
+                </div>
             </div>
         </section>
-        <section class="Impact">
-            <div class="SectionTitle">
-                <span class="Eyebrow">Les statistiques</span>
-                <h2 class="Title">Mes résultats</h2>
+        {% include clients.html %}
+        {% include outcome.html %}
+        {% include showcase.html %}
+        <section class="Definition" aria-labelledby="DefinitionTitle">
+            <div class="DefinitionInner">
+                <header class="DefinitionHead">
+                    <h2 class="DefTitle" id="DefinitionTitle">Qu'est-ce que l'UX design ?</h2>
+                    <p class="DefSubtitle">Définition : l'UX organise ton interface pour la rendre intuitive et rentable.</p>
+                    <ol class="DefIndex" aria-label="Les cinq piliers de l'UX design">
+                        <li><span aria-hidden="true">01</span>Approche centrée utilisateur</li>
+                        <li><span aria-hidden="true">02</span>Décisions stratégiques</li>
+                        <li><span aria-hidden="true">03</span>Vision globale</li>
+                        <li><span aria-hidden="true">04</span>Accessible à tous</li>
+                        <li><span aria-hidden="true">05</span>Tests &amp; amélioration continue</li>
+                    </ol>
+                </header>
+
+                <div class="DefGrid">
+                    <article class="DefCard">
+                        <img src="/img/illus/vision.webp" alt="" loading="lazy">
+                        <div class="DefText">
+                            <h3>Approche centrée utilisateur</h3>
+                            <p>Un beau design ne suffit pas. L'UX design identifie les frustrations de tes clients. Il supprime les obstacles sur leur chemin pour faciliter leurs actions sur ton site.</p>
+                        </div>
+                        <span class="DefNum" aria-hidden="true">01</span>
+                    </article>
+                    <article class="DefCard">
+                        <img src="/img/illus/books.webp" alt="" loading="lazy">
+                        <div class="DefText">
+                            <h3>Décisions stratégiques</h3>
+                            <p>Chaque élément visuel a un objectif précis. L'analyse des comportements permet de construire une interface alignée avec tes objectifs de vente.</p>
+                        </div>
+                        <span class="DefNum" aria-hidden="true">02</span>
+                    </article>
+                    <article class="DefCard">
+                        <img src="/img/illus/strat.webp" alt="" loading="lazy">
+                        <div class="DefText">
+                            <h3>Vision globale</h3>
+                            <p>Je conçois et je développe ton produit. Mon expertise technique garantit des maquettes réalisables. Tu obtiens un site final identique au design initial.</p>
+                        </div>
+                        <span class="DefNum" aria-hidden="true">03</span>
+                    </article>
+                    <article class="DefCard">
+                        <img src="/img/illus/access.webp" alt="" loading="lazy">
+                        <div class="DefText">
+                            <h3>Accessible à tous</h3>
+                            <p>Ton site s'adresse à tout le monde : seniors, daltoniens, malvoyants, utilisateurs pressés sur mobile. L'UX design garantit des contrastes lisibles, une navigation au clavier et des textes clairs. Personne ne reste sur le bord du chemin.</p>
+                        </div>
+                        <span class="DefNum" aria-hidden="true">04</span>
+                    </article>
+                    <article class="DefCard">
+                        <img src="/img/illus/tests.webp" alt="" loading="lazy">
+                        <div class="DefText">
+                            <h3>Tests &amp; amélioration continue</h3>
+                            <p>L'UX ne s'arrête pas à la mise en ligne. Tests utilisateurs, données de navigation, retours clients : chaque observation affine ton interface. Ton site évolue avec tes visiteurs au lieu de vieillir.</p>
+                        </div>
+                        <span class="DefNum" aria-hidden="true">05</span>
+                    </article>
+                </div>
             </div>
-            <div class="StatsGrid">
-                <div class="Card">
-                    <div class="Deco" aria-hidden="true"></div>
-                    <div class="Stat">
-                        <div class="Number">90+</div>
-                        <div class="StatLabel">Lighthouse</div>
+        </section>
+        <div class="MethodBenefits">
+            <section class="Benefits" aria-labelledby="BenefitsTitle">
+                <div class="BenefitsInner">
+                    <div class="BenefitsMain">
+                        <h2 class="BenefitsTitle" id="BenefitsTitle">L'impact d'une interface optimisée.</h2>
+                        <p class="BenefitsStat"><span class="Number">90+</span><span class="Label">Score Lighthouse visé</span></p>
                     </div>
-                    <p>Un site technique optimisé pour le SEO et le temps de chargement.</p>
-                </div>
-                <div class="Card">
-                    <div class="Deco" aria-hidden="true"></div>
-                    <div class="Stat">
-                        <div class="Number">-40%</div>
-                        <div class="StatLabel">Taux de rebond</div>
+                    <div class="BenefitsText">
+                        <p><strong>Conversion &amp; rétention.</strong> Une navigation fluide convertit tes visiteurs. En traquant les points de friction, l'interface réduit la charge mentale. Tes simples visiteurs deviennent des clients fidèles.</p>
+                        <p><strong>Crédibilité &amp; confiance.</strong> Ton site représente ton meilleur commercial. Un design system structuré rassure instantanément tes prospects. Cette approche professionnelle assoit ta légitimité face à tes concurrents.</p>
                     </div>
-                    <p>Une navigation claire retient tes visiteurs plus longtemps sur tes pages.</p>
                 </div>
-                <div class="Card">
-                    <div class="Deco" aria-hidden="true"></div>
-                    <div class="Stat">
-                        <div class="Number">+30%</div>
-                        <div class="StatLabel">Conversion</div>
-                    </div>
-                    <p>Un parcours fluide guide directement tes prospects vers l'achat.</p>
-                </div>
-            </div>
-            <a href="/contact" class="ArrowBtn Inline">Demander un devis <span class="Arrow" aria-hidden="true">→</span></a>
-        </section>
-        <section class="Why">
-            <div class="SectionTitle Left">
-                <span class="Eyebrow">La définition</span>
-                <h2 class="Title">Qu'est-ce que l'UX design ?</h2>
-                <p class="Subtitle">Définition : l'UX organise ton interface pour la rendre intuitive et rentable.</p>
-            </div>
-            <div class="Layout">
-                <div class="Part">
-                    <h4>Approche centrée utilisateur</h4>
-                    <p>Un beau design ne suffit pas. L'UX design identifie les frustrations de tes clients. Il supprime les obstacles sur leur chemin pour faciliter leurs actions sur ton site.</p>
-                    <div class="PartImg"><img src="/img/illus/vision.webp" alt=""/></div>
-                </div>
-                <div class="Part">
-                    <h4>Décisions stratégiques</h4>
-                    <p>Chaque élément visuel a un objectif précis. L'analyse des comportements permet de construire une interface alignée avec tes objectifs de vente.</p>
-                    <div class="PartImg"><img src="/img/illus/books.webp" alt=""/></div>
-                </div>
-                <div class="Part">
-                    <h4>Vision globale</h4>
-                    <p>Je conçois et je développe ton produit. Mon expertise technique garantit des maquettes réalisables. Tu obtiens un site final identique au design initial.</p>
-                    <div class="PartImg"><img src="/img/illus/strat.webp" alt=""/></div>
-                </div>
-            </div>
-        </section>
-        <section class="Benefits">
-            <div class="SectionTitle Left">
-                <span class="Eyebrow">Les bénéfices</span>
-                <h2 class="Title">L'impact d'une interface optimisée</h2>
-            </div>
-            <div class="Layout">
-                <div class="Column">
-                    <span class="Eyebrow">Conversion & Rétention</span>
-                    <p>Une navigation fluide convertit tes visiteurs. En traquant les points de friction, l'interface réduit la charge mentale. Tes simples visiteurs deviennent des clients fidèles.</p>
-                </div>
-                <div class="Stat">
-                    <div class="Number">90+</div>
-                    <div class="Label">Score Lighthouse visé</div>
-                </div>
-                <div class="Column">
-                    <span class="Eyebrow">Crédibilité & Confiance</span>
-                    <p>Ton site représente ton meilleur commercial. Un design system structuré rassure instantanément tes prospects. Cette approche professionnelle assoit ta légitimité face à tes concurrents.</p>
-                </div>
-            </div>
-        </section>
-        <section class="Recommendations">
-            <div class="SectionTitle">
-                <span class="Eyebrow">Recommandations</span>
-                <h2 class="Title">Ce que l'on dit de ma rigueur</h2>
-                <p class="Subtitle">Avant mes premiers clients, la confiance de celles et ceux qui ont suivi mon parcours de près.</p>
-            </div>
-            <div class="Marquee">
-                <div class="MarqueeTrack">
-                    {% include avis-marquee.html %}
-                </div>
-            </div>
-        </section>
-        <section class="Showcase">
-            <div class="SectionHeader">
-                <div class="SectionTitle Left">
-                    <span class="Eyebrow">Le portfolio</span>
-                    <h2 class="Title">Mes dernières réalisations</h2>
-                </div>
-                <a href="/reals" class="BtnSolid">Voir tous les projets <span aria-hidden="true">→</span></a>
-            </div>
-            <div class="Marquee">
-                <div class="MarqueeTrack" data-marquee-track>{% include reals-marquee.html %}</div>
-            </div>
-        </section>
-        <section class="Gallery">
-            <div class="SectionTitle Left">
-                <span class="Eyebrow">La gallerie</span>
-                <h2 class="Title">Toujours dans la joie et la bonne humeur !</h2>
-            </div>
-            <div class="Grid">
-                <img src="/img/me.jpg" alt="Photo de Lenny Gadroy, fondateur de Lennouille">
-                <img src="/img/pro/rentree-pepite.webp" alt="Photo de la rentrée Pépite Nord-Aquitain 2026">
-                <img src="/img/pro/pochette-pepite.webp" alt="Photo de la pochette Pépite Nord-Aquitain">
-                <img src="/img/pro/paris.webp" alt="Paris la Défense">
-                <img src="/img/pro/student-business-club.webp" alt="Lenny Gadroy et Maxence Hallé au Student Business Club de Reims">
-                <img src="/img/pro/coworking.webp" alt="Espace de coworking à Poitiers">
-            </div>
-        </section>
-        <section class="Pepite">
-            <div class="Content">
-                <div class="Logos">
-                    <img class="PepiteLogo" src="/img/pepite.svg" alt="Logo Pépite France" loading="lazy">
-                    <img class="UPLogo" src="/img/universite-poitiers.svg" alt="Logo Université de Poitiers" loading="lazy">
-                </div>
-                <div class="SectionTitle Left">
-                    <span class="Eyebrow">Nouveau statut</span>
-                    <h2 class="Title">Officiellement entrepreneur !</h2>
-                </div>
-                <p>Lennouille passe un cap : désormais accompagné par Pépite Nord-Aquitain, le pôle soutennant les étudiants porteurs d'un projet d'entreprise. Un cadre pour faire grandir mon activité de freelance en parallèle de mes études.</p>
-                <a href="/pepite" class="BtnSolid">Découvrir Pépite et mon parcours <span aria-hidden="true">→</span></a>
-            </div>
-            <div class="Badge">
-                <div class="Deco" aria-hidden="true"></div>
-                <span class="BadgeLabel">Statut national</span>
-                <strong class="BadgeTitle">Étudiant - Entrepreneur</strong>
-                <span class="BadgeSub">Pépite Nord-Aquitain</span>
-            </div>
-        </section>
+            </section>
+        </div>
+        {% include merge.html %}
+        {% include ux-laws-band.html %}
+        {% include recommendations.html %}
+        {% include gallery.html key="home" %}
+        {% include cities.html %}
+        {% include myself.html %}
         <section class="LatestPosts">
             <div class="SectionHeader">
                 <div class="SectionTitle Left">
-                    <span class="Eyebrow">Le blog</span>
                     <h2 class="Title">Mes derniers articles</h2>
                 </div>
-                <a href="/blog" class="BtnSolid">Voir tous les articles <span aria-hidden="true">→</span></a>
+                <a href="/blog" class="BtnSolid">Voir tous les articles</a>
             </div>
             <div class="BlogGrid" id="LatestPostsGrid">{% include posts-latest.html %}</div>
         </section>
-        {% include cities.html %}
-        {% include merge.html %}
+        <section class="PepiteSection" aria-labelledby="PepiteTitle">
+            <div class="PepiteInner">
+                <div class="PepiteHead">
+                    <div>
+                        <div class="SectionTitle Left">
+                            <h2 class="Title" id="PepiteTitle">Officiellement entrepreneur&nbsp;!</h2>
+                        </div>
+                        <p>Lennouille passe un cap : je suis désormais accompagné par Pépite Nord-Aquitain, le pôle qui soutient les étudiants porteurs d’un projet d’entreprise. Un cadre pour faire grandir mon activité de freelance en parallèle de mes études.</p>
+                    </div>
+                    <div class="Logos">
+                        <img class="PepiteLogo" src="/img/pepite.svg" alt="Logo Pépite France" loading="lazy">
+                        <img class="UPLogo" src="/img/universite-poitiers.svg" alt="Logo Université de Poitiers" loading="lazy">
+                    </div>
+                </div>
+                <ol class="PepiteSteps">
+                    <li>
+                        <span class="StepDate">La découverte</span>
+                        <h3>Un ancien client m’en parle</h3>
+                        <p>Lui-même incubé par Pépite Champagne-Ardenne, il me fait connaître le statut d’étudiant-entrepreneur.</p>
+                    </li>
+                    <li>
+                        <span class="StepDate">16 octobre 2026</span>
+                        <h3>J’obtiens le statut</h3>
+                        <p>Je défends Lennouille et LeBlindtestFrançais devant la commission de Pépite Nord-Aquitain.</p>
+                    </li>
+                    <li>
+                        <span class="StepDate">Objectif 2027</span>
+                        <h3>Ouvrir LeBlindtestFrançais à tous</h3>
+                        <p>Avec un réseau d’entrepreneurs, un lieu de coworking et un suivi sous forme de mentorat.</p>
+                    </li>
+                </ol>
+                <a href="/pepite" class="BtnSolid">Découvrir Pépite et mon parcours</a>
+            </div>
+        </section>
         {% include cta.html %}
-        {% include myself.html %}
+        {% include faq.html page="index" %}
         {% include footer.html %}
     </main>
-<!-- Anims -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<!-- Scripts -->
     <script src="/script.js"></script>
     <script src="/anims.js" defer></script>

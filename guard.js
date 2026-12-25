@@ -1,40 +1,180 @@
 const Guard = (() => {
-    const BANNED_WORDS = [
-        "abruti", "batard", "bitch", "bite", "bordel", "bouffon", "chienne", "con", "connasse", "couille", "crevard", "cul", "encule", "fdp", "foutre", "garce", "gland", "gueule", "nique", "petasse", "pute", "salaud", "tocard", "trouduc",
-        "porn", "sexe", "escort", "webcam", "rencontre", "dating", "sexy", "nude", "cam",
-        "cocaine", "heroine","cannabis", "weed", "marijuana", "lsd", "mdma", "ecstasy", "meth", "fentanyl", "drogue", "darknet",
-        "forex", "trading", "investissement", "crypto", "bitcoin", "ethereum", "nft", "binance", "revenu", "rentable", "facile", "paypal", "pret", "credit", "virement", "western", "gains", "dividendes", "bourse", "bénéfice",
-        "viagra", "cialis", "levitra", "kamagra", "xanax", "valium", "tramadol", "pharmacie", "pharmacy", "ordonnance", "prescription", "pilule", "pill", "medicament", "steroids", "ozempic", "minceur",
-        "azerty", "azertyuiop", "asdfghjklm", "qwerty", "qwertyuiop", "qsdfghjklm", "qsdf","qsdfgh", "asdf", "asdfgh", "wxcvbn","1234", "12345", "123456", "aze", "qwe", "aaaa", "bbbb", "blabla", "titi", "tata",
-        "javascript:", "<script", "onerror=", "onload=", "eval(", "union select", "drop table", "<iframe", "document.cookie", "[url=", "[link=", "vbscript:", "data:text/html",
-        "hack", "password", "piratage", "bloque", "compte", "recuperation", "support", "admin", "unlock",
-    ];
+    const LEXICON = Object.freeze({
+        insult: Object.freeze([
+            "abruti", "batard", "bitch", "chienne", "connard", "connasse", "couille", "crevard",
+            "ducon", "encule", "enculer", "enfoire", "fdp", "garce", "ntm", "nique", "niquer",
+            "petasse", "putain", "pute", "salaud", "salope", "tocard", "trouduc",
+        ]),
+        mild: Object.freeze(["bordel", "bouffon", "foutre", "gueule", "merde"]),
+        sexual: Object.freeze(["porn"]),
+        suggestive: Object.freeze(["escort", "nude", "sexy"]),
+        drugs: Object.freeze(["cocaine", "darknet", "fentanyl", "mdma"]),
+        medical: Object.freeze(["heroin", "heroine", "steroid", "steroide", "tramadol", "valium", "xanax"]),
+        spam: Object.freeze(["binance", "cialis", "forex", "kamagra", "levitra", "viagra"]),
+        junk: Object.freeze(["blabla"]),
+    });
+
+    const BANNED_WORDS = Object.freeze(Object.values(LEXICON).flat());
+
+    const EXCEPTIONS = Object.freeze(new Set(["garces"]));
+
+    const POLICIES = Object.freeze({
+        name: {
+            insult: "block", mild: "block", sexual: "block", suggestive: "block", drugs: "block",
+            medical: "block", spam: "block", junk: "block", gibberish: "block", pattern: "block",
+        },
+        subject: {
+            insult: "block", mild: "flag", sexual: "block", suggestive: "flag", drugs: "block",
+            medical: "flag", spam: "block", junk: "block", gibberish: "block", pattern: "block",
+        },
+        message: {
+            insult: "flag", mild: "allow", sexual: "block", suggestive: "allow", drugs: "flag",
+            medical: "allow", spam: "block", junk: "allow", gibberish: "allow", pattern: "block",
+        },
+    });
+
+    const KIND_OPTIONS = Object.freeze({
+        name: {plural: false},
+        subject: {plural: true},
+        message: {plural: true},
+    });
+    const DEFAULT_KIND = "subject";
+
+    const MAX_SCAN_LENGTH = 5000;
+
+    const BANNED_PATTERNS = Object.freeze([
+        /javascript\s*:/, /vbscript\s*:/, /data\s*:\s*text\/html/, /<\s*script/, /<\s*iframe/,
+        /\bon(?:error|load)\s*=/, /\beval\s*\(/, /union\s+select/, /drop\s+table/,
+        /document\s*\.\s*cookie/, /\[(?:url|link)\s*=/,
+    ]);
+
+    const CHAR_MAP = {
+        "ß": "ss", "ø": "o", "ł": "l", "đ": "d", "ı": "i", "œ": "oe", "æ": "ae",
+        "а": "a", "в": "b", "е": "e", "к": "k", "м": "m", "н": "h", "о": "o", "п": "n",
+        "р": "p", "с": "c", "т": "t", "у": "y", "х": "x", "і": "i", "ј": "j", "ѕ": "s",
+        "ԁ": "d", "ӏ": "l",
+        "α": "a", "β": "b", "ε": "e", "η": "n", "ι": "i", "κ": "k", "ν": "v", "ο": "o",
+        "ρ": "p", "ς": "s", "τ": "t", "υ": "u", "χ": "x", "ω": "w",
+    };
+    const CHAR_MAP_REGEX = new RegExp(`[${Object.keys(CHAR_MAP).join("")}]`, "g");
 
     function normalizeText(str) {
-        return str
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "")
-            .toLowerCase();
+        return String(str ?? "")
+            .toLowerCase()
+            .normalize("NFKD")
+            .replace(/[\p{Mn}\p{Cf}]/gu, "")
+            .replace(CHAR_MAP_REGEX, (c) => CHAR_MAP[c]);
     }
 
-    /**
-     * @param {Array<{value: string, [key: string]: any}>} fields
-     * @returns {(object & {word: string}) | null}
-     */
+    const LEET = {0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t", 8: "b", 9: "g"};
+    const toSkeleton = (t) =>
+        t.replace(/[01345789]/g, (c) => LEET[c])
+            .replace(/l/g, "i")
+            .replace(/(.)\1+/g, "$1");
 
-    function findBannedWord(fields) {
-        for (const entry of fields) {
-            if (!entry.value) continue;
+    const SYMBOL_MAP = {"@": "a", "$": "s", "!": "i", "|": "l", "€": "e"};
+    const SYMBOL_REGEX = /[@$!|€]/g;
+    const TOKEN_SPLIT = /[^\p{L}\p{N}]+/u;
 
-            const normalizedValue = normalizeText(entry.value);
-            for (const word of BANNED_WORDS) {
-                // Les caractères spéciaux (ex. "eval(") sont échappés, sinon la RegExp lève une erreur
-                const escaped = normalizeText(word).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-                const pattern = new RegExp(`(^|[^a-z0-9])${escaped}($|[^a-z0-9])`, "i");
-                if (pattern.test(normalizedValue)) return {...entry, word};
+    const SPACED_RUN = /(?<![\p{L}\p{N}])[\p{L}\p{N}](?:[^\p{L}\p{N}]{1,3}[\p{L}\p{N}]){2,}(?![\p{L}\p{N}])/gu;
+
+    const WORD_CATEGORY = new Map();
+    const COLLISIONS = [];
+    for (const [category, words] of Object.entries(LEXICON)) {
+        for (const word of words) {
+            const skeleton = toSkeleton(normalizeText(word));
+            const existing = WORD_CATEGORY.get(skeleton);
+            if (existing) {
+                if (existing.word !== word) {
+                    COLLISIONS.push({
+                        skeleton,
+                        words: [existing.word, word],
+                        categories: [existing.category, category],
+                    });
+                }
+                continue;
             }
+            WORD_CATEGORY.set(skeleton, {category, word});
+        }
+    }
+    if (COLLISIONS.length && typeof console !== "undefined") {
+        console.warn("[Guard] Collisions de squelettes dans le lexique :", COLLISIONS);
+    }
+
+    function lookup(token, plural = true) {
+        if (EXCEPTIONS.has(token)) return null;
+        const sk = toSkeleton(token);
+        const candidates = plural ? [sk, sk.replace(/s$/, ""), sk.replace(/es$/, "")] : [sk];
+        for (const candidate of candidates) {
+            const hit = WORD_CATEGORY.get(candidate);
+            if (hit) return hit.category;
         }
         return null;
+    }
+
+    const KEYBOARD_ROWS = ["azertyuiop", "qsdfghjklm", "wxcvbn", "qwertyuiop", "asdfghjkl", "zxcvbnm"]
+        .flatMap((r) => [r, [...r].reverse().join("")]);
+
+    function isGibberish(token) {
+        if (token.length < 4) return false;
+        if (/^(\p{L})\1+$/u.test(token)) return true;
+        return KEYBOARD_ROWS.some(
+            (row) => row.startsWith(token) || (token.length >= 5 && row.includes(token))
+        );
+    }
+
+    function scan(fields) {
+        const findings = [];
+        for (const entry of fields ?? []) {
+            const raw = String(entry?.value ?? "").slice(0, MAX_SCAN_LENGTH);
+            const text = normalizeText(raw).trim();
+            if (!text) continue;
+
+            const kind = Object.hasOwn(POLICIES, entry.kind) ? entry.kind : DEFAULT_KIND;
+            const policy = POLICIES[kind];
+            const {plural} = KIND_OPTIONS[kind];
+
+            const add = (category, word) => {
+                const action = policy[category];
+                if (action && action !== "allow") findings.push({...entry, category, word, action});
+            };
+
+            const pattern = BANNED_PATTERNS.find((p) => p.test(text));
+            if (pattern) add("pattern", pattern.source);
+
+            const seen = new Set();
+
+            for (const token of text.split(TOKEN_SPLIT)) {
+                if (!token || seen.has(token)) continue;
+                seen.add(token);
+                const category = lookup(token, plural);
+                if (category) add(category, token);
+                else if (isGibberish(token)) add("gibberish", token);
+            }
+
+            const substituted = text.replace(SYMBOL_REGEX, (c) => SYMBOL_MAP[c]);
+            if (substituted !== text) {
+                for (const token of substituted.split(TOKEN_SPLIT)) {
+                    if (!token || seen.has(token)) continue;
+                    seen.add(token);
+                    const category = lookup(token, plural);
+                    if (category) add(category, token);
+                }
+            }
+
+            for (const run of text.matchAll(SPACED_RUN)) {
+                const joined = run[0].replace(/[^\p{L}\p{N}]/gu, "");
+                const category = lookup(joined, plural);
+                if (category && policy[category] && policy[category] !== "allow") {
+                    findings.push({...entry, category, word: run[0], action: "flag", spaced: true});
+                }
+            }
+        }
+        return findings;
+    }
+
+    function findBannedWord(fields) {
+        return scan(fields).find((f) => f.action === "block") ?? null;
     }
 
     const TOAST_ICONS = {
@@ -43,27 +183,68 @@ const Guard = (() => {
         warning: '<path d="M12 5.5v8"/><path d="M12 18.2v.3"/>',
         info: '<path d="M9.3 9.4a2.8 2.8 0 1 1 4.4 2.3c-1 .7-1.7 1.2-1.7 2.4"/><path d="M12 18.2v.3"/>',
     };
+    const TOAST_TITLES = {error: "Erreur", success: "Succès", warning: "Attention", info: "Information"};
     const TOAST_MAX = 3;
 
-    /**
-     * Affiche un toast.
-     * @param {string} message
-     * @param {string} [title]
-     * @param {{type?: "success"|"error"|"warning"|"info", link?: {text: string, href: string}, duration?: number}} [options]
-     * @returns {HTMLElement|null}
-     */
-    function showToast(message, title = "Erreur", options = {}) {
-        const container = document.getElementById("ToastContainer");
+    const TOAST_CONTROLS = new WeakMap();
+    let escapeBound = false;
+
+    function getToastContainer() {
+        let container = document.getElementById("ToastContainer");
+        if (!container && document.body) {
+            container = document.createElement("div");
+            container.id = "ToastContainer";
+            document.body.appendChild(container);
+        }
+        return container;
+    }
+
+    function bindEscapeKey() {
+        if (escapeBound) return;
+        escapeBound = true;
+        document.addEventListener("keydown", (e) => {
+            if (e.key !== "Escape" || e.defaultPrevented) return;
+            const container = document.getElementById("ToastContainer");
+            if (!container) return;
+            for (let el = container.lastElementChild; el; el = el.previousElementSibling) {
+                if (!el.classList.contains("ToastOut")) {
+                    TOAST_CONTROLS.get(el)?.close();
+                    break;
+                }
+            }
+        });
+    }
+
+    function showToast(message, titleOrOptions, maybeOptions) {
+        let title, options;
+        if (titleOrOptions && typeof titleOrOptions === "object") {
+            options = titleOrOptions;
+            title = options.title;
+        } else {
+            options = maybeOptions || {};
+            title = titleOrOptions ?? options.title;
+        }
+
+        const container = getToastContainer();
         if (!container) return null;
 
         const type = TOAST_ICONS[options.type] ? options.type : "error";
+        title = title ?? TOAST_TITLES[type];
         const duration = options.duration || (type === "success" ? 6000 : 8000);
         const key = `${type}|${title}|${message}`;
 
-        // Évite d'empiler deux fois le même toast
-        const duplicate = [...container.children].find((t) => t.dataset.key === key && !t.classList.contains("ToastOut"));
-        if (duplicate) return duplicate;
-        while (container.children.length >= TOAST_MAX) container.firstElementChild.remove();
+        const duplicate = [...container.children].find(
+            (t) => t.dataset.key === key && !t.classList.contains("ToastOut")
+        );
+        if (duplicate) {
+            TOAST_CONTROLS.get(duplicate)?.restart();
+            return duplicate;
+        }
+        while (container.children.length >= TOAST_MAX) {
+            const oldest = container.firstElementChild;
+            TOAST_CONTROLS.get(oldest)?.cancel();
+            oldest.remove();
+        }
 
         const toast = document.createElement("div");
         toast.className = `Toast Toast${type[0].toUpperCase()}${type.slice(1)}`;
@@ -79,84 +260,201 @@ const Guard = (() => {
                 <p class="ToastTitle"></p>
                 <p class="ToastMessage"></p>
             </div>
-            <button type="button" class="ToastClose" aria-label="Fermer la notification">&times;</button>
+            <button type="button" class="ToastClose">&times;</button>
             <div class="ToastProgress" aria-hidden="true"></div>
         `;
 
         toast.querySelector(".ToastTitle").textContent = title;
+        toast.querySelector(".ToastClose").setAttribute("aria-label", options.closeLabel || "Fermer la notification");
         const messageEl = toast.querySelector(".ToastMessage");
         messageEl.textContent = message;
+
         if (options.link) {
-            const a = document.createElement("a");
-            a.className = "ToastLink";
-            a.href = options.link.href;
-            a.textContent = options.link.text;
-            messageEl.append(" ", a);
+            try {
+                const url = new URL(options.link.href, location.href);
+                if (url.protocol === "http:" || url.protocol === "https:") {
+                    const a = document.createElement("a");
+                    a.className = "ToastLink";
+                    a.href = url.href;
+                    a.textContent = options.link.text;
+                    messageEl.append(" ", a);
+                }
+            } catch {}
         }
 
         container.appendChild(toast);
 
+        const bar = toast.querySelector(".ToastProgress");
+        let remaining = duration;
+        let startedAt = 0;
+        let timerId = null;
         let removed = false;
+        let hovering = false;
+        let focused = false;
+
         const remove = () => {
             if (removed) return;
             removed = true;
+            clearTimeout(timerId);
+            timerId = null;
             toast.classList.add("ToastOut");
-            toast.addEventListener("animationend", () => toast.remove(), {once: true});
+            toast.addEventListener("animationend", (e) => {
+                if (e.target === toast) toast.remove();
+            });
             setTimeout(() => toast.remove(), 600);
         };
+        const start = () => {
+            if (removed || timerId !== null) return;
+            startedAt = Date.now();
+            timerId = setTimeout(remove, Math.max(0, remaining));
+            bar.style.animationPlayState = "running";
+        };
+        const pause = () => {
+            if (removed || timerId === null) return;
+            clearTimeout(timerId);
+            timerId = null;
+            remaining -= Date.now() - startedAt;
+            bar.style.animationPlayState = "paused";
+        };
+        const refresh = () => (hovering || focused ? pause() : start());
+        const restart = () => {
+            if (removed) return;
+            clearTimeout(timerId);
+            timerId = null;
+            remaining = duration;
+            bar.style.animation = "none";
+            void bar.offsetWidth;
+            bar.style.animation = "";
+            bar.style.animationPlayState = hovering || focused ? "paused" : "running";
+            refresh();
+        };
+        const cancel = () => {
+            removed = true;
+            clearTimeout(timerId);
+            timerId = null;
+        };
 
+        const isMouse = (e) => !e.pointerType || e.pointerType === "mouse";
+        toast.addEventListener("pointerenter", (e) => {
+            if (!isMouse(e)) return;
+            hovering = true;
+            refresh();
+        });
+        toast.addEventListener("pointerleave", (e) => {
+            if (!isMouse(e)) return;
+            hovering = false;
+            refresh();
+        });
+        toast.addEventListener("focusin", () => {
+            focused = true;
+            refresh();
+        });
+        toast.addEventListener("focusout", (e) => {
+            focused = toast.contains(e.relatedTarget);
+            refresh();
+        });
         toast.querySelector(".ToastClose").addEventListener("click", remove);
 
-        // La barre de progression pilote la fermeture (elle se met en pause au survol / focus)
-        const bar = toast.querySelector(".ToastProgress");
-        if (getComputedStyle(bar).animationName === "none") {
-            setTimeout(remove, duration);
-        } else {
-            bar.addEventListener("animationend", remove, {once: true});
-        }
+        TOAST_CONTROLS.set(toast, {restart, cancel, close: remove});
+        bindEscapeKey();
+        start();
         return toast;
     }
 
-    /**
-     * @param {string} key
-     * @param {number} max
-     * @param {number} windowMs
-     */
     function createRateLimiter(key, max, windowMs) {
-        function getRecentSubmissions() {
-            let timestamps;
-            try {
-                timestamps = JSON.parse(localStorage.getItem(key)) || [];
-            } catch {
-                timestamps = [];
-            }
+        if (typeof key !== "string" || !key) {
+            throw new TypeError("createRateLimiter: `key` doit être une chaîne non vide");
+        }
+        if (!Number.isInteger(max) || max < 1) {
+            throw new RangeError("createRateLimiter: `max` doit être un entier >= 1");
+        }
+        if (!Number.isFinite(windowMs) || windowMs <= 0) {
+            throw new RangeError("createRateLimiter: `windowMs` doit être un nombre > 0 (en ms)");
+        }
 
-            const now = Date.now();
-            const recent = timestamps.filter((t) => now - t < windowMs);
+        let memory = [];
+
+        function write(list) {
+            memory = list.slice(-max);
             try {
-                localStorage.setItem(key, JSON.stringify(recent));
+                localStorage.setItem(key, JSON.stringify(memory));
             } catch {}
+        }
+
+        function read() {
+            const now = Date.now();
+            let stored = null;
+            try {
+                stored = JSON.parse(localStorage.getItem(key));
+            } catch {}
+            const source = Array.isArray(stored) ? stored : memory;
+
+            let dirty = false;
+            const list = [];
+            for (const t of source) {
+                if (!Number.isFinite(t)) {
+                    dirty = true;
+                } else if (t > now) {
+                    dirty = true;
+                    list.push(now);
+                } else {
+                    list.push(t);
+                }
+            }
+            list.sort((a, b) => a - b);
+
+            const recent = list.filter((t) => now - t < windowMs);
+            if (dirty) write(recent);
             return recent;
         }
 
+        function statusFrom(recent) {
+            if (recent.length < max) return {limited: false, retryAfterMs: 0};
+            const oldest = recent[0];
+            return {limited: true, retryAfterMs: Math.max(0, windowMs - (Date.now() - oldest))};
+        }
+
+        function tryConsume() {
+            const recent = read();
+            const status = statusFrom(recent);
+            if (!status.limited) write([...recent, Date.now()]);
+            return status;
+        }
+
         return {
-            /** @returns {number|null} */
+            check() {
+                return statusFrom(read());
+            },
+
+            tryConsume,
+
+            async tryConsumeAcrossTabs() {
+                if (typeof navigator !== "undefined" && navigator.locks?.request) {
+                    return navigator.locks.request(`rate-limiter:${key}`, () => tryConsume());
+                }
+                return tryConsume();
+            },
+
             isLimited() {
-                const recent = getRecentSubmissions();
-                if (recent.length < max) return null;
-                const oldest = Math.min(...recent);
-                return Math.ceil((windowMs - (Date.now() - oldest)) / 60000);
+                const {limited, retryAfterMs} = statusFrom(read());
+                return limited ? Math.max(1, Math.ceil(retryAfterMs / 60000)) : null;
             },
 
             record() {
-                const recent = getRecentSubmissions();
-                recent.push(Date.now());
-                try {
-                    localStorage.setItem(key, JSON.stringify(recent));
-                } catch {}
+                write([...read(), Date.now()]);
             },
         };
     }
 
-    return {BANNED_WORDS, normalizeText, findBannedWord, showToast, createRateLimiter};
+    return {
+        BANNED_WORDS,
+        LEXICON,
+        POLICIES,
+        COLLISIONS: Object.freeze(COLLISIONS),
+        normalizeText,
+        scan,
+        findBannedWord,
+        showToast,
+        createRateLimiter,
+    };
 })();

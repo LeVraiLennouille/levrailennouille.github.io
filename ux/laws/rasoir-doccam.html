@@ -6,38 +6,14 @@ description: "Entre deux solutions qui répondent aussi bien au besoin, la plus 
 short_title: "Rasoir d’Occam"
 section: "Principes de conception"
 schema_type: Article
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
-        <section class="SecondaryHero">
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <a href="/ux">UX</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Rasoir d’Occam</span>
-                </nav>
-                <span class="Category">Principes de conception · UX n°27</span>
-                <h1 class="Title">Rasoir d’Occam</h1>
-                <p class="SubTitle">Entre deux solutions qui répondent aussi bien au besoin, la plus simple est presque toujours la meilleure.</p>
-            </div>
-        </section>
         <section class="Block" id="principe">
             <div class="SectionTitle">
                 <span class="Eyebrow">Le principe</span>
                 <h2 class="Title">Ce que dit cette loi</h2>
             </div>
             <p class="Intro">Entre deux solutions qui répondent aussi bien au besoin, la plus simple est presque toujours la meilleure.</p>
-        </section>
-        <section class="Block Alt" id="cles">
-            <div class="SectionTitle">
-                <span class="Eyebrow">Points clés</span>
-                <h2 class="Title">Ce qu’il faut retenir</h2>
-            </div>
-            <ul class="Takeaways">
-                <li>La meilleure façon de réduire la complexité est encore de l’éviter dès la conception.</li>
-                <li>Chaque élément doit être examiné, et supprimé s’il n’est pas indispensable à la fonction globale.</li>
-                <li>Une conception n’est vraiment terminée que lorsque plus rien ne peut en être retiré.</li>
-            </ul>
         </section>
         <section class="Block" id="origines">
             <div class="SectionTitle">
@@ -46,7 +22,7 @@ schema_type: Article
             </div>
             <p class="Intro">Le principe est attribué à Guillaume d’Ockham, moine franciscain et philosophe anglais du XIVe siècle, selon qui, entre deux explications qui se valent, celle qui repose sur le moins d’hypothèses doit être préférée.</p>
         </section>
-        <section class="Block Alt" id="pratique">
+        <section class="Block" id="pratique">
             <div class="SectionTitle">
                 <span class="Eyebrow">En pratique</span>
                 <h2 class="Title">Un exemple concret</h2>
@@ -63,7 +39,7 @@ schema_type: Article
                 <span class="Eyebrow">Démonstration</span>
                 <h2 class="Title">Jusqu’où peut-on simplifier ce bouton&nbsp;?</h2>
             </div>
-            <p class="Intro">Décochez tout ce qui vous semble superflu, sans rendre le bouton inutilisable.</p>
+            <p class="Intro">Décoche tout ce qui te semble superflu, sans rendre le bouton inutilisable.</p>
             <div class="DemoBox">
                 <div class="OcPreview">
                     <button class="OcButton" id="ocButton" type="button">
@@ -71,7 +47,7 @@ schema_type: Article
                         <span>S’inscrire</span>
                         <span class="OcBadge" data-el="badge">NOUVEAU</span>
                     </button>
-                    <p class="OcSubtitle" data-el="subtitle">Cliquez ici pour vous inscrire dès maintenant</p>
+                    <p class="OcSubtitle" data-el="subtitle">Clique ici pour t’inscrire dès maintenant</p>
                 </div>
                 <div class="OcToggles">
                     <label class="OcToggleRow"><input type="checkbox" checked data-target="icon"> Icône décorative</label>
@@ -86,6 +62,17 @@ schema_type: Article
                 </div>
                 <div class="DemoResult" id="ocResult" aria-live="polite"></div>
             </div>
+        </section>
+        <section class="Block" id="cles">
+            <div class="SectionTitle">
+                <span class="Eyebrow">Points clés</span>
+                <h2 class="Title">Ce qu’il faut retenir</h2>
+            </div>
+            <ul class="Takeaways">
+                <li>La meilleure façon de réduire la complexité est encore de l’éviter dès la conception.</li>
+                <li>Chaque élément doit être examiné, et supprimé s’il n’est pas indispensable à la fonction globale.</li>
+                <li>Une conception n’est vraiment terminée que lorsque plus rien ne peut en être retiré.</li>
+            </ul>
         </section>
         <section class="Block" id="liees">
             <div class="SectionTitle">
@@ -123,11 +110,11 @@ schema_type: Article
                 var removed = Array.prototype.filter.call(toggles, function(t){return !t.checked;}).length;
                 result.className = 'DemoResult show';
                 if(removed === TOTAL){
-                    result.innerHTML = 'Vous avez tout retiré&nbsp;: il ne reste que le bouton et son texte — strictement ce qui est nécessaire pour comprendre et agir. C’est exactement le rasoir d’Occam&nbsp;: une conception n’est terminée que lorsque plus rien ne peut en être retiré.';
+                    result.innerHTML = 'Tu as tout retiré&nbsp;: il ne reste que le bouton et son texte — strictement ce qui est nécessaire pour comprendre et agir. C’est exactement le rasoir d’Occam&nbsp;: une conception n’est terminée que lorsque plus rien ne peut en être retiré.';
                 } else if(removed >= TOTAL / 2){
-                    result.innerHTML = 'Vous avez retiré <strong>' + removed + '/' + TOTAL + '</strong> éléments superflus. Le bouton fonctionne toujours aussi bien&nbsp;— la différence, c’est tout ce qui ne servait à rien.';
+                    result.innerHTML = 'Tu as retiré <strong>' + removed + '/' + TOTAL + '</strong> éléments superflus. Le bouton fonctionne toujours aussi bien&nbsp;— la différence, c’est tout ce qui ne servait à rien.';
                 } else {
-                    result.innerHTML = 'Vous avez retiré <strong>' + removed + '/' + TOTAL + '</strong> éléments. Continuez&nbsp;: aucun d’entre eux n’était nécessaire pour comprendre ou utiliser ce bouton.';
+                    result.innerHTML = 'Tu as retiré <strong>' + removed + '/' + TOTAL + '</strong> éléments. Continue&nbsp;: aucun d’entre eux n’était nécessaire pour comprendre ou utiliser ce bouton.';
                 }
             });
         })();

@@ -83,26 +83,34 @@ layout: default
 }
 </script>
 
+{%- assign _all = site.data.reals | where_exp: "p", "p.comingSoon != true" | sort: "date" -%}
+{%- assign art_num = 0 -%}
+{%- for p in _all -%}{%- if p.id == page.real_id -%}{%- assign art_num = forloop.index -%}{%- endif -%}{%- endfor -%}
+{%- if art_num < 10 -%}{%- assign art_num_label = art_num | prepend: "0" -%}{%- else -%}{%- assign art_num_label = art_num -%}{%- endif -%}
+{%- assign art_cat = page.eyebrow | split: " · " | first -%}
+{%- assign art_name = page.client | default: page.heading -%}
+{%- assign hero_title = page.heading | replace: " : ", "&nbsp;: " -%}
+
 {% include header.html %}
 <main class="Reals SubPage">
-    <section class="TopBanner">
-        <img src="/img/reals/{{ page.real_id }}/mockup.webp" alt="{{ page.banner_alt }}">
-    </section>
-    <div class="Title">
-        <span>{{ page.eyebrow }}</span>
-        <h1>{{ page.heading }}</h1>
-        <hr>
-    </div>
+    {%- capture hero_cta %}
     {%- if page.link %}
-    <a class="LinkField" href="{{ page.link }}" target="_blank">
-        <span class="LinkPrefix">https://</span>
-        <span class="LinkUrl">{{ visit_url }}</span>
-        <span class="LinkArrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-            <span class="LinkTooltip">Visiter</span>
-        </span>
-    </a>
+    <a class="ArrowBtn" href="{{ page.link }}" target="_blank" rel="noopener noreferrer">Visiter {{ visit_url }} <span class="FxIcon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M3 11L11 3M5 3h6v6"/></svg></span></a>
     {%- endif %}
+    {%- endcapture %}
+    {%- capture hero_meta %}
+    {%- if page.facts.duree or page.facts.contexte %}
+    <div class="Meta">
+        {%- if page.facts.duree %}<span>{{ page.facts.duree }}</span>{% endif %}
+        {%- if page.facts.duree and page.facts.contexte %}<span class="Dot" aria-hidden="true"></span>{% endif %}
+        {%- if page.facts.contexte %}<span>{{ page.facts.contexte }}</span>{% endif %}
+    </div>
+    {%- endif %}
+    {%- endcapture %}
+    {% include secondary-hero.html class="ProjectHeroBand" crumbs=site.data.crumbs.reals current=art_name category=page.eyebrow title=hero_title visual="real" cta=hero_cta meta=hero_meta %}
+    <figure class="ProjectShot">
+        <img src="/img/reals/{{ page.real_id }}/mockup.webp" alt="{{ page.banner_alt }}" fetchpriority="high">
+    </figure>
     <dl class="ProjectFacts">
         {%- if page.facts.role %}
         <div><dt>Rôle</dt><dd>{{ page.facts.role }}</dd></div>
@@ -120,30 +128,30 @@ layout: default
         <div><dt>Résultat</dt><dd>{{ page.facts.resultat }}</dd></div>
         {%- endif %}
     </dl>
-    <div class="Intro">
+    <section class="ProjectIntro" aria-label="Présentation du projet">
         {%- if page.intro.brief %}
-        <p><b>Brief :</b> {{ page.intro.brief }}</p>
+        <div class="IntroItem"><span class="IntroLabel">Brief</span><p>{{ page.intro.brief }}</p></div>
         {%- endif %}
         {%- if page.intro.objectif %}
-        <p><b>Objectif :</b> {{ page.intro.objectif }}</p>
+        <div class="IntroItem"><span class="IntroLabel">Objectif</span><p>{{ page.intro.objectif }}</p></div>
         {%- endif %}
         {%- if page.intro.livrables %}
-        <p><b>Livrables :</b> {{ page.intro.livrables }}</p>
+        <div class="IntroItem"><span class="IntroLabel">Livrables</span><p>{{ page.intro.livrables }}</p></div>
         {%- endif %}
-    </div>
-    <hr>
+    </section>
+    <div class="ProjectBody">
 {{ content }}
+    </div>
     {%- if page.folder %}
     <div class="FolderSection">
         {% include reals-folder.html %}
     </div>
     {%- endif %}
     {% include related-projects.html %}
+    {% include cta.html %}
     {% include footer.html %}
 </main>
-<!-- Anims -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<!-- Scripts -->
     <script src="/script.js"></script>
     <script src="/anims.js" defer></script>

@@ -1,14 +1,50 @@
 {%- assign _per = include.per_page | default: 8 -%}
 {%- assign _posts = site.data.posts | where_exp: "p", "p.draft != true" | sort: "date" | reverse -%}
 {%- if _posts.size == 0 -%}
-  {%- include posts-coming-soon.html wide=true title="Le blog arrive bientôt" text="Les premiers articles sur le design, le développement et la stratégie web sont en cours d'écriture. Revenez très vite !" -%}
+  {%- include posts-coming-soon.html wide=true title="Le blog arrive bientôt" text="Les premiers articles sur le design, le développement et la stratégie web sont en cours d'écriture. Reviens très vite !" -%}
 {%- else -%}
-  {%- for post in _posts -%}
-    {%- assign _page = forloop.index0 | divided_by: _per | plus: 1 -%}
-    {%- if forloop.first -%}
-      {%- include posts-card.html post=post featured=true page=_page -%}
-    {%- else -%}
-      {%- include posts-card.html post=post page=_page -%}
-    {%- endif -%}
-  {%- endfor -%}
+  {%- assign _total = _posts.size -%}
+  {%- assign _cats = _posts | map: "category" | uniq -%}
+<div class="BlogToolbar">
+    <div class="BlogSearchRow">
+        <div class="BlogSearch">
+            <svg class="SearchIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+            <label class="CmpSr" for="BlogSearchInput">Rechercher un article</label>
+            <input type="search" id="BlogSearchInput" placeholder="Rechercher un article, un sujet…" autocomplete="off" spellcheck="false" data-blog-search>
+            <kbd aria-hidden="true">/</kbd>
+            <button type="button" class="SearchClear CursorHover" aria-label="Effacer la recherche" hidden data-blog-clear><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="BlogSort" data-blog-sort>
+            <button type="button" class="SortBtn CursorHover" id="BlogSortBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="BlogSortMenu">
+                <span class="SortLabel">Trier</span>
+                <span class="SortValue" data-sort-value>Plus récents</span>
+                <svg class="SortChevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <ul class="SortMenu" id="BlogSortMenu" role="listbox" tabindex="-1" aria-labelledby="BlogSortBtn" hidden>
+                <li role="option" class="CursorHover" data-value="new" aria-selected="true">Plus récents<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></li>
+                <li role="option" class="CursorHover" data-value="old" aria-selected="false">Plus anciens<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></li>
+                <li role="option" class="CursorHover" data-value="az" aria-selected="false">Titre (A → Z)<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></li>
+            </ul>
+        </div>
+    </div>
+    <div class="BlogFilterRow">
+        <div class="BlogFilters" role="group" aria-label="Filtrer les articles par catégorie">
+            <button type="button" class="BlogFilter Active CursorHover" data-filter="all" aria-pressed="true">Tous <span class="Qty">{{ _total }}</span></button>
+            {%- for c in _cats %}
+            {%- assign _n = _posts | where: "category", c | size %}
+            <button type="button" class="BlogFilter CursorHover" data-filter="{{ c | slugify }}" aria-pressed="false">{{ c }} <span class="Qty">{{ _n }}</span></button>
+            {%- endfor %}
+        </div>
+        <p class="BlogCount" aria-live="polite"><span data-blog-count>{{ _total }}</span> article{% if _total > 1 %}s{% endif %}</p>
+    </div>
+</div>
+  {%- assign _f = _posts.first %}
+{% include posts-featured.html post=_f num=_total %}
+<ol class="BlogList">
+  {%- for post in _posts %}
+    {%- assign _num = _total | minus: forloop.index0 %}
+    {% include posts-row.html post=post num=_num featured=forloop.first %}
+  {%- endfor %}
+</ol>
+<p class="BlogEmpty" hidden><span data-blog-empty>Aucun article ne correspond à ta recherche.</span> <button type="button" class="CursorHover" data-blog-reset>Réinitialiser les filtres</button></p>
 {%- endif -%}

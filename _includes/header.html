@@ -1,39 +1,50 @@
 <div id="CursorDot"></div>
 <div id="CursorBall"></div>
+{%- assign cur = page.url | replace: "/index.html", "/" | replace: ".html", "" -%}
 <nav class="NavBar" aria-label="Navigation principale">
     <a class="NavLogo CursorHover" href="/" aria-label="Retour à l'accueil">
-        <img src="/assets/icon.svg" alt="Logo de Lennouille"/>
+        <img src="/assets/favicon.svg" alt="Logo de Lennouille"/>
     </a>
-    <button class="HamburgerBtn" aria-label="Ouvrir le menu navigation" aria-expanded="false" aria-controls="NavMenu">
-        <span class="HamburgerLine"></span>
-        <span class="HamburgerLine"></span>
-        <span class="HamburgerLine"></span>
+    <button class="HamburgerBtn CursorHover" aria-label="Ouvrir le menu navigation" aria-expanded="false" aria-controls="NavMenu">
+        <span class="HamburgerLines" aria-hidden="true"><span class="HamburgerLine"></span><span class="HamburgerLine"></span></span>
+        <span class="HamburgerLabel">Menu</span>
     </button>
+    <a class="NavContactBtn CursorHover" href="/contact">Contact</a>
+    <div class="NavSide">
+        <ul class="NavSocial">
+            <li><a class="CursorHover" href="https://linkedin.com/in/lennouille/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3V9.75zm6.5 0h3.83v1.54h.06c.53-1 1.84-2.07 3.78-2.07 4.04 0 4.78 2.66 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.69V21h-4V9.75z"/></svg></a></li>
+            <li><a class="CursorHover" href="https://www.instagram.com/lennouille.fr/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/></svg></a></li>
+            <li><a class="CursorHover" href="https://github.com/LeVraiLennouille" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+        </ul>
+        <button type="button" class="NavThemeBtn CursorHover" role="switch" aria-checked="false" aria-label="Mode sombre" data-theme-toggle>
+            <svg class="IconMoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="IconSun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+    </div>
     <div class="NavMenu" id="NavMenu">
+        <a class="NavMenuBrand CursorHover" href="/" aria-label="Lennouille, retour à l'accueil">
+            <span class="Name">Lennouille</span>
+            <span class="Tag">Designer <strong>UI/UX</strong> freelance</span>
+        </a>
         <ul class="NavLinks CursorHover">
-            <li><a href="/"><div data-text="Page principale">Accueil</div></a></li>
-            <li><a href="/services"><div data-text="Designs UI / UX">Services</div></a></li>
-            <li><a href="/ux"><div data-text="Tout savoir">UX</div></a></li>
-            <li><a href="/reals"><div data-text="Mes réalisations">Portfolio</div></a></li>
-            <li><a href="/blog"><div data-text="Tips & Astuces">Articles</div></a></li>
-            <li><a href="/about"><div data-text="Toutes les infos">À propos</div></a></li>
+            <li><a href="/"{%- if cur == "/" %} aria-current="page"{%- endif %}><span class="LinkName">Accueil</span></a></li>
+            <li><a href="/services"{%- if cur == "/services" %} aria-current="page"{%- endif %}><span class="LinkName">Services</span></a></li>
+            <li><a href="/ux"{%- if cur == "/ux" or cur contains "/ux/" %} aria-current="page"{%- endif %}><span class="LinkName">UX</span></a></li>
+            <li><a href="/reals"{%- if cur == "/reals" or cur contains "/reals/" %} aria-current="page"{%- endif %}><span class="LinkName">Portfolio</span></a></li>
+            <li><a href="/blog"{%- if cur == "/blog" or cur contains "/blog/" %} aria-current="page"{%- endif %}><span class="LinkName">Articles</span></a></li>
+            <li><a href="/about"{%- if cur == "/about" %} aria-current="page"{%- endif %}><span class="LinkName">À propos</span></a></li>
         </ul>
         <div class="NavCTA">
+            <a class="NavPill CursorHover" href="/contact">Contacte-moi <span class="Dot" aria-hidden="true"></span></a>
             <button type="button" class="NavSearchBtn CursorHover" data-search-open aria-label="Rechercher sur le site" aria-haspopup="dialog" aria-expanded="false" title="Rechercher (Ctrl + K)">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 <span class="NavSearchLabel">Rechercher sur le site</span>
             </button>
-            <a class="SimBtn CursorHover" href="/LennSimu/" data-hover="de devis">Simulateur</a>
-            <a class="SwitchBtn CursorHover" href="/contact">
-                <span class="BtnTexts">
-                    <span class="DefaultText">Me contacter</span>
-                    <span class="HoverText">Me contacter</span>
-                </span>
-                <span class="BtnIcon">
-                    <span class="Dot"></span>
-                    <span class="Arrow"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-                </span>
-            </a>
+            <a class="SimBtn CursorHover" href="https://simu.lennouille.fr/" data-hover="de devis">Simulateur</a>
+            <button type="button" class="NavThemeBtn NavThemeMobile CursorHover" role="switch" aria-checked="false" aria-label="Mode sombre" data-theme-toggle>
+                <svg class="IconMoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="IconSun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            </button>
         </div>
     </div>
 </nav>

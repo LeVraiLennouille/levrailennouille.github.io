@@ -1,0 +1,45 @@
+{%- assign faq = site.data.faq.pages[include.page] -%}
+{%- if faq -%}
+{%- assign items = "" | split: "" -%}
+{%- for id in faq.items -%}
+    {%- assign q = site.data.faq.questions | where: "id", id | first -%}
+    {%- if q -%}{%- assign items = items | push: q -%}{%- endif -%}
+{%- endfor -%}
+{%- if items.size > 0 -%}
+{%- assign title_id = include.anchor | default: include.page | prepend: "FaqTitle-" -%}
+{%- if include.inline %}
+<section class="Faq FaqInline" aria-labelledby="{{ include.anchor | default: title_id }}">
+    <h2 id="{{ include.anchor | default: title_id }}">{{ faq.title | default: "Questions fréquentes" }}</h2>
+    {%- if faq.intro %}
+    <p class="FaqIntro">{{ faq.intro }}</p>
+    {%- endif %}
+{%- else %}
+<section class="Faq"{% if include.anchor %} id="{{ include.anchor }}"{% endif %} aria-labelledby="{{ title_id }}">
+    <div class="FaqHead">
+        <h2 class="FaqTitle" id="{{ title_id }}">{{ faq.title | default: "Questions fréquentes" }}</h2>
+        <p class="FaqLead">Une question qui n'est pas là&nbsp;? <a href="/contact">Écris-moi</a>.</p>
+    </div>
+{%- endif %}
+    <div class="FaqList">
+        {%- for q in items %}
+        <details class="FaqItem">
+            <summary class="CursorHover"><span>{{ q.q }}</span><i class="FaqIcon" aria-hidden="true"></i></summary>
+            <div class="FaqAnswer">
+                <p>{{ q.a }}</p>
+                {%- if q.link %}
+                <a class="FaqLink CursorHover" href="{{ q.link.href }}"><span>{{ q.link.label }}</span><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h25M20 1l6 6-6 6"/></svg></a>
+                {%- endif %}
+            </div>
+        </details>
+        {%- endfor %}
+    </div>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {%- for q in items -%}
+    {"@type":"Question","name":{{ q.q | strip_html | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ q.a | strip_html | jsonify }}}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+    ]}
+    </script>
+</section>
+{%- endif -%}
+{%- endif -%}

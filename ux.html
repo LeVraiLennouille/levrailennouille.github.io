@@ -1,7 +1,9 @@
 ---
 layout: default
-title: "L'UX Design expliqué : Définition, UI vs UX et 30 Lois | Lennouille"
+title: "UX design : définition, UI vs UX, 30 lois | Lennouille"
 description: "Apprends la définition de l'UX design et sa différence avec l'UI. Utilise ce catalogue de 30 lois cognitives pour concevoir tes propres interfaces web."
+hero: ux
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
 {%- assign biz = site.data.business -%}
 {%- assign page_url = biz.url | append: "/ux" -%}
@@ -58,21 +60,7 @@ description: "Apprends la définition de l'UX design et sa différence avec l'UI
 
     <main class="UX" id="top">
         {% include header.html %}
-        <section class="SecondaryHero">
-            <div class="Decor" aria-hidden="true"><span>UX</span></div>
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">UX</span>
-                </nav>
-                <h1 class="Title">Qu’est-ce que <em>l’UX</em>&nbsp;?</h1>
-                <p class="SubTitle">L’UX, ou expérience utilisateur, regroupe tout ce qu’une personne perçoit, comprend et ressent en utilisant un produit — bien avant qu’elle n’en juge le design. Cette page réunit trente principes de psychologie cognitive et de design d’interaction pour comprendre ce qui rend une expérience facile, ou pénible, à vivre.</p>
-                <div class="Meta">
-                    <span id="PostCount">30 lois cataloguées</span>
-                </div>
-            </div>
-        </section>
+        {% include secondary-hero.html %}
         <section class="Block" id="definir">
             <div class="DefinirLayout">
                 <div class="DefinirContent">
@@ -123,7 +111,6 @@ description: "Apprends la définition de l'UX design et sa différence avec l'UI
             <div class="SectionTitle">
                 <span class="Eyebrow">03 — Le fichier</span>
                 <h2 class="Title">30 lois pour appuyer chaque décision</h2>
-                <!-- <p class="Subtitle">Ce classement s’inspire du travail de recherche mené par le designer Jon Yablonski dans son projet <a href="https://lawsofux.com/" target="_blank" rel="noopener">Laws of UX</a>, une référence largement utilisée dans le design d’interface. Chaque fiche ci-dessous en propose une lecture reformulée, avec un exemple concret d’application.</p> -->
             </div>
             <div class="Controls">
                 <div class="Tabs" role="group" aria-label="Filtrer le fichier par catégorie">
@@ -133,18 +120,17 @@ description: "Apprends la définition de l'UX design et sa différence avec l'UI
                     <button class="Tab" data-cat="decision" aria-pressed="false">Décision & comportement <span>9</span></button>
                     <button class="Tab" data-cat="principes" aria-pressed="false">Principes de conception <span>8</span></button>
                 </div>
-                <input type="search" id="search" placeholder="Cherchez une loi…" aria-label="Cherchez une loi dans le fichier">
+                <input type="search" id="search" placeholder="Cherche une loi…" aria-label="Cherche une loi dans le fichier">
             </div>
             <div class="Grid" id="grid">
                 {% include laws-grid.html %}
             </div>
         </section>
         {% include cta.html %}
+        {% include faq.html page="ux" %}
         {% include footer.html %}
     </main>
-<!-- Anims -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<!-- Scripts -->
     <script src="/script.js"></script>
     <script src="/anims.js" defer></script>

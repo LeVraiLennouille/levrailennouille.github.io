@@ -3,11 +3,8 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <script src="/transition.js"></script>
     <title>{{ page.title | escape }}</title>
-    {%- if page.tarteaucitron %}
-    {% include tarteaucitron.html %}
-    {% include tarteaucitron-services.html %}
-    {%- endif %}
 
     {%- assign biz = site.data.business -%}
     {%- if page.url == "/" -%}
@@ -38,7 +35,7 @@
     {%- if og_type == "profile" %}
     <meta property="profile:first_name" content="Lenny">
     <meta property="profile:last_name" content="Gadroy">
-    <meta property="profile:username" content="LennyGdr19">
+    <meta property="profile:username" content="lennouille">
     {%- endif %}
     {%- if page.layout == "post" and page.date %}
     <meta property="article:published_time" content="{{ page.date | date: '%Y-%m-%d' }}">
@@ -62,19 +59,18 @@
     {%- if page.og_image_alt %}
     <meta name="twitter:image:alt" content="{{ page.twitter_image_alt | default: page.og_image_alt | escape }}">
     {%- endif %}
-    <meta name="twitter:site" content="@LennyGdr19">
-    <meta name="twitter:creator" content="@LennyGdr19">
 
     {%- unless robots contains "noindex" %}
     <link rel="canonical" href="{{ canonical }}">
     {%- endunless %}
     <meta name="theme-color" content="#1c1c1e">
     {% include theme-init.html %}
+    <link rel="preload" href="/assets/Syne.woff2" as="font" type="font/woff2" crossorigin>
     <link href="/style.css" rel="stylesheet">
     {%- for css in page.head_styles %}
     <link href="{{ css }}" rel="stylesheet">
     {%- endfor %}
-    <link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     {%- for js in page.head_scripts %}
     <script src="{{ js }}"></script>
     {%- endfor %}

@@ -6,38 +6,14 @@ description: "Face à une forme ambiguë, l’œil retient toujours l’interpr�
 short_title: "Loi de Prägnanz"
 section: "Perception & Gestalt"
 schema_type: Article
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
-        <section class="SecondaryHero">
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <a href="/ux">UX</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Loi de Prägnanz</span>
-                </nav>
-                <span class="Category">Perception & Gestalt · UX n°18</span>
-                <h1 class="Title">Loi de Prägnanz</h1>
-                <p class="SubTitle">Face à une forme ambiguë, l’œil retient toujours l’interprétation la plus simple possible.</p>
-            </div>
-        </section>
         <section class="Block" id="principe">
             <div class="SectionTitle">
                 <span class="Eyebrow">Le principe</span>
                 <h2 class="Title">Ce que dit cette loi</h2>
             </div>
             <p class="Intro">Face à une forme ambiguë, l’œil retient toujours l’interprétation la plus simple possible.</p>
-        </section>
-        <section class="Block Alt" id="cles">
-            <div class="SectionTitle">
-                <span class="Eyebrow">Points clés</span>
-                <h2 class="Title">Ce qu’il faut retenir</h2>
-            </div>
-            <ul class="Takeaways">
-                <li>L’œil cherche instinctivement la simplicité et l’ordre dans des formes complexes, pour éviter d’être submergé d’information.</li>
-                <li>Les formes simples sont mieux mémorisées et plus faciles à traiter visuellement que les formes complexes.</li>
-                <li>Face à l’ambiguïté, l’esprit transforme spontanément une forme complexe en une forme unique et simplifiée.</li>
-            </ul>
         </section>
         <section class="Block" id="origines">
             <div class="SectionTitle">
@@ -46,7 +22,7 @@ schema_type: Article
             </div>
             <p class="Intro">En 1910, le psychologue Max Wertheimer observe des lumières clignotant successivement à un passage à niveau, donnant l’illusion d’un mouvement continu — une observation à l’origine des principes de perception visuelle de la Gestalt.</p>
         </section>
-        <section class="Block Alt" id="pratique">
+        <section class="Block" id="pratique">
             <div class="SectionTitle">
                 <span class="Eyebrow">En pratique</span>
                 <h2 class="Title">Un exemple concret</h2>
@@ -63,7 +39,7 @@ schema_type: Article
                 <span class="Eyebrow">Démonstration</span>
                 <h2 class="Title">Qu’est-ce qui est vraiment dessiné ici&nbsp;?</h2>
             </div>
-            <p class="Intro">Regardez l’image ci-dessous quelques secondes avant de répondre.</p>
+            <p class="Intro">Regarde l’image ci-dessous quelques secondes avant de répondre.</p>
             <div class="DemoBox">
                 <div class="PgStage">
                     <svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trois formes évoquant un triangle">
@@ -81,13 +57,24 @@ schema_type: Article
                         </g>
                     </svg>
                 </div>
-                <p class="PgAskLabel">Qu’avez-vous vu en premier&nbsp;?</p>
+                <p class="PgAskLabel">Qu’as-tu vu en premier&nbsp;?</p>
                 <div class="DemoActions">
                     <button class="DemoBtnGhost" data-pick="triangle" type="button">Un triangle</button>
                     <button class="DemoBtnGhost" data-pick="shapes" type="button">Trois formes en « Pac-Man »</button>
                 </div>
                 <div class="DemoResult" id="pgResult" aria-live="polite"></div>
             </div>
+        </section>
+        <section class="Block" id="cles">
+            <div class="SectionTitle">
+                <span class="Eyebrow">Points clés</span>
+                <h2 class="Title">Ce qu’il faut retenir</h2>
+            </div>
+            <ul class="Takeaways">
+                <li>L’œil cherche instinctivement la simplicité et l’ordre dans des formes complexes, pour éviter d’être submergé d’information.</li>
+                <li>Les formes simples sont mieux mémorisées et plus faciles à traiter visuellement que les formes complexes.</li>
+                <li>Face à l’ambiguïté, l’esprit transforme spontanément une forme complexe en une forme unique et simplifiée.</li>
+            </ul>
         </section>
         <section class="Block" id="liees">
             <div class="SectionTitle">
@@ -112,9 +99,9 @@ schema_type: Article
                     var pick = btn.getAttribute('data-pick');
                     result.className = 'DemoResult show';
                     if(pick === 'triangle'){
-                        result.innerHTML = 'Vous avez vu un triangle — comme la grande majorité des gens. Pourtant, aucun triangle n’est dessiné&nbsp;: seules 3 formes ajourées existent réellement dans le code. Votre œil a complété la forme la plus simple possible plutôt que de percevoir trois éléments disjoints. C’est très exactement la loi de Prägnanz.';
+                        result.innerHTML = 'Tu as vu un triangle — comme la grande majorité des gens. Pourtant, aucun triangle n’est dessiné&nbsp;: seules 3 formes ajourées existent réellement dans le code. Ton œil a complété la forme la plus simple possible plutôt que de percevoir trois éléments disjoints. C’est très exactement la loi de Prägnanz.';
                     } else {
-                        result.innerHTML = 'Vous avez identifié les trois formes distinctes — plus analytique que la moyenne. Mais regardez à nouveau&nbsp;: la plupart des gens voient d’abord un triangle net là où seules 3 formes ajourées sont réellement dessinées. L’œil préfère toujours l’interprétation la plus simple, quitte à inventer des contours qui n’existent pas.';
+                        result.innerHTML = 'Tu as identifié les trois formes distinctes — plus analytique que la moyenne. Mais regarde à nouveau&nbsp;: la plupart des gens voient d’abord un triangle net là où seules 3 formes ajourées sont réellement dessinées. L’œil préfère toujours l’interprétation la plus simple, quitte à inventer des contours qui n’existent pas.';
                     }
                 });
             });

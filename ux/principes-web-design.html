@@ -3,6 +3,8 @@ layout: default
 title: "Principes du web design : UX et accessibilité | Lennouille"
 description: "Objectif clair, architecture de l’information, hiérarchie visuelle, minimalisme, accessibilité, performance et confiance : les principes d’un site efficace."
 robots: "index, follow, max-snippet:-1, max-image-preview:large"
+hero: ux-principes-web-design
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
 {%- assign biz = site.data.business -%}
 {%- assign page_url = biz.url | append: "/ux/principes-web-design" -%}
@@ -51,27 +53,9 @@ robots: "index, follow, max-snippet:-1, max-image-preview:large"
 }
 </script>
 
-<main class="UX SubPage" id="top">
+<main class="UX SubPage Guide" id="top">
     {% include header.html %}
-    <section class="SecondaryHero">
-        <div class="Decor" aria-hidden="true"><span>WEB</span></div>
-        <div class="HeroInner">
-            <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                <a href="/">Accueil</a>
-                <span class="Sep">/</span>
-                <a href="/ux">UX</a>
-                <span class="Sep">/</span>
-                <span class="Current">Principes du web design</span>
-            </nav>
-            <h1 class="Title">Construire un site web <em>efficace</em></h1>
-            <p class="SubTitle">Les principes du web design moderne : d’un objectif clair à l’amélioration continue, comment l’UX, l’accessibilité, la performance et la confiance se combinent dans des sites qui fonctionnent.</p>
-            <div class="Meta">
-                <span>Guide de lecture</span>
-                <span class="Dot" aria-hidden="true"></span>
-                <span>8 min de lecture</span>
-            </div>
-        </div>
-    </section>
+    {% include secondary-hero.html %}
     <div class="SubPageBody">
         <section class="Block" id="exercice">
             <div class="SectionTitle Left">
@@ -79,16 +63,16 @@ robots: "index, follow, max-snippet:-1, max-image-preview:large"
                 <h2 class="Title">Analyser le design d’une page web</h2>
             </div>
             <div class="Prose Intro">
-                <p>En groupes. Plusieurs pages web vous seront confiées pour analyse. À l’origine, je souhaitais que vous visitiez les sites pour évaluer la navigation, l’accessibilité, les fonctions de recherche, etc. Cependant, les sites ont été supprimés ou modifiés. Évaluez donc simplement le design des pages web. Attribuez aux sites une note de 1 à 6 (1 étant la meilleure et 6 la pire).</p>
-                <p>Comparez vos notes avec celles d’un autre groupe.</p>
-                <p>Lisez le texte ci-dessous.</p>
+                <p>En groupes. Plusieurs pages web te seront confiées pour analyse. À l’origine, je souhaitais que tu visitais les sites pour évaluer la navigation, l’accessibilité, les fonctions de recherche, etc. Cependant, les sites ont été supprimés ou modifiés. Évalue donc simplement le design des pages web. Attribue aux sites une note de 1 à 6 (1 étant la meilleure et 6 la pire).</p>
+                <p>Compare tes notes avec celles d’un autre groupe.</p>
+                <p>Lis le texte ci-dessous.</p>
             </div>
         </section>
         <section class="Block Alt" id="vocabulaire">
             <div class="SectionTitle">
                 <span class="Eyebrow">02 — Vocabulaire</span>
                 <h2 class="Title">Vocabulaire spécifique</h2>
-                <p class="Subtitle">Vous pouvez faire suivre la lecture d’un exercice d’association de vocabulaire à partir de ces termes clés&nbsp;:</p>
+                <p class="Subtitle">Tu peux faire suivre la lecture d’un exercice d’association de vocabulaire à partir de ces termes clés&nbsp;:</p>
             </div>
             <div class="CardGrid">
                 <div class="Card"><h3>Expérience utilisateur (UX)</h3><p>L’expérience globale d’utilisation d’un site web.</p></div>
@@ -318,16 +302,14 @@ robots: "index, follow, max-snippet:-1, max-image-preview:large"
                 <p>À mesure que de plus en plus de services publics passent en ligne, l’accessibilité devient une question de citoyenneté numérique. Si les informations essentielles ne sont pas accessibles à tous les utilisateurs, les inégalités numériques risquent de s’aggraver.</p>
             </div>
             <div class="LawsCTA">
-                <a href="/ux#catalogue" class="ArrowBtn">Explorer les 30 lois de l’UX <span class="Arrow">→</span></a>
+                <a href="/ux#catalogue" class="ArrowBtn"><span class="FxRoll" data-label="Explorer les 30 lois de l’UX">Explorer les 30 lois de l’UX</span></a>
             </div>
         </section>
     </div>
     {% include cta.html %}
     {% include footer.html %}
 </main>
-<!-- Anims -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<!-- Scripts -->
 <script src="/script.js"></script>
 <script src="/anims.js" defer></script>

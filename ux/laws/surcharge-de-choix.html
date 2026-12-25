@@ -6,38 +6,14 @@ description: "Trop d’options présentées à la fois ralentit la décision et 
 short_title: "Surcharge de choix"
 section: "Décision & comportement"
 schema_type: Article
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
-        <section class="SecondaryHero">
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <a href="/ux">UX</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Surcharge de choix</span>
-                </nav>
-                <span class="Category">Décision & comportement · UX n°30</span>
-                <h1 class="Title">Surcharge de choix</h1>
-                <p class="SubTitle">Trop d’options présentées à la fois ralentit la décision et peut pousser à l’abandon plutôt qu’au choix.</p>
-            </div>
-        </section>
         <section class="Block" id="principe">
             <div class="SectionTitle">
                 <span class="Eyebrow">Le principe</span>
                 <h2 class="Title">Ce que dit cette loi</h2>
             </div>
             <p class="Intro">Trop d’options présentées à la fois ralentit la décision et peut pousser à l’abandon plutôt qu’au choix.</p>
-        </section>
-        <section class="Block Alt" id="cles">
-            <div class="SectionTitle">
-                <span class="Eyebrow">Points clés</span>
-                <h2 class="Title">Ce qu’il faut retenir</h2>
-            </div>
-            <ul class="Takeaways">
-                <li>Un trop grand nombre d’options nuit à la capacité de décision et peut détériorer le ressenti global de l’expérience.</li>
-                <li>Permettre une comparaison côte à côte, par exemple entre plusieurs formules tarifaires, aide à limiter cette surcharge.</li>
-                <li>Prioriser ce qui est montré à un instant donné, et proposer des outils de filtrage, réduit le risque de submerger l’utilisateur.</li>
-            </ul>
         </section>
         <section class="Block" id="origines">
             <div class="SectionTitle">
@@ -46,7 +22,7 @@ schema_type: Article
             </div>
             <p class="Intro">Le terme est introduit par le futurologue Alvin Toffler dans son ouvrage de 1970 « Future Shock », pour décrire ce paradoxe : au-delà d’un certain nombre d’options, la capacité de décision se détériore plutôt que de s’améliorer.</p>
         </section>
-        <section class="Block Alt" id="pratique">
+        <section class="Block" id="pratique">
             <div class="SectionTitle">
                 <span class="Eyebrow">En pratique</span>
                 <h2 class="Title">Un exemple concret</h2>
@@ -61,9 +37,9 @@ schema_type: Article
         <section class="Block" id="demo">
             <div class="SectionTitle">
                 <span class="Eyebrow">Démonstration</span>
-                <h2 class="Title">Choisirez-vous, ou abandonnerez-vous&nbsp;?</h2>
+                <h2 class="Title">Choisiras-tu, ou abandonneras-tu&nbsp;?</h2>
             </div>
-            <p class="Intro">Deux cartes de restaurant. Choisissez un plat dans chacune, ou abandonnez si ça devient trop long.</p>
+            <p class="Intro">Deux cartes de restaurant. Choisis un plat dans chacune, ou abandonne si ça devient trop long.</p>
             <div class="DemoBox">
                 <div class="DemoActions">
                     <button class="DemoBtn" id="scStart80" type="button">Carte à 30 plats</button>
@@ -72,7 +48,7 @@ schema_type: Article
                 <div class="ScStage" id="scStage" hidden>
                     <p class="ScTimer">⏱ <span id="scTime">0.0</span>s</p>
                     <div class="ScGrid" id="scGrid"></div>
-                    <button class="DemoBtnGhost" id="scGiveUp" type="button">Je craque, choisissez pour moi</button>
+                    <button class="DemoBtnGhost" id="scGiveUp" type="button">Je craque, choisis pour moi</button>
                 </div>
                 <div class="DemoScores">
                     <span>Carte à 30&nbsp;: <strong id="scScore80">—</strong></span>
@@ -80,6 +56,17 @@ schema_type: Article
                 </div>
                 <div class="DemoResult" id="scResult" aria-live="polite"></div>
             </div>
+        </section>
+        <section class="Block" id="cles">
+            <div class="SectionTitle">
+                <span class="Eyebrow">Points clés</span>
+                <h2 class="Title">Ce qu’il faut retenir</h2>
+            </div>
+            <ul class="Takeaways">
+                <li>Un trop grand nombre d’options nuit à la capacité de décision et peut détériorer le ressenti global de l’expérience.</li>
+                <li>Permettre une comparaison côte à côte, par exemple entre plusieurs formules tarifaires, aide à limiter cette surcharge.</li>
+                <li>Prioriser ce qui est montré à un instant donné, et proposer des outils de filtrage, réduit le risque de submerger l’utilisateur.</li>
+            </ul>
         </section>
         <section class="Block" id="liees">
             <div class="SectionTitle">
@@ -135,9 +122,9 @@ schema_type: Article
                 var s80 = score80.textContent, s12 = score12.textContent;
                 result.className = 'DemoResult show';
                 if(s80 !== '—' && s12 !== '—'){
-                    result.innerHTML = 'Carte à 30 plats&nbsp;: <strong>' + s80 + '</strong> — carte à 6 suggestions&nbsp;: <strong>' + s12 + '</strong>. ' + (s80.indexOf('abandon') !== -1 ? 'Vous avez renoncé face à la carte la plus fournie&nbsp;: exactement le risque que décrit la surcharge de choix.' : 'Même sans abandon, remarquez l’écart de temps&nbsp;: plus d’options ne veut pas dire plus de plaisir à choisir.');
+                    result.innerHTML = 'Carte à 30 plats&nbsp;: <strong>' + s80 + '</strong> — carte à 6 suggestions&nbsp;: <strong>' + s12 + '</strong>. ' + (s80.indexOf('abandon') !== -1 ? 'Tu as renoncé face à la carte la plus fournie&nbsp;: exactement le risque que décrit la surcharge de choix.' : 'Même sans abandon, remarque l’écart de temps&nbsp;: plus d’options ne veut pas dire plus de plaisir à choisir.');
                 } else {
-                    result.innerHTML = (gaveUp ? 'Vous avez craqué après ' + elapsed + 's. ' : 'Choisi en ' + elapsed + 's. ') + 'Essayez maintenant l’autre carte pour comparer.';
+                    result.innerHTML = (gaveUp ? 'Tu as craqué après ' + elapsed + 's. ' : 'Choisi en ' + elapsed + 's. ') + 'Essaie maintenant l’autre carte pour comparer.';
                 }
             }
 

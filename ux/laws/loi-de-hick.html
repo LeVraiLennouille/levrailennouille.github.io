@@ -1,43 +1,19 @@
 ---
 layout: law
 law_slug: loi-de-hick
-title: "Loi de Hick : moins d’options, décision plus rapide | Le fichier UX"
+title: "Loi de Hick : moins d’options, choix rapide | Le fichier UX"
 description: "Plus il y a d’options, et plus elles sont complexes, plus la décision prend de temps — un menu simple se parcourt plus vite qu’un menu chargé."
 short_title: "Loi de Hick"
 section: "Décision & comportement"
 schema_type: Article
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
-        <section class="SecondaryHero">
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <a href="/ux">UX</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Loi de Hick</span>
-                </nav>
-                <span class="Category">Décision & comportement · UX n°13</span>
-                <h1 class="Title">Loi de Hick</h1>
-                <p class="SubTitle">Plus il y a d’options, et plus elles sont complexes, plus la décision prend de temps.</p>
-            </div>
-        </section>
         <section class="Block" id="principe">
             <div class="SectionTitle">
                 <span class="Eyebrow">Le principe</span>
                 <h2 class="Title">Ce que dit cette loi</h2>
             </div>
             <p class="Intro">Plus il y a d’options, et plus elles sont complexes, plus la décision prend de temps.</p>
-        </section>
-        <section class="Block Alt" id="cles">
-            <div class="SectionTitle">
-                <span class="Eyebrow">Points clés</span>
-                <h2 class="Title">Ce qu’il faut retenir</h2>
-            </div>
-            <ul class="Takeaways">
-                <li>Réduire le nombre d’options disponibles diminue le temps de décision, surtout quand la rapidité de réponse est importante.</li>
-                <li>Découper une tâche complexe en étapes plus simples réduit la charge cognitive.</li>
-                <li>Mettre en avant les options recommandées évite de submerger l’utilisateur face à un choix trop ouvert.</li>
-            </ul>
         </section>
         <section class="Block" id="origines">
             <div class="SectionTitle">
@@ -46,7 +22,7 @@ schema_type: Article
             </div>
             <p class="Intro">La loi de Hick, ou loi de Hick-Hyman, doit son nom au psychologue britannique William Edmund Hick et à l’Américain Ray Hyman, qui étudient en 1952 la relation entre le nombre de stimuli proposés et le temps de réaction nécessaire pour choisir parmi eux.</p>
         </section>
-        <section class="Block Alt" id="pratique">
+        <section class="Block" id="pratique">
             <div class="SectionTitle">
                 <span class="Eyebrow">En pratique</span>
                 <h2 class="Title">Un exemple concret</h2>
@@ -63,7 +39,7 @@ schema_type: Article
                 <span class="Eyebrow">Démonstration</span>
                 <h2 class="Title">Combien de temps pour choisir, selon le nombre d’options&nbsp;?</h2>
             </div>
-            <p class="Intro">Cliquez sur le bouton qui s’allume, le plus vite possible. Essayez avec 2 options, puis avec 8.</p>
+            <p class="Intro">Clique sur le bouton qui s’allume, le plus vite possible. Essaie avec 2 options, puis avec 8.</p>
             <div class="DemoBox">
                 <div class="DemoActions">
                     <button class="DemoBtn" id="hkStart2" type="button">Essayer avec 2 options</button>
@@ -79,6 +55,17 @@ schema_type: Article
                 </div>
                 <div class="DemoResult" id="hkResult" aria-live="polite"></div>
             </div>
+        </section>
+        <section class="Block" id="cles">
+            <div class="SectionTitle">
+                <span class="Eyebrow">Points clés</span>
+                <h2 class="Title">Ce qu’il faut retenir</h2>
+            </div>
+            <ul class="Takeaways">
+                <li>Réduire le nombre d’options disponibles diminue le temps de décision, surtout quand la rapidité de réponse est importante.</li>
+                <li>Découper une tâche complexe en étapes plus simples réduit la charge cognitive.</li>
+                <li>Mettre en avant les options recommandées évite de submerger l’utilisateur face à un choix trop ouvert.</li>
+            </ul>
         </section>
         <section class="Block" id="liees">
             <div class="SectionTitle">
@@ -111,14 +98,14 @@ schema_type: Article
 
             function playTrial(){
                 render();
-                status.textContent = 'Essai '+(trial+1)+'/'+TRIALS+' — attendez le bouton allumé…';
+                status.textContent = 'Essai '+(trial+1)+'/'+TRIALS+' — attends le bouton allumé…';
                 var delay = 600 + Math.random() * 1200;
                 delayTimer = setTimeout(function(){
                     var target = Math.floor(Math.random() * n);
                     var btns = row.querySelectorAll('.HkBtn');
                     btns[target].classList.add('lit');
                     shownAt = performance.now();
-                    status.textContent = 'Cliquez maintenant !';
+                    status.textContent = 'Clique maintenant !';
                     btns.forEach(function(b){
                         b.addEventListener('click', function(){
                             if(parseInt(b.getAttribute('data-i'), 10) === target){
@@ -146,7 +133,7 @@ schema_type: Article
                     var v2 = parseInt(s2, 10), v8 = parseInt(s8, 10);
                     result.innerHTML = 'Avec 2 options&nbsp;: <strong>'+s2+'</strong> en moyenne — avec 8 options&nbsp;: <strong>'+s8+'</strong>. '+(v8 > v2 ? 'Choisir parmi 8 possibilités a pris plus de temps que parmi seulement 2&nbsp;: c’est la loi de Hick en action.' : 'L’écart n’est pas toujours net sur un petit nombre d’essais, mais statistiquement, le temps de décision augmente avec le nombre d’options.');
                 } else {
-                    result.innerHTML = 'Temps moyen&nbsp;: <strong>'+Math.round(avg)+' ms</strong>. Essayez maintenant l’autre condition pour comparer.';
+                    result.innerHTML = 'Temps moyen&nbsp;: <strong>'+Math.round(avg)+' ms</strong>. Essaie maintenant l’autre condition pour comparer.';
                 }
             }
 

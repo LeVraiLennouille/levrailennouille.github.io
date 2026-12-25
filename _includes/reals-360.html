@@ -1,0 +1,22 @@
+{%- assign d = site.data.reals360 -%}
+<section class="Reals360" aria-labelledby="Reals360Title">
+    <header class="R360Head">
+        <h2 class="R360Title" id="Reals360Title">{{ d.title }}</h2>
+        <p class="R360Lead">{{ d.lead }}</p>
+    </header>
+    {%- for p in d.projects %}
+    <article class="R360Row">
+        <div class="R360Text">
+            <h3><a class="CursorHover" href="{{ p.url }}">{{ p.name }}</a></h3>
+            <p>{{ p.text }}</p>
+            <ul class="R360Tags" aria-label="Livrables">{%- for t in p.tags %}<li>{{ t }}</li>{%- endfor %}</ul>
+            <a class="R360Link CursorHover" href="{{ p.url }}"><span>Voir le projet</span><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h25M20 1l6 6-6 6"/></svg></a>
+        </div>
+        <div class="R360Visual">
+            <figure class="R360Big"><img src="{{ p.images.big.src }}" alt="{{ p.images.big.alt }}" width="900" height="900" loading="lazy"></figure>
+            <figure class="R360A"><img src="{{ p.images.a.src }}" alt="{{ p.images.a.alt }}" width="720" height="480" loading="lazy"></figure>
+            <figure class="R360B"><img src="{{ p.images.b.src }}" alt="{{ p.images.b.alt }}" width="720" height="480" loading="lazy"></figure>
+        </div>
+    </article>
+    {%- endfor %}
+</section>

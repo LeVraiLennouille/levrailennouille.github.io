@@ -6,38 +6,14 @@ description: "On juge une expérience surtout sur son moment le plus fort et sur
 short_title: "Règle du pic et de la fin"
 section: "Décision & comportement"
 schema_type: Article
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
-        <section class="SecondaryHero">
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <a href="/ux">UX</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Règle du pic et de la fin</span>
-                </nav>
-                <span class="Category">Décision & comportement · UX n°28</span>
-                <h1 class="Title">Règle du pic et de la fin</h1>
-                <p class="SubTitle">On juge une expérience surtout sur son moment le plus fort et sur la façon dont elle se termine, pas sur sa moyenne.</p>
-            </div>
-        </section>
         <section class="Block" id="principe">
             <div class="SectionTitle">
                 <span class="Eyebrow">Le principe</span>
                 <h2 class="Title">Ce que dit cette loi</h2>
             </div>
             <p class="Intro">On juge une expérience surtout sur son moment le plus fort et sur la façon dont elle se termine, pas sur sa moyenne.</p>
-        </section>
-        <section class="Block Alt" id="cles">
-            <div class="SectionTitle">
-                <span class="Eyebrow">Points clés</span>
-                <h2 class="Title">Ce qu’il faut retenir</h2>
-            </div>
-            <ul class="Takeaways">
-                <li>Le souvenir d’une expérience se construit surtout autour de son moment le plus intense et de ses derniers instants.</li>
-                <li>Repérer les moments où un produit est le plus utile, agréable ou surprenant permet de concentrer l’effort de conception là où il compte le plus.</li>
-                <li>Les expériences négatives laissent un souvenir plus marquant que les expériences positives, à intensité égale.</li>
-            </ul>
         </section>
         <section class="Block" id="origines">
             <div class="SectionTitle">
@@ -46,7 +22,7 @@ schema_type: Article
             </div>
             <p class="Intro">Une étude de 1993 menée par Daniel Kahneman et ses collègues a soumis des participants à deux versions d’une même épreuve inconfortable, la main immergée dans de l’eau froide ; contre toute logique, les participants préféraient revivre la version la plus longue, dont la fin était légèrement moins désagréable — la mémoire de l’expérience comptant davantage que sa durée réelle.</p>
         </section>
-        <section class="Block Alt" id="pratique">
+        <section class="Block" id="pratique">
             <div class="SectionTitle">
                 <span class="Eyebrow">En pratique</span>
                 <h2 class="Title">Un exemple concret</h2>
@@ -61,9 +37,9 @@ schema_type: Article
         <section class="Block" id="demo">
             <div class="SectionTitle">
                 <span class="Eyebrow">Démonstration</span>
-                <h2 class="Title">Laquelle accepteriez-vous de revivre&nbsp;?</h2>
+                <h2 class="Title">Laquelle accepterais-tu de revivre&nbsp;?</h2>
             </div>
-            <p class="Intro">Deux séquences d’inconfort simulé, comme dans l’étude de Kahneman. Regardez-les toutes les deux, puis choisissez.</p>
+            <p class="Intro">Deux séquences d’inconfort simulé, comme dans l’étude de Kahneman. Regarde-les toutes les deux, puis choisis.</p>
             <div class="DemoBox">
                 <div class="DemoActions">
                     <button class="DemoBtn" id="peShowA" type="button">Lire la séquence A</button>
@@ -74,7 +50,7 @@ schema_type: Article
                     <div class="PeBarTrack"><div class="PeBar" id="peBar"></div></div>
                 </div>
                 <div class="PeAsk" id="peAsk" hidden>
-                    <p class="PeAskLabel">Laquelle accepteriez-vous de revivre&nbsp;?</p>
+                    <p class="PeAskLabel">Laquelle accepterais-tu de revivre&nbsp;?</p>
                     <div class="DemoActions">
                         <button class="DemoBtnGhost" data-pick="A" type="button">Séquence A</button>
                         <button class="DemoBtnGhost" data-pick="B" type="button">Séquence B</button>
@@ -82,6 +58,17 @@ schema_type: Article
                 </div>
                 <div class="DemoResult" id="peResult" aria-live="polite"></div>
             </div>
+        </section>
+        <section class="Block" id="cles">
+            <div class="SectionTitle">
+                <span class="Eyebrow">Points clés</span>
+                <h2 class="Title">Ce qu’il faut retenir</h2>
+            </div>
+            <ul class="Takeaways">
+                <li>Le souvenir d’une expérience se construit surtout autour de son moment le plus intense et de ses derniers instants.</li>
+                <li>Repérer les moments où un produit est le plus utile, agréable ou surprenant permet de concentrer l’effort de conception là où il compte le plus.</li>
+                <li>Les expériences négatives laissent un souvenir plus marquant que les expériences positives, à intensité égale.</li>
+            </ul>
         </section>
         <section class="Block" id="liees">
             <div class="SectionTitle">
@@ -152,9 +139,9 @@ schema_type: Article
                     var pick = btn.getAttribute('data-pick');
                     result.className = 'DemoResult show';
                     if(pick === 'B'){
-                        result.innerHTML = 'Vous avez choisi la séquence B — pourtant plus longue, donc avec strictement plus d’inconfort cumulé. Mais elle se terminait en douceur, alors que A s’arrêtait à son pic. C’est exactement l’expérience de Kahneman&nbsp;: on juge sur le pic et la fin, pas sur la somme.';
+                        result.innerHTML = 'Tu as choisi la séquence B — pourtant plus longue, donc avec strictement plus d’inconfort cumulé. Mais elle se terminait en douceur, alors que A s’arrêtait à son pic. C’est exactement l’expérience de Kahneman&nbsp;: on juge sur le pic et la fin, pas sur la somme.';
                     } else {
-                        result.innerHTML = 'Vous avez choisi la séquence A — la plus courte, mais aussi celle qui se termine au plus fort de l’inconfort. C’est le choix le plus « rationnel » sur le plan de la durée totale&nbsp;; la majorité des participants de l’étude de Kahneman choisissaient pourtant l’inverse.';
+                        result.innerHTML = 'Tu as choisi la séquence A — la plus courte, mais aussi celle qui se termine au plus fort de l’inconfort. C’est le choix le plus « rationnel » sur le plan de la durée totale&nbsp;; la majorité des participants de l’étude de Kahneman choisissaient pourtant l’inverse.';
                     }
                     ask.querySelectorAll('button').forEach(function(b){b.disabled = true;});
                 });

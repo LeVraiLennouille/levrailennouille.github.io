@@ -1,0 +1,27 @@
+{%- assign d = site.data.clients -%}
+<section class="Clients" aria-labelledby="ClientsTitle">
+    <div class="ClientsHeader">
+        <h2 class="ClientsTitle" id="ClientsTitle">{{ d.title }}</h2>
+        <button type="button" class="ClientsPause CursorHover" aria-pressed="false" aria-label="Mettre le défilement automatique en pause">
+            <svg class="IconPause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.2" height="12" rx="1"/><rect x="13.8" y="6" width="3.2" height="12" rx="1"/></svg>
+            <svg class="IconPlay" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </button>
+    </div>
+    <div class="ClientsSlider" role="region" aria-roledescription="carrousel" aria-label="{{ d.title }}">
+        <ul class="ClientsTrack" style="--N: {{ d.brands.size }}">
+            {%- for pass in (1..2) %}
+            {%- for b in d.brands %}
+            <li{% if pass == 2 %} aria-hidden="true" inert{% endif %}>
+                {%- capture _style %}style="--Brand: {{ b.color }}; --On: {{ b.logo_color }}; --LogoHover: {% if b.logo_color == '#FFFFFF' %}brightness(0) invert(1){% else %}brightness(0){% endif %}"{% endcapture %}
+                {%- capture _logo %}{% if b.logo != "" and b.logo %}<img class="ClientLogo" src="{{ b.logo | relative_url }}" alt="" loading="lazy"><span class="ClientName">{{ b.name }}</span>{% else %}<span class="ClientWordmark">{{ b.name }}</span>{% endif %}{% endcapture %}
+                {%- if b.url and b.url != "" %}
+                <a class="ClientCard CursorHover" href="{{ b.url | relative_url }}" {{ _style }}>{{ _logo }}</a>
+                {%- else %}
+                <div class="ClientCard" {{ _style }}>{{ _logo }}</div>
+                {%- endif %}
+            </li>
+            {%- endfor %}
+            {%- endfor %}
+        </ul>
+    </div>
+</section>

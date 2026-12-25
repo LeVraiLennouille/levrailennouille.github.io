@@ -1,0 +1,182 @@
+---
+layout: default
+---
+{%- assign biz = site.data.business -%}
+{%- assign city = site.data.cities | where: "slug", page.city | first -%}
+{%- assign N = city.name -%}
+{%- assign cp = site.data.city.pages[page.city] -%}
+{%- assign common = site.data.city.common -%}
+{%- assign page_url = biz.url | append: page.url | replace: '.html', '' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "{{ page_url }}#page",
+      "url": "{{ page_url }}",
+      "name": {{ page.title | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "inLanguage": "fr-FR",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "{{ biz.url }}/#website",
+        "name": {{ biz.name | jsonify }},
+        "url": "{{ biz.url }}"
+      },
+      "about": {
+        "@id": "{{ page_url }}#service"
+      }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "{{ page_url }}#service",
+      "name": {{ biz.name | append: " — UX Designer & Webdesigner à " | append: N | jsonify }},
+      "url": "{{ page_url }}",
+      "description": {{ page.description | jsonify }},
+      "founder": {
+        "@type": "Person",
+        "@id": "{{ biz.url }}/#lenny-gadroy",
+        "name": "Lenny Gadroy"
+      },
+      "parentOrganization": {
+        "@type": "Organization",
+        "@id": "{{ biz.url }}/#organization",
+        "name": {{ biz.name | jsonify }},
+        "url": "{{ biz.url }}"
+      },
+      "email": {{ biz.email | jsonify }},
+      "serviceType": {{ common.services | jsonify }},
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": {{ "Prestations de webdesign à " | append: N | jsonify }},
+        "itemListElement": [
+          {%- for o in site.data.offers.offers %}
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": {{ o.title | jsonify }} } }{% unless forloop.last %},{% endunless %}
+          {%- endfor %}
+        ]
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": {{ N | jsonify }}
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": {{ cp.region | jsonify }}
+        },
+        {
+          "@type": "Country",
+          "name": "France"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "{{ biz.url }}/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Villes",
+          "item": "{{ biz.url }}/villes"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": {{ N | jsonify }},
+          "item": "{{ page_url }}"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+    <main class="Ville">
+        {% include header.html %}
+        {%- assign city_hero = site.data.heroes.pages[page.city] %}
+        {% include secondary-hero.html data=city_hero %}
+
+        <section class="AboutIntro" aria-labelledby="AboutIntroTitle">
+            <div class="AiInner">
+                <div class="AiHead">
+                    <h2 class="AiTitle" id="AboutIntroTitle"><span class="AiKicker">{{ cp.intro.eyebrow | escape }}</span> {{ cp.intro.title | escape }}</h2>
+                    <svg class="AiMark" viewBox="60 90 380 320" aria-hidden="true" focusable="false"><path d="M182.409 325L255.812 100H169.014C169.014 100 144.368 174.464 144.1 175.268C120.525 245.982 182.409 325 182.409 325ZM182.409 325C182.409 325 234.917 400 291.71 400H347.434L371.545 325H182.409ZM182.409 325H95.6106L71.5 400H158.298L182.409 325Z"/><path d="M319.671 167.337C306.584 208.215 337.081 250 380.002 250L428.5 99.9998H341.229L319.671 167.337Z"/></svg>
+                </div>
+                <div class="AiText">
+                    <p class="AiLead">{{ cp.intro.paragraphs[0] }}</p>
+                    <div class="AiDetail">
+                        {%- for p in cp.intro.paragraphs offset: 1 %}
+                        <p>{{ p }}</p>
+                        {%- endfor %}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {%- capture urls %},{% for c in site.data.city_clients[page.city] %}{{ c.url }},{% endfor %}{% endcapture %}
+        {%- assign work_title = "Mes projets liés à " | append: N %}
+        {% include showcase.html urls=urls title=work_title %}
+
+        {%- assign offers_title = "Mes 5 services à " | append: N %}
+        {% include offers.html title=offers_title %}
+
+        <section class="Tools" aria-labelledby="ToolsTitle">
+            <div class="ToolsInner">
+                <h2 class="ToolsTitle" id="ToolsTitle">Pour qui je travaille à {{ N }}</h2>
+                <p class="ToolsLead">Choisis le profil qui te ressemble.</p>
+                <div class="ToolsAccordion" data-accordion>
+                    {%- for a in cp.audience %}
+                    <div class="ToolsItem">
+                        <h3 class="ToolsHeading">
+                            <button type="button" class="ToolsToggle CursorHover" id="ToolsBtn-{{ forloop.index }}" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="ToolsPanel-{{ forloop.index }}">
+                                <span class="ToolsName">{{ a.title | escape }}</span>
+                                <span class="ToolsIcon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="ToolsPanel" id="ToolsPanel-{{ forloop.index }}" role="region" aria-labelledby="ToolsBtn-{{ forloop.index }}">
+                            <div class="ToolsPanelInner">
+                                <dl class="ToolsSpecs">
+                                    <div class="Spec"><dt>Ce qu'il te faut</dt><dd>{{ a.text | escape }}</dd></div>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                    {%- endfor %}
+                </div>
+            </div>
+        </section>
+
+        {%- assign merge_title = "Ton projet à " | append: N | append: ", de l'audit à la mise en ligne." %}
+        {% include merge.html title=merge_title %}
+
+        {% include recommendations.html page=page.city title="Ce qu'on dit de mon travail" desc="Des retours de personnes qui m'ont vu travailler." %}
+
+        {%- assign quote_title = "Un projet à " | append: N | append: " ?" %}
+        {%- assign quote_href = "/contact?ville=" | append: page.city %}
+        {% include cta-card.html title=quote_title em="Parlons-en." text="Premier échange offert. Réponse sous 24h. Devis clair avant tout engagement." label1="Demander un devis" href1=quote_href %}
+
+        {% include faq.html page=page.city anchor="faq" %}
+
+        {%- assign first_slug = cp.other.links[0] %}
+        {%- assign second_slug = cp.other.links[1] %}
+        {%- assign first = site.data.cities | where: "slug", first_slug | first %}
+        {%- assign second = site.data.cities | where: "slug", second_slug | first %}
+        {%- assign l2 = "Webdesigner à " | append: first.name %}
+        {%- assign h2 = "/villes/" | append: first_slug %}
+        {%- assign l1 = "Webdesigner à " | append: second.name %}
+        {%- assign h1 = "/villes/" | append: second_slug %}
+        {% include cta-card.html variant="Cities" title=cp.other.title text=common.band_text label1=l2 href1=h2 label2=l1 href2=h1 %}
+
+        {% include footer.html %}
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="/script.js"></script>
+    <script src="/anims.js" defer></script>

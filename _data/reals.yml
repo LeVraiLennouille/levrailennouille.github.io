@@ -1,8 +1,8 @@
 - id: "studio-papou"
   url: "/reals/studio-papou"
   name: "Refonte Studio Papou"
-  label: "Pomodoro"
-  category: "udit & refonte UI / UX · Identité visuelle"
+  label: "Studio Papou"
+  category: "Audit & refonte UI / UX · Identité visuelle"
   tags:
     - "creation"
     - "ui-ux"
@@ -17,7 +17,7 @@
 - id: "blocktok"
   url: "/reals/blocktok"
   name: "Création BlockTok"
-  label: "Pomodoro"
+  label: "BlockTok"
   category: "Application mobile · UI/UX Design"
   tags:
     - "creation"
@@ -150,7 +150,7 @@
   url: "/reals/lennoutils"
   name: "Création LennOutils"
   label: "LennOutils"
-  category: "WebApp · UI/UX Design ·Identité visuelle"
+  category: "WebApp · UI/UX Design · Identité visuelle"
   tags:
     - "webapp"
     - "creation"
@@ -178,7 +178,7 @@
 - id: "larepousse"
   url: "/reals/larepousse"
   name: "Création La Repousse"
-  label: "La Repoussse"
+  label: "La Repousse"
   category: "Création · Product design & Branding"
   tags:
     - "creation"

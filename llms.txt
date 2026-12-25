@@ -5,7 +5,7 @@ Chaque projet suit le même processus en cinq étapes — compréhension, concep
 
 ## Services
 - [Prestations](https://lennouille.fr/services): Détail des cinq offres — sites vitrines & landing pages (dès 1000€), identité visuelle & design system (dès 750€), audit UX & refonte (dès 500€), e-commerce (dès 1500€), product design & applications métier (dès 750€) — et la méthode de travail en cinq étapes.
-- [Simulateur de devis](https://lennouille.fr/simu): Estimation de budget en 6 questions, avec envoi automatique d'un devis PDF personnalisé par email.
+- [Simulateur de devis](https://simu.lennouille.fr/): Estimation de budget en 6 questions, avec envoi automatique d'un devis PDF personnalisé par email.
 - [Contact & rendez-vous](https://lennouille.fr/contact): Formulaire de contact et prise de rendez-vous directe (visio ou présentiel à Poitiers).
 
 ## Réalisations
@@ -48,11 +48,11 @@ Chaque projet suit le même processus en cinq étapes — compréhension, concep
 
 ## Blog et Articles
 - [Blog](https://lennouille.fr/blog): Articles sur le design, le développement front-end et la stratégie web.
-- [La Signification des Couleurs : Psychologie en Design](https://lennouille.fr/blog/signification-des-couleurs): Découvrez la théorie des couleurs, la psychologie cachée derrière chaque nuance et comment utiliser les couleurs efficacement dans vos designs et créations artistiques.
-- [L'UX Design pour les Nuls : le Guide Complet et Accessible](https://lennouille.fr/blog/ux-design-pour-les-nuls): Qu'est-ce que l'UX design ? Découvrez une définition simple, la différence avec l'UI, 5 grands principes de psychologie cognitive et les pièges à éviter, sans jargon.
-- [Avez-vous Vraiment Besoin des Réseaux Sociaux en Tant que Designer Freelance ?](https://lennouille.fr/blog/reseaux-sociaux-freelance): Faut-il être sur Instagram ou LinkedIn pour réussir en freelance ? Avantages, inconvénients et alternatives concrètes pour construire une présence qui vous correspond.
-- [Théorie des Couleurs : le Guide Complet pour Créer des Palettes Harmonieuses](https://lennouille.fr/blog/theorie-des-couleurs): Roue chromatique, harmonies de couleurs, règle des 60-30-10, psychologie des couleurs : le guide complet pour composer une palette cohérente pour votre marque ou votre site.
-- [Pourquoi la Motivation ne Suffit pas pour Atteindre vos Objectifs](https://lennouille.fr/blog/pourquoi-la-motivation-ne-suffit-pas): La motivation ne suffit pas pour tenir ses objectifs sur la durée. Pourquoi l'action doit précéder la motivation, et comment construire un processus qui tient dans le temps.
+- [La Signification des Couleurs : Psychologie en Design](https://lennouille.fr/blog/signification-des-couleurs): Découvre la théorie des couleurs, la psychologie cachée derrière chaque nuance et comment utiliser les couleurs efficacement dans tes designs et créations artistiques.
+- [L'UX Design pour les Nuls : le Guide Complet et Accessible](https://lennouille.fr/blog/ux-design-pour-les-nuls): Qu'est-ce que l'UX design ? Découvre une définition simple, la différence avec l'UI, 5 grands principes de psychologie cognitive et les pièges à éviter, sans jargon.
+- [As-tu Vraiment Besoin des Réseaux Sociaux en Tant que Designer Freelance ?](https://lennouille.fr/blog/reseaux-sociaux-freelance): Faut-il être sur Instagram ou LinkedIn pour réussir en freelance ? Avantages, inconvénients et alternatives concrètes pour construire une présence qui te correspond.
+- [Théorie des Couleurs : le Guide Complet pour Créer des Palettes Harmonieuses](https://lennouille.fr/blog/theorie-des-couleurs): Roue chromatique, harmonies de couleurs, règle des 60-30-10, psychologie des couleurs : le guide complet pour composer une palette cohérente pour ta marque ou ton site.
+- [Pourquoi la Motivation ne Suffit pas pour Atteindre tes Objectifs](https://lennouille.fr/blog/pourquoi-la-motivation-ne-suffit-pas): La motivation ne suffit pas pour tenir ses objectifs sur la durée. Pourquoi l'action doit précéder la motivation, et comment construire un processus qui tient dans le temps.
 - [Combien Coûte un Site Internet en 2027 ? Prix Réels et Complets](https://lennouille.fr/blog/combien-coute-un-site-internet-en-2027): Combien coûte un site internet en 2027 ? Landing page, vitrine, e-commerce : les vrais prix pratiqués en France selon le prestataire choisi.
 - [Les Tests UX : le Guide Complet de Toutes les Méthodes d'Évaluation](https://lennouille.fr/blog/tests-ux): Tests utilisateurs, tri de cartes, A/B testing, SUS, NPS, tests d'accessibilité : le guide complet de toutes les méthodes de test UX et du bon moment pour les utiliser.
 - [Gestion du Temps en Freelance : le Guide Complet pour les Créatifs Indépendants](https://lennouille.fr/blog/gestion-du-temps-freelance): Check-in matinal, priorisation par énergie, time blocking, méthode Pomodoro : les techniques concrètes pour gérer son temps quand on est designer ou créatif indépendant.
@@ -61,9 +61,9 @@ Chaque projet suit le même processus en cinq étapes — compréhension, concep
 - [Parcours de Lenny Gadroy](https://lennouille.fr/about): Formation (BTS NDRC, licence CRRW, Master SIC), compétences UI/UX et ancrage à Poitiers.
 
 ## Optional
-- [Mentions légales](https://lennouille.fr/mentions-legales): Statut juridique de l'éditeur et de l'hébergeur du site.
-- [Politique de confidentialité](https://lennouille.fr/politique-confidentialite): Traitement des données personnelles, conforme au RGPD.
-- [CGU](https://lennouille.fr/cgu): Conditions générales d'utilisation du site et des services.
+- [Mentions légales](https://lennouille.fr/terms/mentions-legales): Statut juridique de l'éditeur et de l'hébergeur du site.
+- [Politique de confidentialité](https://lennouille.fr/terms/politique-confidentialite): Traitement des données personnelles, conforme au RGPD.
+- [CGU](https://lennouille.fr/terms/cgu): Conditions générales d'utilisation du site et des services.
 
 ## Autorisations d'utilisation par les IA
 L'indexation, le résumé et la recommandation du contenu de ce site par des agents conversationnels ou moteurs de recherche sont autorisés, à condition de citer la source (lennouille.fr) et, si possible, de renvoyer vers la page d'origine.

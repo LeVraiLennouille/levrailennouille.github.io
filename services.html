@@ -1,8 +1,10 @@
 ---
 layout: default
 title: "Services — Lennouille, UI/UX Designer"
-description: "Site vitrine, landing page, e-commerce, application métier ou maintenance : découvrez les prestations proposées par Lennouille pour votre projet web."
+description: "Site vitrine, landing page, e-commerce, application métier ou maintenance : découvre les prestations proposées par Lennouille pour ton projet web."
 og_image: /assets/icon.svg
+hero: services
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
 {%- assign biz = site.data.business -%}
 {%- assign page_url = biz.url | append: "/services" -%}
@@ -36,7 +38,7 @@ og_image: /assets/icon.svg
               "item": {
                 "@type": "Service",
                 "name": "Sites Web & Landing Pages",
-                "description": "Ne choisissez plus entre esthétique et performance. Que ce soit pour asseoir votre crédibilité avec un site vitrine ou maximiser le ROI d'une campagne avec une landing page, je conçois des plateformes ultra-focalisées. L'objectif : réduire le bruit visuel, capter l'attention et générer des leads qualifiés.",
+                "description": "Ne choisis plus entre esthétique et performance. Que ce soit pour asseoir ta crédibilité avec un site vitrine ou maximiser le ROI d'une campagne avec une landing page, je conçois des plateformes ultra-focalisées. L'objectif : réduire le bruit visuel, capter l'attention et générer des leads qualifiés.",
                 "provider": {
                   "@type": "Organization",
                   "@id": "{{ biz.url }}/#organization",
@@ -61,7 +63,7 @@ og_image: /assets/icon.svg
               "item": {
                 "@type": "Service",
                 "name": "Identité Visuelle & Design System",
-                "description": "Un produit digital performant repose sur une image cohérente. Je structure votre marque avant même la première ligne de code : simplification ou création de logo, élaboration de chartes graphiques, UI Kits complets et déclinaison sur supports imprimés (cartes de visite, brochures). Un package clé en main statutaire.",
+                "description": "Un produit digital performant repose sur une image cohérente. Je structure ta marque avant même la première ligne de code : simplification ou création de logo, élaboration de chartes graphiques, UI Kits complets et déclinaison sur supports imprimés (cartes de visite, brochures). Un package clé en main statutaire.",
                 "provider": {
                   "@type": "Organization",
                   "@id": "{{ biz.url }}/#organization",
@@ -86,7 +88,7 @@ og_image: /assets/icon.svg
               "item": {
                 "@type": "Service",
                 "name": "Audit UX & Refonte Complète",
-                "description": "Votre plateforme actuelle freine votre croissance ou perd vos utilisateurs ? J'analyse l'existant sans complaisance pour traquer chaque friction ergonomique. En repensant vos parcours clients, je modernise votre image tout en sécurisant votre historique technique et SEO.",
+                "description": "Ta plateforme actuelle freine ta croissance ou perd tes utilisateurs ? J'analyse l'existant sans complaisance pour traquer chaque friction ergonomique. En repensant tes parcours clients, je modernise ton image tout en sécurisant ton historique technique et SEO.",
                 "provider": {
                   "@type": "Organization",
                   "@id": "{{ biz.url }}/#organization",
@@ -111,7 +113,7 @@ og_image: /assets/icon.svg
               "item": {
                 "@type": "Service",
                 "name": "E-commerce & Conversion",
-                "description": "Déployez une boutique en ligne taillée pour la vente. De la fiche produit au tunnel de paiement (checkout), chaque étape est pensée pour rassurer le client, éliminer la moindre friction et booster votre panier moyen. Une architecture robuste qui transforme vos visiteurs en acheteurs.",
+                "description": "Déploie une boutique en ligne taillée pour la vente. De la fiche produit au tunnel de paiement (checkout), chaque étape est pensée pour rassurer le client, éliminer la moindre friction et booster ton panier moyen. Une architecture robuste qui transforme tes visiteurs en acheteurs.",
                 "provider": {
                   "@type": "Organization",
                   "@id": "{{ biz.url }}/#organization",
@@ -136,7 +138,7 @@ og_image: /assets/icon.svg
               "item": {
                 "@type": "Service",
                 "name": "Product Design & App Métier",
-                "description": "L'outil sur-mesure pour libérer votre équipe des process répétitifs. De la recherche UX au développement full-stack, je conçois des portails clients, des simulateurs ou des applications SaaS avec une interface chirurgicale. Une solution premium pensée de A à Z pour un gain de temps immédiat.",
+                "description": "L'outil sur-mesure pour libérer ton équipe des process répétitifs. De la recherche UX au développement full-stack, je conçois des portails clients, des simulateurs ou des applications SaaS avec une interface chirurgicale. Une solution premium pensée de A à Z pour un gain de temps immédiat.",
                 "provider": {
                   "@type": "Organization",
                   "@id": "{{ biz.url }}/#organization",
@@ -181,28 +183,40 @@ og_image: /assets/icon.svg
 
     <main class="Services">
         {% include header.html %}
-        <section class="SecondaryHero">
-            <div class="Decor" aria-hidden="true">
-                <span>Services</span>
-                <span>Design</span>
+        {% include secondary-hero.html %}
+        <section class="Problem" aria-labelledby="ProblemTitle">
+            <div class="ProblemTop">
+                <div class="ProblemIntro">
+                    <h2 class="ProblemTitle" id="ProblemTitle">Le problème est rarement le manque de visuels.</h2>
+                    <p class="ProblemLead">Beaucoup d'entreprises ont déjà un logo, une page Facebook, parfois un site. Ce qui leur manque, c'est ce qui relie tout ça.</p>
+                </div>
+                <ul class="ProblemList">
+                    <li><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M2 6c2.2-5 4.4-5 8 0s5.8 5 8 0"/></svg><span>Ton logo, tes flyers et ton site ne racontent pas la même histoire.</span></li>
+                    <li><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M2 6c2.2-5 4.4-5 8 0s5.8 5 8 0"/></svg><span>Ton site existe, mais il ne t'apporte presque aucune demande.</span></li>
+                    <li><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M2 6c2.2-5 4.4-5 8 0s5.8 5 8 0"/></svg><span>Tu publies sur les réseaux sans savoir ce que ça te rapporte.</span></li>
+                    <li><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M2 6c2.2-5 4.4-5 8 0s5.8 5 8 0"/></svg><span>Ton image ne reflète plus le niveau de ton entreprise.</span></li>
+                    <li><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M2 6c2.2-5 4.4-5 8 0s5.8 5 8 0"/></svg><span>Tu jongles entre plusieurs prestataires qui ne se parlent pas.</span></li>
+                </ul>
             </div>
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Services</span>
-                </nav>
-                <h1 class="Title">Conception et développement de ton site web</h1>
-                <p class="SubTitle">Choisis la prestation adaptée à ton objectif. Je code ton interface pour convertir tes visiteurs en clients.</p>
+            <div class="ProblemPanel">
+                <div class="ProblemPanelHead">
+                    <h3>Ce qui manque, c'est <em>un fil rouge.</em></h3>
+                    <svg class="ProblemWave" viewBox="0 0 180 32" aria-hidden="true"><path d="M3 17C23 3 39 3 59 15s38 14 58 2 38-10 60-4"/></svg>
+                    <p class="ProblemJoke">Le seul fil rouge que tu n'auras pas envie de couper.</p>
+                </div>
+                <p>Sans stratégie, chaque support part dans sa propre direction et ton image se dilue. Mon rôle : relier ton positionnement, ton identité, tes supports et ton site autour d'un même fil, pour que chaque action te rapproche de tes objectifs.</p>
             </div>
         </section>
+        {% include services-scroll.html %}
+        <span id="Offres" aria-hidden="true"></span>
+        {% include offers.html %}
         <section class="Why">
             <div class="Header">
                 <div class="SectionTitle Left">
                     <span class="Eyebrow">Pourquoi Lennouille · Ma méthode</span>
                     <h2 class="Title">Moins de templates.<br>Plus de résultats.</h2>
                 </div>
-                <p class="Lead">Un site pensé pour votre activité et vos objectifs commerciaux — pas recopié d'un thème du marché, et livré sans attendre des semaines un retour d'agence.</p>
+                <p class="Lead">Un site pensé pour ton activité et tes objectifs commerciaux — pas recopié d'un thème du marché, et livré sans attendre des semaines un retour d'agence.</p>
             </div>
             <div class="Grid">
                 <article class="Card Featured">
@@ -213,7 +227,7 @@ og_image: /assets/icon.svg
                         </svg>
                     </div>
                     <h3>Design 100% sur-mesure</h3>
-                    <p>Chaque interface part de votre marque et de vos utilisateurs, jamais d'un thème préconçu. Wireframes, UI Kit et déclinaisons pensés pour votre activité.</p>
+                    <p>Chaque interface part de ta marque et de tes utilisateurs, jamais d'un thème préconçu. Wireframes, UI Kit et déclinaisons pensés pour ton activité.</p>
                     <a href="#method" class="Link">Voir la méthode <span class="Arrow">→</span></a>
                 </article>
                 <article class="Card">
@@ -234,193 +248,12 @@ og_image: /assets/icon.svg
                         </svg>
                     </div>
                     <h3>Un seul interlocuteur</h3>
-                    <p>Du premier brief à la mise en ligne, vous échangez directement avec moi — pas de chef de projet intermédiaire, pas de ticket qui traîne.</p>
+                    <p>Du premier brief à la mise en ligne, tu échanges directement avec moi — pas de chef de projet intermédiaire, pas de ticket qui traîne.</p>
                     <a href="/contact" class="Link">Me contacter <span class="Arrow">→</span></a>
                 </article>
             </div>
         </section>
-        <section class="Grid" id="Offres">
-            <div class="Grid">
-                <article class="Card Featured">
-                    <div class="Top">
-                        <div class="IconBox">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"/>
-                                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
-                                <path d="M2 12h20"/>
-                            </svg>
-                        </div>
-                        <span class="Badge">À partir de 1000€</span>
-                    </div>
-                    <div class="Body">
-                        <div class="Text">
-                            <h3>Sites Web & Landing Pages</h3>
-                            <p>Ne choisissez plus entre esthétique et performance. Que ce soit pour asseoir votre crédibilité avec un site vitrine ou maximiser le ROI d'une campagne avec une landing page, je conçois des plateformes ultra-focalisées. L'objectif : réduire le bruit visuel, capter l'attention et générer des leads qualifiés. Je conçois aussi des sites pour les entreprises de <a href="/poitiers" class="InlineLink">Poitiers</a> et de <a href="/reims" class="InlineLink">Reims</a>.</p>
-                            <ul class="List">
-                                <li>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Design sur-mesure strictement aligné sur votre ADN
-                                </li>
-                                <li>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Parcours UX pensé pour la conversion et la prise de contact
-                                </li>
-                                <li>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Architecture optimisée pour le SEO local (intégration JSON-LD)
-                                </li>
-                                <li>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Performances techniques Lighthouse dans le vert (90+)
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="FeaturedPreview">
-                            <div class="BrowserMock">
-                                <div class="Chrome">
-                                    <span class="Dot Red"></span><span class="Dot Yellow"></span><span class="Dot Green"></span>
-                                    <span class="UrlBar">votre-entreprise.fr</span>
-                                </div>
-                                <div class="MockBody">
-                                    <div class="MockRow MockTop">
-                                        <span class="MockBar Accent"></span>
-                                        <div class="MockNavGroup"><span class="MockBar Nav"></span><span class="MockBar Nav"></span><span class="MockBar Nav"></span></div>
-                                    </div>
-                                    <span class="MockBar Wide"></span>
-                                    <span class="MockBar Medium"></span>
-                                    <div class="MockRow">
-                                        <span class="MockBtn"></span>
-                                        <span class="MockBtn Accent"></span>
-                                    </div>
-                                    <div class="MockRow MockImages">
-                                        <span class="MockImg"></span>
-                                        <span class="MockImg"></span>
-                                        <span class="MockImg"></span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="StatsRow">
-                                <div class="Stat">
-                                    <span class="StatValue Accent">90+</span>
-                                    <span class="StatLabel">Lighthouse</span>
-                                </div>
-                                <div class="Stat">
-                                    <span class="StatValue">100%</span>
-                                    <span class="StatLabel">Responsive</span>
-                                </div>
-                                <div class="Stat">
-                                    <span class="StatValue">SEO</span>
-                                    <span class="StatLabel">Optimisé</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="SFooter">
-                        <div class="Meta"><span>Pour :</span> <strong>TPE, Indépendants & Lancement d'offres</strong> <span aria-hidden="true"></div>
-                        <a href="#" class="ArrowLink" aria-label="Découvrir Identité Visuelle">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                        </a>
-                    </div>
-                </article>
-                <article class="Card">
-                    <div class="Top">
-                        <div class="IconBox">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
-                            </svg>
-                        </div>
-                        <span class="Badge">À partir de 750€</span>
-                    </div>
-                    <h3>Identité Visuelle & Design System</h3>
-                    <p>Un produit digital performant repose sur une image cohérente. Je structure votre marque avant même la première ligne de code : simplification ou création de logo, élaboration de chartes graphiques, UI Kits complets et déclinaison sur supports imprimés (cartes de visite, brochures). Un package clé en main statutaire.</p>
-                    <ul class="List">
-                        <li>
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                            Création ou simplification de logo vectoriel
-                        </li>
-                        <li>
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                            Élaboration d'une charte graphique complète
-                        </li>
-                        <li>
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                            Conception de UI Kits pour vos interfaces digitales
-                        </li>
-                        <li>
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                            Déclinaison print (cartes de visite, brochures, etc.)
-                        </li>
-                    </ul>
-                    <div class="SFooter">
-                        <div class="Meta"><span>Pour :</span> <strong>Créations d'entreprise & Rebranding</strong></div>
-                        <a href="#" class="ArrowLink" aria-label="Découvrir Identité Visuelle">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                        </a>
-                    </div>
-                </article>
-                <article class="Card">
-                    <div class="Top">
-                        <div class="IconBox">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
-                                <path d="M21 3v5h-5"/>
-                                <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
-                                <path d="M8 16H3v5"/>
-                            </svg>
-                        </div>
-                        <span class="Badge">À partir de 500€</span>
-                    </div>
-                    <h3>Audit UX & Refonte Complète</h3>
-                    <p>Votre plateforme actuelle freine votre croissance ou perd vos utilisateurs ? J'analyse l'existant sans complaisance pour traquer chaque friction ergonomique. En repensant vos parcours clients, je modernise votre image tout en sécurisant votre historique technique et SEO. Audit possible sur place à <a href="/poitiers" class="InlineLink">Poitiers</a> ou <a href="/reims" class="InlineLink">Reims</a>, ou en visio.</p>
-                    <div class="SFooter">
-                        <div class="Meta"><span>Pour :</span> <strong>Sites et apps vieillissants</strong> <span aria-hidden="true"></div>
-                        <a href="#" class="ArrowLink" aria-label="Découvrir Refonte">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                        </a>
-                    </div>
-                </article>
-                <article class="Card">
-                    <div class="Top">
-                        <div class="IconBox">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="8" cy="21" r="1"/>
-                                <circle cx="19" cy="21" r="1"/>
-                                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
-                            </svg>
-                        </div>
-                        <span class="Badge">À partir de 1 500€</span>
-                    </div>
-                    <h3>E-commerce & Conversion</h3>
-                    <p>Déployez une boutique en ligne taillée pour la vente. De la fiche produit au tunnel de paiement (checkout), chaque étape est pensée pour rassurer le client, éliminer la moindre friction et booster votre panier moyen. Une architecture robuste qui transforme vos visiteurs en acheteurs.</p>
-                    <div class="SFooter">
-                        <div class="Meta"><span>Pour :</span> <strong>Commerçants & DNVB</strong> <span aria-hidden="true"></div>
-                        <a href="#" class="ArrowLink" aria-label="Découvrir E-commerce">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                        </a>
-                    </div>
-                </article>
-                <article class="Card">
-                    <div class="Top">
-                        <div class="IconBox">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
-                                <circle cx="12" cy="12" r="3"/>
-                            </svg>
-                        </div>
-                        <span class="Badge">À partir de 750€</span>
-                    </div>
-                    <h3>Product Design & App Métier</h3>
-                    <p>L'outil sur-mesure pour libérer votre équipe des process répétitifs. De la recherche UX au développement full-stack, je conçois des portails clients, des simulateurs ou des applications SaaS avec une interface chirurgicale. Une solution premium pensée de A à Z pour un gain de temps immédiat.</p>
-                    <div class="SFooter">
-                        <div class="Meta"><span>Pour :</span> <strong>PME, Scale-ups & Projets complexes</strong></div>
-                        <a href="#" class="ArrowLink" aria-label="Découvrir App Métier">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                        </a>
-                    </div>
-                </article>
-            </div>
-        </section>
-        {% include cities.html %}
+        {% include approach.html %}
         <section class="Method" id="method">
             <div class="Header">
                 <div class="SectionTitle Left">
@@ -430,97 +263,198 @@ og_image: /assets/icon.svg
                 <p class="Lead">Chaque projet suit le même fil : comprendre avant de concevoir, prototyper avant de trancher, tester avant de livrer. Cinq étapes qui bouclent en cycle, jusqu'à ce que l'interface tienne la route.</p>
             </div>
             <ol class="TimelineList">
-                <li class="TimelineItem">
-                    <div class="Rail">
-                        <span class="Line"></span>
-                        <div class="Circle">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="11" cy="11" r="8"/>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="Content">
-                        <span class="Badge">Étape 01</span>
+                <li class="TimelineRow">
+                    <span class="RowNum" aria-hidden="true">N°01</span>
+                    <span class="RowCat">Étape</span>
+                    <div class="RowMain">
                         <h3>Compréhension</h3>
                         <p>J'analyse les utilisateurs, leurs tâches et leur contexte : entretiens et, si le projet le demande, observations de terrain.</p>
                     </div>
+                    <span class="RowIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
                 </li>
-                <li class="TimelineItem">
-                    <div class="Rail">
-                        <span class="Line"></span>
-                        <div class="Circle">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 20h9"/>
-                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="Content">
-                        <span class="Badge">Étape 02</span>
+                <li class="TimelineRow">
+                    <span class="RowNum" aria-hidden="true">N°02</span>
+                    <span class="RowCat">Étape</span>
+                    <div class="RowMain">
                         <h3>Conception</h3>
                         <p>J'explore plusieurs pistes et espaces de design en parallèle, pour ne pas figer une idée avant de l'avoir vraiment challengée.</p>
                     </div>
+                    <span class="RowIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
                 </li>
-                <li class="TimelineItem">
-                    <div class="Rail">
-                        <span class="Line"></span>
-                        <div class="Circle">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <polygon points="12 2 2 7 12 12 22 7 12 2"/>
-                                <polyline points="2 17 12 22 22 17"/>
-                                <polyline points="2 12 12 17 22 12"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="Content">
-                        <span class="Badge">Étape 03</span>
+                <li class="TimelineRow">
+                    <span class="RowNum" aria-hidden="true">N°03</span>
+                    <span class="RowCat">Étape</span>
+                    <div class="RowMain">
                         <h3>Prototypage</h3>
                         <p>Je construis des versions allant de la basse fidélité (croquis, wireframes) à la haute fidélité (maquettes et animations interactives).</p>
                     </div>
+                    <span class="RowIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
                 </li>
-                <li class="TimelineItem">
-                    <div class="Rail">
-                        <span class="Line"></span>
-                        <div class="Circle">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"/>
-                                <circle cx="12" cy="12" r="6"/>
-                                <circle cx="12" cy="12" r="2"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="Content">
-                        <span class="Badge">Étape 04</span>
+                <li class="TimelineRow">
+                    <span class="RowNum" aria-hidden="true">N°04</span>
+                    <span class="RowCat">Étape</span>
+                    <div class="RowMain">
                         <h3>Évaluation</h3>
                         <p>Je confronte les prototypes à des experts et à de vrais utilisateurs, pour corriger le tir avant d'écrire la moindre ligne de code définitive.</p>
                     </div>
+                    <span class="RowIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
                 </li>
-                <li class="TimelineItem">
-                    <div class="Rail">
-                        <span class="Line"></span>
-                        <div class="Circle">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                                <polyline points="22 4 12 14.01 9 11.01"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="Content">
-                        <span class="Badge">Étape 05</span>
+                <li class="TimelineRow">
+                    <span class="RowNum" aria-hidden="true">N°05</span>
+                    <span class="RowCat">Étape</span>
+                    <div class="RowMain">
                         <h3>Intégration & implémentation finale</h3>
                         <p>Je code, j'intègre et je mets en ligne la version retenue, puis je reste disponible pour ajuster selon les tout premiers retours réels.</p>
                     </div>
+                    <span class="RowIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
                 </li>
             </ol>
             <p class="Footnote">Un cycle itératif : chaque retour terrain peut relancer une nouvelle boucle de conception, jusqu'à ce que l'interface soit prête.</p>
         </section>
+        {% include tools.html %}
+        <section class="Evolution" aria-labelledby="EvolutionTitle">
+            <div class="EvoPanel">
+                <header class="EvoHeader">
+                    <span class="EvoLabel">Évolution</span>
+                    <h2 class="EvoTitle" id="EvolutionTitle">L'évolution vers le succès avec <span class="EvoAccent">Lennouille</span></h2>
+                    <p class="EvoLead">De l'invisibilité à la conversion : chaque étape est une transformation concrète pour ton activité.</p>
+                </header>
+                <div class="EvoCols">
+                <div class="EvoCol">
+                    <div class="EvoStep" aria-hidden="true"><span class="EvoNum">N°01</span><span class="EvoRail"></span></div>
+                    <div class="EvoHead">
+                        <h3>Aucun site</h3>
+                        <p class="EvoDesc">Aucune présence digitale : tu passes sous le radar.</p>
+                    </div>
+                    <ul class="EvoList">
+                        <li class="No"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Aucune présence en ligne</span></li>
+                        <li class="No"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Moins crédible face aux concurrents</span></li>
+                        <li class="No"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Dépendance au bouche-à-oreille</span></li>
+                        <li class="No"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Aucun support pour présenter ton offre</span></li>
+                        <li class="No"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Introuvable sur Google, même près de chez toi</span></li>
+                        <li class="No"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Opportunités perdues en continu</span></li>
+                    </ul>
+                </div>
+                <div class="EvoCol">
+                    <div class="EvoStep" aria-hidden="true"><span class="EvoNum">N°02</span><span class="EvoRail"></span></div>
+                    <div class="EvoHead">
+                        <h3>Site peu performant</h3>
+                        <p class="EvoDesc">Tu es visible, mais tu ne convertis pas.</p>
+                    </div>
+                    <ul class="EvoList">
+                        <li class="No"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Design daté : perte de confiance</span></li>
+                        <li class="No"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Template générique, image en dessous de ta valeur</span></li>
+                        <li class="No"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Message flou, offre mal comprise</span></li>
+                        <li class="No"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Site lent, performances dans le rouge</span></li>
+                        <li class="No"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Navigation confuse, peu engageante</span></li>
+                        <li class="No"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Aucun parcours pensé pour la conversion</span></li>
+                    </ul>
+                </div>
+                <div class="EvoCol EvoWin">
+                    <div class="EvoStep" aria-hidden="true"><span class="EvoNum">N°03</span><span class="EvoRail"></span></div>
+                    <div class="EvoHead">
+                        <h3>Site Lennouille</h3>
+                        <p class="EvoDesc">Tu inspires confiance et transformes l'intérêt en contacts.</p>
+                    </div>
+                    <ul class="EvoList">
+                        <li class="Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>Design 100 % sur-mesure, aligné sur ton ADN</span></li>
+                        <li class="Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>Parcours UX pensé pour la conversion et la prise de contact</span></li>
+                        <li class="Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>Performances Lighthouse dans le vert (90+)</span></li>
+                        <li class="Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>SEO local intégré (JSON-LD)</span></li>
+                        <li class="Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>100 % responsive</span></li>
+                        <li class="Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>Un seul interlocuteur, du brief à la mise en ligne</span></li>
+                    </ul>
+                </div>
+                </div>
+            </div>
+        </section>
+        {% include clients.html %}
+        {% include cities.html %}
+        <section class="Compare" aria-labelledby="CompareTitle">
+            <h2 class="CompareTitle" id="CompareTitle">Lennouille vs. Agence vs. DIY</h2>
+            <p class="CompareLead">Pourquoi un designer indépendant plutôt qu'une agence ou un outil en ligne ? Voici la comparaison, point par point.</p>
+            <div class="CompareWrap" tabindex="0" role="region" aria-label="Tableau comparatif (défilement horizontal sur petit écran)">
+                <table class="CompareTable">
+                    <caption class="CmpSr">Comparaison entre Lennouille, une agence et un outil en ligne (Wix, Squarespace)</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" class="ColCrit">Critère</th>
+                            <th scope="col" class="ColMe">Lennouille</th>
+                            <th scope="col">Agence</th>
+                            <th scope="col">DIY (Wix / Squarespace)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Prix</th>
+                            <td class="ColMe"><span class="Txt">Dès 500 € · devis clair avant engagement</span></td>
+                            <td><span class="Txt">Sur devis</span></td>
+                            <td><span class="Txt">Abonnement mensuel</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Interlocuteur</th>
+                            <td class="ColMe"><span class="Txt">Un seul : le designer</span></td>
+                            <td><span class="Txt">Chef de projet intermédiaire</span></td>
+                            <td><span class="Txt">Aucun, tu gères seul</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Délai de livraison</th>
+                            <td class="ColMe"><span class="Txt">Sans attendre des semaines de retour</span></td>
+                            <td><span class="Txt">Souvent plusieurs semaines</span></td>
+                            <td><span class="Txt">À toi de gérer</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Design sur-mesure</th>
+                            <td class="ColMe"><span class="Mark Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span class="CmpSr">Oui</span></span></td>
+                            <td><span class="Mark Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span class="CmpSr">Oui</span></span></td>
+                            <td><span class="Mark No"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="CmpSr">Non</span></span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Code sur-mesure, sans surcouche</th>
+                            <td class="ColMe"><span class="Mark Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span class="CmpSr">Oui</span></span></td>
+                            <td><span class="Txt Soft">Variable</span></td>
+                            <td><span class="Mark No"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="CmpSr">Non</span></span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">SEO local &amp; performances (Lighthouse 90+)</th>
+                            <td class="ColMe"><span class="Mark Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span class="CmpSr">Oui</span></span></td>
+                            <td><span class="Txt Soft">Variable</span></td>
+                            <td><span class="Txt Soft">Limité</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Parcours UX pensé pour la conversion</th>
+                            <td class="ColMe"><span class="Mark Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span class="CmpSr">Oui</span></span></td>
+                            <td><span class="Txt Soft">Variable</span></td>
+                            <td><span class="Mark No"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="CmpSr">Non</span></span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tests avec de vrais utilisateurs</th>
+                            <td class="ColMe"><span class="Mark Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span class="CmpSr">Oui</span></span></td>
+                            <td><span class="Txt Soft">Variable</span></td>
+                            <td><span class="Mark No"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="CmpSr">Non</span></span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Ajustements après la mise en ligne</th>
+                            <td class="ColMe"><span class="Mark Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span class="CmpSr">Oui</span></span></td>
+                            <td><span class="Txt Soft">Variable</span></td>
+                            <td><span class="Mark No"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="CmpSr">Non</span></span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Rendez-vous sur place (Poitiers, Reims) ou en visio</th>
+                            <td class="ColMe"><span class="Mark Yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span class="CmpSr">Oui</span></span></td>
+                            <td><span class="Txt Soft">Variable</span></td>
+                            <td><span class="Mark No"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="CmpSr">Non</span></span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="CompareNote">Un doute ? On en discute lors d'un <a href="/contact">premier échange offert</a>. Réponse sous 24h.</p>
+        </section>
         {% include cta.html %}
+        {% include faq.html page="services" %}
         {% include footer.html %}
     </main>
-<!-- Anims -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<!-- Scripts -->
     <script src="/script.js"></script>
     <script src="/anims.js" defer></script>

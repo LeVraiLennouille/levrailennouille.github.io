@@ -2,42 +2,18 @@
 layout: law
 law_slug: loi-de-jakob
 title: "Loi de Jakob : les habitudes du web en UX | Le fichier UX"
-description: "Les utilisateurs passent le plus clair de leur temps sur d’autres sites : ils attendent que le vôtre fonctionne pareil, sans avoir à réapprendre."
+description: "Les utilisateurs passent le plus clair de leur temps sur d’autres sites : ils attendent que le tien fonctionne pareil, sans avoir à réapprendre."
 short_title: "Loi de Jakob"
 section: "Principes de conception"
 schema_type: Article
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
-        <section class="SecondaryHero">
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <a href="/ux">UX</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Loi de Jakob</span>
-                </nav>
-                <span class="Category">Principes de conception · UX n°14</span>
-                <h1 class="Title">Loi de Jakob</h1>
-                <p class="SubTitle">Les utilisateurs passent le plus clair de leur temps sur d’autres sites : ils attendent que le vôtre fonctionne pareil.</p>
-            </div>
-        </section>
         <section class="Block" id="principe">
             <div class="SectionTitle">
                 <span class="Eyebrow">Le principe</span>
                 <h2 class="Title">Ce que dit cette loi</h2>
             </div>
-            <p class="Intro">Les utilisateurs passent le plus clair de leur temps sur d’autres sites : ils attendent que le vôtre fonctionne pareil.</p>
-        </section>
-        <section class="Block Alt" id="cles">
-            <div class="SectionTitle">
-                <span class="Eyebrow">Points clés</span>
-                <h2 class="Title">Ce qu’il faut retenir</h2>
-            </div>
-            <ul class="Takeaways">
-                <li>Les utilisateurs transposent d’un produit à l’autre les attentes qu’ils ont construites ailleurs, dès que les deux se ressemblent.</li>
-                <li>S’appuyer sur des modèles mentaux déjà connus permet aux utilisateurs de se concentrer sur leur tâche plutôt que d’apprendre un nouveau système.</li>
-                <li>Lors d’un changement d’interface, laisser un temps de transition — par exemple un accès temporaire à l’ancienne version — limite le sentiment de rupture.</li>
-            </ul>
+            <p class="Intro">Les utilisateurs passent le plus clair de leur temps sur d’autres sites : ils attendent que le tien fonctionne pareil.</p>
         </section>
         <section class="Block" id="origines">
             <div class="SectionTitle">
@@ -46,7 +22,7 @@ schema_type: Article
             </div>
             <p class="Intro">Cette loi doit son nom à Jakob Nielsen, cofondateur du Nielsen Norman Group avec Don Norman, et pionnier du mouvement de l’évaluation heuristique en ergonomie logicielle.</p>
         </section>
-        <section class="Block Alt" id="pratique">
+        <section class="Block" id="pratique">
             <div class="SectionTitle">
                 <span class="Eyebrow">En pratique</span>
                 <h2 class="Title">Un exemple concret</h2>
@@ -61,9 +37,9 @@ schema_type: Article
         <section class="Block" id="demo">
             <div class="SectionTitle">
                 <span class="Eyebrow">Démonstration</span>
-                <h2 class="Title">Où cliqueriez-vous par réflexe&nbsp;?</h2>
+                <h2 class="Title">Où cliquerais-tu par réflexe&nbsp;?</h2>
             </div>
-            <p class="Intro">Imaginez un site un peu particulier. Cliquez sur l’icône qui, selon vous, sert à rechercher quelque chose.</p>
+            <p class="Intro">Imagine un site un peu particulier. Clique sur l’icône qui, selon toi, sert à rechercher quelque chose.</p>
             <div class="DemoBox">
                 <div class="JkRow" id="jkRow">
                     <button class="JkIcon" data-icon="home" type="button" aria-label="Accueil">🏠</button>
@@ -75,6 +51,17 @@ schema_type: Article
                 </div>
                 <div class="DemoResult" id="jkResult" aria-live="polite"></div>
             </div>
+        </section>
+        <section class="Block" id="cles">
+            <div class="SectionTitle">
+                <span class="Eyebrow">Points clés</span>
+                <h2 class="Title">Ce qu’il faut retenir</h2>
+            </div>
+            <ul class="Takeaways">
+                <li>Les utilisateurs transposent d’un produit à l’autre les attentes qu’ils ont construites ailleurs, dès que les deux se ressemblent.</li>
+                <li>S’appuyer sur des modèles mentaux déjà connus permet aux utilisateurs de se concentrer sur leur tâche plutôt que d’apprendre un nouveau système.</li>
+                <li>Lors d’un changement d’interface, laisser un temps de transition — par exemple un accès temporaire à l’ancienne version — limite le sentiment de rupture.</li>
+            </ul>
         </section>
         <section class="Block" id="liees">
             <div class="SectionTitle">
@@ -100,9 +87,9 @@ schema_type: Article
                     var choice = btn.getAttribute('data-icon');
                     result.className = 'DemoResult show';
                     if(choice === 'search'){
-                        result.innerHTML = 'Vous avez cliqué sur la loupe — le réflexe presque universel. C’est exactement ce que prédit la loi de Jakob&nbsp;: sans même y réfléchir, vous avez transposé une convention apprise sur des dizaines d’autres sites.';
+                        result.innerHTML = 'Tu as cliqué sur la loupe — le réflexe presque universel. C’est exactement ce que prédit la loi de Jakob&nbsp;: sans même y réfléchir, tu as transposé une convention apprise sur des dizaines d’autres sites.';
                     } else {
-                        result.innerHTML = 'Vous avez résisté au réflexe de la loupe 🔍 — plus rare&nbsp;! Peut-être que l’annonce d’un site « particulier » vous a mis en alerte. Cela confirme la force de cette convention par l’exception&nbsp;: il a fallu un signal explicite pour la contourner.';
+                        result.innerHTML = 'Tu as résisté au réflexe de la loupe 🔍 — plus rare&nbsp;! Peut-être que l’annonce d’un site « particulier » t’a mis en alerte. Cela confirme la force de cette convention par l’exception&nbsp;: il a fallu un signal explicite pour la contourner.';
                     }
                 });
             });

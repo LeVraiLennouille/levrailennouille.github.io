@@ -1,0 +1,85 @@
+{%- assign h = include.data -%}
+{%- if h == nil and page.hero -%}
+  {%- assign h = site.data.heroes.pages[page.hero] -%}
+{%- endif -%}
+{%- assign title = include.title | default: h.title -%}
+{%- assign subtitle = include.subtitle | default: h.subtitle -%}
+{%- assign category = include.category | default: h.category -%}
+{%- assign decor = include.decor | default: h.decor -%}
+{%- assign crumbs = include.crumbs | default: h.crumbs -%}
+{%- assign current = include.current | default: h.current -%}
+{%- assign current_aria = include.current_aria | default: h.current_aria -%}
+{%- assign extra = include.class | default: h.class -%}
+{%- assign visual = include.visual | default: h.visual -%}
+{%- assign cta = h.cta -%}
+{%- assign meta = h.meta -%}
+{%- assign _crumbs_data = site.data.crumbs[crumbs] -%}
+{%- if _crumbs_data -%}
+  {%- assign crumbs = _crumbs_data -%}
+{%- endif -%}
+<section class="SecondaryHero{% if extra %} {{ extra }}{% endif %}{% unless visual or decor %} NoVisual{% endunless %}">
+    <div class="HeroInner">
+        <div class="HeroCopy">
+            {%- if crumbs %}
+            <nav class="Breadcrumb" aria-label="Fil d’ariane">
+                {%- for c in crumbs %}
+                <a href="{{ c.href }}">{{ c.label }}</a>
+                <span class="Sep">/</span>
+                {%- endfor %}
+                <span class="Current"{% if current_aria %} aria-current="page"{% endif %}>{{ current }}</span>
+            </nav>
+            {%- endif %}
+            {%- if category %}
+            <span class="Category">{{ category }}</span>
+            {%- endif %}
+            <h1 class="Title">{{ title }}</h1>
+            {%- if subtitle %}
+            <p class="SubTitle">{{ subtitle }}</p>
+            {%- endif %}
+            {%- if include.cta %}
+            {{ include.cta }}
+            {%- elsif cta %}
+            {%- if cta.action == "print" %}
+            <button type="button" class="ArrowBtn" onclick="window.print()"{% if cta.aria_label %} aria-label="{{ cta.aria_label }}"{% endif %}>{{ cta.label }} <span class="Arrow" aria-hidden="true">{{ cta.arrow | default: "→" }}</span></button>
+            {%- else %}
+            <a href="{{ cta.href }}" class="ArrowBtn">{{ cta.label }} <span class="Arrow" aria-hidden="true">{{ cta.arrow | default: "→" }}</span></a>
+            {%- endif %}
+            {%- endif %}
+            {%- if include.meta %}
+            {{ include.meta }}
+            {%- elsif meta %}
+            <div class="Meta">
+                {%- for item in meta %}
+                {%- unless forloop.first %}
+                <span class="Dot" aria-hidden="true"></span>
+                {%- endunless %}
+                {%- if item.include %}
+                <span{% if item.id %} id="{{ item.id }}"{% endif %}>{% include {{ item.include }} %}</span>
+                {%- elsif item.updated %}
+                {%- assign _updated = page.last_modified_at | default: site.time %}
+                <span>Mis à jour le <time datetime="{{ _updated | date_to_xmlschema }}">{{ _updated | date: "%d/%m/%Y" }}</time></span>
+                {%- elsif item.text %}
+                <span{% if item.id %} id="{{ item.id }}"{% endif %}>{{ item.text }}</span>
+                {%- else %}
+                <span>{{ item }}</span>
+                {%- endif %}
+                {%- endfor %}
+            </div>
+            {%- endif %}
+        </div>
+        {%- if visual %}
+        {%- assign _visual_path = "hero-visuals/" | append: visual | append: ".html" %}
+        <figure class="HeroVisual">
+            {% include {{ _visual_path }} %}
+        </figure>
+        {%- elsif decor %}
+        {%- assign _longest = 0 %}
+        {%- for word in decor %}{% assign _len = word | size %}{% if _len > _longest %}{% assign _longest = _len %}{% endif %}{% endfor %}
+        <div class="Decor" style="--Chars: {{ _longest }}" aria-hidden="true">
+            {%- for word in decor %}
+            <span>{{ word }}</span>
+            {%- endfor %}
+        </div>
+        {%- endif %}
+    </div>
+</section>

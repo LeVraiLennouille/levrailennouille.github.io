@@ -6,38 +6,14 @@ description: "C’est l’effort mental nécessaire pour comprendre une interfac
 short_title: "Charge cognitive"
 section: "Mémoire & charge cognitive"
 schema_type: Article
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
-        <section class="SecondaryHero">
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <a href="/ux">UX</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Charge cognitive</span>
-                </nav>
-                <span class="Category">Mémoire & charge cognitive · UX n°03</span>
-                <h1 class="Title">Charge cognitive</h1>
-                <p class="SubTitle">C’est l’effort mental nécessaire pour comprendre une interface ; au-delà d’un certain seuil, l’utilisateur décroche.</p>
-            </div>
-        </section>
         <section class="Block" id="principe">
             <div class="SectionTitle">
                 <span class="Eyebrow">Le principe</span>
                 <h2 class="Title">Ce que dit cette loi</h2>
             </div>
             <p class="Intro">C’est l’effort mental nécessaire pour comprendre une interface ; au-delà d’un certain seuil, l’utilisateur décroche.</p>
-        </section>
-        <section class="Block Alt" id="cles">
-            <div class="SectionTitle">
-                <span class="Eyebrow">Points clés</span>
-                <h2 class="Title">Ce qu’il faut retenir</h2>
-            </div>
-            <ul class="Takeaways">
-                <li>Quand la quantité d’information à traiter dépasse ce que l’esprit peut gérer, les tâches deviennent plus difficiles et des détails sont manqués.</li>
-                <li>La charge cognitive intrinsèque correspond à l’effort nécessaire pour comprendre une information et suivre ses propres objectifs.</li>
-                <li>La charge cognitive extrinsèque correspond aux éléments d’interface superflus, qui mobilisent de l’attention sans aider à la compréhension.</li>
-            </ul>
         </section>
         <section class="Block" id="origines">
             <div class="SectionTitle">
@@ -46,7 +22,7 @@ schema_type: Article
             </div>
             <p class="Intro">La théorie de la charge cognitive est développée à la fin des années 1980 par John Sweller, qui prolonge les travaux de George Miller sur le traitement de l’information, avec l’idée que la conception pédagogique peut être utilisée pour la réduire chez l’apprenant.</p>
         </section>
-        <section class="Block Alt" id="pratique">
+        <section class="Block" id="pratique">
             <div class="SectionTitle">
                 <span class="Eyebrow">En pratique</span>
                 <h2 class="Title">Un exemple concret</h2>
@@ -61,16 +37,16 @@ schema_type: Article
         <section class="Block" id="demo">
             <div class="SectionTitle">
                 <span class="Eyebrow">Démonstration</span>
-                <h2 class="Title">Chronométrez votre propre recherche</h2>
+                <h2 class="Title">Chronomètre ton propre recherche</h2>
             </div>
-            <p class="Intro">Deux tableaux de bord, une seule mission&nbsp;: trouver le <strong>taux de conversion</strong> le plus vite possible. Essayez d’abord la version surchargée, puis la version triée par priorité, et comparez vos deux temps.</p>
+            <p class="Intro">Deux tableaux de bord, une seule mission&nbsp;: trouver le <strong>taux de conversion</strong> le plus vite possible. Essaie d’abord la version surchargée, puis la version triée par priorité, et compare tes deux temps.</p>
             <div class="DemoBox">
                 <div class="DemoActions">
                     <button class="DemoBtn" id="ccStartOverload" type="button">Essayer la vue surchargée</button>
                     <button class="DemoBtn" id="ccStartClean" type="button">Essayer la vue allégée</button>
                 </div>
                 <div class="CcStage" id="ccStage" hidden>
-                    <p class="CcTimer">⏱ <span id="ccTime">0.0</span>s — cliquez sur « Taux de conversion »</p>
+                    <p class="CcTimer">⏱ <span id="ccTime">0.0</span>s — clique sur « Taux de conversion »</p>
                     <div class="CcGrid" id="ccGrid"></div>
                 </div>
                 <div class="DemoScores">
@@ -79,6 +55,17 @@ schema_type: Article
                 </div>
                 <div class="DemoResult" id="ccResult" aria-live="polite"></div>
             </div>
+        </section>
+        <section class="Block" id="cles">
+            <div class="SectionTitle">
+                <span class="Eyebrow">Points clés</span>
+                <h2 class="Title">Ce qu’il faut retenir</h2>
+            </div>
+            <ul class="Takeaways">
+                <li>Quand la quantité d’information à traiter dépasse ce que l’esprit peut gérer, les tâches deviennent plus difficiles et des détails sont manqués.</li>
+                <li>La charge cognitive intrinsèque correspond à l’effort nécessaire pour comprendre une information et suivre ses propres objectifs.</li>
+                <li>La charge cognitive extrinsèque correspond aux éléments d’interface superflus, qui mobilisent de l’attention sans aider à la compréhension.</li>
+            </ul>
         </section>
         <section class="Block" id="liees">
             <div class="SectionTitle">
@@ -179,12 +166,12 @@ schema_type: Article
                 if(o !== '—' && c !== '—'){
                     var of = parseFloat(o), cf = parseFloat(c);
                     if(of > cf && cf > 0){
-                        result.innerHTML = 'Vous avez mis <strong>'+(of / cf).toFixed(1)+'&times; plus de temps</strong> dans la vue surchargée que dans la vue allégée ('+o+' contre '+c+'). Trier l’information par priorité réduit directement l’effort mental nécessaire pour trouver ce qui compte.';
+                        result.innerHTML = 'Tu as mis <strong>'+(of / cf).toFixed(1)+'&times; plus de temps</strong> dans la vue surchargée que dans la vue allégée ('+o+' contre '+c+'). Trier l’information par priorité réduit directement l’effort mental nécessaire pour trouver ce qui compte.';
                     } else {
                         result.innerHTML = 'Vue surchargée&nbsp;: '+o+' — Vue allégée&nbsp;: '+c+'. Sur un seul essai, le hasard joue aussi son rôle&nbsp;; à grande échelle, c’est presque toujours la version triée par priorité qui l’emporte.';
                     }
                 } else {
-                    result.innerHTML = 'Temps enregistré. Essayez maintenant l’autre version pour comparer.';
+                    result.innerHTML = 'Temps enregistré. Essaie maintenant l’autre version pour comparer.';
                 }
             });
         })();

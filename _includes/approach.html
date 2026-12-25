@@ -1,0 +1,26 @@
+<section class="Approach" aria-labelledby="ApproachTitle">
+    <h2 class="CmpSr" id="ApproachTitle">Mon accompagnement en trois temps</h2>
+    <div class="ApproachInner">
+        <div class="ApproachTop">
+            <p class="ApproachIntro">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3.5 6.5L12 13 8.5 9.5 12 3zM12 13v5.5M9.5 21h5M12 18.5V21"/></svg>
+                {{ site.data.approach.intro }}
+            </p>
+            <a class="ApproachBtn CursorHover" href="{{ site.data.approach.button_url | relative_url }}">{{ site.data.approach.button_label }}</a>
+        </div>
+
+        <div class="ApproachCols">
+            {%- for c in site.data.approach.columns %}
+            <div class="ApproachCol {{ c.accent }}">
+                <p class="ApproachLabel">{{ c.label }}</p>
+                <h3 class="ApproachHeading">{{ c.title }}</h3>
+                <ul class="ApproachList">
+                    {%- for it in c.items %}
+                    <li>{{ it }}</li>
+                    {%- endfor %}
+                </ul>
+            </div>
+            {%- endfor %}
+        </div>
+    </div>
+</section>

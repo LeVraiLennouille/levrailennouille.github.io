@@ -6,38 +6,14 @@ description: "Nos jugements suivent des raccourcis mentaux systématiques, pas t
 short_title: "Biais cognitif"
 section: "Décision & comportement"
 schema_type: Article
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
-        <section class="SecondaryHero">
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <a href="/ux">UX</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Biais cognitif</span>
-                </nav>
-                <span class="Category">Décision & comportement · UX n°02</span>
-                <h1 class="Title">Biais cognitif</h1>
-                <p class="SubTitle">Nos jugements suivent des raccourcis mentaux systématiques, pas toujours rationnels, qui influencent nos décisions.</p>
-            </div>
-        </section>
         <section class="Block" id="principe">
             <div class="SectionTitle">
                 <span class="Eyebrow">Le principe</span>
                 <h2 class="Title">Ce que dit cette loi</h2>
             </div>
             <p class="Intro">Nos jugements suivent des raccourcis mentaux systématiques, pas toujours rationnels, qui influencent nos décisions.</p>
-        </section>
-        <section class="Block Alt" id="cles">
-            <div class="SectionTitle">
-                <span class="Eyebrow">Points clés</span>
-                <h2 class="Title">Ce qu’il faut retenir</h2>
-            </div>
-            <ul class="Takeaways">
-                <li>Plutôt que d’analyser chaque situation en détail, l’esprit économise de l’énergie mentale en s’appuyant sur des raccourcis fondés sur l’expérience passée.</li>
-                <li>Prendre conscience de ses propres biais ne les élimine pas, mais aide à les repérer chez soi et chez les autres, et à limiter les erreurs de jugement qu’ils entraînent.</li>
-                <li>Le biais de confirmation, qui pousse à rechercher les informations confirmant ce que l’on croit déjà, en est un exemple courant.</li>
-            </ul>
         </section>
         <section class="Block" id="origines">
             <div class="SectionTitle">
@@ -46,7 +22,7 @@ schema_type: Article
             </div>
             <p class="Intro">La notion de biais cognitif est formulée par Amos Tversky et Daniel Kahneman en 1972, après qu’ils ont constaté que le jugement humain s’écarte systématiquement de la théorie du choix rationnel, en s’appuyant sur des raccourcis mentaux plutôt que sur une analyse complète.</p>
         </section>
-        <section class="Block Alt" id="pratique">
+        <section class="Block" id="pratique">
             <div class="SectionTitle">
                 <span class="Eyebrow">En pratique</span>
                 <h2 class="Title">Un exemple concret</h2>
@@ -61,9 +37,9 @@ schema_type: Article
         <section class="Block" id="demo">
             <div class="SectionTitle">
                 <span class="Eyebrow">Démonstration</span>
-                <h2 class="Title">Que feriez-vous, là, maintenant&nbsp;?</h2>
+                <h2 class="Title">Que ferais-tu, là, maintenant&nbsp;?</h2>
             </div>
-            <p class="Intro">Voici un écran de préférences comme on en croise à chaque inscription. Les cases sont déjà cochées par défaut. Faites ce que vous feriez normalement, puis validez.</p>
+            <p class="Intro">Voici un écran de préférences comme on en croise à chaque inscription. Les cases sont déjà cochées par défaut. Faites ce que tu ferais normalement, puis valide.</p>
             <div class="DemoBox">
                 <div class="BcList">
                     <label class="BcRow">
@@ -83,7 +59,7 @@ schema_type: Article
                     <label class="BcRow">
                         <span>
                             <strong>Activer les suggestions personnalisées</strong>
-                            <small>Basées sur votre historique d’activité.</small>
+                            <small>Basées sur ton historique d’activité.</small>
                         </span>
                         <input type="checkbox" class="BcToggle" checked data-pref="suggest">
                     </label>
@@ -94,6 +70,17 @@ schema_type: Article
                 </div>
                 <div class="DemoResult" id="bcResult" aria-live="polite"></div>
             </div>
+        </section>
+        <section class="Block" id="cles">
+            <div class="SectionTitle">
+                <span class="Eyebrow">Points clés</span>
+                <h2 class="Title">Ce qu’il faut retenir</h2>
+            </div>
+            <ul class="Takeaways">
+                <li>Plutôt que d’analyser chaque situation en détail, l’esprit économise de l’énergie mentale en s’appuyant sur des raccourcis fondés sur l’expérience passée.</li>
+                <li>Prendre conscience de ses propres biais ne les élimine pas, mais aide à les repérer chez soi et chez les autres, et à limiter les erreurs de jugement qu’ils entraînent.</li>
+                <li>Le biais de confirmation, qui pousse à rechercher les informations confirmant ce que l’on croit déjà, en est un exemple courant.</li>
+            </ul>
         </section>
         <section class="Block" id="liees">
             <div class="SectionTitle">
@@ -117,9 +104,9 @@ schema_type: Article
                 var changed = total - stillChecked;
                 result.className = 'DemoResult show';
                 if(changed === 0){
-                    result.innerHTML = 'Vous avez laissé les <strong>'+total+' cases</strong> exactement comme elles étaient. C’est le comportement le plus courant&nbsp;: par défaut, on garde ce qui est déjà coché, même sans l’avoir choisi soi-même. C’est le biais du statu quo.';
+                    result.innerHTML = 'Tu as laissé les <strong>'+total+' cases</strong> exactement comme elles étaient. C’est le comportement le plus courant&nbsp;: par défaut, on garde ce qui est déjà coché, même sans l’avoir choisi soi-même. C’est le biais du statu quo.';
                 } else {
-                    result.innerHTML = 'Vous avez décoché <strong>'+changed+' case'+(changed > 1 ? 's' : '')+'</strong> sur '+total+'. C’est plus rare&nbsp;: la majorité des utilisateurs laissent les réglages pré-cochés tels quels, par simple inertie. Le fait que ces cases soient cochées par défaut n’est jamais neutre.';
+                    result.innerHTML = 'Tu as décoché <strong>'+changed+' case'+(changed > 1 ? 's' : '')+'</strong> sur '+total+'. C’est plus rare&nbsp;: la majorité des utilisateurs laissent les réglages pré-cochés tels quels, par simple inertie. Le fait que ces cases soient cochées par défaut n’est jamais neutre.';
                 }
                 validateBtn.disabled = true;
             });

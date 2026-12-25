@@ -4,6 +4,7 @@
     {%- assign biz = site.data.business -%}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/transition.js"></script>
     <title>{{ page.title | escape }}</title>
 
     <meta name="description" content="{{ page.description | escape }}">
@@ -26,15 +27,12 @@
     <meta name="twitter:title" content="{{ page.title | escape }}">
     <meta name="twitter:description" content="{{ page.description | escape }}">
     <meta name="twitter:image" content="{{ biz.url }}/assets/og-preview.png">
-    <meta name="twitter:site" content="@LennyGdr19">
-    <meta name="twitter:creator" content="@LennyGdr19">
 
     <link rel="canonical" href="{{ biz.url }}/ux/laws/{{ page.law_slug }}">
     <meta name="theme-color" content="#1c1c1e">
     {% include theme-init.html %}
     <link href="/style.css" rel="stylesheet">
-    <link href="/ux/laws/laws.css" rel="stylesheet">
-    <link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     {%- assign page_url = biz.url | append: "/ux/laws/" | append: page.law_slug | append: "/" -%}
     <script type="application/ld+json">
     {
@@ -110,15 +108,19 @@
     </script>
 </head>
 <body>
-    <main class="UX SubPage" id="top">
+    <main class="UX SubPage Law" id="top">
         {% include header.html %}
+        {%- assign hero_data = site.data.heroes.laws[page.law_slug] %}
+        {%- assign _law = site.data.laws.laws | where: "slug", page.law_slug | first -%}
+        {%- assign _cat = site.data.laws.cats | where: "id", _law.cat | first -%}
+        {%- assign art_cat = _cat.label -%}
+        {%- assign art_num_label = _law.code -%}
+        {% include secondary-hero.html data=hero_data class="LawHero" visual="law" %}
         {{ content }}
         {% include footer.html %}
     </main>
-<!-- Anims -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<!-- Scripts -->
     <script src="/script.js"></script>
     <script src="/anims.js" defer></script>
 </body>

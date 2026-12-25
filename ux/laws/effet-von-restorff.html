@@ -6,38 +6,14 @@ description: "Dans un ensemble d’éléments similaires, celui qui se distingue
 short_title: "Effet Von Restorff"
 section: "Mémoire & charge cognitive"
 schema_type: Article
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
-        <section class="SecondaryHero">
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <a href="/ux">UX</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Effet Von Restorff</span>
-                </nav>
-                <span class="Category">Mémoire & charge cognitive · UX n°08</span>
-                <h1 class="Title">Effet Von Restorff</h1>
-                <p class="SubTitle">Dans un ensemble d’éléments similaires, celui qui se distingue est celui dont on se souvient le mieux.</p>
-            </div>
-        </section>
         <section class="Block" id="principe">
             <div class="SectionTitle">
                 <span class="Eyebrow">Le principe</span>
                 <h2 class="Title">Ce que dit cette loi</h2>
             </div>
             <p class="Intro">Dans un ensemble d’éléments similaires, celui qui se distingue est celui dont on se souvient le mieux.</p>
-        </section>
-        <section class="Block Alt" id="cles">
-            <div class="SectionTitle">
-                <span class="Eyebrow">Points clés</span>
-                <h2 class="Title">Ce qu’il faut retenir</h2>
-            </div>
-            <ul class="Takeaways">
-                <li>Rendre une information ou une action clé visuellement distincte du reste augmente ses chances d’être remarquée et mémorisée.</li>
-                <li>Utiliser cette mise en avant avec parcimonie, pour éviter que plusieurs éléments ne se fassent concurrence ou ne soient confondus avec de la publicité.</li>
-                <li>Ne jamais s’appuyer uniquement sur la couleur pour signaler un contraste important, au risque d’exclure les personnes daltoniennes ou malvoyantes.</li>
-            </ul>
         </section>
         <section class="Block" id="origines">
             <div class="SectionTitle">
@@ -46,7 +22,7 @@ schema_type: Article
             </div>
             <p class="Intro">La psychiatre allemande Hedwig von Restorff démontre en 1933 que, dans une liste d’éléments similaires, celui qui se distingue des autres est bien mieux mémorisé que le reste de la liste.</p>
         </section>
-        <section class="Block Alt" id="pratique">
+        <section class="Block" id="pratique">
             <div class="SectionTitle">
                 <span class="Eyebrow">En pratique</span>
                 <h2 class="Title">Un exemple concret</h2>
@@ -63,19 +39,30 @@ schema_type: Article
                 <span class="Eyebrow">Démonstration</span>
                 <h2 class="Title">Le mot qui sort du lot reste-t-il en mémoire&nbsp;?</h2>
             </div>
-            <p class="Intro">11 mots s’affichent 5 secondes. Un seul se distingue visuellement des autres. Mémorisez-en le plus possible.</p>
+            <p class="Intro">11 mots s’affichent 5 secondes. Un seul se distingue visuellement des autres. Mémorises-en le plus possible.</p>
             <div class="DemoBox">
                 <div class="DemoActions">
                     <button class="DemoBtn" id="vrStart" type="button">Afficher la liste</button>
                 </div>
                 <div class="VrGrid" id="vrStage" hidden></div>
                 <div class="DemoRecall" id="vrRecall" hidden>
-                    <label for="vrInput" class="DemoRecallLabel">Tapez les mots dont vous vous souvenez, séparés par des virgules&nbsp;:</label>
+                    <label for="vrInput" class="DemoRecallLabel">Tape les mots dont tu te souviens, séparés par des virgules&nbsp;:</label>
                     <textarea class="DemoTextarea" id="vrInput" rows="2" placeholder="ex : arbre, valise…"></textarea>
                     <button class="DemoBtn" id="vrCheck" type="button">Voir mon score</button>
                 </div>
                 <div class="DemoResult" id="vrResult" aria-live="polite"></div>
             </div>
+        </section>
+        <section class="Block" id="cles">
+            <div class="SectionTitle">
+                <span class="Eyebrow">Points clés</span>
+                <h2 class="Title">Ce qu’il faut retenir</h2>
+            </div>
+            <ul class="Takeaways">
+                <li>Rendre une information ou une action clé visuellement distincte du reste augmente ses chances d’être remarquée et mémorisée.</li>
+                <li>Utiliser cette mise en avant avec parcimonie, pour éviter que plusieurs éléments ne se fassent concurrence ou ne soient confondus avec de la publicité.</li>
+                <li>Ne jamais s’appuyer uniquement sur la couleur pour signaler un contraste important, au risque d’exclure les personnes daltoniennes ou malvoyantes.</li>
+            </ul>
         </section>
         <section class="Block" id="liees">
             <div class="SectionTitle">
@@ -128,11 +115,11 @@ schema_type: Article
 
                 result.className = 'DemoResult show';
                 if(oddHit && othersHit <= othersTotal / 2){
-                    result.innerHTML = 'Vous avez retrouvé le mot mis en avant («&nbsp;'+WORDS[ODD_INDEX]+'&nbsp;») mais seulement <strong>'+othersHit+'/'+othersTotal+'</strong> mots ordinaires. C’est l’effet Von Restorff&nbsp;: au milieu d’éléments similaires, celui qui se distingue capte l’attention et reste en mémoire.';
+                    result.innerHTML = 'Tu as retrouvé le mot mis en avant («&nbsp;'+WORDS[ODD_INDEX]+'&nbsp;») mais seulement <strong>'+othersHit+'/'+othersTotal+'</strong> mots ordinaires. C’est l’effet Von Restorff&nbsp;: au milieu d’éléments similaires, celui qui se distingue capte l’attention et reste en mémoire.';
                 } else if(oddHit){
-                    result.innerHTML = 'Vous avez retrouvé le mot mis en avant («&nbsp;'+WORDS[ODD_INDEX]+'&nbsp;») et <strong>'+othersHit+'/'+othersTotal+'</strong> mots ordinaires. Sur un seul essai les résultats varient, mais à grande échelle, c’est presque toujours l’élément distinctif qui ressort en tête des scores de mémorisation.';
+                    result.innerHTML = 'Tu as retrouvé le mot mis en avant («&nbsp;'+WORDS[ODD_INDEX]+'&nbsp;») et <strong>'+othersHit+'/'+othersTotal+'</strong> mots ordinaires. Sur un seul essai les résultats varient, mais à grande échelle, c’est presque toujours l’élément distinctif qui ressort en tête des scores de mémorisation.';
                 } else {
-                    result.innerHTML = 'Vous n’avez pas retrouvé le mot mis en avant cette fois-ci ('+othersHit+'/'+othersTotal+' mots ordinaires retrouvés) — un seul essai ne suffit pas à conclure, mais l’effet Von Restorff est l’un des plus reproduits en psychologie de la mémoire.';
+                    result.innerHTML = 'Tu n’as pas retrouvé le mot mis en avant cette fois-ci ('+othersHit+'/'+othersTotal+' mots ordinaires retrouvés) — un seul essai ne suffit pas à conclure, mais l’effet Von Restorff est l’un des plus reproduits en psychologie de la mémoire.';
                 }
 
                 checkBtn.disabled = true;

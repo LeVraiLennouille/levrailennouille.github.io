@@ -1,0 +1,39 @@
+{%- assign _case = site.data.city_cases[include.city] -%}
+{%- if _case -%}
+<section class="CityCase">
+    <div class="SectionTitle">
+        <span class="Eyebrow">Étude de cas · {{ include.label | default: include.city }}</span>
+        <h2 class="Title">{{ _case.name }}</h2>
+    </div>
+    <article class="CaseCard{% unless _case.visual %} NoVisual{% endunless %}">
+        {%- if _case.visual %}
+        <figure class="CaseVisual">
+            <img src="{{ _case.visual | relative_url }}" alt="Aperçu du projet {{ _case.name | escape }}" loading="lazy">
+        </figure>
+        {%- endif %}
+        <div class="CaseBody">
+            <div class="CaseHead">
+                {%- if _case.logo != nil and _case.logo != "" %}
+                <span class="CaseLogo"><img src="{{ _case.logo | relative_url }}" alt="Logo {{ _case.name | escape }}" loading="lazy"></span>
+                {%- endif %}
+                <div>
+                    {%- if _case.kind %}<span class="ClientKind">{{ _case.kind }}</span>{% endif %}
+                    <p class="CaseBrief">{{ _case.brief }}</p>
+                </div>
+            </div>
+            <dl class="CaseFacts">
+                <div><dt>Ce que j'ai fait</dt><dd>{{ _case.role }}</dd></div>
+                <div><dt>Durée</dt><dd>{{ _case.duree }}</dd></div>
+            </dl>
+            <ul class="CaseMetrics">
+                {%- for m in _case.metrics %}
+                <li><strong data-counter>{{ m.value }}</strong><span>{{ m.label }}</span></li>
+                {%- endfor %}
+            </ul>
+            {%- if _case.url != nil and _case.url != "" %}
+            <a class="ClientLink" href="{{ _case.url | relative_url }}">Lire l'étude de cas <span aria-hidden="true">→</span></a>
+            {%- endif %}
+        </div>
+    </article>
+</section>
+{%- endif -%}

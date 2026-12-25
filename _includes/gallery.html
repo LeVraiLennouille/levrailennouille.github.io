@@ -1,0 +1,31 @@
+{%- assign g = site.data.galleries[include.key] -%}
+{%- assign imgs = g.images -%}
+<section class="Gallery" aria-labelledby="GalleryTitle-{{ include.key }}">
+    <header class="GalleryHead">
+        <div class="GalleryIntro">
+            <h2 class="GalleryTitle" id="GalleryTitle-{{ include.key }}">{{ g.title }}</h2>
+        </div>
+        {%- if g.link %}
+        <a class="GalleryLink CursorHover" href="{{ g.link.href }}"><span>{{ g.link.label }}</span></a>
+        {%- endif %}
+    </header>
+
+    <div class="GalleryGrid">
+        {%- for img in imgs limit: 6 %}
+        <figure class="GalleryItem Item{{ forloop.index }}">
+            {%- capture _pos %}{% if img.pos %}style="object-position: {{ img.pos }}"{% endif %}{% endcapture %}
+            <img src="{{ img.src }}" alt="{{ img.alt }}" loading="lazy" {{ _pos }}>
+            <figcaption>{{ img.alt }}</figcaption>
+        </figure>
+        {%- endfor %}
+        <div class="GalleryCta">
+            <h3>{{ g.cta.title }}</h3>
+            <div class="CtaActions">
+                {%- for l in g.cta.links %}
+                <a class="CtaBtn CursorHover" href="{{ l.href }}" target="_blank" rel="noopener noreferrer"><span>{{ l.label }}</span><span class="FxIcon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></span></a>
+                {%- endfor %}
+            </div>
+            <p>{{ g.cta.text }}</p>
+        </div>
+    </div>
+</section>

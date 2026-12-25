@@ -4,6 +4,8 @@ title: "Lenny Gadroy, UI/UX Designer freelance | Lennouille"
 description: "Lenny Gadroy, UI/UX Designer et webdesigner freelance à Poitiers : parcours, compétences en UI, UX et intégration front-end. Fondateur de Lennouille."
 robots: "index, follow, max-image-preview:large, max-snippet:-1"
 og_type: profile
+hero: about
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
 {%- assign biz = site.data.business -%}
 {%- assign page_url = biz.url | append: "/about" -%}
@@ -58,8 +60,9 @@ og_type: profile
         "url": "{{ biz.url }}"
       },
       "sameAs": [
-        "https://www.linkedin.com/in/LennyGadroy",
-        "https://x.com/LennyGdr19"
+        "https://linkedin.com/in/lennouille/",
+        "https://www.instagram.com/lennouille.fr/",
+        "https://github.com/LeVraiLennouille"
       ],
       "alumniOf": [
         {
@@ -114,335 +117,207 @@ og_type: profile
 
     <main class="About">
         {% include header.html %}
-        <section class="SecondaryHero">
-            <div class="Decor" aria-hidden="true">
-                <span>Lenny</span>
-                <span>Gadroy</span>
-            </div>
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">About</span>
-                </nav>
-                <h1 class="Title">Lenny Gadroy : mon profil de designer et développeur</h1>
-                <p class="SubTitle">Retrace mon parcours professionnel. Comprends ma méthode de travail pour organiser ton futur projet digital.</p>
-                <a href="/master/cv" class="ArrowBtn">CV de Lenny Gadroy <span class="Arrow" aria-hidden="true">→</span></a>
-            </div>
-        </section>
+        {% include secondary-hero.html %}
         {% include myself.html %}
         {% include designed-cta.html %}
+        {% include about-intro.html %}
         <section class="Timeline">
             <div class="SectionTitle">
                 <span class="Eyebrow">Parcours</span>
                 <h2 class="Title">Les étapes clés</h2>
             </div>
-            <ul class="TimelineList">
-                <li class="TimelineItem">
-                    <div class="Content">
-                        <span class="Badge">2023 → 2025</span>
+            <ol class="TimelineList">
+                <li class="TimelineRow">
+                    <span class="RowNum" aria-hidden="true">N°01</span>
+                    <span class="RowCat">Formation</span>
+                    <div class="RowMain">
                         <h3>BTS NDRC</h3>
-                        <p>Lycée Jean-Baptiste Colbert (<a href="/reims" class="InlineLink">Reims</a>). Apprendre à convaincre, c'est avant tout comprendre la psychologie de l'utilisateur. Cette formation m'a forgé un esprit d'analyse centré sur l'empathie et la création de contenus pertinents : la fondation indispensable pour toute démarche UX orientée conversion (Diplôme obtenu avec mention Bien).</p>
+                        <p>Lycée Jean-Baptiste Colbert (<a href="/villes/reims" class="InlineLink">Reims</a>). Apprendre à convaincre, c'est avant tout comprendre la psychologie de l'utilisateur. Cette formation m'a forgé un esprit d'analyse centré sur l'empathie et la création de contenus pertinents : la fondation indispensable pour toute démarche UX orientée conversion (Diplôme obtenu avec mention Bien).</p>
                     </div>
-                    <div class="Rail">
-                        <div class="Line"></div>
-                        <div class="Circle">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/>
-                                <path d="M22 10v6"/>
-                                <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
-                            </svg>
-                        </div>
-                    </div>
+                    <span class="RowMeta">2023 → 2025</span>
+                    <span class="RowIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>
                 </li>
-                <li class="TimelineItem">
-                    <div class="Content">
-                        <span class="Badge">2025 → 2026</span>
+                <li class="TimelineRow">
+                    <span class="RowNum" aria-hidden="true">N°02</span>
+                    <span class="RowCat">Formation</span>
+                    <div class="RowMain">
                         <h3>Licence CRRW</h3>
                         <p>EiSINe (Charleville-Mézières). Maîtriser le code (HTML, CSS, JS) pour designer des interfaces ancrées dans la réalité. Cette étape technique m'a appris à concevoir des maquettes UI non seulement esthétiques, mais surtout parfaitement intégrables, créant un pont sans friction entre la vision créative et le développement.</p>
                     </div>
-                    <div class="Rail">
-                        <div class="Line"></div>
-                        <div class="Circle">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/>
-                                <path d="M22 10v6"/>
-                                <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
-                            </svg>
-                        </div>
-                    </div>
+                    <span class="RowMeta">2025 → 2026</span>
+                    <span class="RowIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>
                 </li>
-                <li class="TimelineItem">
-                    <div class="Content">
-                        <span class="Badge">Depuis juillet 2026</span>
+                <li class="TimelineRow">
+                    <span class="RowNum" aria-hidden="true">N°03</span>
+                    <span class="RowCat">Freelance</span>
+                    <div class="RowMain">
                         <h3>UI / UX Designer & Intégrateur</h3>
-                        <p>Lancement de mon activité indépendante en tant que micro-entrepreneur. Mon quotidien : traquer le bruit visuel, réaliser des audits ergonomiques implacables et concevoir des systèmes de design sur-mesure. Je transforme vos concepts abstraits en parcours utilisateurs fluides, épurés et pensés pour l'action.</p>
+                        <p>Lancement de mon activité indépendante en tant que micro-entrepreneur. Mon quotidien : traquer le bruit visuel, réaliser des audits ergonomiques implacables et concevoir des systèmes de design sur-mesure. Je transforme tes concepts abstraits en parcours utilisateurs fluides, épurés et pensés pour l'action.</p>
                     </div>
-                    <div class="Rail">
-                        <div class="Line"></div>
-                        <div class="Circle">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>
-                            </svg>
-                        </div>
-                    </div>
+                    <span class="RowMeta">Depuis juillet 2026</span>
+                    <span class="RowIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span>
                 </li>
-                <li class="TimelineItem">
-                    <div class="Content">
-                        <span class="Badge">2026 → 2028</span>
+                <li class="TimelineRow">
+                    <span class="RowNum" aria-hidden="true">N°04</span>
+                    <span class="RowCat">Formation</span>
+                    <div class="RowMain">
                         <h3>Master Web éditorial et stratégie UX</h3>
-                        <p>Université de <a href="/poitiers" class="InlineLink">Poitiers</a>. Une spécialisation pointue pour affûter ma vision stratégique de l'expérience utilisateur. L'objectif : maîtriser sur le bout des doigts l'architecture de l'information, l'accessibilité et les rouages cognitifs pour concevoir des produits digitaux toujours plus performants et durables.</p>
+                        <p>Université de <a href="/villes/poitiers" class="InlineLink">Poitiers</a>. Une spécialisation pointue pour affûter ma vision stratégique de l'expérience utilisateur. L'objectif : maîtriser sur le bout des doigts l'architecture de l'information, l'accessibilité et les rouages cognitifs pour concevoir des produits digitaux toujours plus performants et durables.</p>
                     </div>
-                    <div class="Rail">
-                        <div class="Line"></div>
-                        <div class="Circle">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/>
-                                <path d="M22 10v6"/>
-                                <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
-                            </svg>
-                        </div>
-                    </div>
+                    <span class="RowMeta">2026 → 2028</span>
+                    <span class="RowIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>
                 </li>
-                <li class="TimelineItem">
-                    <div class="Content">
-                        <span class="Badge">depuis octobre 2026</span>
+                <li class="TimelineRow">
+                    <span class="RowNum" aria-hidden="true">N°05</span>
+                    <span class="RowCat">Statut</span>
+                    <div class="RowMain">
                         <h3>Statut Étudiant-Entrepreneur</h3>
                         <p>J'intègre le programme <a href="/pepite" class="InlineLink">Pépite Nord Aquitaine</a>. Ce statut fusionne mon Master et mon agence Lennouille. Je remplace les stages académiques par des missions concrètes avec mes clients. J'applique la recherche universitaire directement sur tes interfaces. Ton site profite de cette rigueur analytique couplée à mon pragmatisme technique.</p>
                     </div>
-                    <div class="Rail">
-                        <div class="Line"></div>
-                        <div class="Circle">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>
-                            </svg>
-                        </div>
-                    </div>
+                    <span class="RowMeta">Depuis octobre 2026</span>
+                    <span class="RowIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span>
                 </li>
-            </ul>
+            </ol>
         </section>
-        <section class="Skills">
+        <section class="Timeline Expertise">
             <div class="SectionTitle">
                 <span class="Eyebrow">Compétences</span>
                 <h2 class="Title">Mon expertise UI / UX</h2>
-                <p class="Subtitle">Les méthodes et technologies que je maîtrise pour concevoir et intégrer vos interfaces.</p>
+                <p class="Subtitle">Les méthodes et technologies que je maîtrise pour concevoir et intégrer tes interfaces.</p>
             </div>
-            <div class="Grid">
-                <div class="Card">
-                    <div class="CardHead">
-                        <div class="IconBox">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect width="7" height="7" x="3" y="3" rx="1.5"/>
-                                <rect width="7" height="7" x="14" y="3" rx="1.5"/>
-                                <rect width="7" height="7" x="14" y="14" rx="1.5"/>
-                                <rect width="7" height="7" x="3" y="14" rx="1.5"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3>Design d'Interface (UI)</h3>
-                            <p>Esthétique, cohérence et précision au pixel près</p>
-                        </div>
+            <ol class="TimelineList">
+                <li class="TimelineRow">
+                    <span class="RowNum" aria-hidden="true">N°01</span>
+                    <span class="RowCat">UI</span>
+                    <div class="RowMain">
+                        <h3>Design d'Interface (UI)</h3>
+                        <p>Esthétique, cohérence et précision au pixel près</p>
+                        <ul class="Tags" aria-label="Outils et méthodes"><li>Figma</li><li>Design System</li><li>UI Kits</li><li>Prototypage</li><li>Typographie</li></ul>
                     </div>
-                    <ul class="Tags">
-                        <li>Figma</li>
-                        <li>Design System</li>
-                        <li>UI Kits</li>
-                        <li>Prototypage</li>
-                        <li>Typographie</li>
-                    </ul>
-                </div>
-                <div class="Card">
-                    <div class="CardHead">
-                        <div class="IconBox">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 18V5"/>
-                                <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/>
-                                <path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/>
-                                <path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/>
-                                <path d="M18 18a4 4 0 0 0 2-7.464"/>
-                                <path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/>
-                                <path d="M6 18a4 4 0 0 1-2-7.464"/>
-                                <path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3>Expérience Utilisateur (UX)</h3>
-                            <p>La psychologie au service de la conversion</p>
-                        </div>
+                    <span class="RowMeta">5 compétences</span>
+                    <span class="RowIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg></span>
+                </li>
+                <li class="TimelineRow">
+                    <span class="RowNum" aria-hidden="true">N°02</span>
+                    <span class="RowCat">UX</span>
+                    <div class="RowMain">
+                        <h3>Expérience Utilisateur (UX)</h3>
+                        <p>La psychologie au service de la conversion</p>
+                        <ul class="Tags" aria-label="Outils et méthodes"><li>Audit ergonomique</li><li>Wireframing &amp; Zoning</li><li>Architecture de l'info</li><li>Parcours client</li></ul>
                     </div>
-                    <ul class="Tags">
-                        <li>Audit ergonomique</li>
-                        <li>Wireframing & Zoning</li>
-                        <li>Architecture de l'info</li>
-                        <li>Parcours client</li>
-                    </ul>
-                </div>
-                <div class="Card">
-                    <div class="CardHead">
-                        <div class="IconBox">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="16 18 22 12 16 6"/>
-                                <polyline points="8 6 2 12 8 18"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3>Intégration Front-End</h3>
-                            <p>Le pont sans friction entre la maquette et le code</p>
-                        </div>
+                    <span class="RowMeta">4 compétences</span>
+                    <span class="RowIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/></svg></span>
+                </li>
+                <li class="TimelineRow">
+                    <span class="RowNum" aria-hidden="true">N°03</span>
+                    <span class="RowCat">Code</span>
+                    <div class="RowMain">
+                        <h3>Intégration Front-End</h3>
+                        <p>Le pont sans friction entre la maquette et le code</p>
+                        <ul class="Tags" aria-label="Outils et méthodes"><li>HTML5 / CSS3</li><li>JavaScript</li><li>Tailwind CSS</li><li>React / Next.js</li></ul>
                     </div>
-                    <ul class="Tags">
-                        <li>HTML5 / CSS3</li>
-                        <li>JavaScript</li>
-                        <li>Tailwind CSS</li>
-                        <li>React / Next.js</li>
-                    </ul>
-                </div>
-                <div class="Card">
-                    <div class="CardHead">
-                        <div class="IconBox">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"/>
-                                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
-                                <path d="M2 12h20"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3>Écosystème & Stratégie</h3>
-                            <p>Une vision globale pour un produit performant</p>
-                        </div>
+                    <span class="RowMeta">4 compétences</span>
+                    <span class="RowIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+                </li>
+                <li class="TimelineRow">
+                    <span class="RowNum" aria-hidden="true">N°04</span>
+                    <span class="RowCat">Stratégie</span>
+                    <div class="RowMain">
+                        <h3>Écosystème &amp; Stratégie</h3>
+                        <p>Une vision globale pour un produit performant</p>
+                        <ul class="Tags" aria-label="Outils et méthodes"><li>SEO (Données JSON-LD)</li><li>CMS / E-commerce</li><li>Accessibilité</li><li>Git</li></ul>
                     </div>
-                    <ul class="Tags">
-                        <li>SEO (Données JSON-LD)</li>
-                        <li>CMS / E-commerce</li>
-                        <li>Accessibilité</li>
-                        <li>Git</li>
-                    </ul>
-                </div>
-            </div>
+                    <span class="RowMeta">4 compétences</span>
+                    <span class="RowIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
+                </li>
+            </ol>
             <p class="Footnote">Et toujours en veille constante sur les comportements utilisateurs et les standards du web.</p>
         </section>
-        <section class="Values">
+        <section class="Timeline Philosophy">
             <div class="SectionTitle">
                 <span class="Eyebrow">Ma philosophie</span>
                 <h2 class="Title">Ce qui guide mon design</h2>
-                <p class="Subtitle">Une approche concrète, centrée sur l'utilisateur et l'efficacité de vos interfaces.</p>
+                <p class="Subtitle">Une approche concrète, centrée sur l'utilisateur et l'efficacité de tes interfaces.</p>
             </div>
-            <div class="Grid">
-                <div class="Card">
-                    <div class="CardHead">
-                        <div class="IconBox">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 3v18"/>
-                                <path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/>
-                                <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/>
-                                <path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/>
-                                <path d="M7 21h10"/>
-                            </svg>
-                        </div>
+            <ol class="TimelineList">
+                <li class="TimelineRow">
+                    <span class="RowNum" aria-hidden="true">N°01</span>
+                    <span class="RowCat">Utilisabilité</span>
+                    <div class="RowMain">
                         <h3>L'ergonomie avant l'ego</h3>
+                        <p>Je ne design pas pour flatter ma propre rétine. Chaque choix esthétique, de la typographie aux espacements, est strictement dicté par un objectif d'utilisabilité et de conversion.</p>
                     </div>
-                    <p>Je ne design pas pour flatter ma propre rétine. Chaque choix esthétique, de la typographie aux espacements, est strictement dicté par un objectif d'utilisabilité et de conversion.</p>
-                </div>
-                <div class="Card">
-                    <div class="CardHead">
-                        <div class="IconBox">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
-                                <circle cx="12" cy="12" r="3"/>
-                            </svg>
-                        </div>
+                    <span class="RowMeta">Principe 1 / 4</span>
+                    <span class="RowIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></svg></span>
+                </li>
+                <li class="TimelineRow">
+                    <span class="RowNum" aria-hidden="true">N°02</span>
+                    <span class="RowCat">Clarté</span>
+                    <div class="RowMain">
                         <h3>Zéro friction visuelle</h3>
+                        <p>L'attention de tes utilisateurs est une ressource rare. Mon obsession est de traquer et d'éliminer le moindre bruit visuel pour guider l'œil vers l'action clé, sans aucun effort cognitif.</p>
                     </div>
-                    <p>L'attention de vos utilisateurs est une ressource rare. Mon obsession est de traquer et d'éliminer le moindre bruit visuel pour guider l'œil vers l'action clé, sans aucun effort cognitif.</p>
-                </div>
-                <div class="Card">
-                    <div class="CardHead">
-                        <div class="IconBox">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/>
-                            </svg>
-                        </div>
+                    <span class="RowMeta">Principe 2 / 4</span>
+                    <span class="RowIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></span>
+                </li>
+                <li class="TimelineRow">
+                    <span class="RowNum" aria-hidden="true">N°03</span>
+                    <span class="RowCat">Faisabilité</span>
+                    <div class="RowMain">
                         <h3>Le pragmatisme technique</h3>
+                        <p>Une maquette éblouissante mais impossible à coder proprement n'a aucune valeur. Ma maîtrise du code front-end me permet de concevoir des interfaces 100% réalisables, fluides et performantes.</p>
                     </div>
-                    <p>Une maquette éblouissante mais impossible à coder proprement n'a aucune valeur. Ma maîtrise du code front-end me permet de concevoir des interfaces 100% réalisables, fluides et performantes.</p>
-                </div>
-                <div class="Card">
-                    <div class="CardHead">
-                        <div class="IconBox">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>
-                            </svg>
-                        </div>
+                    <span class="RowMeta">Principe 3 / 4</span>
+                    <span class="RowIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg></span>
+                </li>
+                <li class="TimelineRow">
+                    <span class="RowNum" aria-hidden="true">N°04</span>
+                    <span class="RowCat">Honnêteté</span>
+                    <div class="RowMain">
                         <h3>Transparence radicale</h3>
+                        <p>Pas de jargon abstrait ou de concepts nébuleux. Je t'explique et justifie mes choix UX avec des arguments logiques, francs et directement liés aux comportements réels de tes clients.</p>
                     </div>
-                    <p>Pas de jargon abstrait ou de concepts nébuleux. Je vous explique et justifie mes choix UX avec des arguments logiques, francs et directement liés aux comportements réels de vos clients.</p>
-                </div>
-            </div>
+                    <span class="RowMeta">Principe 4 / 4</span>
+                    <span class="RowIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></span>
+                </li>
+            </ol>
         </section>
-        <section class="Recommendations">
+        {% include ux-laws-band.html %}
+        {% include recommendations.html %}
+        {% include gallery.html key="about" %}
+        <section class="Timeline Ancrage">
             <div class="SectionTitle">
-                <span class="Eyebrow">Recommandations</span>
-                <h2 class="Title">Ce que l'on dit de ma rigueur</h2>
-                <p class="Subtitle">Avant mes premiers clients, la confiance de celles et ceux qui ont suivi mon parcours de près.</p>
-            </div>
-            <div class="Marquee">
-                <div class="MarqueeTrack">
-                    {% include avis-marquee.html %}
-                </div>
-            </div>
-        </section>
-        <section class="Gallery">
-            <div class="SectionTitle Left">
-                <span class="Eyebrow">La gallerie (un peu plus perso)</span>
-                <h2 class="Title">Pas toujours au travail..</h2>
-            </div>
-            <div class="Grid">
-                <img src="/img/perso/running-plage.webp" alt="Course à pied sur la plage de la Mine, Jard-sur-Mer">
-                <img src="/img/perso/chateau-dissay.webp" alt="Château de Dissay, Poitiers">
-                <img src="/img/perso/running.webp" alt="Course à pied dans le centre-ville de Poitiers">
-                <img src="/img/perso/pepite.webp" alt="Lenny Gadroy à Pépite">
-                <img src="/img/perso/eglise-poitiers.webp" alt="Église Notre-Dame-la-Grande, Poitiers">
-                <img src="/img/perso/spa-francorchamps.webp" alt="Lenny Gadroy devant le paddock de F1 à Spa-Francorchamps en Belgique">
-            </div>
-        </section>
-        <section class="Anchor">
-            <div class="SectionTitle">
-                <span class="Eyebrow">Ancrage & Statut</span>
+                <span class="Eyebrow">Ancrage &amp; Statut</span>
                 <h2 class="Title">Basé à Poitiers,<br>disponible partout en France</h2>
                 <p class="Subtitle">Les informations pratiques pour aborder notre collaboration en toute confiance.</p>
             </div>
-            <div class="Grid">
-                <div class="Card">
-                    <div class="CardHead">
-                        <div class="IconBox">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
-                                <circle cx="12" cy="10" r="3"/>
-                            </svg>
-                        </div>
+            <ol class="TimelineList">
+                <li class="TimelineRow">
+                    <span class="RowNum" aria-hidden="true">N°01</span>
+                    <span class="RowCat">Lieu</span>
+                    <div class="RowMain">
                         <h3>Basé à Poitiers</h3>
+                        <p>Je me suis installé à Poitiers pour suivre mon Master Web éditorial et stratégie UX à l'Université de Poitiers. Cet ancrage me permet de proposer un rendez-vous en présentiel aux clients de la région, tout en accompagnant à distance des projets partout en France. Retrouve mon activité de <a href="/poitiers" class="InlineLink">webdesigner à Poitiers</a> et de <a href="/reims" class="InlineLink">webdesigner à Reims</a>, où j'ai fait mes études.</p>
                     </div>
-                    <p>Je me suis installé à Poitiers pour suivre mon Master Web éditorial et stratégie UX à l'Université de Poitiers. Cet ancrage me permet de proposer un rendez-vous en présentiel aux clients de la région, tout en accompagnant à distance des projets partout en France. Retrouve mon activité de <a href="/poitiers" class="InlineLink">webdesigner à Poitiers</a> et de <a href="/reims" class="InlineLink">webdesigner à Reims</a>, où j'ai fait mes études.</p>
-                </div>
-                <div class="Card">
-                    <div class="CardHead">
-                        <div class="IconBox">
-                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>
-                                <path d="m9 12 2 2 4-4"/>
-                            </svg>
-                        </div>
-                        <h3>Étudiant-entrepreneur & Pépite</h3>
+                    <span class="RowMeta">Présentiel &amp; à distance</span>
+                    <span class="RowIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
+                </li>
+                <li class="TimelineRow">
+                    <span class="RowNum" aria-hidden="true">N°02</span>
+                    <span class="RowCat">Statut</span>
+                    <div class="RowMain">
+                        <h3>Étudiant-entrepreneur &amp; Pépite</h3>
+                        <p>J'opère sous le statut de micro-entrepreneur. Cette structure assure une facturation claire et réglementaire pour tes projets. Le dispositif Pépite Nord Aquitaine (D2E) encadre cette activité. Cette certification valide mon engagement entrepreneurial et m'autorise à traiter des missions clients réelles au lieu des stages universitaires habituels.</p>
                     </div>
-                    <p>J'opère sous le statut de micro-entrepreneur. Cette structure assure une facturation claire et réglementaire pour tes projets. Le dispositif Pépite Nord Aquitaine (D2E) encadre cette activité. Cette certification valide mon engagement entrepreneurial et m'autorise à traiter des missions clients réelles au lieu des stages universitaires habituels.</p>
-                </div>
-            </div>
+                    <span class="RowMeta">Micro-entrepreneur</span>
+                    <span class="RowIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                </li>
+            </ol>
         </section>
+        {% include faq.html page="about" %}
         {% include footer.html %}
     </main>
-<!-- Anims -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<!-- Scripts -->
     <script src="/script.js"></script>
     <script src="/anims.js" defer></script>

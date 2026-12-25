@@ -6,38 +6,14 @@ description: "Une tâche s’étire pour occuper tout le temps qu’on lui accor
 short_title: "Loi de Parkinson"
 section: "Principes de conception"
 schema_type: Article
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
-        <section class="SecondaryHero">
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <a href="/ux">UX</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Loi de Parkinson</span>
-                </nav>
-                <span class="Category">Principes de conception · UX n°16</span>
-                <h1 class="Title">Loi de Parkinson</h1>
-                <p class="SubTitle">Une tâche s’étire pour occuper tout le temps qu’on lui accorde, même sans en avoir réellement besoin.</p>
-            </div>
-        </section>
         <section class="Block" id="principe">
             <div class="SectionTitle">
                 <span class="Eyebrow">Le principe</span>
                 <h2 class="Title">Ce que dit cette loi</h2>
             </div>
             <p class="Intro">Une tâche s’étire pour occuper tout le temps qu’on lui accorde, même sans en avoir réellement besoin.</p>
-        </section>
-        <section class="Block Alt" id="cles">
-            <div class="SectionTitle">
-                <span class="Eyebrow">Points clés</span>
-                <h2 class="Title">Ce qu’il faut retenir</h2>
-            </div>
-            <ul class="Takeaways">
-                <li>Une tâche a tendance à s’étirer pour occuper tout le temps qu’on lui accorde.</li>
-                <li>Réduire la durée perçue d’une tâche, par rapport à ce que l’utilisateur en attend, améliore son expérience.</li>
-                <li>Des fonctions comme le remplissage automatique font gagner du temps et évitent que la tâche ne s’éternise inutilement.</li>
-            </ul>
         </section>
         <section class="Block" id="origines">
             <div class="SectionTitle">
@@ -46,7 +22,7 @@ schema_type: Article
             </div>
             <p class="Intro">Formulée par Cyril Northcote Parkinson dans un essai humoristique publié dans The Economist en 1955, cette loi s’appuie sur son expérience de la fonction publique britannique, où le travail administratif s’étendait toujours pour occuper l’intégralité du temps disponible.</p>
         </section>
-        <section class="Block Alt" id="pratique">
+        <section class="Block" id="pratique">
             <div class="SectionTitle">
                 <span class="Eyebrow">En pratique</span>
                 <h2 class="Title">Un exemple concret</h2>
@@ -63,7 +39,7 @@ schema_type: Article
                 <span class="Eyebrow">Démonstration</span>
                 <h2 class="Title">La même phrase prend-elle plus de temps selon le budget annoncé&nbsp;?</h2>
             </div>
-            <p class="Intro">Décrivez votre plat préféré en une phrase, deux fois de suite, avec un temps suggéré différent à chaque fois. On chronomètre le temps que vous prenez réellement.</p>
+            <p class="Intro">Décris ton plat préféré en une phrase, deux fois de suite, avec un temps suggéré différent à chaque fois. On chronomètre le temps que tu prends réellement.</p>
             <div class="DemoBox">
                 <div class="DemoActions">
                     <button class="DemoBtn" id="pkStartLong" type="button">Essayer avec « environ 5 minutes »</button>
@@ -71,7 +47,7 @@ schema_type: Article
                 </div>
                 <div class="PkStage" id="pkStage" hidden>
                     <p class="PkPrompt" id="pkPrompt"></p>
-                    <textarea class="DemoTextarea" id="pkInput" rows="2" placeholder="Votre phrase…"></textarea>
+                    <textarea class="DemoTextarea" id="pkInput" rows="2" aria-label="Ta phrase" placeholder="Ta phrase…"></textarea>
                     <button class="DemoBtn" id="pkSubmit" type="button">J’ai terminé</button>
                 </div>
                 <div class="DemoScores">
@@ -80,6 +56,17 @@ schema_type: Article
                 </div>
                 <div class="DemoResult" id="pkResult" aria-live="polite"></div>
             </div>
+        </section>
+        <section class="Block" id="cles">
+            <div class="SectionTitle">
+                <span class="Eyebrow">Points clés</span>
+                <h2 class="Title">Ce qu’il faut retenir</h2>
+            </div>
+            <ul class="Takeaways">
+                <li>Une tâche a tendance à s’étirer pour occuper tout le temps qu’on lui accorde.</li>
+                <li>Réduire la durée perçue d’une tâche, par rapport à ce que l’utilisateur en attend, améliore son expérience.</li>
+                <li>Des fonctions comme le remplissage automatique font gagner du temps et évitent que la tâche ne s’éternise inutilement.</li>
+            </ul>
         </section>
         <section class="Block" id="liees">
             <div class="SectionTitle">
@@ -115,8 +102,8 @@ schema_type: Article
                 startTime = performance.now();
             }
 
-            btnLong.addEventListener('click', function(){start('long', 'Vous avez environ 5 minutes — décrivez votre plat préféré en une phrase.');});
-            btnShort.addEventListener('click', function(){start('short', 'Vous avez environ 20 secondes — décrivez votre plat préféré en une phrase.');});
+            btnLong.addEventListener('click', function(){start('long', 'Tu as environ 5 minutes — décris ton plat préféré en une phrase.');});
+            btnShort.addEventListener('click', function(){start('short', 'Tu as environ 20 secondes — décris ton plat préféré en une phrase.');});
 
             submitBtn.addEventListener('click', function(){
                 if(!mode) return;
@@ -132,9 +119,9 @@ schema_type: Article
                 result.className = 'DemoResult show';
                 if(l !== '—' && s !== '—'){
                     var lf = parseFloat(l), sf = parseFloat(s);
-                    result.innerHTML = 'Avec « 5&nbsp;minutes » suggérées&nbsp;: <strong>'+l+'</strong> — avec « 20&nbsp;secondes » suggérées&nbsp;: <strong>'+s+'</strong>. '+(lf > sf ? 'La même phrase à écrire vous a pris plus de temps quand le budget annoncé était plus large&nbsp;: c’est la loi de Parkinson en action.' : 'Sur cet essai l’écart ne va pas dans le sens attendu&nbsp;; la tendance générale reste qu’un délai plus généreux pousse à en faire usage, même sans besoin réel.');
+                    result.innerHTML = 'Avec « 5&nbsp;minutes » suggérées&nbsp;: <strong>'+l+'</strong> — avec « 20&nbsp;secondes » suggérées&nbsp;: <strong>'+s+'</strong>. '+(lf > sf ? 'La même phrase à écrire t’a pris plus de temps quand le budget annoncé était plus large&nbsp;: c’est la loi de Parkinson en action.' : 'Sur cet essai l’écart ne va pas dans le sens attendu&nbsp;; la tendance générale reste qu’un délai plus généreux pousse à en faire usage, même sans besoin réel.');
                 } else {
-                    result.innerHTML = 'Rédigé en <strong>'+label+'</strong>. Essayez maintenant l’autre budget de temps annoncé pour comparer.';
+                    result.innerHTML = 'Rédigé en <strong>'+label+'</strong>. Essaie maintenant l’autre budget de temps annoncé pour comparer.';
                 }
             });
         })();

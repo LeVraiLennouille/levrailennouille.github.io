@@ -6,38 +6,14 @@ description: "Environ 80 % des usages viennent de 20 % des fonctionnalités :
 short_title: "Principe de Pareto"
 section: "Principes de conception"
 schema_type: Article
+last_modified_at: 2026-12-25T11:29:33+01:00
 ---
-        <section class="SecondaryHero">
-            <div class="HeroInner">
-                <nav class="Breadcrumb" aria-label="Fil d'ariane">
-                    <a href="/">Accueil</a>
-                    <span class="Sep">/</span>
-                    <a href="/ux">UX</a>
-                    <span class="Sep">/</span>
-                    <span class="Current">Principe de Pareto</span>
-                </nav>
-                <span class="Category">Principes de conception · UX n°26</span>
-                <h1 class="Title">Principe de Pareto</h1>
-                <p class="SubTitle">Environ 80 % des usages viennent de 20 % des fonctionnalités : mieux vaut soigner l’essentiel que tout traiter à égalité.</p>
-            </div>
-        </section>
         <section class="Block" id="principe">
             <div class="SectionTitle">
                 <span class="Eyebrow">Le principe</span>
                 <h2 class="Title">Ce que dit cette loi</h2>
             </div>
             <p class="Intro">Environ 80 % des usages viennent de 20 % des fonctionnalités : mieux vaut soigner l’essentiel que tout traiter à égalité.</p>
-        </section>
-        <section class="Block Alt" id="cles">
-            <div class="SectionTitle">
-                <span class="Eyebrow">Points clés</span>
-                <h2 class="Title">Ce qu’il faut retenir</h2>
-            </div>
-            <ul class="Takeaways">
-                <li>Les causes et les effets ne sont presque jamais répartis de façon égale.</li>
-                <li>Dans un grand ensemble, seule une minorité d’éléments contribue réellement au résultat recherché.</li>
-                <li>Mieux vaut concentrer l’effort de conception sur les quelques éléments qui apportent le plus de valeur au plus grand nombre d’utilisateurs.</li>
-            </ul>
         </section>
         <section class="Block" id="origines">
             <div class="SectionTitle">
@@ -46,7 +22,7 @@ schema_type: Article
             </div>
             <p class="Intro">Le principe tire son nom de l’économiste Vilfredo Pareto, qui avait remarqué qu’environ 80 % des terres italiennes appartenaient à seulement 20 % de la population — une répartition que l’on retrouve dans de nombreux systèmes, dont l’usage des produits numériques.</p>
         </section>
-        <section class="Block Alt" id="pratique">
+        <section class="Block" id="pratique">
             <div class="SectionTitle">
                 <span class="Eyebrow">En pratique</span>
                 <h2 class="Title">Un exemple concret</h2>
@@ -61,9 +37,9 @@ schema_type: Article
         <section class="Block" id="demo">
             <div class="SectionTitle">
                 <span class="Eyebrow">Démonstration</span>
-                <h2 class="Title">Où investiriez-vous un budget de développement limité&nbsp;?</h2>
+                <h2 class="Title">Où investirais-tu un budget de développement limité&nbsp;?</h2>
             </div>
-            <p class="Intro">Vous disposez de 10 points à répartir entre 8 fonctionnalités. Cliquez sur + pour investir sur celles qui vous semblent prioritaires, puis révélez l’usage réel.</p>
+            <p class="Intro">Tu disposes de 10 points à répartir entre 8 fonctionnalités. Clique sur + pour investir sur celles qui te semblent prioritaires, puis révèle l’usage réel.</p>
             <div class="DemoBox">
                 <div class="PrGrid" id="prGrid">
                     <div class="PrCard" data-usage="38"><span class="PrName">Recherche</span><span class="PrPoints" data-points="0">0</span><button class="PrPlus" type="button">+</button></div>
@@ -81,6 +57,17 @@ schema_type: Article
                 </div>
                 <div class="DemoResult" id="prResult" aria-live="polite"></div>
             </div>
+        </section>
+        <section class="Block" id="cles">
+            <div class="SectionTitle">
+                <span class="Eyebrow">Points clés</span>
+                <h2 class="Title">Ce qu’il faut retenir</h2>
+            </div>
+            <ul class="Takeaways">
+                <li>Les causes et les effets ne sont presque jamais répartis de façon égale.</li>
+                <li>Dans un grand ensemble, seule une minorité d’éléments contribue réellement au résultat recherché.</li>
+                <li>Mieux vaut concentrer l’effort de conception sur les quelques éléments qui apportent le plus de valeur au plus grand nombre d’utilisateurs.</li>
+            </ul>
         </section>
         <section class="Block" id="liees">
             <div class="SectionTitle">
@@ -140,7 +127,7 @@ schema_type: Article
                 });
 
                 result.className = 'DemoResult show';
-                result.innerHTML = '« ' + top2Names.join(' » et « ') + ' » concentrent à elles seules <strong>' + top2Usage + '%</strong> de l’usage réel. Vous leur avez consacré <strong>' + pointsOnTop2 + '/10</strong> points. ' + (pointsOnTop2 >= 5 ? 'Votre intuition était plutôt alignée avec le principe de Pareto.' : 'La plupart des gens répartissent plus également qu’ils ne le devraient&nbsp;: en réalité, une poignée de fonctionnalités concentre l’essentiel de la valeur.');
+                result.innerHTML = '« ' + top2Names.join(' » et « ') + ' » concentrent à elles seules <strong>' + top2Usage + '%</strong> de l’usage réel. Tu leur as consacré <strong>' + pointsOnTop2 + '/10</strong> points. ' + (pointsOnTop2 >= 5 ? 'Ton intuition était plutôt alignée avec le principe de Pareto.' : 'La plupart des gens répartissent plus également qu’ils ne le devraient&nbsp;: en réalité, une poignée de fonctionnalités concentre l’essentiel de la valeur.');
             });
         })();
     </script>
