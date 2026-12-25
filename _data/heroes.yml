@@ -32,9 +32,9 @@ pages:
     decor: ["Lenny", "Gadroy"]
     crumbs: home
     current: "CV"
-    title: "Lenny Gadroy<br><em>UI / UX Designer</em>"
-    subtitle: "Étudiant en première année de Master Web éditorial et stratégie UX à l'Université de Poitiers. Passionné par le design d'expérience utilisateur et l'intégration web, je crée des interfaces digitales intuitives et esthétiques."
-    cta: {label: "Télécharger le CV", action: "print", aria_label: "Télécharger ou imprimer le CV en PDF", arrow: "↓"}
+    title: "Lenny Gadroy<br><em>UI / UX Designer &amp; Consultant</em>"
+    subtitle: "Consultant en stratégie d'expérience utilisateur et étudiant en Master Web éditorial et stratégie UX à l'Université de Poitiers. J'accompagne la transformation digitale des organisations en concevant des écosystèmes numériques scalables, centrés sur l'utilisateur et orientés conversion, alliant sciences cognitives et excellence opérationnelle."
+    cta: {label: "Exporter le profil (PDF)", action: "print", aria_label: "Télécharger ou imprimer le CV en PDF", arrow: "↓"}
 
   promenade:
     class: "PromenadeHero"
